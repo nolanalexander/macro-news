@@ -1,24 +1,16 @@
 import gdelt.base as gdelt
 import pandas as pd
 import numpy as np
-import itertools
-import matplotlib.pyplot as plt
-# import plotly.graph_objects as go
-from plotly.offline import iplot
-import seaborn as sns
-from itertools import product
 from pathlib import Path
 import warnings
 warnings.simplefilter("ignore")
 from multiprocessing import Pool, set_start_method
-import multiprocessing as mp
-from datetime import datetime as dt, timedelta
 from functools import partial
 import time
 import os
 
-import utils
 import big_data
+import multiprocessing_helpers as mp_helpers
 
 
 def pull_process_gdelt(save_data_filename : str, read_data_dir : str,
@@ -32,7 +24,8 @@ def pull_process_gdelt(save_data_filename : str, read_data_dir : str,
     num_dates = len(dates)
     theme_group_df = pd.read_csv(os.path.join(read_data_dir, 'theme_groupings.csv'))
     themes = theme_group_df['Theme'].str.upper()
-    fips_series = pd.read_csv(os.path.join(read_data_dir, 'fips_codes.csv', inddex=0))['FIPS']
+    fips_df = pd.read_csv(os.path.join(read_data_dir, 'fips_codes.csv', inddex=0))
+    fips_series = fips_df.set_index('Name')['FIPS 10-4']
     countries_not_in_fips = np.array(countries)[~pd.Series(countries).isin(fips_series.index)]
     if len(countries_not_in_fips) > 0:
         raise ValueError('The follow countires are not in fips_codes.csv:', pd.Series(countries_not_in_fips).to_list())    
@@ -76,7 +69,7 @@ def pull_process_gdelt(save_data_filename : str, read_data_dir : str,
         # Multiprocessing
         def multiprocess_map(func, arr, n_processors, kwargs={}):
             set_start_method('forkserver', force=True)
-            pool = utils.NoDaemonProcessPool(processes=n_processors, maxtasksperchild=1)
+            pool = mp_helpers.NoDaemonProcessPool(processes=n_processors, maxtasksperchild=1)
             counter = 0
             n = len(arr)
             for cur_proc_df in pool.imap(partial(func, **kwargs), arr):
@@ -225,7 +218,26 @@ def aggregate_along_col(gdelt_data_filename : str, col_name : str, chunksize=1e8
     Aggregate along a column by volume-weighting sentiment and adding volume
     '''
     agg_gdelt_df = pd.DataFrame()
+    gdelt_head_df = pd.read_csv(gdelt_data_filename, nrows=1)
+    index_cols = pd.Series(['Country', 'Narrative', '1`AggregateSubnarrative', 'Theme', 'Datetime', 'Date'])
+    index_cols = index_cols[index_cols.isin(gdelt_head_df)].values
+    datetime_col = index_cols[pd.Series(index_cols).isin(['Datetime', 'Date'])][0]
+    
+    for gdelt_df_chunk in pd.read_csv(gdelt_data_filename, index_col=index_cols, parse_dates=[datetime_col], chunksize=chunksize):
+        gdelt_df_chunk['Negative_Sentiment_Volume'] = gdelt_df_chunk['Negative_Sentiment'] * gdelt_df_chunk['Negative_Volume']
+        gdelt_df_chunk['Positive_Sentiment_Volume'] = gdelt_df_chunk['Positive_Sentiment'] * gdelt_df_chunk['Positive_Volume']
+        index_names = np.array(gdelt_df_chunk.index.names)
+        filter_names = list(index_names[index_names != col_name])
+        volume_colnames = ['Negative_Sentiment_Volume', 'Positive_Sentiment_Volume', 'Positive_Volume', 'Negative_Volume', 'Neutral_Volume']
+        agg_gdelt_df_chunk = gdelt_df_chunk.groupby(filter_names)[volume_colnames].sum()
+        agg_gdelt_df = pd.concat([agg_gdelt_df, agg_gdelt_df_chunk])
+    agg_gdelt_df = agg_gdelt_df.groupby(filter_names).sum()
+    agg_gdelt_df['Negative_Sentiment'] = agg_gdelt_df['Negative_Sentiment_Volume'] / agg_gdelt_df['Negative_Volume']
+    agg_gdelt_df['Positive_Sentiment'] = agg_gdelt_df['Positive_Sentiment_Volume'] / agg_gdelt_df['Positive_Volume']
+    agg_gdelt_df = agg_gdelt_df.drop(columns=['Negative_Sentiment_Volume', 'Positive_Sentiment_Volume'])
+    
+    if save_filename is not None:
+        agg_gdelt_df.to_csv(save_filename)
+    return agg_gdelt_df
     
     
-    
-        
