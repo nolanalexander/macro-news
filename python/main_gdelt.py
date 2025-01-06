@@ -11,7 +11,9 @@ data_dir = os.path.join('data')
 read_data_dir = os.path.join(data_dir, 'raw')
 save_dir = os.path.join(data_dir, 'processed')
 
-wait_hrs = 10
+# python python/main_gdelt.py
+
+wait_hrs = 1
 
 if __name__ == '__main__':
     countries = [

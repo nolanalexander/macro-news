@@ -126,20 +126,28 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
         with warnings.catch_warnings(record=True):
             try:
                 raw_df = gd2.Search(str(date), table='gkg', coverage=True, output='df')
-                if include_non_english:
+            except Exception as e:
+                print('ERROR in try/catch getting raw_df: ', e)
+                if i < max_attempts:
+                    print(f'Failed to scrape GDELT data on attempt {i}')
+                    print('Retrying...')
+                    continue
+                else:
+                    raise ValueError(f'Failed to scrape GDELT data after {max_attempts} attempts')
+                
+            if include_non_english:
+                try:
                     raw_translated_df = gd2.Search([str(date)], table='gkg', coverage=True, output='df', translation=True)
                     raw_df = pd.concat([raw_df, raw_translated_df]).copy()
                     del raw_translated_df
-                raw_df = raw_df[~raw_df['DATE'].astype(str).str.contains('[A-Za-z]', na=False)]
-                raw_df['DATE'] = pd.to_numeric(raw_df['DATE']).ffill()
-                raw_df = raw_df.sort_values('DATE').reset_index(drop=True)
-                break
-            except Exception as e:
-                print('ERROR in try/catch: ', e)
-                if i < max_attempts:
-                    print(f'Failed to scrape GDELT data on attempt {i}')
-                else:
-                    raise ValueError(f'Failed to scrape GDELT data after {max_attempts} attempts')
+                except Exception as e:
+                    print('ERROR in try/catch getting raw_translated_df: ', e)
+                    print('Skipping...')
+            raw_df = raw_df[~raw_df['DATE'].astype(str).str.contains('[A-Za-z]', na=False)]
+            raw_df = raw_df[~raw_df['DATE'].astype(str).str.contains('               ', na=False)]
+            raw_df['DATE'] = pd.to_numeric(raw_df['DATE']).ffill()
+            raw_df = raw_df.sort_values('DATE').reset_index(drop=True)
+            break
                     
     # Parse GDELT data
     raw_df = (raw_df[['GKGRECORDID', 'DATE', 'SourceCommonName', 'V2Locations', 'V2Themes', 'V2Tone']]
