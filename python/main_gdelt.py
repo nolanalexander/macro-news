@@ -31,7 +31,7 @@ if __name__ == '__main__':
     while not success:
         try:
             gdelt_helpers.pull_process_gdelt(save_data_fp, read_data_dir,
-                                            start_date='2015-02-19', end_date=pd.to_datetime('today'),
+                                            start_date='2015-02-19', end_date=pd.to_datetime('today') - pd.offsets.BDay(1),
                                             countries=countries, news_sources=news_sources,
                                             include_non_english=True,
                                             min_word_count=100, weight_volume=True, agg_hourly=True,
@@ -43,8 +43,8 @@ if __name__ == '__main__':
         except Exception as e:
             print('Error:', e)
             print(f'Begin waiting for {wait_hrs}hrs before restarting...')
-            time.sleep(60*60*wait_hrs)
-            print('Finished waiting for 10hrs')
+            time.sleep(1*60*60*wait_hrs)
+            print('Finished waiting for 1hr')
             success = False
     
     agg_theme_gdelt_df = gdelt_helpers.aggregate_along_col(save_data_fp, 'Theme')

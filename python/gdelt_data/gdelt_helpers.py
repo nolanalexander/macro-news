@@ -13,6 +13,10 @@ from tqdm import tqdm
 import gdelt_data.big_data as big_data
 import gdelt_data.multiprocessing_helpers as mp_helpers
 
+'''
+GDELT Docs
+http://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf
+'''
 
 def print_runtime(start_time):
     runtime = (time.time() - start_time)
@@ -138,11 +142,17 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
             if include_non_english:
                 try:
                     raw_translated_df = gd2.Search([str(date)], table='gkg', coverage=True, output='df', translation=True)
+                    raw_translated_df['TranslationInfo'] = raw_translated_df['TranslationInfo'].fillna('unknown_translation')
                     raw_df = pd.concat([raw_df, raw_translated_df]).copy()
                     del raw_translated_df
                 except Exception as e:
                     print('ERROR in try/catch getting raw_translated_df: ', e)
-                    print('Skipping...')
+                    if i < max_attempts:
+                        print(f'Failed to scrape GDELT data on attempt {i}')
+                        print('Retrying...')
+                        continue
+                    else:
+                        raise ValueError(f'Failed to scrape GDELT data after {max_attempts} attempts')
             raw_df = raw_df[~raw_df['DATE'].astype(str).str.contains('[A-Za-z]', na=False)]
             raw_df = raw_df[~raw_df['DATE'].astype(str).str.contains('               ', na=False)]
             raw_df['DATE'] = pd.to_numeric(raw_df['DATE']).ffill()
@@ -150,7 +160,7 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
             break
                     
     # Parse GDELT data
-    raw_df = (raw_df[['GKGRECORDID', 'DATE', 'SourceCommonName', 'V2Locations', 'V2Themes', 'V2Tone']]
+    raw_df = (raw_df[['GKGRECORDID', 'DATE', 'SourceCommonName', 'V2Locations', 'V2Themes', 'V2Tone', 'TranslationInfo']]
               .dropna().set_index('GKGRECORDID').sort_index())
     raw_df['Datetime'] = pd.to_datetime(raw_df['DATE'].astype('int64').astype(str), format='%Y%m%d%H%M%S')
     raw_df = raw_df.drop(columns=['DATE'])
@@ -280,8 +290,10 @@ def aggregate_along_col(gdelt_data_filename : str, col_name : str, chunksize=1e8
     index_cols = pd.Series(['Country', 'Narrative', 'Subnarrative', 'Theme', 'Datetime', 'Date'])
     index_cols = index_cols[index_cols.isin(gdelt_head_df)].values
     datetime_col = index_cols[pd.Series(index_cols).isin(['Datetime', 'Date'])][0]
+    index_cols = list(index_cols)
     
-    for gdelt_df_chunk in pd.read_csv(gdelt_data_filename, index_col=index_cols, parse_dates=[datetime_col], chunksize=chunksize):
+    for gdelt_df_chunk in pd.read_csv(gdelt_data_filename, parse_dates=[datetime_col], chunksize=chunksize):
+        gdelt_df_chunk = gdelt_df_chunk.set_index(index_cols)
         gdelt_df_chunk['Negative_Sentiment_Volume'] = gdelt_df_chunk['Negative_Sentiment'] * gdelt_df_chunk['Negative_Volume']
         gdelt_df_chunk['Positive_Sentiment_Volume'] = gdelt_df_chunk['Positive_Sentiment'] * gdelt_df_chunk['Positive_Volume']
         index_names = np.array(gdelt_df_chunk.index.names)
