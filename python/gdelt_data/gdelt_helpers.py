@@ -152,7 +152,9 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
                         print('Retrying...')
                         continue
                     else:
-                        raise ValueError(f'Failed to scrape GDELT data after {max_attempts} attempts')
+                        print('Error in getting translated data, skipping...')
+                        continue
+                        # raise ValueError(f'Failed to scrape GDELT data after {max_attempts} attempts')
             raw_df = raw_df[~raw_df['DATE'].astype(str).str.contains('[A-Za-z]', na=False)]
             raw_df = raw_df[~raw_df['DATE'].astype(str).str.contains('               ', na=False)]
             raw_df['DATE'] = pd.to_numeric(raw_df['DATE']).ffill()
@@ -160,8 +162,8 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
             break
                     
     # Parse GDELT data
-    raw_df = (raw_df[['GKGRECORDID', 'DATE', 'SourceCommonName', 'V2Locations', 'V2Themes', 'V2Tone', 'TranslationInfo']]
-              .dropna().set_index('GKGRECORDID').sort_index())
+    raw_df = raw_df[['GKGRECORDID', 'DATE', 'SourceCommonName', 'V2Locations', 'V2Themes', 'V2Tone', 'TranslationInfo']]
+    raw_df = raw_df[~raw_df[['DATE', 'V2Locations', 'V2Themes']].isnull().any(axis=1)].set_index('GKGRECORDID').sort_index()
     raw_df['Datetime'] = pd.to_datetime(raw_df['DATE'].astype('int64').astype(str), format='%Y%m%d%H%M%S')
     raw_df = raw_df.drop(columns=['DATE'])
     raw_df['Sentiment'] = raw_df['V2Tone'].str.partition(',')[0].astype(float)
