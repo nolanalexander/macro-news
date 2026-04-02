@@ -1,0 +1,13 @@
+[project]
+name = "macro-news"
+version = "0.1.0"
+description = "Macro news analysis and trading strategies"
+requires-python = ">=3.8"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = []

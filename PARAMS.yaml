@@ -1,0 +1,22 @@
+# Base directory
+base_dir: "."
+
+# Main directories
+data_dir: "data"
+plots_dir: "plots"
+documentation_dir: "documentation"
+log_dir: "log"
+papers_dir: "papers"
+pysrc_dir: "pysrc"
+
+# Data subdirectories
+data_raw_dir: "raw"
+data_preprocessed_dir: "preprocessed"
+data_processed_dir: "processed"
+
+# Source code subdirectories
+test_subdir: "test"
+validation_subdir: "validation"
+
+# Common filenames
+# Add specific filenames as needed
