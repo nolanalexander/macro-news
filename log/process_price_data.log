@@ -1,0 +1,182 @@
+2026-04-02 22:22:50,404 - INFO - Logging initialized. Log file: ./log/process_price_data.log
+2026-04-02 22:22:50,404 - INFO - Starting asset returns calculation by region
+2026-04-02 22:22:50,405 - INFO - Excluding equity countries: Mexico, Norway
+2026-04-02 22:22:50,405 - INFO - Processing AMERICAS region
+2026-04-02 22:22:50,405 - INFO - Processing bond futures data for AMERICAS region
+2026-04-02 22:22:50,405 - INFO - Reading data from ./data/raw/asset_prices/bond_fut_close_prices.csv
+2026-04-02 22:22:50,411 - INFO - Loaded 9117 rows and 10 columns
+2026-04-02 22:22:50,411 - INFO - Filtered to 2 columns for AMERICAS
+2026-04-02 22:22:50,413 - INFO - Price data tail:
+            Date  United States  Canada
+9112  2025-01-08     108.140625  121.64
+9113  2025-01-09     108.218750  121.59
+9114  2025-01-10     107.390625  120.61
+9115  2025-01-13     107.234375  120.03
+9116  2025-01-14     107.328125  119.76
+2026-04-02 22:22:50,414 - INFO - Calculated returns, tail:
+            Date  United States    Canada
+9112  2025-01-08      -0.000289 -0.002133
+9113  2025-01-09       0.000722 -0.000411
+9114  2025-01-10      -0.007652 -0.008060
+9115  2025-01-13      -0.001455 -0.004809
+9116  2025-01-14       0.000874 -0.002249
+2026-04-02 22:22:50,414 - INFO - Filled non-leading NANs with 0s
+2026-04-02 22:22:50,415 - INFO - Returns data after filling tail:
+            Date  United States    Canada
+9112  2025-01-08      -0.000289 -0.002133
+9113  2025-01-09       0.000722 -0.000411
+9114  2025-01-10      -0.007652 -0.008060
+9115  2025-01-13      -0.001455 -0.004809
+9116  2025-01-14       0.000874 -0.002249
+2026-04-02 22:22:50,425 - INFO - Saved returns data to ./data/preprocessed/asset_returns/bond_fut_returns_americas_data.csv
+2026-04-02 22:22:50,425 - INFO - Processing equity futures data for AMERICAS region
+2026-04-02 22:22:50,425 - INFO - Reading data from ./data/raw/asset_prices/equity_fut_close_prices.csv
+2026-04-02 22:22:50,432 - INFO - Loaded 9407 rows and 28 columns
+2026-04-02 22:22:50,433 - INFO - Filtered to 3 columns for AMERICAS
+2026-04-02 22:22:50,434 - INFO - Price data tail:
+            Date    Brazil  United States  Canada
+9402  2025-08-07  139897.0        6366.50  1650.0
+9403  2025-08-08  139052.0        6413.50  1649.3
+9404  2025-08-11  138749.0        6399.75  1651.6
+9405  2025-08-12  141056.0        6468.50  1657.4
+9406  2025-08-13  141056.0        6468.50  1657.4
+2026-04-02 22:22:50,435 - INFO - Calculated returns, tail:
+            Date    Brazil  United States    Canada
+9402  2025-08-07  0.015100      -0.000706 -0.008115
+9403  2025-08-08 -0.006040       0.007382 -0.000424
+9404  2025-08-11 -0.002179      -0.002144  0.001395
+9405  2025-08-12  0.016627       0.010743  0.003512
+9406  2025-08-13  0.000000       0.000000  0.000000
+2026-04-02 22:22:50,435 - INFO - Filled non-leading NANs with 0s
+2026-04-02 22:22:50,436 - INFO - Returns data after filling tail:
+            Date    Brazil  United States    Canada
+9402  2025-08-07  0.015100      -0.000706 -0.008115
+9403  2025-08-08 -0.006040       0.007382 -0.000424
+9404  2025-08-11 -0.002179      -0.002144  0.001395
+9405  2025-08-12  0.016627       0.010743  0.003512
+9406  2025-08-13  0.000000       0.000000  0.000000
+2026-04-02 22:22:50,449 - INFO - Saved returns data to ./data/preprocessed/asset_returns/equity_fut_returns_americas_data.csv
+2026-04-02 22:22:50,449 - INFO - Processing EUROPE region
+2026-04-02 22:22:50,449 - INFO - Processing bond futures data for EUROPE region
+2026-04-02 22:22:50,449 - INFO - Reading data from ./data/raw/asset_prices/bond_fut_close_prices.csv
+2026-04-02 22:22:50,452 - INFO - Loaded 9117 rows and 10 columns
+2026-04-02 22:22:50,453 - INFO - Filtered to 4 columns for EUROPE
+2026-04-02 22:22:50,454 - INFO - Price data tail:
+            Date  Germany  France   Italy     UK
+9112  2025-01-08   131.72  121.98  118.78  90.23
+9113  2025-01-09   131.48  121.59  118.52  90.13
+9114  2025-01-10   131.12  121.25  117.89  89.59
+9115  2025-01-13   130.82  120.97  117.47  89.30
+9116  2025-01-14   130.44  120.81  117.38  89.23
+2026-04-02 22:22:50,455 - INFO - Calculated returns, tail:
+            Date   Germany    France     Italy        UK
+9112  2025-01-08 -0.002121 -0.002780 -0.002519 -0.012801
+9113  2025-01-09 -0.001822 -0.003197 -0.002189 -0.001108
+9114  2025-01-10 -0.002738 -0.002796 -0.005316 -0.005991
+9115  2025-01-13 -0.002288 -0.002309 -0.003563 -0.003237
+9116  2025-01-14 -0.002905 -0.001323 -0.000766 -0.000784
+2026-04-02 22:22:50,456 - INFO - Filled non-leading NANs with 0s
+2026-04-02 22:22:50,456 - INFO - Returns data after filling tail:
+            Date   Germany    France     Italy        UK
+9112  2025-01-08 -0.002121 -0.002780 -0.002519 -0.012801
+9113  2025-01-09 -0.001822 -0.003197 -0.002189 -0.001108
+9114  2025-01-10 -0.002738 -0.002796 -0.005316 -0.005991
+9115  2025-01-13 -0.002288 -0.002309 -0.003563 -0.003237
+9116  2025-01-14 -0.002905 -0.001323 -0.000766 -0.000784
+2026-04-02 22:22:50,472 - INFO - Saved returns data to ./data/preprocessed/asset_returns/bond_fut_returns_europe_data.csv
+2026-04-02 22:22:50,472 - INFO - Processing equity futures data for EUROPE region
+2026-04-02 22:22:50,472 - INFO - Reading data from ./data/raw/asset_prices/equity_fut_close_prices.csv
+2026-04-02 22:22:50,479 - INFO - Loaded 9407 rows and 28 columns
+2026-04-02 22:22:50,480 - INFO - Filtered to 11 columns for EUROPE
+2026-04-02 22:22:50,482 - INFO - Price data tail:
+            Date   Turkey  France  ...    Italy      EU  United Kingdom
+9402  2025-08-07  12371.0  7728.4  ...  41496.0  5347.0          9101.0
+9403  2025-08-08  12385.0  7761.5  ...  41733.0  5369.0          9095.5
+9404  2025-08-11  12456.0  7717.0  ...  41682.0  5345.0          9130.0
+9405  2025-08-12  12340.0  7772.0  ...  42033.0  5355.0          9151.5
+9406  2025-08-13  12365.0  7772.0  ...  42033.0  5355.0          9151.5
+
+[5 rows x 12 columns]
+2026-04-02 22:22:50,484 - INFO - Calculated returns, tail:
+            Date    Turkey    France  ...     Italy        EU  United Kingdom
+9402  2025-08-07  0.000728  0.009549  ...  0.009193  0.013265       -0.005844
+9403  2025-08-08  0.001132  0.004283  ...  0.005711  0.004114       -0.000604
+9404  2025-08-11  0.005733 -0.005733  ... -0.001222 -0.004470        0.003793
+9405  2025-08-12 -0.009313  0.007127  ...  0.008421  0.001871        0.002355
+9406  2025-08-13  0.002026  0.000000  ...  0.000000  0.000000        0.000000
+
+[5 rows x 12 columns]
+2026-04-02 22:22:50,486 - INFO - Filled non-leading NANs with 0s
+2026-04-02 22:22:50,488 - INFO - Returns data after filling tail:
+            Date    Turkey    France  ...     Italy        EU  United Kingdom
+9402  2025-08-07  0.000728  0.009549  ...  0.009193  0.013265       -0.005844
+9403  2025-08-08  0.001132  0.004283  ...  0.005711  0.004114       -0.000604
+9404  2025-08-11  0.005733 -0.005733  ... -0.001222 -0.004470        0.003793
+9405  2025-08-12 -0.009313  0.007127  ...  0.008421  0.001871        0.002355
+9406  2025-08-13  0.002026  0.000000  ...  0.000000  0.000000        0.000000
+
+[5 rows x 12 columns]
+2026-04-02 22:22:50,531 - INFO - Saved returns data to ./data/preprocessed/asset_returns/equity_fut_returns_europe_data.csv
+2026-04-02 22:22:50,531 - INFO - Processing APAC region
+2026-04-02 22:22:50,531 - INFO - Processing bond futures data for APAC region
+2026-04-02 22:22:50,531 - INFO - Reading data from ./data/raw/asset_prices/bond_fut_close_prices.csv
+2026-04-02 22:22:50,534 - INFO - Loaded 9117 rows and 10 columns
+2026-04-02 22:22:50,534 - INFO - Filtered to 3 columns for APAC
+2026-04-02 22:22:50,535 - INFO - Price data tail:
+            Date  Australia   Japan   Korea
+9112  2025-01-08     95.465  141.23  117.88
+9113  2025-01-09     95.480  141.31  117.98
+9114  2025-01-10     95.420  141.06  117.40
+9115  2025-01-13     95.330     NaN  116.89
+9116  2025-01-14     95.350  140.66  117.23
+2026-04-02 22:22:50,536 - INFO - Calculated returns, tail:
+            Date  Australia     Japan     Korea
+9112  2025-01-08  -0.000262 -0.002613  0.000339
+9113  2025-01-09   0.000157  0.000566  0.000848
+9114  2025-01-10  -0.000628 -0.001769 -0.004916
+9115  2025-01-13  -0.000943       NaN -0.004344
+9116  2025-01-14   0.000210       NaN  0.002909
+2026-04-02 22:22:50,537 - INFO - Filled non-leading NANs with 0s
+2026-04-02 22:22:50,537 - INFO - Returns data after filling tail:
+            Date  Australia     Japan     Korea
+9112  2025-01-08  -0.000262 -0.002613  0.000339
+9113  2025-01-09   0.000157  0.000566  0.000848
+9114  2025-01-10  -0.000628 -0.001769 -0.004916
+9115  2025-01-13  -0.000943  0.000000 -0.004344
+9116  2025-01-14   0.000210  0.000000  0.002909
+2026-04-02 22:22:50,550 - INFO - Saved returns data to ./data/preprocessed/asset_returns/bond_fut_returns_apac_data.csv
+2026-04-02 22:22:50,550 - INFO - Processing equity futures data for APAC region
+2026-04-02 22:22:50,550 - INFO - Reading data from ./data/raw/asset_prices/equity_fut_close_prices.csv
+2026-04-02 22:22:50,557 - INFO - Loaded 9407 rows and 28 columns
+2026-04-02 22:22:50,558 - INFO - Filtered to 11 columns for APAC
+2026-04-02 22:22:50,560 - INFO - Price data tail:
+            Date  Hong Kong  Malaysia  ...  South Africa  Thailand    India
+9402  2025-08-07    25032.0    1551.0  ...       93394.0     818.9  24633.0
+9403  2025-08-08    24834.0    1556.0  ...       93679.0     811.3  24434.0
+9404  2025-08-11    24894.0    1568.5  ...       93395.0     811.3  24552.0
+9405  2025-08-12    24914.0    1567.5  ...       93915.0     811.3  24619.0
+9406  2025-08-13    25631.0    1595.0  ...       93915.0     823.5  24690.0
+
+[5 rows x 12 columns]
+2026-04-02 22:22:50,562 - INFO - Calculated returns, tail:
+            Date  Hong Kong  Malaysia  ...  South Africa  Thailand     India
+9402  2025-08-07   0.008014  0.005185  ...      0.006325  0.003677  0.003933
+9403  2025-08-08  -0.007910  0.003224  ...      0.003052 -0.009281 -0.008079
+9404  2025-08-11   0.002416  0.008033  ...     -0.003032  0.000000  0.004829
+9405  2025-08-12   0.000803 -0.000638  ...      0.005568  0.000000  0.002729
+9406  2025-08-13   0.028779  0.017544  ...      0.000000  0.015038  0.002884
+
+[5 rows x 12 columns]
+2026-04-02 22:22:50,563 - INFO - Filled non-leading NANs with 0s
+2026-04-02 22:22:50,565 - INFO - Returns data after filling tail:
+            Date  Hong Kong  Malaysia  ...  South Africa  Thailand     India
+9402  2025-08-07   0.008014  0.005185  ...      0.006325  0.003677  0.003933
+9403  2025-08-08  -0.007910  0.003224  ...      0.003052 -0.009281 -0.008079
+9404  2025-08-11   0.002416  0.008033  ...     -0.003032  0.000000  0.004829
+9405  2025-08-12   0.000803 -0.000638  ...      0.005568  0.000000  0.002729
+9406  2025-08-13   0.028779  0.017544  ...      0.000000  0.015038  0.002884
+
+[5 rows x 12 columns]
+2026-04-02 22:22:50,603 - INFO - Saved returns data to ./data/preprocessed/asset_returns/equity_fut_returns_apac_data.csv
+2026-04-02 22:22:50,603 - INFO - Asset returns calculation completed for all regions
+2026-04-02 22:22:50,603 - INFO - Completed in 0.20 seconds

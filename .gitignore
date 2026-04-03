@@ -1,1 +1,3 @@
-data/processed/*
+data/*
+!data/raw/fips_codes.csv
+!data/raw/theme_groupings.csv

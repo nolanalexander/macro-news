@@ -18,5 +18,26 @@ data_processed_dir: "processed"
 test_subdir: "test"
 validation_subdir: "validation"
 
-# Common filenames
-# Add specific filenames as needed
+# Asset data subdirectories
+asset_data_subdir: "asset_data"
+holidays_subdir: "holidays"
+
+# Asset price filenames
+bond_fut_prices_file: "bond_fut_close_prices.csv"
+equity_fut_prices_file: "equity_fut_close_prices.csv"
+
+# Exclusion lists
+equity_exclusion_list: ["Mexico", "Norway"]
+bond_exclusion_list: []
+
+# Asset return filenames by region
+bond_fut_returns_americas_file: "bond_fut_returns_americas.csv"
+bond_fut_returns_europe_file: "bond_fut_returns_europe.csv"
+bond_fut_returns_apac_file: "bond_fut_returns_apac.csv"
+equity_fut_returns_americas_file: "equity_fut_returns_americas.csv"
+equity_fut_returns_europe_file: "equity_fut_returns_europe.csv"
+equity_fut_returns_apac_file: "equity_fut_returns_apac.csv"
+
+# Holiday indicator filenames
+bond_fut_holidays_file: "bond_fut_holidays.csv"
+equity_fut_holidays_file: "equity_fut_holidays.csv"
