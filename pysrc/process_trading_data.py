@@ -3,6 +3,7 @@ import numpy as np
 import os
 import time
 import logging
+from datetime import datetime
 
 import helpers as hlp
 
@@ -22,8 +23,8 @@ EQUITY_REGIONS = {
 
 BOND_REGIONS = {
     'americas': ['United States', 'Canada'],
-    'europe': ['Germany', 'France', 'Italy', 'UK'],
-    'apac': ['Australia', 'Japan', 'Korea']
+    'europe': ['Germany', 'France', 'Italy', 'United Kingdom'],
+    'apac': ['Australia', 'Japan', 'South Korea']
 }
 
 
@@ -137,6 +138,96 @@ def process_futures_data(
     logging.info(f"Saved returns data to {output_filepath}")
 
 
+def parse_utc_time(time_str: str) -> datetime:
+    """
+    Parse UTC time string in format 'HH:MM:SS AM/PM' to datetime object.
+
+    Args:
+        time_str: Time string (e.g., '2:30:00 PM')
+
+    Returns:
+        datetime object for comparison
+    """
+    return datetime.strptime(time_str, '%I:%M:%S %p')
+
+
+def create_snap_times(
+    bond_refdata_path: str,
+    equity_refdata_path: str,
+    output_path: str,
+    exclusion_list_equity: list = None,
+    exclusion_list_bond: list = None
+) -> None:
+    """
+    Create snap times CSV with minimum UTC market close time for each asset type and region.
+
+    Args:
+        bond_refdata_path: Path to bond futures reference data CSV
+        equity_refdata_path: Path to equity futures reference data CSV
+        output_path: Path to save snap times CSV
+        exclusion_list_equity: List of countries to exclude from equity futures
+        exclusion_list_bond: List of countries to exclude from bond futures
+
+    Returns:
+        None
+    """
+    logging.info("Creating snap times from reference data")
+
+    exclusion_list_equity = exclusion_list_equity or []
+    exclusion_list_bond = exclusion_list_bond or []
+
+    bond_refdata_df = pd.read_csv(bond_refdata_path)
+    equity_refdata_df = pd.read_csv(equity_refdata_path)
+
+    logging.info(f"Loaded bond refdata: {len(bond_refdata_df)} rows")
+    logging.info(f"Loaded equity refdata: {len(equity_refdata_df)} rows")
+
+    if exclusion_list_equity:
+        equity_refdata_df = equity_refdata_df[~equity_refdata_df['Country'].isin(exclusion_list_equity)]
+        logging.info(f"Excluded {len(exclusion_list_equity)} countries from equity refdata")
+
+    if exclusion_list_bond:
+        bond_refdata_df = bond_refdata_df[~bond_refdata_df['Country'].isin(exclusion_list_bond)]
+        logging.info(f"Excluded {len(exclusion_list_bond)} countries from bond refdata")
+
+    bond_refdata_df['asset_type'] = 'bond'
+    equity_refdata_df['asset_type'] = 'equity'
+
+    combined_df = pd.concat([bond_refdata_df, equity_refdata_df], ignore_index=True)
+
+    combined_df['utc_time_parsed'] = combined_df['underlying_market_close_utc'].apply(parse_utc_time)
+
+    snap_times_list = []
+
+    for asset_type in ['bond', 'equity']:
+        for region in ['Americas', 'Europe', 'APAC']:
+            subset_df = combined_df[
+                (combined_df['asset_type'] == asset_type) &
+                (combined_df['Region'] == region)
+            ]
+
+            if len(subset_df) > 0:
+                min_time = subset_df['utc_time_parsed'].min()
+                min_time_str = min_time.strftime('%I:%M:%S %p')
+
+                snap_times_list.append({
+                    'asset_type': asset_type,
+                    'region': region,
+                    'snap_time_utc': min_time_str
+                })
+
+                logging.info(f"{asset_type.capitalize()} {region}: snap_time_utc = {min_time_str} ({len(subset_df)} countries)")
+            else:
+                logging.warning(f"No data found for {asset_type} {region}")
+
+    snap_times_df = pd.DataFrame(snap_times_list)
+
+    hlp.mkdir(os.path.dirname(output_path))
+    snap_times_df.to_csv(output_path, index=False)
+    logging.info(f"Saved snap times to {output_path}")
+    logging.info(f"Snap times:\n{snap_times_df}")
+
+
 def main() -> None:
     """
     Main function to calculate returns for bond and equity futures by region.
@@ -166,14 +257,14 @@ def main() -> None:
         PARAMS['base_dir'],
         PARAMS['data_dir'],
         PARAMS['data_raw_dir'],
-        PARAMS['asset_data_subdir']
+        PARAMS['trading_subdir']
     )
 
     preprocessed_dir = os.path.join(
         PARAMS['base_dir'],
         PARAMS['data_dir'],
         PARAMS['data_preprocessed_dir'],
-        PARAMS['asset_data_subdir']
+        PARAMS['trading_subdir']
     )
 
     bond_input = os.path.join(raw_dir, PARAMS['bond_fut_prices_file'])
@@ -208,6 +299,21 @@ def main() -> None:
         )
 
     logging.info("Asset returns calculation completed for all regions")
+
+    logging.info("Creating snap times CSV")
+    bond_refdata_path = os.path.join(raw_dir, PARAMS['bond_fut_refdata_file'])
+    equity_refdata_path = os.path.join(raw_dir, PARAMS['equity_fut_refdata_file'])
+    snap_times_output = os.path.join(preprocessed_dir, PARAMS['snap_times_file'])
+
+    create_snap_times(
+        bond_refdata_path,
+        equity_refdata_path,
+        snap_times_output,
+        equity_exclusion_list,
+        bond_exclusion_list
+    )
+
+    logging.info("All processing completed")
     hlp.print_completed_time(start_time)
 
 

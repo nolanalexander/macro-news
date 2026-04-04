@@ -1,4 +1,4 @@
-import gdelt.base as gdelt
+import gdelt_data.gdelt_lib.base as gdelt
 import pandas as pd
 import numpy as np
 from pathlib import Path
@@ -212,7 +212,8 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
     del country_lookup_df
     
     raw_df['Country'] = raw_df['Country'].replace(pd.Series(fips_series.index, index=fips_series.values).to_dict())
-    
+    raw_df['Country'] = raw_df['Country'].replace({'Korea, South': 'South Korea'})
+
     if weight_volume:
         raw_df['Weight'] = raw_df['Theme_Weight'] * raw_df['Country_Weight']
         raw_df = raw_df.drop(columns=['Theme_Weight', 'Country_Weight'])
@@ -260,7 +261,7 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
         cur_proc_df['Positive_Sentiment_Volume'] = cur_proc_df['Positive_Sentiment'] * cur_proc_df['Positive_Volume']
         
         volume_colnames = ['Negative_Sentiment_Volume', 'Positive_Sentiment_Volume', 'Positive_Volume', 'Negative_Volume', 'Neutral_Volume']
-        cur_proc_df_hourly = cur_proc_df.reset_index().set_index('Datetime').groupby(['Country', 'Theme'])[volume_colnames].resample('1H').sum().fillna(0)
+        cur_proc_df_hourly = cur_proc_df.reset_index().set_index('Datetime').groupby(['Country', 'Theme'])[volume_colnames].resample('1h').sum().fillna(0)
         
         is_zero_pos_volume_hourly = np.isclose(cur_proc_df_hourly['Positive_Volume'], 0)
         cur_proc_df_hourly.loc[is_zero_pos_volume_hourly, 'Positive_Sentiment'] = 0

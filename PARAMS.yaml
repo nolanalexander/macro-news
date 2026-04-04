@@ -18,8 +18,8 @@ data_processed_dir: "processed"
 test_subdir: "test"
 validation_subdir: "validation"
 
-# Asset data subdirectories
-asset_data_subdir: "asset_data"
+# Trading data subdirectories
+trading_subdir: "trading"
 holidays_subdir: "holidays"
 
 # Asset price filenames
@@ -27,7 +27,7 @@ bond_fut_prices_file: "bond_fut_close_prices.csv"
 equity_fut_prices_file: "equity_fut_close_prices.csv"
 
 # Exclusion lists
-equity_exclusion_list: ["Mexico", "Norway"]
+equity_exclusion_list: ["Mexico", "Norway", "EU"]
 bond_exclusion_list: []
 
 # Asset return filenames by region
@@ -41,3 +41,23 @@ equity_fut_returns_apac_file: "equity_fut_returns_apac.csv"
 # Holiday indicator filenames
 bond_fut_holidays_file: "bond_fut_holidays.csv"
 equity_fut_holidays_file: "equity_fut_holidays.csv"
+
+# Reference data filenames
+bond_fut_refdata_file: "bond_fut_refdata.csv"
+equity_fut_refdata_file: "equity_fut_refdata.csv"
+
+# Snap time output filename
+snap_times_file: "snap_times.csv"
+
+# GDELT data subdirectories
+gdelt_subdir: "gdelt"
+gdelt_snapped_subdir: "snapped"
+
+# GDELT filenames
+gdelt_weighted_file: "gdelt_processed_data_weighted.csv"
+gdelt_agg_theme_weighted_file: "gdelt_processed_data_agg_theme_weighted.csv"
+
+# GDELT winsorization parameters
+gdelt_winsorize: true
+gdelt_winsorize_window: 252
+gdelt_winsorize_n_std: 5.0

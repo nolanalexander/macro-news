@@ -112,6 +112,9 @@
   - ### Suggestions
     - When offering suggestions for code changes including for attempting to solve issues, always explain the pros and cons of each alternative. Generally try to have many different alternatives so the user can compare between them.
 
+  - ### Depreciations
+    - When making changes to the code that leads to parameters being depreciated, remove those parameters to avoid confusion.
+    
 ## Directories
 
   - ### Default Directories

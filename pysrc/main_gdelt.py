@@ -8,19 +8,20 @@ import os
 import gdelt_data.gdelt_helpers as gdelt_helpers
 
 data_dir = os.path.join('data')
-read_data_dir = os.path.join(data_dir, 'raw')
-save_dir = os.path.join(data_dir, 'processed')
+read_data_dir = os.path.join(data_dir, 'raw', 'gdelt')
+save_dir = os.path.join(data_dir, 'raw', 'gdelt')
 
 # python python/main_gdelt.py
 
 wait_hrs = 1
+n_cores = 8
 
 if __name__ == '__main__':
     countries = [
-        'United States', 'Canada', 'France', 'Germany', 'United Kingdom', 'Spain', 'Italy',
-        'Russia', 'Poland', 'Turkey', 'South Africa',
-        'China', 'Japan', 'Korea, South', 'Thailand', 'Malaysia', 'Singapore', 'India', 'Taiwan', 'Australia',
-        'Brazil', 'Mexico'
+        'United States', 'Canada', 'France', 'Germany', 'United Kingdom', 'Spain', 'Italy', 'Netherlands', 'Sweden', 'Switzerland',
+        'Poland', 'Turkey', 'South Africa',
+        'China', 'Hong Kong', 'Japan', 'Korea, South', 'Thailand', 'Malaysia', 'Singapore', 'India', 'Taiwan', 'Australia',
+        'Brazil',
     ]
     news_sources = []
     
@@ -37,7 +38,7 @@ if __name__ == '__main__':
                                             min_word_count=100, weight_volume=True, agg_hourly=True,
                                             theme_count_cutoff=None, country_count_cutoff=None,
                                             force_rerun=False, append_only=False,
-                                            n_cores=1, multithread_gdelt=True)
+                                            n_cores=n_cores)
             success = True
 
         except Exception as e:
