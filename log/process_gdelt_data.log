@@ -165,6 +165,7 @@
 2026-04-05 12:08:37,848 - INFO - Winsorization completed
 2026-04-05 12:08:42,426 - INFO - Saved to ./data/preprocessed/gdelt/snapped_per_country/gdelt_weighted_equity_americas.csv
 2026-04-05 12:08:42,426 - INFO - Processing equity Europe: per-country snap, 10 countries
+<<<<<<< HEAD
 2026-04-05 12:10:26,093 - INFO - Filtered to 4,755,783 rows
 2026-04-05 12:10:26,095 - INFO - Applying rolling winsorization (window=252, n_std=5.0)
 2026-04-05 12:10:32,317 - INFO - Winsorization completed
@@ -191,3 +192,5 @@
 2026-04-05 12:17:10,157 - INFO - Saved to ./data/preprocessed/gdelt/snapped_per_country/gdelt_weighted_bond_apac.csv
 2026-04-05 12:17:19,633 - INFO - GDELT data processing completed
 2026-04-05 12:17:19,633 - INFO - Completed in 21.25 minutes
+=======
+>>>>>>> refs/remotes/origin/main
