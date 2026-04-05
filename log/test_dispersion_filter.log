@@ -1,0 +1,203 @@
+2026-04-04 21:32:07,215 - INFO - Logging initialized. Log file: ./log/test_dispersion_filter.log
+2026-04-04 21:32:07,215 - INFO - Testing Cross-Sectional Ranking with Dispersion Filter
+2026-04-04 21:32:07,215 - INFO - ================================================================================
+2026-04-04 21:32:07,217 - INFO - 
+================================================================================
+2026-04-04 21:32:07,217 - INFO - Testing equity apac
+2026-04-04 21:32:07,217 - INFO - ================================================================================
+2026-04-04 21:32:07,217 - INFO - Loading GDELT data from ./data/preprocessed/gdelt/snapped/gdelt_weighted_equity_apac.csv
+2026-04-04 21:32:09,700 - INFO - Loading returns data from ./data/preprocessed/trading/equity_fut_returns_apac.csv
+2026-04-04 21:32:09,711 - INFO - Number of countries in cross-section: 11
+2026-04-04 21:32:09,711 - INFO - 
+--- Subnarrative: War ---
+2026-04-04 21:32:09,847 - INFO - 
+Testing no_filter
+2026-04-04 21:32:09,847 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:11,427 - INFO - Training Sharpe (long highest): -1.528
+2026-04-04 21:32:11,427 - INFO - Training Sharpe (short highest): -1.582
+2026-04-04 21:32:11,427 - INFO - Selected is_long_highest_ranking: True
+2026-04-04 21:32:11,583 - INFO -   no_filter: Sharpe=-0.318, MDD=-23.4%
+2026-04-04 21:32:11,583 - INFO - 
+Testing disp25
+2026-04-04 21:32:11,583 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:13,198 - INFO - Training Sharpe (long highest): -1.528
+2026-04-04 21:32:13,199 - INFO - Training Sharpe (short highest): -1.582
+2026-04-04 21:32:13,199 - INFO - Selected is_long_highest_ranking: True
+2026-04-04 21:32:13,257 - INFO - Dispersion filter enabled: threshold=0.5627 (25th percentile)
+2026-04-04 21:32:13,366 - INFO - Dispersion filter skipped 26 rebalance days
+2026-04-04 21:32:13,369 - INFO -   disp25: Sharpe=0.233, MDD=-8.3%
+2026-04-04 21:32:13,369 - INFO - 
+Testing disp50
+2026-04-04 21:32:13,369 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:15,000 - INFO - Training Sharpe (long highest): -1.528
+2026-04-04 21:32:15,000 - INFO - Training Sharpe (short highest): -1.582
+2026-04-04 21:32:15,000 - INFO - Selected is_long_highest_ranking: True
+2026-04-04 21:32:15,059 - INFO - Dispersion filter enabled: threshold=0.7923 (50th percentile)
+2026-04-04 21:32:15,148 - INFO - Dispersion filter skipped 45 rebalance days
+2026-04-04 21:32:15,151 - INFO -   disp50: Sharpe=0.301, MDD=-8.2%
+2026-04-04 21:32:15,151 - INFO - 
+Testing disp75
+2026-04-04 21:32:15,151 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:16,759 - INFO - Training Sharpe (long highest): -1.528
+2026-04-04 21:32:16,759 - INFO - Training Sharpe (short highest): -1.582
+2026-04-04 21:32:16,759 - INFO - Selected is_long_highest_ranking: True
+2026-04-04 21:32:16,821 - INFO - Dispersion filter enabled: threshold=1.1648 (75th percentile)
+2026-04-04 21:32:16,890 - INFO - Dispersion filter skipped 62 rebalance days
+2026-04-04 21:32:16,893 - INFO -   disp75: Sharpe=0.198, MDD=-13.3%
+2026-04-04 21:32:16,893 - INFO - 
+--- Subnarrative: Inflation ---
+2026-04-04 21:32:17,012 - INFO - 
+Testing no_filter
+2026-04-04 21:32:17,012 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:18,639 - INFO - Training Sharpe (long highest): -1.599
+2026-04-04 21:32:18,639 - INFO - Training Sharpe (short highest): -1.376
+2026-04-04 21:32:18,639 - INFO - Selected is_long_highest_ranking: False
+2026-04-04 21:32:18,778 - INFO -   no_filter: Sharpe=-0.014, MDD=-9.6%
+2026-04-04 21:32:18,778 - INFO - 
+Testing disp25
+2026-04-04 21:32:18,778 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:20,457 - INFO - Training Sharpe (long highest): -1.599
+2026-04-04 21:32:20,457 - INFO - Training Sharpe (short highest): -1.376
+2026-04-04 21:32:20,457 - INFO - Selected is_long_highest_ranking: False
+2026-04-04 21:32:20,518 - INFO - Dispersion filter enabled: threshold=0.5523 (25th percentile)
+2026-04-04 21:32:20,625 - INFO - Dispersion filter skipped 29 rebalance days
+2026-04-04 21:32:20,629 - INFO -   disp25: Sharpe=0.004, MDD=-11.8%
+2026-04-04 21:32:20,629 - INFO - 
+Testing disp50
+2026-04-04 21:32:20,629 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:22,231 - INFO - Training Sharpe (long highest): -1.599
+2026-04-04 21:32:22,231 - INFO - Training Sharpe (short highest): -1.376
+2026-04-04 21:32:22,231 - INFO - Selected is_long_highest_ranking: False
+2026-04-04 21:32:22,289 - INFO - Dispersion filter enabled: threshold=0.8268 (50th percentile)
+2026-04-04 21:32:22,364 - INFO - Dispersion filter skipped 53 rebalance days
+2026-04-04 21:32:22,367 - INFO -   disp50: Sharpe=0.199, MDD=-9.3%
+2026-04-04 21:32:22,367 - INFO - 
+Testing disp75
+2026-04-04 21:32:22,367 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:23,866 - INFO - Training Sharpe (long highest): -1.599
+2026-04-04 21:32:23,866 - INFO - Training Sharpe (short highest): -1.376
+2026-04-04 21:32:23,866 - INFO - Selected is_long_highest_ranking: False
+2026-04-04 21:32:23,927 - INFO - Dispersion filter enabled: threshold=1.2027 (75th percentile)
+2026-04-04 21:32:23,984 - INFO - Dispersion filter skipped 70 rebalance days
+2026-04-04 21:32:23,986 - INFO -   disp75: Sharpe=-0.087, MDD=-18.0%
+2026-04-04 21:32:23,986 - INFO - 
+--- Subnarrative: Central_Bank_Intervention ---
+2026-04-04 21:32:23,987 - WARNING - No themes found for subnarrative: Central_Bank_Intervention
+2026-04-04 21:32:23,987 - INFO - 
+================================================================================
+2026-04-04 21:32:23,987 - INFO - Testing equity europe
+2026-04-04 21:32:23,987 - INFO - ================================================================================
+2026-04-04 21:32:23,987 - INFO - Loading GDELT data from ./data/preprocessed/gdelt/snapped/gdelt_weighted_equity_europe.csv
+2026-04-04 21:32:26,018 - INFO - Loading returns data from ./data/preprocessed/trading/equity_fut_returns_europe.csv
+2026-04-04 21:32:26,030 - INFO - Number of countries in cross-section: 10
+2026-04-04 21:32:26,030 - INFO - 
+--- Subnarrative: War ---
+2026-04-04 21:32:26,140 - INFO - 
+Testing no_filter
+2026-04-04 21:32:26,140 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:27,725 - INFO - Training Sharpe (long highest): -2.822
+2026-04-04 21:32:27,725 - INFO - Training Sharpe (short highest): -0.603
+2026-04-04 21:32:27,725 - INFO - Selected is_long_highest_ranking: False
+2026-04-04 21:32:27,878 - INFO -   no_filter: Sharpe=0.350, MDD=-14.3%
+2026-04-04 21:32:27,878 - INFO - 
+Testing disp25
+2026-04-04 21:32:27,878 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:29,487 - INFO - Training Sharpe (long highest): -2.822
+2026-04-04 21:32:29,487 - INFO - Training Sharpe (short highest): -0.603
+2026-04-04 21:32:29,487 - INFO - Selected is_long_highest_ranking: False
+2026-04-04 21:32:29,549 - INFO - Dispersion filter enabled: threshold=0.4700 (25th percentile)
+2026-04-04 21:32:29,662 - INFO - Dispersion filter skipped 21 rebalance days
+2026-04-04 21:32:29,665 - INFO -   disp25: Sharpe=0.342, MDD=-21.3%
+2026-04-04 21:32:29,665 - INFO - 
+Testing disp50
+2026-04-04 21:32:29,665 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:31,255 - INFO - Training Sharpe (long highest): -2.822
+2026-04-04 21:32:31,255 - INFO - Training Sharpe (short highest): -0.603
+2026-04-04 21:32:31,255 - INFO - Selected is_long_highest_ranking: False
+2026-04-04 21:32:31,326 - INFO - Dispersion filter enabled: threshold=0.6992 (50th percentile)
+2026-04-04 21:32:31,427 - INFO - Dispersion filter skipped 44 rebalance days
+2026-04-04 21:32:31,430 - INFO -   disp50: Sharpe=0.359, MDD=-15.5%
+2026-04-04 21:32:31,430 - INFO - 
+Testing disp75
+2026-04-04 21:32:31,430 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:33,142 - INFO - Training Sharpe (long highest): -2.822
+2026-04-04 21:32:33,142 - INFO - Training Sharpe (short highest): -0.603
+2026-04-04 21:32:33,142 - INFO - Selected is_long_highest_ranking: False
+2026-04-04 21:32:33,204 - INFO - Dispersion filter enabled: threshold=0.9967 (75th percentile)
+2026-04-04 21:32:33,284 - INFO - Dispersion filter skipped 63 rebalance days
+2026-04-04 21:32:33,287 - INFO -   disp75: Sharpe=0.346, MDD=-27.5%
+2026-04-04 21:32:33,287 - INFO - 
+--- Subnarrative: Inflation ---
+2026-04-04 21:32:33,371 - INFO - 
+Testing no_filter
+2026-04-04 21:32:33,371 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:35,079 - INFO - Training Sharpe (long highest): -1.728
+2026-04-04 21:32:35,079 - INFO - Training Sharpe (short highest): -1.804
+2026-04-04 21:32:35,079 - INFO - Selected is_long_highest_ranking: True
+2026-04-04 21:32:35,220 - INFO -   no_filter: Sharpe=-0.352, MDD=-237.4%
+2026-04-04 21:32:35,220 - INFO - 
+Testing disp25
+2026-04-04 21:32:35,220 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:36,881 - INFO - Training Sharpe (long highest): -1.728
+2026-04-04 21:32:36,881 - INFO - Training Sharpe (short highest): -1.804
+2026-04-04 21:32:36,881 - INFO - Selected is_long_highest_ranking: True
+2026-04-04 21:32:36,939 - INFO - Dispersion filter enabled: threshold=0.4540 (25th percentile)
+2026-04-04 21:32:37,068 - INFO - Dispersion filter skipped 18 rebalance days
+2026-04-04 21:32:37,070 - INFO -   disp25: Sharpe=-0.337, MDD=-250.9%
+2026-04-04 21:32:37,070 - INFO - 
+Testing disp50
+2026-04-04 21:32:37,071 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:38,749 - INFO - Training Sharpe (long highest): -1.728
+2026-04-04 21:32:38,749 - INFO - Training Sharpe (short highest): -1.804
+2026-04-04 21:32:38,749 - INFO - Selected is_long_highest_ranking: True
+2026-04-04 21:32:38,812 - INFO - Dispersion filter enabled: threshold=0.7324 (50th percentile)
+2026-04-04 21:32:38,903 - INFO - Dispersion filter skipped 41 rebalance days
+2026-04-04 21:32:38,906 - INFO -   disp50: Sharpe=-0.314, MDD=-63.3%
+2026-04-04 21:32:38,906 - INFO - 
+Testing disp75
+2026-04-04 21:32:38,906 - INFO - Running cross-sectional ranking backtest
+2026-04-04 21:32:40,603 - INFO - Training Sharpe (long highest): -1.728
+2026-04-04 21:32:40,603 - INFO - Training Sharpe (short highest): -1.804
+2026-04-04 21:32:40,603 - INFO - Selected is_long_highest_ranking: True
+2026-04-04 21:32:40,665 - INFO - Dispersion filter enabled: threshold=1.1949 (75th percentile)
+2026-04-04 21:32:40,734 - INFO - Dispersion filter skipped 64 rebalance days
+2026-04-04 21:32:40,737 - INFO -   disp75: Sharpe=-0.328, MDD=-62.8%
+2026-04-04 21:32:40,738 - INFO - 
+--- Subnarrative: Central_Bank_Intervention ---
+2026-04-04 21:32:40,738 - WARNING - No themes found for subnarrative: Central_Bank_Intervention
+2026-04-04 21:32:40,739 - INFO - 
+Results saved to ./data/processed/crosssectional_ranking/tests/dispersion_filter_results.csv
+2026-04-04 21:32:40,739 - INFO - 
+================================================================================
+2026-04-04 21:32:40,739 - INFO - ANALYSIS OF RESULTS
+2026-04-04 21:32:40,739 - INFO - ================================================================================
+2026-04-04 21:32:40,739 - INFO - 
+--- Effect of Dispersion Filter ---
+2026-04-04 21:32:40,743 - INFO - 
+                           mean    median       std  count
+dispersion_percentile                                     
+0                     -0.083467 -0.165970  0.326398      4
+25                     0.060590  0.118632  0.300103      4
+50                     0.136282  0.249926  0.307246      4
+75                     0.032221  0.055645  0.299874      4
+2026-04-04 21:32:40,743 - INFO - 
+--- Improvement vs No Filter ---
+2026-04-04 21:32:40,744 - INFO -   25th percentile filter: avg improvement = +0.144
+2026-04-04 21:32:40,745 - INFO -   50th percentile filter: avg improvement = +0.220
+2026-04-04 21:32:40,745 - INFO -   75th percentile filter: avg improvement = +0.116
+2026-04-04 21:32:40,745 - INFO - 
+--- Best Configurations by Sharpe ---
+2026-04-04 21:32:40,747 - INFO - 
+   asset_class  region subnarrative  dispersion_percentile    sharpe        MDD
+10      equity  europe          War                     50  0.359103 -15.514921
+8       equity  europe          War                      0  0.350018 -14.310401
+11      equity  europe          War                     75  0.345789 -27.452684
+9       equity  europe          War                     25  0.341916 -21.251563
+2       equity    apac          War                     50  0.300538  -8.153854
+1       equity    apac          War                     25  0.233454  -8.306944
+6       equity    apac    Inflation                     50  0.199314  -9.335380
+3       equity    apac          War                     75  0.197859 -13.254366
+5       equity    apac    Inflation                     25  0.003810 -11.778688
+4       equity    apac    Inflation                      0 -0.014307  -9.618202
+2026-04-04 21:32:40,747 - INFO - Completed in 0.56 minutes
+2026-04-04 21:32:40,747 - INFO - Dispersion Filter Test Complete

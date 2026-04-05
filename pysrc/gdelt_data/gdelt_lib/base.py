@@ -17,7 +17,7 @@ import os
 import re
 from functools import partial
 from multiprocessing import Pool, cpu_count
-import concurrent
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ##################################
 # Third party imports
@@ -631,20 +631,42 @@ class gdelt(object):
 
             if self.table == 'events':
 
-                pool = Pool(processes=cpu_count())
-                downloaded_dfs = list(pool.imap_unordered(eventWork,
-                                                          self.download_list))
-                pool.close()
-                pool.terminate()
-                pool.join()
+                # ThreadPoolExecutor for concurrent downloads
+                max_workers = min(20, len(self.download_list))
+                downloaded_dfs = []
+
+                with requests.Session() as session:
+                    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+                        future_to_url = {
+                            executor.submit(_mp_worker, url, 'events', self.proxies, session, 30): url
+                            for url in self.download_list
+                        }
+                        for future in as_completed(future_to_url):
+                            try:
+                                result = future.result()
+                                if result is not None:
+                                    downloaded_dfs.append(result)
+                            except Exception:
+                                pass
             else:
 
-                # Sequential processing to avoid ProcessPoolExecutor issues on macOS/Python 3.13
+                # ThreadPoolExecutor for concurrent downloads (avoids ProcessPoolExecutor issues on macOS/Python 3.13)
+                max_workers = min(20, len(self.download_list))
                 downloaded_dfs = []
-                for url in self.download_list:
-                    result = _mp_worker(url, proxies=self.proxies)
-                    if result is not None:
-                        downloaded_dfs.append(result)
+
+                with requests.Session() as session:
+                    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+                        future_to_url = {
+                            executor.submit(_mp_worker, url, None, self.proxies, session, 30): url
+                            for url in self.download_list
+                        }
+                        for future in as_completed(future_to_url):
+                            try:
+                                result = future.result()
+                                if result is not None:
+                                    downloaded_dfs.append(result)
+                            except Exception:
+                                pass
 
             # print(downloaded_dfs)
             results = pd.concat(downloaded_dfs)
