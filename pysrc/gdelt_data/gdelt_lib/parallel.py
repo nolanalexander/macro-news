@@ -42,32 +42,28 @@ import requests
 #     Process = NoDaemonProcess
 
 
-def _mp_worker(url, table=None, proxies=None):
+def _mp_worker(url, table=None, proxies=None, session=None, timeout=30):
     """Code to download the urls and blow away the buffer to keep memory usage
-     down"""
+     down.
+
+    Args:
+        url: URL to download
+        table: Table type ('events', 'gkg', etc.)
+        proxies: Proxy configuration dict
+        session: Optional requests.Session for connection pooling
+        timeout: Request timeout in seconds (default: 30)
+
+    Returns:
+        pandas DataFrame or None if download fails
+    """
 
     warnings.filterwarnings("ignore",
-                            '.*have mixed types. Specify dtype.*')  # ignore
-    # pandas warning for GDELT 1.0 dtype
-    # start = datetime.datetime.now()
-    # proc_name = current_process().name
-    #
-    # proc = os.getpid()
+                            '.*have mixed types. Specify dtype.*')
 
-    #################################
-    # DEBUG Prints
-    #################################
-
-    # print(url)
-    # print(multiprocessing.current_process().name)
-    # print('Starting {0}-{1}'.format(proc_name, proc))
-    time.sleep(0.001)
-    # print("Getting to request process finished in {}".\
-    # format(datetime.datetime.now() - start))
-    # start = datetime.datetime.now()
-    #################################
-
-    r = requests.get(url, proxies=proxies, timeout=5)
+    if session is not None:
+        r = session.get(url, proxies=proxies, timeout=timeout)
+    else:
+        r = requests.get(url, proxies=proxies, timeout=timeout)
     # print("Request finished in {}".format(datetime.datetime.now() - start))
     if r.status_code == 404:
         message = "GDELT does not have a url for date time " \

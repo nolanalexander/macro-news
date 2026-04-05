@@ -160,6 +160,8 @@ def create_snap_times(
 ) -> None:
     """
     Create snap times CSV with minimum UTC market close time for each asset type and region.
+    This is used for cross-sectional ranking and panel regression where all countries
+    in a region need to be compared at the same point in time.
 
     Args:
         bond_refdata_path: Path to bond futures reference data CSV
@@ -171,7 +173,7 @@ def create_snap_times(
     Returns:
         None
     """
-    logging.info("Creating snap times from reference data")
+    logging.info("Creating regional snap times from reference data")
 
     exclusion_list_equity = exclusion_list_equity or []
     exclusion_list_bond = exclusion_list_bond or []
@@ -224,8 +226,72 @@ def create_snap_times(
 
     hlp.mkdir(os.path.dirname(output_path))
     snap_times_df.to_csv(output_path, index=False)
-    logging.info(f"Saved snap times to {output_path}")
-    logging.info(f"Snap times:\n{snap_times_df}")
+    logging.info(f"Saved regional snap times to {output_path}")
+    logging.info(f"Regional snap times:\n{snap_times_df}")
+
+
+def create_per_country_snap_times(
+    bond_refdata_path: str,
+    equity_refdata_path: str,
+    output_path: str,
+    exclusion_list_equity: list = None,
+    exclusion_list_bond: list = None
+) -> None:
+    """
+    Create snap times CSV with UTC market close time for each country and asset type.
+    This is used for event study where each country is analyzed independently
+    and should use its own market close time.
+
+    Args:
+        bond_refdata_path: Path to bond futures reference data CSV
+        equity_refdata_path: Path to equity futures reference data CSV
+        output_path: Path to save per-country snap times CSV
+        exclusion_list_equity: List of countries to exclude from equity futures
+        exclusion_list_bond: List of countries to exclude from bond futures
+
+    Returns:
+        None
+    """
+    logging.info("Creating per-country snap times from reference data")
+
+    exclusion_list_equity = exclusion_list_equity or []
+    exclusion_list_bond = exclusion_list_bond or []
+
+    bond_refdata_df = pd.read_csv(bond_refdata_path)
+    equity_refdata_df = pd.read_csv(equity_refdata_path)
+
+    logging.info(f"Loaded bond refdata: {len(bond_refdata_df)} rows")
+    logging.info(f"Loaded equity refdata: {len(equity_refdata_df)} rows")
+
+    if exclusion_list_equity:
+        equity_refdata_df = equity_refdata_df[~equity_refdata_df['Country'].isin(exclusion_list_equity)]
+        logging.info(f"Excluded {len(exclusion_list_equity)} countries from equity refdata")
+
+    if exclusion_list_bond:
+        bond_refdata_df = bond_refdata_df[~bond_refdata_df['Country'].isin(exclusion_list_bond)]
+        logging.info(f"Excluded {len(exclusion_list_bond)} countries from bond refdata")
+
+    bond_refdata_df['asset_type'] = 'bond'
+    equity_refdata_df['asset_type'] = 'equity'
+
+    combined_df = pd.concat([bond_refdata_df, equity_refdata_df], ignore_index=True)
+
+    snap_times_list = []
+
+    for _, row in combined_df.iterrows():
+        snap_times_list.append({
+            'asset_type': row['asset_type'],
+            'country': row['Country'],
+            'region': row['Region'],
+            'snap_time_utc': row['underlying_market_close_utc']
+        })
+
+    snap_times_df = pd.DataFrame(snap_times_list)
+
+    hlp.mkdir(os.path.dirname(output_path))
+    snap_times_df.to_csv(output_path, index=False)
+    logging.info(f"Saved per-country snap times to {output_path}")
+    logging.info(f"Per-country snap times:\n{snap_times_df}")
 
 
 def main() -> None:
@@ -300,7 +366,7 @@ def main() -> None:
 
     logging.info("Asset returns calculation completed for all regions")
 
-    logging.info("Creating snap times CSV")
+    logging.info("Creating regional snap times CSV (for cross-sectional and panel regression)")
     bond_refdata_path = os.path.join(raw_dir, PARAMS['bond_fut_refdata_file'])
     equity_refdata_path = os.path.join(raw_dir, PARAMS['equity_fut_refdata_file'])
     snap_times_output = os.path.join(preprocessed_dir, PARAMS['snap_times_file'])
@@ -309,6 +375,17 @@ def main() -> None:
         bond_refdata_path,
         equity_refdata_path,
         snap_times_output,
+        equity_exclusion_list,
+        bond_exclusion_list
+    )
+
+    logging.info("Creating per-country snap times CSV (for event study)")
+    per_country_snap_times_output = os.path.join(preprocessed_dir, PARAMS.get('snap_times_per_country_file', 'snap_times_per_country.csv'))
+
+    create_per_country_snap_times(
+        bond_refdata_path,
+        equity_refdata_path,
+        per_country_snap_times_output,
         equity_exclusion_list,
         bond_exclusion_list
     )

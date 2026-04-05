@@ -1,0 +1,1049 @@
+2026-04-04 12:25:46,647 - INFO - Logging initialized. Log file: ./log/test_event_study.log
+2026-04-04 12:25:46,647 - INFO - Testing full run for bond_americas
+2026-04-04 12:25:46,648 - INFO - Running event study for bond americas
+2026-04-04 12:25:46,648 - INFO - Running event study for bond americas
+2026-04-04 12:25:46,648 - INFO - Loading GDELT data from ./data/preprocessed/gdelt/snapped/gdelt_agg_theme_weighted_bond_americas.csv
+2026-04-04 12:25:46,652 - INFO - Loading returns data from ./data/preprocessed/trading/bond_fut_returns_americas.csv
+2026-04-04 12:25:46,655 - INFO - Loading holidays data from ./data/raw/holidays/bond_fut_holidays.csv
+2026-04-04 12:25:46,664 - INFO - Features computed successfully
+2026-04-04 12:25:46,664 - INFO - Features DataFrame shape: (7298, 12)
+2026-04-04 12:25:46,667 - INFO - Features DataFrame tail:
+                                   Positive_Volume  ...  volume_chg_z252
+Datetime            Country                         ...                 
+2025-03-10 21:00:00 United States       862.853023  ...         1.638564
+2025-03-11 21:00:00 United States      1057.955651  ...        -0.099987
+2025-03-12 21:00:00 United States       838.336104  ...        -0.298921
+2025-03-13 21:00:00 United States       795.338639  ...        -0.198719
+2025-03-14 21:00:00 United States       643.776192  ...        -0.451780
+
+[5 rows x 12 columns]
+2026-04-04 12:25:46,667 - INFO - Processing feature: polarity_z63
+2026-04-04 12:25:46,669 - INFO - Running backtest: polarity_z63_thresh1.0_long
+2026-04-04 12:25:46,669 - INFO - Running event study backtest: threshold=1.0, strategy=long
+2026-04-04 12:25:46,702 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:25:46,732 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:25:46,763 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=9
+2026-04-04 12:25:46,794 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=9
+2026-04-04 12:25:46,827 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=9
+2026-04-04 12:25:46,861 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=12
+2026-04-04 12:25:46,896 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:25:46,932 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=11
+2026-04-04 12:25:46,969 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=11
+2026-04-04 12:25:47,008 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=11
+2026-04-04 12:25:47,047 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=11
+2026-04-04 12:25:47,088 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=11
+2026-04-04 12:25:47,129 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=11
+2026-04-04 12:25:47,172 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=2
+2026-04-04 12:25:47,215 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=2
+2026-04-04 12:25:47,260 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=2
+2026-04-04 12:25:47,305 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=12
+2026-04-04 12:25:47,352 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=12
+2026-04-04 12:25:47,400 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=12
+2026-04-04 12:25:47,448 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=12
+2026-04-04 12:25:47,498 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=12
+2026-04-04 12:25:47,549 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:25:47,601 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=2
+2026-04-04 12:25:47,655 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:25:47,710 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=2
+2026-04-04 12:25:47,773 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=2
+2026-04-04 12:25:47,844 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=2
+2026-04-04 12:25:47,903 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=2
+2026-04-04 12:25:47,961 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=2
+2026-04-04 12:25:47,966 - INFO -   Sharpe: -0.332
+2026-04-04 12:25:47,966 - INFO - Running backtest: polarity_z63_thresh1.0_short
+2026-04-04 12:25:47,966 - INFO - Running event study backtest: threshold=1.0, strategy=short
+2026-04-04 12:25:47,997 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=3
+2026-04-04 12:25:48,027 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=3
+2026-04-04 12:25:48,059 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=3
+2026-04-04 12:25:48,091 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=15
+2026-04-04 12:25:48,124 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=3
+2026-04-04 12:25:48,158 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=3
+2026-04-04 12:25:48,193 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=3
+2026-04-04 12:25:48,230 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=3
+2026-04-04 12:25:48,267 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=3
+2026-04-04 12:25:48,305 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=3
+2026-04-04 12:25:48,344 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=3
+2026-04-04 12:25:48,385 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=3
+2026-04-04 12:25:48,427 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=3
+2026-04-04 12:25:48,469 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=14
+2026-04-04 12:25:48,513 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=3
+2026-04-04 12:25:48,558 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=3
+2026-04-04 12:25:48,603 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=3
+2026-04-04 12:25:48,650 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=3
+2026-04-04 12:25:48,698 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=3
+2026-04-04 12:25:48,747 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=3
+2026-04-04 12:25:48,797 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=9
+2026-04-04 12:25:48,848 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=9
+2026-04-04 12:25:48,902 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=3
+2026-04-04 12:25:48,955 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=3
+2026-04-04 12:25:49,011 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=9
+2026-04-04 12:25:49,068 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=9
+2026-04-04 12:25:49,132 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=9
+2026-04-04 12:25:49,191 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=9
+2026-04-04 12:25:49,251 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=9
+2026-04-04 12:25:49,255 - INFO -   Sharpe: 0.303
+2026-04-04 12:25:49,255 - INFO - Running backtest: polarity_z63_thresh1.0_momentum
+2026-04-04 12:25:49,255 - INFO - Running event study backtest: threshold=1.0, strategy=momentum
+2026-04-04 12:25:49,305 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=2
+2026-04-04 12:25:49,355 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=2
+2026-04-04 12:25:49,407 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=2
+2026-04-04 12:25:49,461 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=2
+2026-04-04 12:25:49,517 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=2
+2026-04-04 12:25:49,574 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=2
+2026-04-04 12:25:49,634 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=2
+2026-04-04 12:25:49,696 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=2
+2026-04-04 12:25:49,759 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:25:49,825 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:25:49,892 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:25:49,962 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:25:50,033 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:25:50,107 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:25:50,183 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:25:50,261 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:25:50,342 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:25:50,424 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:25:50,508 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:25:50,595 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:25:50,683 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:25:50,772 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:25:50,864 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:25:50,958 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:25:51,056 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:25:51,154 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:25:51,254 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:25:51,356 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:25:51,460 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:25:51,467 - INFO -   Sharpe: -0.122
+2026-04-04 12:25:51,467 - INFO - Running backtest: polarity_z63_thresh1.0_reversion
+2026-04-04 12:25:51,467 - INFO - Running event study backtest: threshold=1.0, strategy=reversion
+2026-04-04 12:25:51,517 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:25:51,567 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:25:51,618 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:25:51,672 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:25:51,728 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:25:51,785 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:25:51,845 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:25:51,906 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:25:51,969 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:25:52,035 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:25:52,103 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:25:52,173 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:25:52,244 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:25:52,320 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:25:52,396 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:25:52,474 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:25:52,553 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:25:52,634 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:25:52,720 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:25:52,805 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:25:52,893 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:25:52,990 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:25:53,083 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:25:53,178 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:25:53,275 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:25:53,374 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:25:53,474 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:25:53,577 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:25:53,684 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:25:53,692 - INFO -   Sharpe: -0.308
+2026-04-04 12:25:53,692 - INFO - Running backtest: polarity_z63_thresh2.0_long
+2026-04-04 12:25:53,692 - INFO - Running event study backtest: threshold=2.0, strategy=long
+2026-04-04 12:25:53,725 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=12
+2026-04-04 12:25:53,757 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=12
+2026-04-04 12:25:53,789 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=12
+2026-04-04 12:25:53,821 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=12
+2026-04-04 12:25:53,857 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=12
+2026-04-04 12:25:53,892 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=12
+2026-04-04 12:25:53,929 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=12
+2026-04-04 12:25:53,968 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=12
+2026-04-04 12:25:54,010 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=12
+2026-04-04 12:25:54,051 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=15
+2026-04-04 12:25:54,093 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=15
+2026-04-04 12:25:54,137 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=15
+2026-04-04 12:25:54,181 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=15
+2026-04-04 12:25:54,226 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=15
+2026-04-04 12:25:54,272 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=15
+2026-04-04 12:25:54,319 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=15
+2026-04-04 12:25:54,368 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=15
+2026-04-04 12:25:54,417 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=15
+2026-04-04 12:25:54,468 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=15
+2026-04-04 12:25:54,520 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=15
+2026-04-04 12:25:54,573 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=15
+2026-04-04 12:25:54,628 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=15
+2026-04-04 12:25:54,686 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=15
+2026-04-04 12:25:54,742 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=15
+2026-04-04 12:25:54,800 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=15
+2026-04-04 12:25:54,858 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=15
+2026-04-04 12:25:54,918 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=15
+2026-04-04 12:25:54,979 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=15
+2026-04-04 12:25:55,062 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=15
+2026-04-04 12:25:55,066 - INFO -   Sharpe: -0.574
+2026-04-04 12:25:55,066 - INFO - Running backtest: polarity_z63_thresh2.0_short
+2026-04-04 12:25:55,066 - INFO - Running event study backtest: threshold=2.0, strategy=short
+2026-04-04 12:25:55,099 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=7
+2026-04-04 12:25:55,130 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=7
+2026-04-04 12:25:55,163 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=7
+2026-04-04 12:25:55,197 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=7
+2026-04-04 12:25:55,231 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=7
+2026-04-04 12:25:55,268 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=7
+2026-04-04 12:25:55,304 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=7
+2026-04-04 12:25:55,342 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=7
+2026-04-04 12:25:55,381 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=7
+2026-04-04 12:25:55,421 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=3
+2026-04-04 12:25:55,464 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=3
+2026-04-04 12:25:55,506 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=3
+2026-04-04 12:25:55,550 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=3
+2026-04-04 12:25:55,594 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=3
+2026-04-04 12:25:55,640 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=3
+2026-04-04 12:25:55,688 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=3
+2026-04-04 12:25:55,736 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=3
+2026-04-04 12:25:55,786 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=3
+2026-04-04 12:25:55,837 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=3
+2026-04-04 12:25:55,889 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=3
+2026-04-04 12:25:55,941 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=3
+2026-04-04 12:25:55,996 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=3
+2026-04-04 12:25:56,053 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=3
+2026-04-04 12:25:56,111 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=3
+2026-04-04 12:25:56,170 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=3
+2026-04-04 12:25:56,229 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=3
+2026-04-04 12:25:56,289 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=3
+2026-04-04 12:25:56,351 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=3
+2026-04-04 12:25:56,413 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=3
+2026-04-04 12:25:56,417 - INFO -   Sharpe: 0.686
+2026-04-04 12:25:56,417 - INFO - Running backtest: polarity_z63_thresh2.0_momentum
+2026-04-04 12:25:56,418 - INFO - Running event study backtest: threshold=2.0, strategy=momentum
+2026-04-04 12:25:56,468 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=3
+2026-04-04 12:25:56,519 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=3
+2026-04-04 12:25:56,571 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=3
+2026-04-04 12:25:56,635 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=3
+2026-04-04 12:25:56,693 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=3
+2026-04-04 12:25:56,752 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=3
+2026-04-04 12:25:56,815 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=3
+2026-04-04 12:25:56,879 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=3
+2026-04-04 12:25:56,944 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=3
+2026-04-04 12:25:57,011 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=3
+2026-04-04 12:25:57,080 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=3
+2026-04-04 12:25:57,151 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=3
+2026-04-04 12:25:57,225 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=3
+2026-04-04 12:25:57,300 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=3
+2026-04-04 12:25:57,378 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=3
+2026-04-04 12:25:57,458 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=3
+2026-04-04 12:25:57,541 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=3
+2026-04-04 12:25:57,624 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=5
+2026-04-04 12:25:57,710 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=5
+2026-04-04 12:25:57,800 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=5
+2026-04-04 12:25:57,894 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=5
+2026-04-04 12:25:57,987 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=5
+2026-04-04 12:25:58,082 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=5
+2026-04-04 12:25:58,179 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=5
+2026-04-04 12:25:58,279 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=5
+2026-04-04 12:25:58,380 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=5
+2026-04-04 12:25:58,484 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=5
+2026-04-04 12:25:58,602 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=5
+2026-04-04 12:25:58,710 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=5
+2026-04-04 12:25:58,718 - INFO -   Sharpe: 0.221
+2026-04-04 12:25:58,718 - INFO - Running backtest: polarity_z63_thresh2.0_reversion
+2026-04-04 12:25:58,718 - INFO - Running event study backtest: threshold=2.0, strategy=reversion
+2026-04-04 12:25:58,769 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=11
+2026-04-04 12:25:58,820 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=11
+2026-04-04 12:25:58,873 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=11
+2026-04-04 12:25:58,929 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=11
+2026-04-04 12:25:58,987 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=11
+2026-04-04 12:25:59,048 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=11
+2026-04-04 12:25:59,109 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=11
+2026-04-04 12:25:59,172 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=11
+2026-04-04 12:25:59,237 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=11
+2026-04-04 12:25:59,304 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:25:59,374 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:25:59,446 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:25:59,519 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:25:59,595 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:25:59,674 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:25:59,753 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:25:59,835 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:25:59,920 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:00,006 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:00,095 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:00,185 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:26:00,278 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:26:00,372 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:00,469 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:00,568 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:00,669 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:00,772 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:00,877 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:00,985 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:00,992 - INFO -   Sharpe: -0.814
+2026-04-04 12:26:00,992 - INFO - Processing feature: polarity_z252
+2026-04-04 12:26:00,994 - INFO - Running backtest: polarity_z252_thresh1.0_long
+2026-04-04 12:26:00,994 - INFO - Running event study backtest: threshold=1.0, strategy=long
+2026-04-04 12:26:01,026 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=13
+2026-04-04 12:26:01,056 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=13
+2026-04-04 12:26:01,087 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=13
+2026-04-04 12:26:01,118 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=13
+2026-04-04 12:26:01,152 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=13
+2026-04-04 12:26:01,186 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=12
+2026-04-04 12:26:01,221 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=12
+2026-04-04 12:26:01,257 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=12
+2026-04-04 12:26:01,294 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=12
+2026-04-04 12:26:01,333 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=12
+2026-04-04 12:26:01,372 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=12
+2026-04-04 12:26:01,413 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=12
+2026-04-04 12:26:01,454 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=12
+2026-04-04 12:26:01,497 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=12
+2026-04-04 12:26:01,541 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=12
+2026-04-04 12:26:01,587 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=12
+2026-04-04 12:26:01,634 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=12
+2026-04-04 12:26:01,681 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=12
+2026-04-04 12:26:01,729 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=12
+2026-04-04 12:26:01,778 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=12
+2026-04-04 12:26:01,828 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=12
+2026-04-04 12:26:01,879 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=12
+2026-04-04 12:26:01,931 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=12
+2026-04-04 12:26:01,984 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=12
+2026-04-04 12:26:02,038 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=2
+2026-04-04 12:26:02,095 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:02,152 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=2
+2026-04-04 12:26:02,210 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=12
+2026-04-04 12:26:02,269 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:02,274 - INFO -   Sharpe: -0.341
+2026-04-04 12:26:02,274 - INFO - Running backtest: polarity_z252_thresh1.0_short
+2026-04-04 12:26:02,274 - INFO - Running event study backtest: threshold=1.0, strategy=short
+2026-04-04 12:26:02,305 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=3
+2026-04-04 12:26:02,335 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=2
+2026-04-04 12:26:02,367 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=2
+2026-04-04 12:26:02,399 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=2
+2026-04-04 12:26:02,432 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=15
+2026-04-04 12:26:02,466 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=15
+2026-04-04 12:26:02,501 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=15
+2026-04-04 12:26:02,538 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:26:02,575 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=15
+2026-04-04 12:26:02,614 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=3
+2026-04-04 12:26:02,654 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=14
+2026-04-04 12:26:02,694 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:02,736 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:02,779 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:02,823 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:02,868 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=3
+2026-04-04 12:26:02,914 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=3
+2026-04-04 12:26:02,963 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=3
+2026-04-04 12:26:03,011 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=3
+2026-04-04 12:26:03,060 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=3
+2026-04-04 12:26:03,111 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=8
+2026-04-04 12:26:03,162 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=8
+2026-04-04 12:26:03,214 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=8
+2026-04-04 12:26:03,268 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=8
+2026-04-04 12:26:03,322 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=8
+2026-04-04 12:26:03,378 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=14
+2026-04-04 12:26:03,435 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=10
+2026-04-04 12:26:03,492 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=10
+2026-04-04 12:26:03,551 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=10
+2026-04-04 12:26:03,555 - INFO -   Sharpe: -0.209
+2026-04-04 12:26:03,555 - INFO - Running backtest: polarity_z252_thresh1.0_momentum
+2026-04-04 12:26:03,555 - INFO - Running event study backtest: threshold=1.0, strategy=momentum
+2026-04-04 12:26:03,606 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=3
+2026-04-04 12:26:03,655 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=3
+2026-04-04 12:26:03,707 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=3
+2026-04-04 12:26:03,761 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=3
+2026-04-04 12:26:03,817 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=3
+2026-04-04 12:26:03,874 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=3
+2026-04-04 12:26:03,934 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=2
+2026-04-04 12:26:03,997 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=2
+2026-04-04 12:26:04,061 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:04,128 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:04,195 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:04,264 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:04,336 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:04,410 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:04,486 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:04,564 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:04,643 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:04,726 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:04,809 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:04,894 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:05,001 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=3
+2026-04-04 12:26:05,092 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=3
+2026-04-04 12:26:05,183 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:05,277 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:05,373 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:05,479 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:05,580 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:05,682 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:05,786 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:05,794 - INFO -   Sharpe: -0.065
+2026-04-04 12:26:05,794 - INFO - Running backtest: polarity_z252_thresh1.0_reversion
+2026-04-04 12:26:05,794 - INFO - Running event study backtest: threshold=1.0, strategy=reversion
+2026-04-04 12:26:05,843 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:26:05,894 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:26:05,945 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:06,000 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:06,055 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:26:06,114 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:26:06,173 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:26:06,236 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:26:06,300 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:06,366 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:06,436 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:06,506 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:06,578 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:06,652 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:06,730 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:06,808 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:06,890 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:06,973 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:07,057 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:07,144 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:07,232 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:26:07,323 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:26:07,415 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:07,510 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:07,606 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:07,705 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:07,804 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:07,906 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:08,010 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:08,018 - INFO -   Sharpe: -0.473
+2026-04-04 12:26:08,018 - INFO - Running backtest: polarity_z252_thresh2.0_long
+2026-04-04 12:26:08,018 - INFO - Running event study backtest: threshold=2.0, strategy=long
+2026-04-04 12:26:08,050 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=14
+2026-04-04 12:26:08,080 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=14
+2026-04-04 12:26:08,112 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=14
+2026-04-04 12:26:08,145 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=14
+2026-04-04 12:26:08,179 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=14
+2026-04-04 12:26:08,215 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=14
+2026-04-04 12:26:08,251 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=14
+2026-04-04 12:26:08,289 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=14
+2026-04-04 12:26:08,328 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=14
+2026-04-04 12:26:08,368 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=15
+2026-04-04 12:26:08,409 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=15
+2026-04-04 12:26:08,452 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=15
+2026-04-04 12:26:08,497 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=15
+2026-04-04 12:26:08,542 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=15
+2026-04-04 12:26:08,588 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=15
+2026-04-04 12:26:08,637 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=15
+2026-04-04 12:26:08,685 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=15
+2026-04-04 12:26:08,735 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=14
+2026-04-04 12:26:08,787 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=14
+2026-04-04 12:26:08,839 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=14
+2026-04-04 12:26:08,893 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=14
+2026-04-04 12:26:08,948 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=14
+2026-04-04 12:26:09,005 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=14
+2026-04-04 12:26:09,063 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=14
+2026-04-04 12:26:09,121 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=14
+2026-04-04 12:26:09,180 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=14
+2026-04-04 12:26:09,241 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=12
+2026-04-04 12:26:09,303 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=12
+2026-04-04 12:26:09,366 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=12
+2026-04-04 12:26:09,371 - INFO -   Sharpe: -0.413
+2026-04-04 12:26:09,371 - INFO - Running backtest: polarity_z252_thresh2.0_short
+2026-04-04 12:26:09,371 - INFO - Running event study backtest: threshold=2.0, strategy=short
+2026-04-04 12:26:09,404 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:26:09,435 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:26:09,467 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:09,501 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:09,535 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=2
+2026-04-04 12:26:09,570 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=2
+2026-04-04 12:26:09,608 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=2
+2026-04-04 12:26:09,646 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=2
+2026-04-04 12:26:09,685 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=2
+2026-04-04 12:26:09,725 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=2
+2026-04-04 12:26:09,767 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=2
+2026-04-04 12:26:09,809 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=2
+2026-04-04 12:26:09,853 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=2
+2026-04-04 12:26:09,898 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=2
+2026-04-04 12:26:09,944 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=2
+2026-04-04 12:26:09,990 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=2
+2026-04-04 12:26:10,039 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=2
+2026-04-04 12:26:10,088 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=3
+2026-04-04 12:26:10,139 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=3
+2026-04-04 12:26:10,191 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=3
+2026-04-04 12:26:10,244 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=3
+2026-04-04 12:26:10,299 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=3
+2026-04-04 12:26:10,355 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=3
+2026-04-04 12:26:10,412 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=3
+2026-04-04 12:26:10,469 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=3
+2026-04-04 12:26:10,529 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=2
+2026-04-04 12:26:10,589 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=2
+2026-04-04 12:26:10,649 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=2
+2026-04-04 12:26:10,712 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=2
+2026-04-04 12:26:10,716 - INFO -   Sharpe: 0.654
+2026-04-04 12:26:10,716 - INFO - Running backtest: polarity_z252_thresh2.0_momentum
+2026-04-04 12:26:10,716 - INFO - Running event study backtest: threshold=2.0, strategy=momentum
+2026-04-04 12:26:10,767 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:26:10,818 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:26:10,870 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:10,925 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:10,982 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:26:11,041 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:26:11,102 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:26:11,166 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:26:11,231 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:11,299 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=6
+2026-04-04 12:26:11,368 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=6
+2026-04-04 12:26:11,439 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=6
+2026-04-04 12:26:11,512 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=6
+2026-04-04 12:26:11,588 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=6
+2026-04-04 12:26:11,666 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=6
+2026-04-04 12:26:11,746 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=6
+2026-04-04 12:26:11,828 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=6
+2026-04-04 12:26:11,912 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=6
+2026-04-04 12:26:11,998 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=6
+2026-04-04 12:26:12,086 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=6
+2026-04-04 12:26:12,176 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=6
+2026-04-04 12:26:12,268 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=6
+2026-04-04 12:26:12,363 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=6
+2026-04-04 12:26:12,460 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=6
+2026-04-04 12:26:12,559 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=6
+2026-04-04 12:26:12,660 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=6
+2026-04-04 12:26:12,763 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=6
+2026-04-04 12:26:12,868 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=6
+2026-04-04 12:26:12,974 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=6
+2026-04-04 12:26:12,982 - INFO -   Sharpe: -0.315
+2026-04-04 12:26:12,982 - INFO - Running backtest: polarity_z252_thresh2.0_reversion
+2026-04-04 12:26:12,982 - INFO - Running event study backtest: threshold=2.0, strategy=reversion
+2026-04-04 12:26:13,032 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=8
+2026-04-04 12:26:13,083 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=8
+2026-04-04 12:26:13,136 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=8
+2026-04-04 12:26:13,191 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=8
+2026-04-04 12:26:13,248 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=8
+2026-04-04 12:26:13,307 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=8
+2026-04-04 12:26:13,369 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=8
+2026-04-04 12:26:13,433 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=8
+2026-04-04 12:26:13,498 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=8
+2026-04-04 12:26:13,565 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:13,635 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:13,706 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:13,781 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:13,856 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:13,934 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:14,035 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:14,118 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:14,202 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:14,287 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:14,376 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:14,466 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:26:14,559 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:26:14,654 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:14,750 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:14,849 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:14,950 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:15,053 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:15,158 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:15,265 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:15,273 - INFO -   Sharpe: -0.726
+2026-04-04 12:26:15,273 - INFO - Processing feature: volume_chg_z63
+2026-04-04 12:26:15,275 - INFO - Running backtest: volume_chg_z63_thresh1.0_long
+2026-04-04 12:26:15,275 - INFO - Running event study backtest: threshold=1.0, strategy=long
+2026-04-04 12:26:15,305 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=4
+2026-04-04 12:26:15,333 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=7
+2026-04-04 12:26:15,361 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=15
+2026-04-04 12:26:15,391 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:15,422 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:26:15,454 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:26:15,487 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:26:15,521 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:26:15,555 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:15,591 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=15
+2026-04-04 12:26:15,628 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=8
+2026-04-04 12:26:15,665 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=15
+2026-04-04 12:26:15,704 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:15,743 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:15,784 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:15,826 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:15,869 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:15,913 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:15,957 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:16,003 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:16,049 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:26:16,099 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:26:16,150 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:16,200 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:16,250 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:16,301 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:16,354 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:16,406 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:16,460 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:16,464 - INFO -   Sharpe: 0.454
+2026-04-04 12:26:16,464 - INFO - Running backtest: volume_chg_z63_thresh1.0_short
+2026-04-04 12:26:16,464 - INFO - Running event study backtest: threshold=1.0, strategy=short
+2026-04-04 12:26:16,494 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=2
+2026-04-04 12:26:16,522 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=2
+2026-04-04 12:26:16,552 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=2
+2026-04-04 12:26:16,582 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=2
+2026-04-04 12:26:16,613 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=2
+2026-04-04 12:26:16,645 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=2
+2026-04-04 12:26:16,678 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=2
+2026-04-04 12:26:16,712 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=2
+2026-04-04 12:26:16,746 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=10
+2026-04-04 12:26:16,781 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=2
+2026-04-04 12:26:16,818 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=2
+2026-04-04 12:26:16,856 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=2
+2026-04-04 12:26:16,894 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=2
+2026-04-04 12:26:16,934 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=2
+2026-04-04 12:26:16,975 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=2
+2026-04-04 12:26:17,016 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=2
+2026-04-04 12:26:17,059 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=2
+2026-04-04 12:26:17,102 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=2
+2026-04-04 12:26:17,147 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=2
+2026-04-04 12:26:17,192 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=2
+2026-04-04 12:26:17,238 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=5
+2026-04-04 12:26:17,285 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=5
+2026-04-04 12:26:17,333 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=5
+2026-04-04 12:26:17,386 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=5
+2026-04-04 12:26:17,437 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=5
+2026-04-04 12:26:17,487 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=5
+2026-04-04 12:26:17,539 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=5
+2026-04-04 12:26:17,592 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=5
+2026-04-04 12:26:17,646 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=14
+2026-04-04 12:26:17,650 - INFO -   Sharpe: -0.391
+2026-04-04 12:26:17,650 - INFO - Running backtest: volume_chg_z63_thresh1.0_momentum
+2026-04-04 12:26:17,650 - INFO - Running event study backtest: threshold=1.0, strategy=momentum
+2026-04-04 12:26:17,698 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:26:17,747 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:26:17,797 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:17,848 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:17,901 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:26:17,956 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:26:18,014 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:26:18,073 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:26:18,135 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:18,197 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:18,262 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:18,329 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:18,398 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:18,469 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:18,541 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:18,616 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:18,691 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:18,770 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:18,850 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:18,932 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:19,017 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:26:19,104 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:26:19,191 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:19,281 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:19,372 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:19,465 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:19,559 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:19,656 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:19,755 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:19,763 - INFO -   Sharpe: -0.367
+2026-04-04 12:26:19,763 - INFO - Running backtest: volume_chg_z63_thresh1.0_reversion
+2026-04-04 12:26:19,763 - INFO - Running event study backtest: threshold=1.0, strategy=reversion
+2026-04-04 12:26:19,811 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:26:19,859 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:26:19,909 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:19,961 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:20,015 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:26:20,070 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:26:20,128 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:26:20,187 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:26:20,248 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:20,311 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:20,377 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:20,444 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:20,512 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:20,583 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:20,657 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:20,731 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:20,807 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:20,885 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:20,965 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:21,048 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:21,131 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:26:21,217 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:26:21,305 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:21,395 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:21,486 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:21,581 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:21,676 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:21,773 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:21,871 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:21,879 - INFO -   Sharpe: 0.042
+2026-04-04 12:26:21,879 - INFO - Running backtest: volume_chg_z63_thresh2.0_long
+2026-04-04 12:26:21,879 - INFO - Running event study backtest: threshold=2.0, strategy=long
+2026-04-04 12:26:21,910 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=14
+2026-04-04 12:26:21,939 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=14
+2026-04-04 12:26:21,969 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=14
+2026-04-04 12:26:22,000 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=14
+2026-04-04 12:26:22,033 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=13
+2026-04-04 12:26:22,066 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=13
+2026-04-04 12:26:22,100 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=13
+2026-04-04 12:26:22,136 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=13
+2026-04-04 12:26:22,172 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=13
+2026-04-04 12:26:22,209 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=13
+2026-04-04 12:26:22,247 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=15
+2026-04-04 12:26:22,286 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=15
+2026-04-04 12:26:22,326 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=15
+2026-04-04 12:26:22,368 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=15
+2026-04-04 12:26:22,411 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=15
+2026-04-04 12:26:22,454 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=15
+2026-04-04 12:26:22,499 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=15
+2026-04-04 12:26:22,544 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:22,591 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:22,639 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=13
+2026-04-04 12:26:22,688 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=15
+2026-04-04 12:26:22,738 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=15
+2026-04-04 12:26:22,789 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=15
+2026-04-04 12:26:22,841 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=15
+2026-04-04 12:26:22,894 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=15
+2026-04-04 12:26:22,948 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=15
+2026-04-04 12:26:23,003 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:23,059 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:23,117 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:23,121 - INFO -   Sharpe: -0.311
+2026-04-04 12:26:23,121 - INFO - Running backtest: volume_chg_z63_thresh2.0_short
+2026-04-04 12:26:23,121 - INFO - Running event study backtest: threshold=2.0, strategy=short
+2026-04-04 12:26:23,152 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=6
+2026-04-04 12:26:23,182 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=6
+2026-04-04 12:26:23,212 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=6
+2026-04-04 12:26:23,244 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=6
+2026-04-04 12:26:23,276 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=6
+2026-04-04 12:26:23,309 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=6
+2026-04-04 12:26:23,344 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=6
+2026-04-04 12:26:23,379 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=6
+2026-04-04 12:26:23,416 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=7
+2026-04-04 12:26:23,454 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=7
+2026-04-04 12:26:23,492 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=7
+2026-04-04 12:26:23,531 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=7
+2026-04-04 12:26:23,572 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=7
+2026-04-04 12:26:23,614 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=7
+2026-04-04 12:26:23,657 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=7
+2026-04-04 12:26:23,700 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=7
+2026-04-04 12:26:23,744 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=7
+2026-04-04 12:26:23,790 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=7
+2026-04-04 12:26:23,837 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=7
+2026-04-04 12:26:23,885 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=7
+2026-04-04 12:26:23,933 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=9
+2026-04-04 12:26:23,984 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=6
+2026-04-04 12:26:24,037 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=6
+2026-04-04 12:26:24,089 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=6
+2026-04-04 12:26:24,143 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=6
+2026-04-04 12:26:24,198 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=9
+2026-04-04 12:26:24,252 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=9
+2026-04-04 12:26:24,308 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=9
+2026-04-04 12:26:24,365 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=9
+2026-04-04 12:26:24,370 - INFO -   Sharpe: 0.112
+2026-04-04 12:26:24,370 - INFO - Running backtest: volume_chg_z63_thresh2.0_momentum
+2026-04-04 12:26:24,370 - INFO - Running event study backtest: threshold=2.0, strategy=momentum
+2026-04-04 12:26:24,419 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=3
+2026-04-04 12:26:24,468 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=3
+2026-04-04 12:26:24,519 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=2
+2026-04-04 12:26:24,572 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=2
+2026-04-04 12:26:24,628 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=2
+2026-04-04 12:26:24,685 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=2
+2026-04-04 12:26:24,744 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:26:24,805 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:26:24,869 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:24,933 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:25,000 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:25,069 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:25,139 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:25,212 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:25,287 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:25,363 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:25,442 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:25,524 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:25,610 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:25,695 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=2
+2026-04-04 12:26:25,801 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=3
+2026-04-04 12:26:25,890 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=3
+2026-04-04 12:26:25,979 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=3
+2026-04-04 12:26:26,072 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:26,166 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:26,262 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:26,360 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:26,460 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:26,561 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:26,568 - INFO -   Sharpe: -0.392
+2026-04-04 12:26:26,568 - INFO - Running backtest: volume_chg_z63_thresh2.0_reversion
+2026-04-04 12:26:26,568 - INFO - Running event study backtest: threshold=2.0, strategy=reversion
+2026-04-04 12:26:26,617 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:26:26,666 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:26:26,718 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:26,770 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:26,825 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:26:26,883 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:26:26,942 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:26:27,003 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:26:27,065 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:27,130 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:27,197 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:27,266 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:27,336 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:27,409 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:27,483 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:27,560 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:27,639 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:27,719 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:27,801 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:27,886 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:27,973 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:26:28,061 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:26:28,152 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:28,244 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:28,338 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:28,434 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:28,532 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:28,633 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:28,734 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:28,742 - INFO -   Sharpe: -0.059
+2026-04-04 12:26:28,742 - INFO - Processing feature: volume_chg_z252
+2026-04-04 12:26:28,744 - INFO - Running backtest: volume_chg_z252_thresh1.0_long
+2026-04-04 12:26:28,744 - INFO - Running event study backtest: threshold=1.0, strategy=long
+2026-04-04 12:26:28,774 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=2
+2026-04-04 12:26:28,802 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=2
+2026-04-04 12:26:28,831 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=13
+2026-04-04 12:26:28,862 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=2
+2026-04-04 12:26:28,893 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=2
+2026-04-04 12:26:28,925 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=2
+2026-04-04 12:26:28,958 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=2
+2026-04-04 12:26:28,993 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=13
+2026-04-04 12:26:29,029 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=2
+2026-04-04 12:26:29,065 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=8
+2026-04-04 12:26:29,101 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=13
+2026-04-04 12:26:29,139 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=13
+2026-04-04 12:26:29,178 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=13
+2026-04-04 12:26:29,218 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=13
+2026-04-04 12:26:29,259 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=13
+2026-04-04 12:26:29,301 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=13
+2026-04-04 12:26:29,343 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=13
+2026-04-04 12:26:29,387 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:29,432 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:29,478 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=8
+2026-04-04 12:26:29,524 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:26:29,572 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:26:29,621 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:29,671 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:29,722 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:29,774 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:29,827 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:29,881 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:29,935 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:29,940 - INFO -   Sharpe: -0.275
+2026-04-04 12:26:29,940 - INFO - Running backtest: volume_chg_z252_thresh1.0_short
+2026-04-04 12:26:29,940 - INFO - Running event study backtest: threshold=1.0, strategy=short
+2026-04-04 12:26:29,970 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:26:29,999 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:26:30,028 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:30,059 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:30,091 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:26:30,124 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:26:30,157 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=6
+2026-04-04 12:26:30,191 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=14
+2026-04-04 12:26:30,226 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=14
+2026-04-04 12:26:30,262 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:30,299 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:30,337 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:30,376 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:30,417 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:30,458 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:30,500 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=6
+2026-04-04 12:26:30,543 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=2
+2026-04-04 12:26:30,588 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=2
+2026-04-04 12:26:30,633 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=2
+2026-04-04 12:26:30,679 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=2
+2026-04-04 12:26:30,727 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=6
+2026-04-04 12:26:30,775 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=5
+2026-04-04 12:26:30,824 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=6
+2026-04-04 12:26:30,873 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=6
+2026-04-04 12:26:30,924 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=3
+2026-04-04 12:26:30,975 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=6
+2026-04-04 12:26:31,028 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=6
+2026-04-04 12:26:31,081 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=11
+2026-04-04 12:26:31,135 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=11
+2026-04-04 12:26:31,140 - INFO -   Sharpe: -0.574
+2026-04-04 12:26:31,140 - INFO - Running backtest: volume_chg_z252_thresh1.0_momentum
+2026-04-04 12:26:31,140 - INFO - Running event study backtest: threshold=1.0, strategy=momentum
+2026-04-04 12:26:31,189 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:26:31,237 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:26:31,287 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:31,340 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:31,394 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:26:31,451 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:26:31,509 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:26:31,569 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:26:31,630 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:31,694 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:31,759 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:31,827 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:31,897 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:31,973 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:32,046 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:32,121 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:32,198 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:32,278 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:32,358 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:32,440 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:32,525 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:26:32,611 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:26:32,699 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:32,790 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:32,882 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:32,976 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:33,072 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:33,168 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:33,268 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:33,275 - INFO -   Sharpe: -0.280
+2026-04-04 12:26:33,275 - INFO - Running backtest: volume_chg_z252_thresh1.0_reversion
+2026-04-04 12:26:33,275 - INFO - Running event study backtest: threshold=1.0, strategy=reversion
+2026-04-04 12:26:33,324 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:26:33,373 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:26:33,423 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:33,475 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:33,529 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:26:33,586 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:26:33,645 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:26:33,705 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:26:33,766 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:33,830 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:33,895 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:33,962 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:34,033 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:34,104 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:34,178 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:34,253 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:34,331 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:34,409 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:34,490 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:34,572 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:34,656 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:26:34,743 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:26:34,832 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:34,922 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:35,014 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:35,108 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:35,204 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:35,301 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:35,401 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:35,408 - INFO -   Sharpe: -0.017
+2026-04-04 12:26:35,408 - INFO - Running backtest: volume_chg_z252_thresh2.0_long
+2026-04-04 12:26:35,408 - INFO - Running event study backtest: threshold=2.0, strategy=long
+2026-04-04 12:26:35,440 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=15
+2026-04-04 12:26:35,469 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=15
+2026-04-04 12:26:35,499 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=15
+2026-04-04 12:26:35,531 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=15
+2026-04-04 12:26:35,564 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=15
+2026-04-04 12:26:35,598 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=15
+2026-04-04 12:26:35,633 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=13
+2026-04-04 12:26:35,669 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=13
+2026-04-04 12:26:35,706 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=13
+2026-04-04 12:26:35,744 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=15
+2026-04-04 12:26:35,783 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=15
+2026-04-04 12:26:35,823 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=15
+2026-04-04 12:26:35,864 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=15
+2026-04-04 12:26:35,906 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=15
+2026-04-04 12:26:35,949 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=15
+2026-04-04 12:26:35,993 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=15
+2026-04-04 12:26:36,038 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=15
+2026-04-04 12:26:36,084 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=15
+2026-04-04 12:26:36,132 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=15
+2026-04-04 12:26:36,181 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=15
+2026-04-04 12:26:36,230 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=15
+2026-04-04 12:26:36,281 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=15
+2026-04-04 12:26:36,332 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=3
+2026-04-04 12:26:36,386 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=15
+2026-04-04 12:26:36,440 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=15
+2026-04-04 12:26:36,495 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=3
+2026-04-04 12:26:36,551 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=3
+2026-04-04 12:26:36,609 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=2
+2026-04-04 12:26:36,667 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=3
+2026-04-04 12:26:36,671 - INFO -   Sharpe: -0.391
+2026-04-04 12:26:36,671 - INFO - Running backtest: volume_chg_z252_thresh2.0_short
+2026-04-04 12:26:36,671 - INFO - Running event study backtest: threshold=2.0, strategy=short
+2026-04-04 12:26:36,703 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=5
+2026-04-04 12:26:36,732 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:26:36,763 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:36,794 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:36,827 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=5
+2026-04-04 12:26:36,862 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=5
+2026-04-04 12:26:36,896 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=5
+2026-04-04 12:26:36,932 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=5
+2026-04-04 12:26:36,970 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=5
+2026-04-04 12:26:37,008 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:37,047 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:37,088 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:37,129 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:37,171 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:37,215 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:37,260 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:37,305 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:37,352 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=9
+2026-04-04 12:26:37,400 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=9
+2026-04-04 12:26:37,448 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=9
+2026-04-04 12:26:37,498 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=9
+2026-04-04 12:26:37,549 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=9
+2026-04-04 12:26:37,601 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=9
+2026-04-04 12:26:37,654 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=9
+2026-04-04 12:26:37,709 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=9
+2026-04-04 12:26:37,764 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=9
+2026-04-04 12:26:37,820 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=9
+2026-04-04 12:26:37,877 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=9
+2026-04-04 12:26:37,935 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=9
+2026-04-04 12:26:37,939 - INFO -   Sharpe: 0.111
+2026-04-04 12:26:37,939 - INFO - Running backtest: volume_chg_z252_thresh2.0_momentum
+2026-04-04 12:26:37,939 - INFO - Running event study backtest: threshold=2.0, strategy=momentum
+2026-04-04 12:26:37,989 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:26:38,038 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=2
+2026-04-04 12:26:38,091 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:38,144 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:38,200 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:26:38,258 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:26:38,318 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:26:38,380 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=1
+2026-04-04 12:26:38,443 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:38,508 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:38,576 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:38,646 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:38,717 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:38,791 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:38,867 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:38,945 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:39,047 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:39,129 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:39,212 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:39,297 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:39,384 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=5
+2026-04-04 12:26:39,474 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=5
+2026-04-04 12:26:39,565 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=5
+2026-04-04 12:26:39,658 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=2
+2026-04-04 12:26:39,754 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:39,851 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=2
+2026-04-04 12:26:39,949 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=2
+2026-04-04 12:26:40,051 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=2
+2026-04-04 12:26:40,153 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=2
+2026-04-04 12:26:40,161 - INFO -   Sharpe: -0.174
+2026-04-04 12:26:40,161 - INFO - Running backtest: volume_chg_z252_thresh2.0_reversion
+2026-04-04 12:26:40,161 - INFO - Running event study backtest: threshold=2.0, strategy=reversion
+2026-04-04 12:26:40,210 - INFO - Period 2018-01-18 to 2018-04-16: optimal_holding_days=1
+2026-04-04 12:26:40,260 - INFO - Period 2018-04-17 to 2018-07-12: optimal_holding_days=1
+2026-04-04 12:26:40,312 - INFO - Period 2018-07-13 to 2018-10-09: optimal_holding_days=1
+2026-04-04 12:26:40,365 - INFO - Period 2018-10-10 to 2019-01-07: optimal_holding_days=1
+2026-04-04 12:26:40,421 - INFO - Period 2019-01-08 to 2019-04-04: optimal_holding_days=1
+2026-04-04 12:26:40,479 - INFO - Period 2019-04-05 to 2019-07-02: optimal_holding_days=1
+2026-04-04 12:26:40,539 - INFO - Period 2019-07-03 to 2019-09-27: optimal_holding_days=1
+2026-04-04 12:26:40,601 - INFO - Period 2019-09-30 to 2019-12-25: optimal_holding_days=2
+2026-04-04 12:26:40,665 - INFO - Period 2019-12-26 to 2020-03-24: optimal_holding_days=1
+2026-04-04 12:26:40,731 - INFO - Period 2020-03-25 to 2020-06-19: optimal_holding_days=1
+2026-04-04 12:26:40,798 - INFO - Period 2020-06-22 to 2020-09-16: optimal_holding_days=1
+2026-04-04 12:26:40,868 - INFO - Period 2020-09-17 to 2020-12-31: optimal_holding_days=1
+2026-04-04 12:26:40,940 - INFO - Period 2021-01-04 to 2021-03-31: optimal_holding_days=1
+2026-04-04 12:26:41,013 - INFO - Period 2021-04-01 to 2021-06-28: optimal_holding_days=1
+2026-04-04 12:26:41,089 - INFO - Period 2021-06-29 to 2021-09-27: optimal_holding_days=1
+2026-04-04 12:26:41,166 - INFO - Period 2021-09-28 to 2021-12-23: optimal_holding_days=1
+2026-04-04 12:26:41,246 - INFO - Period 2021-12-24 to 2022-03-22: optimal_holding_days=1
+2026-04-04 12:26:41,328 - INFO - Period 2022-03-23 to 2022-06-17: optimal_holding_days=1
+2026-04-04 12:26:41,412 - INFO - Period 2022-06-20 to 2022-09-14: optimal_holding_days=1
+2026-04-04 12:26:41,498 - INFO - Period 2022-09-15 to 2022-12-12: optimal_holding_days=1
+2026-04-04 12:26:41,585 - INFO - Period 2022-12-13 to 2023-03-09: optimal_holding_days=1
+2026-04-04 12:26:41,675 - INFO - Period 2023-03-10 to 2023-06-07: optimal_holding_days=1
+2026-04-04 12:26:41,766 - INFO - Period 2023-06-08 to 2023-09-04: optimal_holding_days=1
+2026-04-04 12:26:41,861 - INFO - Period 2023-09-05 to 2023-11-30: optimal_holding_days=1
+2026-04-04 12:26:41,956 - INFO - Period 2023-12-01 to 2024-02-28: optimal_holding_days=1
+2026-04-04 12:26:42,053 - INFO - Period 2024-02-29 to 2024-05-27: optimal_holding_days=1
+2026-04-04 12:26:42,153 - INFO - Period 2024-05-28 to 2024-08-22: optimal_holding_days=1
+2026-04-04 12:26:42,252 - INFO - Period 2024-08-23 to 2024-11-19: optimal_holding_days=1
+2026-04-04 12:26:42,356 - INFO - Period 2024-11-20 to 2025-01-14: optimal_holding_days=1
+2026-04-04 12:26:42,363 - INFO -   Sharpe: 0.013
+2026-04-04 12:26:42,363 - INFO - Saving results to ./data/processed/event_study/bond_americas
+2026-04-04 12:26:42,367 - INFO - Saved metrics to ./data/processed/event_study/bond_americas/event_study_metrics_bond_americas_agg.csv

@@ -261,7 +261,7 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
         cur_proc_df['Positive_Sentiment_Volume'] = cur_proc_df['Positive_Sentiment'] * cur_proc_df['Positive_Volume']
         
         volume_colnames = ['Negative_Sentiment_Volume', 'Positive_Sentiment_Volume', 'Positive_Volume', 'Negative_Volume', 'Neutral_Volume']
-        cur_proc_df_hourly = cur_proc_df.reset_index().set_index('Datetime').groupby(['Country', 'Theme'])[volume_colnames].resample('1h').sum().fillna(0)
+        cur_proc_df_hourly = cur_proc_df.reset_index().set_index('Datetime').groupby(['Country', 'Theme'])[volume_colnames].resample('30min').sum().fillna(0)
         
         is_zero_pos_volume_hourly = np.isclose(cur_proc_df_hourly['Positive_Volume'], 0)
         cur_proc_df_hourly.loc[is_zero_pos_volume_hourly, 'Positive_Sentiment'] = 0

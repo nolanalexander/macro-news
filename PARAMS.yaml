@@ -46,12 +46,14 @@ equity_fut_holidays_file: "equity_fut_holidays.csv"
 bond_fut_refdata_file: "bond_fut_refdata.csv"
 equity_fut_refdata_file: "equity_fut_refdata.csv"
 
-# Snap time output filename
+# Snap time output filenames
 snap_times_file: "snap_times.csv"
+snap_times_per_country_file: "snap_times_per_country.csv"
 
 # GDELT data subdirectories
 gdelt_subdir: "gdelt"
 gdelt_snapped_subdir: "snapped"
+gdelt_snapped_per_country_subdir: "snapped_per_country"
 
 # GDELT filenames
 gdelt_weighted_file: "gdelt_processed_data_weighted.csv"
