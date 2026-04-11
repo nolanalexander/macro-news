@@ -122,7 +122,6 @@ def compute_features_for_agg_theme(gdelt_df: pd.DataFrame) -> pd.DataFrame:
         DataFrame with features, multi-index (Datetime, Country)
     """
     gdelt_df = gdelt_df.copy()
-    gdelt_df = gdelt_df.set_index(['Datetime', 'Country'])
 
     gdelt_df['polarity'] = compute_polarity(
         gdelt_df['Positive_Sentiment'],
@@ -133,7 +132,11 @@ def compute_features_for_agg_theme(gdelt_df: pd.DataFrame) -> pd.DataFrame:
 
     total_vol = gdelt_df['Positive_Volume'] + gdelt_df['Negative_Volume'] + gdelt_df['Neutral_Volume']
     gdelt_df['total_volume'] = total_vol
+
+    gdelt_df = gdelt_df.sort_values(['Country', 'Datetime'])
     gdelt_df['volume_chg'] = gdelt_df.groupby('Country')['total_volume'].pct_change()
+
+    gdelt_df = gdelt_df.set_index(['Datetime', 'Country'])
 
     return gdelt_df
 
@@ -194,6 +197,11 @@ def align_date_indices(df1: pd.DataFrame, df2: pd.DataFrame) -> Tuple[pd.DataFra
         df1.index = pd.to_datetime(df1.index.date)
     if hasattr(df2.index, 'date'):
         df2.index = pd.to_datetime(df2.index.date)
+
+    if not df1.index.is_unique:
+        df1 = df1[~df1.index.duplicated(keep='first')]
+    if not df2.index.is_unique:
+        df2 = df2[~df2.index.duplicated(keep='first')]
 
     common_idx = df1.index.intersection(df2.index)
     return df1.loc[common_idx], df2.loc[common_idx]
@@ -383,6 +391,7 @@ def compute_backtest_sharpe(features_df: pd.DataFrame, rets_df: pd.DataFrame,
     gross_rets = (positions_df.shift(1) * rets_aligned).sum(axis=1)
 
     position_changes = positions_df.diff().abs()
+    position_changes.iloc[0] = positions_df.iloc[0].abs()
     tc_cost = position_changes.sum(axis=1) * (transaction_cost_bps / 10000)
 
     net_rets = gross_rets - tc_cost
@@ -510,6 +519,7 @@ def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame
     gross_rets = (positions_df.shift(1) * test_rets_aligned).sum(axis=1)
 
     position_changes = positions_df.diff().abs()
+    position_changes.iloc[0] = positions_df.iloc[0].abs()
     tc_cost = position_changes.sum(axis=1) * (transaction_cost_bps / 10000)
 
     net_rets = gross_rets - tc_cost
@@ -571,7 +581,6 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
         if theme is not None:
             gdelt_df = gdelt_df[gdelt_df['Theme'] == theme]
         gdelt_df_indexed = gdelt_df.copy()
-        gdelt_df_indexed = gdelt_df_indexed.set_index(['Datetime', 'Country', 'Theme'])
         gdelt_df_indexed['polarity'] = compute_polarity(
             gdelt_df_indexed['Positive_Sentiment'],
             gdelt_df_indexed['Negative_Sentiment'],
@@ -580,7 +589,11 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
         )
         total_vol = gdelt_df_indexed['Positive_Volume'] + gdelt_df_indexed['Negative_Volume'] + gdelt_df_indexed['Neutral_Volume']
         gdelt_df_indexed['total_volume'] = total_vol
+
+        gdelt_df_indexed = gdelt_df_indexed.sort_values(['Country', 'Theme', 'Datetime'])
         gdelt_df_indexed['volume_chg'] = gdelt_df_indexed.groupby(['Country', 'Theme'])['total_volume'].pct_change()
+
+        gdelt_df_indexed = gdelt_df_indexed.set_index(['Datetime', 'Country', 'Theme'])
         features_df = add_feature_variants(gdelt_df_indexed, group_cols=['Country', 'Theme'])
     else:
         features_df = compute_features_for_agg_theme(gdelt_df)

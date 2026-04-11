@@ -6,6 +6,11 @@
     - Use UV for package management unless otherwise specified. Whenever installing a packages, add them to the pyproject.toml and update reading from pyproject.toml. If using something other than UV like Anaconda, update the appropriate file (e.g. environment.yaml)
     - Name the environment the save name as the project unless otherwise specified. By default, use the first environment named in pyproject.toml (or equivalent file).
 
+## Prompting
+
+  - ### Questions
+    - If prompts are not clear or are missing important information, ask questions instead of making things up. However, do not ask questions about things that are obvious or that you could figure out yourself.
+
 ## Code writing
 
 - ### Pipeline
@@ -98,7 +103,7 @@
       - Do not modify non-default parameters that are arbitrary and do not get to the root cause of the issue just to try to get the results to pass
       - Do not modify required parameters to reduce complexity like data size
     - When fixing an issue, make sure that fix does not break anything else and does not cause any cascading issues.
-    - When attempting to fix a model, make sure not to fundamentally change the model including creating approximations or reducing the search/sample space, unless the user asks for that.
+    - When attempting to fix a model, make sure not to fundamentally change the model including creating approximations or reducing the search/sample space, unless the user gives their explicit permission to do this. If you propose something that fundamentally changes the model, make this very clear.
 
   - ### Validation
     - Write validation code to ensure that a model is working appropriately including passing all checks.
@@ -134,6 +139,7 @@
         - validation
       - pyproject.toml (if using UV) (or equivalent like environment.yml if using Anaconda)
       - PARAMS.yaml
+      - work_log
 
   - ### Directory paths
     - When reading or saving paths, use the os package os.path.join so that the code will work on Windows or Mac. When creating directories, import the class helpers as hlp, and call hlp.mkdir to make the filepath. Do not use relative directories based on where the file is being called from like os.path.dirname(__file__).
@@ -161,3 +167,18 @@
 
   - ### Work log
     - Write all work logs in the work_log folder. Every time you write code, log what you did in a work log md file for that day. Have the filename be in the format work_log_yyyymmdd.md.
+
+- ## Research
+
+    - ### Exploring Ideas
+      - When exploring ideas, make sure that you only propose ideas that are logical and make sense for solving the problem. When exploring ideas, think very carefully. 
+      - Generally try to use simpler ideas (Occam's Razor) as adding significant complexity often leads to issues.
+      - Make sure to not explore ideas that violate the specifications for the project. For example, do not use a model that limits the search space and fundamentally changes the model unless asked for, or a heuristic that would give worse performance, but is faster. You can propose these ideas, but do not attempt to implement them unless the user gives explicit permission. If you propose something that fundamentally changes the model, make this very clear.
+
+- ## Modeling
+
+    - ### Time-series
+      - When working with time-series data including forecasting, check very carefully to avoid any lookahead bias. This is very important to always check for when working with time-series data.
+
+    - ### Machine Learning / AI
+      - When building machine learning and AI models, check very carefully for any data leakage in the entire model architecture. This could come from less obvious sources like for example running preprocessing on the entire data like PCA before the train/test split, which would cause data leakage. This is very important to always check for when working with machine learning and AI models.
