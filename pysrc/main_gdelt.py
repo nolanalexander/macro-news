@@ -11,8 +11,6 @@ data_dir = os.path.join('data')
 read_data_dir = os.path.join(data_dir, 'raw', 'gdelt')
 save_dir = os.path.join(data_dir, 'raw', 'gdelt')
 
-# python python/main_gdelt.py
-
 wait_hrs = 1
 n_cores = 8
 

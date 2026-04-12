@@ -1,0 +1,330 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage[american]{babel}
+\usepackage[style=apa, backend=biber, natbib=true]{biblatex}
+
+\addbibresource{macro_news.bib}
+\usepackage[toc,page]{appendix}
+\usepackage{mathtools}
+\usepackage{pgfplotstable}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{bm}
+\usepackage{authblk}
+\usepackage{hyperref}
+
+\begin{document}
+
+	\title{News Sentiment Event Studies for Global Macro Trading: Evidence from GDELT}
+
+	\author[1]{Nolan Alexander}
+	\affil[1]{University of Virginia's School of Engineering and Applied Sciences, Charlottesville, VA. Contact: nka5we@virginia.edu}
+
+	\maketitle
+
+	\begin{abstract}
+		\noindent This paper investigates whether news sentiment data from the Global Database of Events, Language, and Tone (GDELT) can generate profitable trading signals for global equity and bond futures. We construct country-level sentiment measures by aggregating GDELT's tone and volume indicators across 27 thematic categories. We then test event-driven strategies that trigger positions when sentiment reaches extreme levels. The analysis spans equity and bond futures across the Americas, Europe, and Asia-Pacific regions from 2015 to 2025. Event study models that trade on extreme sentiment for specific themes achieve Sharpe ratios up to 1.9 out-of-sample, with themes such as Labor Productivity, Monetary Policy, and Geopolitical Tensions performing best. Aggregate sentiment signals achieve more modest Sharpe ratios around 0.5. In contrast, panel regression approaches produce predominantly negative Sharpe ratios, and logistic regression shows mixed results that likely reflect market direction rather than sentiment prediction. These results suggest that news sentiment for specific economic themes may contain tradeable information at extreme values. However, aggregate sentiment does not appear to predict returns in a continuous linear or logistic framework.
+	\end{abstract}
+
+	\noindent Keywords: news sentiment; event study; GDELT; systematic trading; macro trading; alternative data
+
+	\section{Introduction}
+
+	The growth of alternative data in quantitative finance has generated interest in whether news and social media sentiment can predict asset returns. News sentiment is particularly appealing for macro trading because it captures real-time information about economic conditions, geopolitical events, and policy changes that may affect currencies, rates, and equity indices. The Global Database of Events, Language, and Tone (GDELT) provides one of the largest publicly available sources of such data, monitoring news media worldwide and extracting sentiment measures at granular levels.
+
+	We investigate whether GDELT sentiment data can generate profitable trading signals for global equity and bond futures. The analysis focuses on country-level sentiment aggregations and tests three modeling approaches. The first is an event study framework that triggers positions when sentiment reaches extreme z-score thresholds. The second is a panel regression approach that attempts to predict next-day returns using sentiment features. The third is a logistic panel regression that predicts the direction of next-day returns.
+
+	The event study approach treats extreme sentiment as a discrete trading signal rather than a continuous predictor. When sentiment falls below a threshold indicating unusually negative news, we enter positions according to various strategies including long, short, momentum, and reversion. The holding period is optimized using a rolling training window to avoid lookahead bias. This framework draws on the behavioral finance literature, which suggests that markets may overreact or underreact to extreme news events.
+
+	Our main finding is that event study models achieve positive Sharpe ratios out-of-sample for specific themes, while panel regression approaches do not produce positive results for any configuration tested. The best-performing event study configurations use theme-specific sentiment. Labor Productivity polarity achieves a Sharpe ratio of 1.92 in European equities. Monetary Policy positive volume change achieves 1.09 in Americas equities. Aggregate sentiment signals achieve more modest results, with Sharpe ratios around 0.5 to 0.6. In contrast, panel regressions with LASSO, elastic net, and ridge regularization produce predominantly negative Sharpe ratios. This suggests that sentiment does not predict returns in a linear framework. Logistic regressions show positive Sharpe ratios for equities but negative for bonds, likely reflecting general market direction rather than sentiment prediction.
+
+	The paper makes three contributions to the literature on news sentiment and asset returns. First, we document that theme-specific sentiment signals substantially outperform aggregate sentiment measures, suggesting that the signal is concentrated in particular economic categories rather than uniformly distributed across all news. Second, we show that event-driven frameworks outperform regression-based approaches, indicating that the relationship between sentiment and returns is not linear or continuous. Third, we provide a systematic comparison across asset classes and regions, finding that the signal appears in both equity and bond futures though the best-performing themes vary.
+
+	The remainder of this paper proceeds as follows. Section~\ref{sec:lit_review} reviews related work on news sentiment and asset returns. Section~\ref{sec:data} describes the GDELT data and the construction of sentiment features. Section~\ref{sec:methodology} presents the event study, panel regression, and logistic regression methodologies. Section~\ref{sec:results} reports the empirical results. Section~\ref{sec:conclusion} concludes.
+
+	\section{Review of News Sentiment and Asset Returns} \label{sec:lit_review}
+
+	The relationship between news sentiment and asset returns has been studied extensively in the finance literature. Early work by \citet{tetlockGivingContentInvestor2007} showed that media pessimism predicts downward pressure on stock prices and higher trading volume. The mechanism proposed is that pessimistic language reflects negative investor sentiment, which temporarily depresses prices before fundamentals reassert themselves. Subsequent studies extended this finding to individual stocks \citep{tetlockMoreContentNews2008} and international markets \citep{engelbergParsimoniousApproachNews2012}. These studies generally find that the predictive power of sentiment is strongest at short horizons and for extreme values. However, most news sentiment research focuses on equity markets rather than fixed income, and on individual securities rather than macro indices. Our work extends this literature to sovereign bond futures and tests whether the sentiment-return relationship holds at the country level.
+
+	The GDELT database has attracted attention as a source of high-frequency geopolitical and sentiment data. \citet{leetaruGDELTGlobalData2013} introduced the dataset and demonstrated its comprehensive coverage of global events across multiple languages and regions. Unlike traditional news sources, GDELT processes articles in near real-time and extracts structured information about actors, events, and sentiment. Applications to finance include \citet{caoDeepLearningEvent2017}, who used GDELT event data for stock prediction, and \citet{huApplyingDeepLearning2018}, who combined GDELT with deep learning for market forecasting. Our work differs from these studies in several ways. First, we focus on macro futures (equity indices and government bonds) rather than individual stocks, which requires country-level sentiment aggregation. Second, we systematically compare event-driven and regression-based approaches rather than using a single methodology. Third, we examine theme-specific versus aggregate sentiment to determine where predictive power is concentrated. Fourth, we use a rolling out-of-sample framework with periodic retraining to avoid lookahead bias, rather than a single train-test split.
+
+	Event study methodologies have a long history in finance, originating with \citet{famaAdjustmentStockPrices1969} who examined stock price adjustments to new information. The approach has since been extended to examine market reactions to various information events, including earnings announcements \citep{ballEmpiricalEvaluationAccounting1968}, macroeconomic news \citep{andersenRealTimeEffectsKey2003}, and central bank communications \citep{gurkaynak2005sensitivity}. These studies typically examine calendar-based events where the timing is known in advance. Our application differs in using continuously monitored sentiment data to identify extreme events, which creates a more realistic setting for strategy implementation but also introduces additional noise.
+
+	Panel regression approaches to return prediction face well-known challenges. \citet{welchComprehensiveLookEquity2008} documented the difficulty of predicting equity returns out-of-sample. Regularization methods such as LASSO \citep{tibshirani1996regression} and elastic net \citep{zou2005regularization} have been proposed to address overfitting, but the fundamental problem of low signal-to-noise in financial returns remains.
+
+	Alternative data for systematic trading has grown rapidly. \citet{kolanovic2017big} surveyed applications including news sentiment, satellite imagery, and social media. The integration of unstructured data into quantitative strategies poses challenges for signal extraction, data quality, and overfitting \citep{lopez2018advances}.
+
+	\section{Data} \label{sec:data}
+
+	\subsection{GDELT Data}
+
+	The Global Database of Events, Language, and Tone (GDELT) monitors news media worldwide and extracts structured information about events, actors, and sentiment. We use the Global Knowledge Graph (GKG) component, which provides article-level sentiment scores and thematic classifications. The data spans from February 2015 to March 2025.
+
+	For each article, GDELT provides a tone measure ranging from -100 (extremely negative) to +100 (extremely positive). We also extract the volume of positive and negative mentions. Articles are tagged with themes from a taxonomy that includes economic, political, and social categories. We group themes into 27 subnarratives covering topics such as Monetary Policy, Inflation, Employment, Trade Barriers, and Geopolitical Tensions.
+
+	\subsection{Country-Level Aggregation}
+
+	We aggregate article-level data to the country-day level. For each country and day, we compute:
+
+	\begin{itemize}
+		\item Positive volume: the count of articles with positive tone
+		\item Negative volume: the count of articles with negative tone
+		\item Weighted polarity: $\text{polarity} = \text{pos\_tone} \times \text{pos\_volume} + \text{neg\_tone} \times \text{neg\_volume}$
+	\end{itemize}
+
+	\noindent The polarity measure combines the direction of sentiment with its intensity and volume. A large negative polarity indicates many strongly negative articles.
+
+	To align GDELT data with market trading, we snap sentiment to market close times. For each country, we use the local market close time to determine which articles are included in each trading day's sentiment measure. This avoids lookahead bias that would arise from using articles published after market close.
+
+	\subsection{Futures Data}
+
+	We use daily returns for equity index futures and government bond futures across three regions: Americas, Europe, and Asia-Pacific. The equity futures include major indices such as the S\&P 500, Euro Stoxx 50, Nikkei 225, and Hang Seng. The bond futures include 10-year government bonds for major economies. Returns are computed as daily log returns of front-month contracts with standard roll conventions.
+
+	\subsection{Feature Construction}
+
+	We standardize sentiment features using rolling z-scores. For a feature $x_{t}$ at time $t$, the z-score is:
+
+	\begin{equation}
+		z_{t} = \frac{x_{t} - \mu_{t-1}}{\sigma_{t-1}}
+	\end{equation}
+
+	\noindent where $\mu_{t-1}$ and $\sigma_{t-1}$ are the rolling mean and standard deviation computed over a lookback window ending at $t-1$. We test lookback windows of 63 and 252 trading days. The rolling standardization ensures that signals reflect deviations from recent history rather than absolute levels.
+
+	We construct the following z-scored features for each country:
+
+	\begin{itemize}
+		\item Polarity z-score (63-day and 252-day windows)
+		\item Volume change z-score (63-day and 252-day windows)
+		\item Positive volume change z-score
+		\item Negative volume change z-score
+		\item Combined signal: $\min(-\text{polarity\_z}, \text{neg\_volume\_chg\_z})$
+	\end{itemize}
+
+	\noindent The combined signal triggers only when both polarity is extremely negative and negative volume is spiking, providing a more selective filter.
+
+	\section{Methodology} \label{sec:methodology}
+
+	\subsection{Event Study Framework}
+
+	The event study framework treats extreme sentiment as a discrete trading signal. An event is triggered when the z-score of a sentiment feature exceeds a threshold. We test a threshold of 2.0 standard deviations, which corresponds approximately to the 2.5\% tail of a normal distribution.
+
+	For polarity-based signals, we negate the z-score so that events trigger on extremely negative sentiment. That is, an event occurs when:
+
+	\begin{equation}
+		-z_{\text{polarity},t} > \theta
+	\end{equation}
+
+	\noindent where $\theta = 2.0$ is the threshold.
+
+	Upon triggering, we enter a position according to one of four strategies:
+
+	\begin{itemize}
+		\item \textbf{Long}: Take a long position
+		\item \textbf{Short}: Take a short position
+		\item \textbf{Momentum}: Take a position in the direction of the same-day return
+		\item \textbf{Reversion}: Take a position opposite to the same-day return
+	\end{itemize}
+
+	For polarity signals, we also test bidirectional strategies:
+
+	\begin{itemize}
+		\item \textbf{Long-Short}: Go long when polarity z-score $> +\theta$, short when $< -\theta$
+		\item \textbf{Short-Long}: Go short when polarity z-score $> +\theta$, long when $< -\theta$
+	\end{itemize}
+
+	Positions are held for a fixed number of days, then exited. The optimal holding period is estimated using a rolling training window. We use a burn-in period of 756 days (approximately 3 years) before live trading begins. Every 63 days, we re-estimate the optimal holding period by evaluating Sharpe ratios on the training data for holding periods from 1 to 15 days.
+
+	Positions are scaled by inverse volatility to target constant risk. Let $\sigma_{i,t}$ be the rolling 63-day volatility of country $i$ at time $t$. The scaled position is:
+
+	\begin{equation}
+		w_{i,t} = \frac{1/\sigma_{i,t}}{\sum_{j} 1/\sigma_{j,t}}
+	\end{equation}
+
+	\noindent This ensures that positions in more volatile markets are smaller, and the portfolio weights sum to one across active positions.
+
+	Transaction costs of 3 basis points per trade are applied at entry and exit.
+
+	\subsection{Panel Regression}
+
+	The panel regression approach attempts to predict next-day returns using sentiment features. For country $i$ at time $t$, we estimate:
+
+	\begin{equation}
+		r_{i,t+1} = \alpha_i + \bm{\beta}' \bm{x}_{i,t} + \epsilon_{i,t+1}
+	\end{equation}
+
+	\noindent where $r_{i,t+1}$ is the next-day return, $\alpha_i$ is a country fixed effect, and $\bm{x}_{i,t}$ is a vector of sentiment features. We use LASSO, elastic net, and relaxed LASSO regularization with cross-validation to select the penalty parameter.
+
+	Features include the 27 subnarrative polarity and volume measures. We test raw features as well as z-scored features. The model is re-estimated every 63 days using an expanding training window.
+
+	\subsection{Logistic Panel Regression}
+
+	The logistic regression approach predicts the direction of next-day returns. The dependent variable is:
+
+	\begin{equation}
+		y_{i,t+1} = \mathbf{1}[r_{i,t+1} > 0]
+	\end{equation}
+
+	\noindent We estimate a logistic regression with L1 or L2 regularization:
+
+	\begin{equation}
+		P(y_{i,t+1} = 1 | \bm{x}_{i,t}) = \frac{1}{1 + \exp(-\alpha_i - \bm{\beta}' \bm{x}_{i,t})}
+	\end{equation}
+
+	\noindent The regularization parameter is selected by cross-validation to maximize AUC. Predicted probabilities above 0.5 generate long positions. Positions are scaled by inverse volatility.
+
+	\subsection{Performance Metrics}
+
+	We evaluate strategies using the following metrics:
+
+	\begin{itemize}
+		\item \textbf{Sharpe ratio}: Annualized excess return divided by annualized volatility
+		\item \textbf{Sortino ratio}: Annualized excess return divided by downside deviation
+		\item \textbf{Maximum drawdown}: Largest peak-to-trough decline
+		\item \textbf{Win rate}: Percentage of days with positive returns
+		\item \textbf{AUC}: Area under the ROC curve (for logistic regression)
+	\end{itemize}
+
+	All metrics are computed out-of-sample to avoid overfitting.
+
+	\section{Results} \label{sec:results}
+
+	\subsection{Theme-Level Event Study Results}
+
+	The strongest results come from theme-specific sentiment signals. Table~\ref{tab:event_study_themes} reports the top theme-level event study configurations ranked by Sharpe ratio.
+
+	\begin{table}[H]
+		\centering
+		\caption{Top Theme-Level Event Study Configurations by Sharpe Ratio}
+		\label{tab:event_study_themes}
+		\begin{tabular}{lllllrr}
+			\toprule
+			Asset & Region & Theme & Signal & Strategy & Sharpe & Win \% \\
+			\midrule
+			Equity & Europe & Labor Productivity & polarity\_252 & long & 1.92 & 56.4 \\
+			Bond & Americas & Labor Productivity & polarity\_63 & reversion & 1.82 & 63.2 \\
+			Bond & Europe & Unrest & pos\_vol\_chg\_63 & reversion & 1.70 & 59.2 \\
+			Equity & Europe & Labor Productivity & polarity\_63 & momentum & 1.63 & 53.2 \\
+			Equity & Europe & Labor Productivity & polarity\_252 & momentum & 1.54 & 53.2 \\
+			Equity & Europe & Labor Productivity & polarity\_63 & long & 1.41 & 54.0 \\
+			Bond & Europe & Labor Productivity & polarity\_63 & reversion & 1.40 & 50.8 \\
+			Bond & Europe & Tensions & combo\_252 & reversion & 1.16 & 53.2 \\
+			Equity & Americas & Monetary Policy & pos\_vol\_chg\_63 & long & 1.09 & 53.3 \\
+			Bond & Europe & Central Bank Int. & neg\_vol\_chg\_252 & long & 1.01 & 66.7 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	Several patterns emerge from these theme-level results. First, the Labor Productivity theme dominates the top rankings, appearing in 7 of the top 10 configurations. This theme captures news about worker productivity, automation, and labor market efficiency. Extreme sentiment in this category may signal significant economic shifts that affect asset prices, though the concentration in a single theme warrants caution about generalizability. Second, geopolitical themes such as Unrest and Tensions also perform well, particularly for bond futures. This pattern is consistent with the flight-to-quality behavior observed during geopolitical stress. Third, monetary policy themes including Central Bank Intervention and Monetary Policy show strong performance, which aligns with the well-documented importance of central bank communications for macro markets.
+
+	\subsection{Aggregate Event Study Results}
+
+	Table~\ref{tab:event_study_agg} reports the top aggregate event study configurations, which combine all themes into a single sentiment measure. These achieve more modest Sharpe ratios than theme-specific signals.
+
+	\begin{table}[H]
+		\centering
+		\caption{Top Aggregate Event Study Configurations by Sharpe Ratio}
+		\label{tab:event_study_agg}
+		\begin{tabular}{llllrrrr}
+			\toprule
+			Asset & Region & Signal & Strategy & Sharpe & Sortino & Ann. Vol & Win \% \\
+			\midrule
+			Equity & Americas & pos\_vol\_chg\_63 & long & 0.58 & 0.54 & 11.9\% & 43.3 \\
+			Equity & Americas & combo\_63 & long & 0.55 & 0.31 & 6.0\% & 48.8 \\
+			Equity & Americas & pos\_vol\_chg\_63 & reversion & 0.53 & 0.61 & 7.9\% & 26.5 \\
+			Equity & Americas & combo\_252 & momentum & 0.52 & 0.20 & 2.9\% & 55.3 \\
+			Bond & Americas & pos\_vol\_chg\_63 & momentum & 0.50 & 0.66 & 5.1\% & 48.2 \\
+			Equity & APAC & combo\_63 & reversion & 0.49 & 0.54 & 12.4\% & 48.9 \\
+			Equity & Europe & polarity\_63 & long & 0.48 & 0.51 & 13.8\% & 49.2 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	The aggregate results are weaker than theme-level results but still show positive performance for certain configurations. The best aggregate configuration achieves a Sharpe ratio of 0.58 using positive volume change in Americas equities. The substantial gap between theme-level and aggregate performance suggests that aggregation may introduce noise by mixing informative themes with uninformative ones. This finding supports the view that sentiment signals are concentrated in specific economic categories rather than uniformly distributed across all news.
+
+	\subsection{Strategy Analysis}
+
+	Among configurations with positive Sharpe ratios, long strategies appear most frequently in top-performing results. Of the top 10 theme-level configurations, 4 use long strategies, 4 use reversion, and 2 use momentum. No short-only strategies appear in the top results. This pattern may reflect the generally bullish market environment during the sample period. Reversion strategies perform well for themes like Labor Productivity and Unrest, where extreme negative sentiment tends to precede reversals. Momentum strategies work for some theme-asset combinations but less consistently than long or reversion approaches.
+
+	\subsection{Window Length Comparison}
+
+	We compare the 63-day and 252-day z-score windows across matched configurations. For aggregate polarity signals, the 63-day window generally performs better for long strategies, while results are mixed for other strategies. Reversion strategies show better performance with shorter windows, which is intuitive since these strategies aim to capture short-term overreactions that are better detected by recent deviations. The differences between windows are modest for most configurations, typically ranging from 0.1 to 0.3 Sharpe ratio points. The choice of window length appears less important than the choice of theme or strategy.
+
+	\subsection{Panel Regression Results}
+
+	The panel regression approach shows little predictive power. Table~\ref{tab:panel_regression} summarizes the out-of-sample performance.
+
+	\begin{table}[H]
+		\centering
+		\caption{Panel Regression Out-of-Sample Performance}
+		\label{tab:panel_regression}
+		\begin{tabular}{llllr}
+			\toprule
+			Asset & Region & Features & Method & OOS Sharpe \\
+			\midrule
+			Equity & Europe & vol scaled & Random Elastic Net & 0.28 \\
+			Equity & Europe & vol scaled & Random LASSO & 0.27 \\
+			Equity & Europe & raw & LASSO & -0.70 \\
+			Equity & APAC & raw & LASSO & -0.76 \\
+			Bond & Americas & raw & LASSO & -3.94 \\
+			Bond & Europe & raw & LASSO & -2.19 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	Cross-validation consistently selects very small regularization parameters, which drives most coefficients to zero. For raw features, LASSO selects fewer than 10 nonzero coefficients on average across retraining periods. The best performance comes from volatility-scaled features with random coefficient signs, which may reflect volatility timing rather than genuine sentiment prediction. Overall, these results suggest that news sentiment does not predict returns effectively in a linear regression framework, at least for the features and specifications tested here.
+
+	\subsection{Logistic Regression Results}
+
+	The logistic regression approach performs similarly poorly. Table~\ref{tab:logistic_regression} summarizes the results.
+
+	\begin{table}[H]
+		\centering
+		\caption{Logistic Regression Out-of-Sample Performance (Best Method)}
+		\label{tab:logistic_regression}
+		\begin{tabular}{llr}
+			\toprule
+			Asset & Region & OOS Sharpe \\
+			\midrule
+			Equity & Europe & 0.43 \\
+			Equity & Americas & 0.33 \\
+			Equity & APAC & 0.21 \\
+			Bond & Europe & -0.12 \\
+			Bond & Americas & -0.26 \\
+			Bond & APAC & -0.43 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	Logistic regression performs better for equities than bonds, but the positive Sharpe ratios for equities may reflect general market direction rather than genuine sentiment prediction. This pattern is consistent with the equity risk premium driving returns during the sample period. The event study approach may succeed not because it predicts returns continuously, but because it identifies rare extreme events where temporary mispricings may exist before markets fully incorporate the information.
+
+	\subsection{Robustness}
+
+	We conduct several robustness checks. First, we test alternative thresholds of 1.0 and 2.0 standard deviations. The 2.0 threshold consistently outperforms across most configurations, suggesting that more extreme events may contain stronger signals. This is consistent with the intuition that rare extreme sentiment events are more likely to signal genuine information rather than noise. Second, the sample period includes the COVID-19 market disruption in 2020, which may affect results. The top-performing themes show positive performance both before and after this period, suggesting the results are not driven solely by pandemic-related volatility. Third, we apply transaction costs of 3 basis points per trade at entry and exit. While higher transaction costs would reduce Sharpe ratios, the magnitude of the top theme-level results suggests they would remain positive under reasonable cost assumptions.
+
+	\section{Conclusion} \label{sec:conclusion}
+
+	This paper investigated whether GDELT news sentiment data can generate profitable trading signals for global macro futures. We tested three approaches: event studies, panel regression, and logistic regression.
+
+	The main finding is that event study models for specific themes achieve strong out-of-sample performance, while regression-based approaches show weak or negative results. Theme-specific signals achieve Sharpe ratios up to 1.9, with Labor Productivity, Monetary Policy, and geopolitical themes (Unrest, Tensions) performing best. Aggregate sentiment signals achieve more modest Sharpe ratios around 0.5 to 0.6. In contrast, panel regressions produce predominantly negative Sharpe ratios regardless of regularization method, and logistic regressions show mixed results that appear to capture market direction rather than sentiment prediction.
+
+	These findings suggest that news sentiment for specific economic themes may contain tradeable information when it reaches extreme values. The signal appears concentrated in particular categories related to productivity, monetary policy, and geopolitical risk rather than uniformly distributed across all news types. For practitioners, this implies that event-driven frameworks triggering on rare extreme events may be more appropriate than regression-based approaches for incorporating sentiment into trading strategies. The failure of panel and logistic regression reinforces the view that sentiment does not predict returns in a continuous framework, at least with the features and methodologies tested here.
+
+	Several limitations apply to this analysis. First, GDELT data quality may vary across countries and time periods, which could affect the reliability of results in certain markets. Second, the sample period (2015-2025) includes specific market regimes including the COVID-19 crisis that may not generalize to other periods. Third, implementation costs beyond transaction costs, such as market impact and execution slippage, are not modeled. Fourth, the strategies tested are relatively simple by design. More sophisticated approaches combining multiple signals or using machine learning may achieve different results.
+
+	Future research could extend this work in several directions. First, incorporating intraday GDELT data may improve signal timeliness. Second, combining GDELT with other alternative data sources may provide complementary information. Third, testing on a broader universe of futures and other asset classes would assess generalizability. Fourth, exploring deep learning approaches for feature extraction from raw text may capture nuances that aggregated sentiment measures miss.
+
+	\section*{Acknowledgements}
+
+	None.
+
+	\section*{Funding}
+
+	This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+	\pagebreak
+
+	\printbibliography
+
+\end{document}
