@@ -790,7 +790,7 @@ def run_full_event_study(asset_class: str, region: str,
 
     results = {}
 
-    feature_cols = ['polarity_window63', 'polarity_window252', 'volume_chg_window63', 'volume_chg_window252',
+    feature_cols = ['polarity_window63', 'polarity_window252',
                     'neg_volume_chg_window63', 'neg_volume_chg_window252', 'pos_volume_chg_window63', 'pos_volume_chg_window252']
     thresholds = [2.0]
     strategies = ['long', 'short', 'momentum', 'reversion']
@@ -1226,7 +1226,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
 
     results = {}
 
-    feature_cols = ['polarity_window63', 'polarity_window252', 'volume_chg_window63', 'volume_chg_window252',
+    feature_cols = ['polarity_window63', 'polarity_window252',
                     'neg_volume_chg_window63', 'neg_volume_chg_window252', 'pos_volume_chg_window63', 'pos_volume_chg_window252']
     thresholds = [2.0]
     strategies = ['long', 'short', 'momentum', 'reversion']

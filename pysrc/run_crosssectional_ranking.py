@@ -605,8 +605,7 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
 
     results = {}
 
-    feature_cols = ['polarity_vol63', 'polarity_vol252', 'polarity_z63', 'polarity_z252',
-                    'volume_chg_vol63', 'volume_chg_vol252', 'volume_chg_z63', 'volume_chg_z252']
+    feature_cols = ['polarity_vol63', 'polarity_vol252', 'polarity_z63', 'polarity_z252']
 
     countries = rets_df.columns.tolist()
 
@@ -802,8 +801,7 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
 
     results = {}
 
-    feature_cols = ['polarity_vol63', 'polarity_vol252', 'polarity_z63', 'polarity_z252',
-                    'volume_chg_vol63', 'volume_chg_vol252', 'volume_chg_z63', 'volume_chg_z252']
+    feature_cols = ['polarity_vol63', 'polarity_vol252', 'polarity_z63', 'polarity_z252']
 
     countries = rets_df.columns.tolist()
 
