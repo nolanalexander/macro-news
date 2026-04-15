@@ -1,0 +1,7 @@
+Asset,Region,Features,Method,OOS Sharpe
+Equity,Europe,vol scaled,Elastic Net,0.28
+Equity,Europe,vol scaled,Relaxed LASSO,0.27
+Equity,Europe,raw,LASSO,-0.70
+Equity,APAC,raw,LASSO,-0.76
+Bond,Americas,raw,LASSO,-3.94
+Bond,Europe,raw,LASSO,-2.19

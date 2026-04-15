@@ -1,0 +1,6 @@
+Theme,Signal,Strategy,Americas,Europe,APAC
+Central Bank Int.,neg vol chg,long,--,1.01,--
+Monetary Policy,polarity,long-short,--,0.82,--
+Tensions,polarity,short,0.76,--,--
+Unrest,neg vol chg,short,0.68,--,--
+Geopolitical Tensions,polarity,short,--,--,0.62

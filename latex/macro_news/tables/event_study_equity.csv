@@ -1,0 +1,5 @@
+Theme,Signal,Strategy,Americas,Europe,APAC
+Labor Productivity,polarity,long,0.85,1.92,--
+Unrest,polarity,long,--,0.95,--
+Central Bank Int.,pos vol chg,long,--,--,0.71
+Monetary Policy,pos vol chg,long,0.65,--,--
