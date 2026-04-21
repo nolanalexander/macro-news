@@ -1,0 +1,162 @@
+# Local chktexrc configuration
+# Complete config to replace global (use with -g0 flag)
+# Fixes PCRE regex bug in global config
+
+QuoteStyle = Traditional
+TabSize = 8
+CmdSpaceStyle = Ignore
+
+# Empty UserWarnRegex to avoid PCRE compatibility issues
+# Global config uses (?!...) lookahead which doesn't work with POSIX ERE
+UserWarnRegex
+{
+}
+
+Silent
+{
+    \rm \em \bf \it \sl \sf \sc \tt \selectfont
+    \rmfamily \sffamily \ttfamily \mdseries \bfseries \itshape
+    \slshape \scshape \relax
+    \vskip \pagebreak \nopagebreak
+    \textrm \textem \textbf \textit \textsl \textsf \textsc \texttt
+    \clearpage \ddots \dotfill \flushbottom \fussy \indent \linebreak
+    \onecolumn \pagebreak \pushtabs \poptabs \scriptsize \sloppy
+    \twocolumn \vdots
+    \today \kill \newline \thicklines \thinlines
+    \columnsep \space \item \tiny \footnotesize \small \normalsize
+    \normal \large \Large \LARGE \huge \Huge \printindex
+    \newpage \listoffigures \listoftables \tableofcontents
+    \maketitle \makeindex
+    \hline \hrule \vrule
+    \centering
+    \noindent \expandafter
+    \makeatletter \makeatother
+    \columnseprule
+    \textwidth \textheight \hsize \vsize
+    \if \fi \else
+    \csname \endcsname
+    \z@ \p@ warning \typeout
+    \dots \ldots \input \endinput \nextline \leavevmode \cdots
+    \appendix \listfiles \and \quad \bigskip \medskip \smallskip
+    \hskip \vfill \vfil \hfill \hfil \topmargin \oddsidemargin
+    \frenchspacing \nonfrenchspacing
+    \begingroup \endgroup \par
+    \vrefwarning \upshape \headheight \headsep \hoffset \voffset
+    \cdot \qquad \left \right \qedhere \xspace
+    \addlinespace \cr \fill \frontmatter
+    \toprule \midrule \bottomrule
+}
+
+HyphDash { 1 3 }
+NumDash  { 2 }
+WordDash { 3 }
+
+WipeArg
+{
+    \label:{} \ref:{} \eqref:{} \vref:{} \pageref:{} \index:[]{}
+    \cite:[][]{} \nocite:{}
+    \input:{} \verbatiminput:[]{} \listinginput:[]{}{}
+    \graphicspath:{}
+    \verbatimtabinput:[]{} \include:{} \includeonly:{}
+    \bibitem:[]{}
+    \cline:{} \cmidrule:[](){}
+    \href:{}{}
+    \cref:*{} \cpageref:*{} \crefrange:*{}{} \cpagerefrange:*{}{}
+    \Cref:*{} \Cpageref:*{} \Crefrange:*{}{} \Cpagerefrange:*{}{}
+    \citet:*[][]{} \citep:*[][]{} \citealt:*{} \citealp:*[]{} \citeauthor:*{}
+    \Citet:*[][]{} \Citep:*[][]{} \Citealt:*{} \Citealp:*[]{} \Citeauthor:{}
+    \citetext:{} \citeyear:*{} \citeyearpar:{}
+    \autocite:*[][]{} \Autocite:*[][]{}
+    \parencite:*[][]{} \Parencite:*[][]{}
+    \footcite:*[][]{} \Footcite:*[][]{}
+    \textcite:*[][]{} \Textcite:*[][]{}
+}
+
+MathEnvir
+{
+    displaymath math eqnarray array equation
+    align alignat gather flalign multline
+    dmath dgroup darray
+}
+
+TextEnvir
+{
+    dsuspend
+}
+
+MathCmd
+{
+    \ensuremath
+}
+
+TextCmd
+{
+    \text \intertext \shortintertext \mbox \condition
+}
+
+VerbEnvir
+{
+    verbatim comment listing verbatimtab rawhtml errexam picture texdraw
+    filecontents pgfpicture tikzpicture minted lstlisting IPA
+}
+
+Abbrev
+{
+    1st. 2nd. 3rd. 4th.
+    Mr. Mrs. Miss. Ms. Dr. Prof. St.
+}
+
+IJAccent
+{
+    \hat \check \breve \acute \grave \tilde \bar \vec \dot \ddot
+}
+
+Italic
+{
+    \it \em \sl \itshape \slshape
+}
+
+NonItalic
+{
+    \bf \rm \sf \tt \sc \upshape
+}
+
+PostLink
+{
+    \index \label
+}
+
+NotPreSpaced
+{
+    \footnote \footnotemark \/
+}
+
+Linker
+{
+    \ref \vref \pageref \eqref \cite
+}
+
+CenterDots
+{
+    = + - \cdot \div & \times \geq \leq < >
+}
+
+LowDots
+{
+    . , ;
+}
+
+MathRoman
+{
+    log lg ln lim limsup liminf sin arcsin sinh cos arccos cosh tan
+    arctan tanh cot coth sec csc max min sup inf arg ker dim hom det
+    exp Pr gcd deg bmod pmod mod
+}
+
+VerbClear = "|"
+
+# Suppress common false positives
+CmdLine
+{
+    -n1 -n8 -n24 -n36 -n46
+}

@@ -130,6 +130,14 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
         with warnings.catch_warnings(record=True):
             try:
                 raw_df = gd2.Search(str(date), table='gkg', coverage=True, output='df')
+            except ValueError as e:
+                if 'No objects to concatenate' in str(e):
+                    print(f'No GDELT data available for {date} (data gap in GDELT), skipping...')
+                    return pd.DataFrame(columns=['Country', 'Theme', 'Datetime',
+                                                 'Positive_Sentiment', 'Negative_Sentiment',
+                                                 'Positive_Volume', 'Negative_Volume', 'Neutral_Volume']).set_index(['Country', 'Theme', 'Datetime'])
+                else:
+                    raise
             except Exception as e:
                 print('ERROR in try/catch getting raw_df: ', e)
                 if i < max_attempts:
