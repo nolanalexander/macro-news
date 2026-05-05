@@ -28,34 +28,6 @@ BOND_REGIONS = {
 }
 
 
-def fill_non_leading_nans(df: pd.DataFrame, fill_value: float = 0.0) -> pd.DataFrame:
-    """
-    Fill all non-leading NANs in a dataframe with a specified value.
-    Leading NANs (before first valid value in each column) are preserved.
-
-    Args:
-        df: Input dataframe with potential NANs
-        fill_value: Value to fill non-leading NANs with
-
-    Returns:
-        Dataframe with non-leading NANs filled
-    """
-    df_filled = df.copy()
-
-    for col in df_filled.columns:
-        if col == 'Date':
-            continue
-
-        col_data = df_filled[col]
-        first_valid_idx = col_data.first_valid_index()
-
-        if first_valid_idx is not None:
-            mask = (df_filled.index >= first_valid_idx) & col_data.isna()
-            df_filled.loc[mask, col] = fill_value
-
-    return df_filled
-
-
 def apply_exclusion_list(regions_dict: dict, exclusion_list: list) -> dict:
     """
     Remove excluded countries from regional mappings.
@@ -128,10 +100,11 @@ def process_futures_data(
 
     returns_df = calculate_returns(prices_df)
     logging.info(f"Calculated returns, tail:\n{returns_df.tail()}")
-
-    returns_df = fill_non_leading_nans(returns_df, fill_value=0.0)
-    logging.info(f"Filled non-leading NANs with 0s")
-    logging.info(f"Returns data after filling tail:\n{returns_df.tail()}")
+    # NaN preserved on holiday/missing days. Filling with 0 dampens rolling
+    # vol estimates for holiday-prone assets, which biases inverse-vol
+    # weighting; downstream rolling vols use a relaxed min_periods so NaN
+    # days are skipped rather than treated as zero-variance observations.
+    logging.info(f"Returns data tail:\n{returns_df.tail()}")
 
     hlp.mkdir(os.path.dirname(output_filepath))
     returns_df.to_csv(output_filepath, index=False)

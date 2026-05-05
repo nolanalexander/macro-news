@@ -127,9 +127,10 @@ def test_hybrid_improvements():
 
             for config in configurations:
                 try:
-                    portfolio_rets, is_long_highest, training_info = csr.run_crosssectional_backtest(
+                    portfolio_rets, direction_history, training_info = csr.run_crosssectional_backtest(
                         feat_df, rets_subset,
                         burn_in_days=756,
+                        retrain_freq=63,
                         vol_window=63,
                         transaction_cost_bps=3.0,
                         rebalance_frequency=config['rebalance'],
@@ -159,7 +160,7 @@ def test_hybrid_improvements():
                         'ann_vol': metrics.get('vol_ann %', np.nan),
                         'MDD': metrics.get('MDD', np.nan),
                         'win_rate_months': metrics.get('win_rate_months', np.nan),
-                        'is_long_highest': is_long_highest
+                        'pct_long_highest_periods': training_info.get('pct_long_highest_periods')
                     }
                     all_results_list.append(result_dict)
 

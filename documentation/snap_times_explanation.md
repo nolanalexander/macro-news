@@ -112,4 +112,23 @@ uv run python pysrc/process_asset_data.py
 This will process all returns data and regenerate the snap times file based on current reference data and exclusion lists.
 
 ---
-*Last updated: 2026-04-03*
+
+## GDELT Snapping: Per-Country vs. Regional — Design Choice
+
+The project uses **two distinct GDELT datasets** that differ in how sentiment is snapped to market times:
+
+| Dataset | PARAMS.yaml key | Used by |
+|---------|----------------|---------|
+| `snapped_per_country` | `gdelt_snapped_per_country_subdir` | Event study |
+| `snapped` (regional snap) | `gdelt_snapped_subdir` | Cross-sectional ranking, Panel regression, Logistic regression |
+
+### Why two datasets?
+
+**Event study** — processes each country's signal independently. An extreme sentiment event in Germany triggers a position only in Germany; there is no need for all countries to have their GDELT data snapped at the same UTC time. Using each country's own underlying market close time maximises signal timeliness.
+
+**Cross-sectional ranking and panel models** — compare features across all countries simultaneously (via cross-sectional rank or panel regression). For a fair cross-sectional comparison, every country's sentiment must reflect an information set that was simultaneously available at the time of position formation. Using a single regional snap time (the minimum underlying close across all countries in the region) ensures no country contributes news that arrived after another country's market closed.
+
+This is an intentional design choice, not a bug. See `latex/macro_news/main.tex` Section 3.1 for the full explanation.
+
+---
+*Last updated: 2026-05-03*

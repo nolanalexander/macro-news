@@ -11,44 +11,6 @@ import helpers as hlp
 import portfolio_metrics as pm
 
 
-def compute_polarity(pos_sent: pd.Series, neg_sent: pd.Series,
-                     pos_vol: pd.Series, neg_vol: pd.Series) -> pd.Series:
-    """
-    Compute polarity feature.
-
-    polarity = positive_sentiment * positive_volume + negative_sentiment * negative_volume
-
-    Args:
-        pos_sent: Positive sentiment series
-        neg_sent: Negative sentiment series
-        pos_vol: Positive volume series
-        neg_vol: Negative volume series
-
-    Returns:
-        Polarity series
-    """
-    return pos_sent * pos_vol + neg_sent * neg_vol
-
-
-def compute_volume_chg(pos_vol: pd.Series, neg_vol: pd.Series,
-                       neutral_vol: pd.Series) -> pd.Series:
-    """
-    Compute volume change feature.
-
-    volume_chg = daily percentage change of total volume (sum of positive, neutral, and negative volume)
-
-    Args:
-        pos_vol: Positive volume series
-        neg_vol: Negative volume series
-        neutral_vol: Neutral volume series
-
-    Returns:
-        Volume change series (percentage change)
-    """
-    total_vol = pos_vol + neg_vol + neutral_vol
-    return total_vol.pct_change()
-
-
 def compute_neg_volume_chg(neg_vol: pd.Series) -> pd.Series:
     """
     Compute negative volume change feature.
@@ -61,7 +23,7 @@ def compute_neg_volume_chg(neg_vol: pd.Series) -> pd.Series:
     Returns:
         Negative volume change series (percentage change)
     """
-    return neg_vol.pct_change()
+    return neg_vol.pct_change().replace([np.inf, -np.inf], np.nan)
 
 
 def compute_pos_volume_chg(pos_vol: pd.Series) -> pd.Series:
@@ -76,14 +38,18 @@ def compute_pos_volume_chg(pos_vol: pd.Series) -> pd.Series:
     Returns:
         Positive volume change series (percentage change)
     """
-    return pos_vol.pct_change()
+    return pos_vol.pct_change().replace([np.inf, -np.inf], np.nan)
 
 
 def standardize_rolling(feature_srs: pd.Series, window: int = 63) -> pd.Series:
     """
     Standardize feature using rolling mean and std (z-score).
 
-    z = (x - rolling_mean) / rolling_std
+    z = (x_t - rolling_mean_{t-1}) / rolling_std_{t-1}
+
+    The rolling mean and std are calculated using only past values (shifted by 1)
+    to avoid lookahead bias. This ensures the z-score at time t only uses
+    information available up to time t-1 for the standardization parameters.
 
     Args:
         feature_srs: Feature series to standardize
@@ -92,38 +58,10 @@ def standardize_rolling(feature_srs: pd.Series, window: int = 63) -> pd.Series:
     Returns:
         Standardized feature series (z-scores)
     """
-    rolling_mean = feature_srs.rolling(window=window, min_periods=window).mean()
-    rolling_std = feature_srs.rolling(window=window, min_periods=window).std()
+    rolling_mean = feature_srs.rolling(window=window, min_periods=window).mean().shift(1)
+    rolling_std = feature_srs.rolling(window=window, min_periods=window).std().shift(1)
+    rolling_std = rolling_std.where(rolling_std > 0, np.nan)
     return (feature_srs - rolling_mean) / rolling_std
-
-
-def load_gdelt_data(gdelt_path: str) -> pd.DataFrame:
-    """
-    Load GDELT data from CSV file.
-
-    Args:
-        gdelt_path: Path to GDELT CSV file
-
-    Returns:
-        DataFrame with GDELT data, datetime index
-    """
-    gdelt_df = pd.read_csv(gdelt_path)
-    gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime'])
-    return gdelt_df
-
-
-def load_returns_data(returns_path: str) -> pd.DataFrame:
-    """
-    Load returns data from CSV file.
-
-    Args:
-        returns_path: Path to returns CSV file
-
-    Returns:
-        DataFrame with returns, date index and country columns
-    """
-    rets_df = pd.read_csv(returns_path, index_col=0, parse_dates=True)
-    return rets_df
 
 
 def load_holidays_data(holidays_path: str) -> pd.DataFrame:
@@ -142,7 +80,7 @@ def load_holidays_data(holidays_path: str) -> pd.DataFrame:
 
 def compute_features_for_agg_theme(gdelt_df: pd.DataFrame) -> pd.DataFrame:
     """
-    Compute features (polarity, volume_chg, neg_volume_chg, pos_volume_chg) for aggregate theme GDELT data.
+    Compute features (polarity, neg_volume_chg, pos_volume_chg) for aggregate theme GDELT data.
 
     Args:
         gdelt_df: GDELT aggregate theme DataFrame with columns:
@@ -155,29 +93,31 @@ def compute_features_for_agg_theme(gdelt_df: pd.DataFrame) -> pd.DataFrame:
     gdelt_df = gdelt_df.copy()
     gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime']).dt.normalize()
 
-    gdelt_df['polarity'] = compute_polarity(
+    gdelt_df['polarity'] = hlp.compute_polarity(
         gdelt_df['Positive_Sentiment'],
         gdelt_df['Negative_Sentiment'],
         gdelt_df['Positive_Volume'],
         gdelt_df['Negative_Volume']
     )
 
-    total_vol = gdelt_df['Positive_Volume'] + gdelt_df['Negative_Volume'] + gdelt_df['Neutral_Volume']
-    gdelt_df['total_volume'] = total_vol
-
     gdelt_df = gdelt_df.sort_values(['Country', 'Datetime'])
-    gdelt_df['volume_chg'] = gdelt_df.groupby('Country')['total_volume'].pct_change()
-    gdelt_df['neg_volume_chg'] = gdelt_df.groupby('Country')['Negative_Volume'].pct_change()
-    gdelt_df['pos_volume_chg'] = gdelt_df.groupby('Country')['Positive_Volume'].pct_change()
+    gdelt_df['neg_volume_chg'] = gdelt_df.groupby('Country')['Negative_Volume'].pct_change().replace([np.inf, -np.inf], np.nan)
+    gdelt_df['pos_volume_chg'] = gdelt_df.groupby('Country')['Positive_Volume'].pct_change().replace([np.inf, -np.inf], np.nan)
 
     gdelt_df = gdelt_df.set_index(['Datetime', 'Country'])
+    if not gdelt_df.index.is_unique:
+        n_dup = len(gdelt_df) - len(gdelt_df.index.unique())
+        raise ValueError(
+            f"compute_features_for_agg_theme: {n_dup} duplicate (Datetime, Country) "
+            f"rows after dt.normalize(); upstream snap should yield one row per day."
+        )
 
     return gdelt_df
 
 
 def compute_features_for_theme_data(gdelt_df: pd.DataFrame) -> pd.DataFrame:
     """
-    Compute features (polarity, volume_chg, neg_volume_chg, pos_volume_chg) for per-theme GDELT data.
+    Compute features (polarity, neg_volume_chg, pos_volume_chg) for per-theme GDELT data.
 
     Args:
         gdelt_df: GDELT per-theme DataFrame with columns:
@@ -190,20 +130,16 @@ def compute_features_for_theme_data(gdelt_df: pd.DataFrame) -> pd.DataFrame:
     gdelt_df = gdelt_df.copy()
     gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime']).dt.normalize()
 
-    gdelt_df['polarity'] = compute_polarity(
+    gdelt_df['polarity'] = hlp.compute_polarity(
         gdelt_df['Positive_Sentiment'],
         gdelt_df['Negative_Sentiment'],
         gdelt_df['Positive_Volume'],
         gdelt_df['Negative_Volume']
     )
 
-    total_vol = gdelt_df['Positive_Volume'] + gdelt_df['Negative_Volume'] + gdelt_df['Neutral_Volume']
-    gdelt_df['total_volume'] = total_vol
-
     gdelt_df = gdelt_df.sort_values(['Country', 'Theme', 'Datetime'])
-    gdelt_df['volume_chg'] = gdelt_df.groupby(['Country', 'Theme'])['total_volume'].pct_change()
-    gdelt_df['neg_volume_chg'] = gdelt_df.groupby(['Country', 'Theme'])['Negative_Volume'].pct_change()
-    gdelt_df['pos_volume_chg'] = gdelt_df.groupby(['Country', 'Theme'])['Positive_Volume'].pct_change()
+    gdelt_df['neg_volume_chg'] = gdelt_df.groupby(['Country', 'Theme'])['Negative_Volume'].pct_change().replace([np.inf, -np.inf], np.nan)
+    gdelt_df['pos_volume_chg'] = gdelt_df.groupby(['Country', 'Theme'])['Positive_Volume'].pct_change().replace([np.inf, -np.inf], np.nan)
 
     gdelt_df = gdelt_df.set_index(['Datetime', 'Country', 'Theme'])
 
@@ -213,20 +149,18 @@ def compute_features_for_theme_data(gdelt_df: pd.DataFrame) -> pd.DataFrame:
 def add_standardized_features(features_df: pd.DataFrame,
                                group_cols: List[str] = ['Country']) -> pd.DataFrame:
     """
-    Add standardized (z-score) versions of polarity, volume_chg, neg_volume_chg, pos_volume_chg.
+    Add standardized (z-score) versions of polarity, neg_volume_chg, pos_volume_chg.
 
-    Adds 8 columns:
+    Adds 6 columns:
     - polarity_window63: polarity standardized with 63-day window
     - polarity_window252: polarity standardized with 252-day window
-    - volume_chg_window63: volume_chg standardized with 63-day window
-    - volume_chg_window252: volume_chg standardized with 252-day window
     - neg_volume_chg_window63: neg_volume_chg standardized with 63-day window
     - neg_volume_chg_window252: neg_volume_chg standardized with 252-day window
     - pos_volume_chg_window63: pos_volume_chg standardized with 63-day window
     - pos_volume_chg_window252: pos_volume_chg standardized with 252-day window
 
     Args:
-        features_df: DataFrame with polarity, volume_chg, neg_volume_chg, pos_volume_chg columns
+        features_df: DataFrame with polarity, neg_volume_chg, pos_volume_chg columns
         group_cols: Columns to group by for rolling calculations
 
     Returns:
@@ -234,197 +168,63 @@ def add_standardized_features(features_df: pd.DataFrame,
     """
     features_df = features_df.copy()
 
-    for feature in ['polarity', 'volume_chg', 'neg_volume_chg', 'pos_volume_chg']:
+    for feature in ['polarity', 'neg_volume_chg', 'pos_volume_chg']:
         for window, suffix in [(63, 'window63'), (252, 'window252')]:
             col_name = f'{feature}_{suffix}'
             features_df[col_name] = features_df.groupby(group_cols)[feature].transform(
-                lambda x: standardize_rolling(x, window=window)
+                lambda x, w=window: standardize_rolling(x, window=w)
             )
 
     return features_df
 
 
-def generate_event_signals(z_scores_df: pd.DataFrame, threshold: float = 1.0,
-                           holding_days: int = 5,
-                           is_holiday_df: pd.DataFrame = None,
-                           bidirectional: bool = False) -> pd.DataFrame:
-    """
-    Generate event signals based on z-score threshold.
-
-    Once an event is triggered, it cannot re-trigger until after holding_days is over.
-
-    Args:
-        z_scores_df: DataFrame with z-scores, columns are countries
-        threshold: Z-score threshold for triggering event (e.g., 1.0 or 2.0)
-        holding_days: Number of days to hold after event trigger
-        is_holiday_df: Holiday indicator DataFrame (same shape as z_scores_df)
-        bidirectional: If True, trigger on abs(z) > threshold (both directions)
-
-    Returns:
-        DataFrame with boolean event signals
-    """
-    is_event_df = pd.DataFrame(False, index=z_scores_df.index, columns=z_scores_df.columns)
-
-    for country in z_scores_df.columns:
-        z_scores = z_scores_df[country].values
-        is_event = np.zeros(len(z_scores), dtype=bool)
-
-        if is_holiday_df is not None and country in is_holiday_df.columns:
-            holidays = is_holiday_df[country].reindex(z_scores_df.index).fillna(False).values
-        else:
-            holidays = np.zeros(len(z_scores), dtype=bool)
-
-        cooldown = 0
-        for i in range(len(z_scores)):
-            if cooldown > 0:
-                if not holidays[i]:
-                    cooldown -= 1
-                continue
-
-            if bidirectional:
-                if not np.isnan(z_scores[i]) and abs(z_scores[i]) > threshold:
-                    is_event[i] = True
-                    cooldown = holding_days
-            else:
-                if not np.isnan(z_scores[i]) and z_scores[i] > threshold:
-                    is_event[i] = True
-                    cooldown = holding_days
-
-        is_event_df[country] = is_event
-
-    return is_event_df
-
-
-def get_holding_positions(is_event_df: pd.DataFrame, holding_days: int,
-                          is_holiday_df: pd.DataFrame = None) -> pd.DataFrame:
-    """
-    Convert event signals to holding positions (held for holding_days).
-
-    Holidays extend the holding period (don't count towards holding_days).
-
-    Args:
-        is_event_df: DataFrame with boolean event signals
-        holding_days: Number of trading days to hold
-        is_holiday_df: Holiday indicator DataFrame
-
-    Returns:
-        DataFrame with boolean holding indicators
-    """
-    is_holding_df = pd.DataFrame(False, index=is_event_df.index, columns=is_event_df.columns)
-
-    for country in is_event_df.columns:
-        events = is_event_df[country].values
-        is_holding = np.zeros(len(events), dtype=bool)
-
-        if is_holiday_df is not None and country in is_holiday_df.columns:
-            holidays = is_holiday_df[country].reindex(is_event_df.index).fillna(False).values
-        else:
-            holidays = np.zeros(len(events), dtype=bool)
-
-        days_remaining = 0
-        for i in range(len(events)):
-            if events[i]:
-                days_remaining = holding_days
-
-            if days_remaining > 0:
-                is_holding[i] = True
-                if not holidays[i]:
-                    days_remaining -= 1
-
-        is_holding_df[country] = is_holding
-
-    return is_holding_df
-
-
-def apply_positioning_strategy(is_holding_df: pd.DataFrame,
-                                rets_df: pd.DataFrame,
-                                strategy: str = 'long',
-                                z_scores_df: pd.DataFrame = None) -> pd.DataFrame:
-    """
-    Apply positioning strategy to holding indicators.
-
-    Args:
-        is_holding_df: DataFrame with boolean holding indicators
-        rets_df: Returns DataFrame for momentum/reversion strategies
-        strategy: One of 'long', 'short', 'momentum', 'reversion', 'long_short', 'short_long'
-        z_scores_df: Z-scores DataFrame (required for long_short/short_long strategies)
-
-    Returns:
-        DataFrame with position signs (-1, 0, or 1)
-    """
-    positions_df = is_holding_df.astype(float).copy()
-
-    if strategy == 'long':
-        pass
-    elif strategy == 'short':
-        positions_df = -positions_df
-    elif strategy in ['momentum', 'reversion']:
-        sign_mult = 1 if strategy == 'momentum' else -1
-
-        for country in positions_df.columns:
-            is_event_start = is_holding_df[country] & ~is_holding_df[country].shift(1).fillna(False).astype(bool)
-
-            rets_aligned = rets_df[country].reindex(is_holding_df.index) if country in rets_df.columns else pd.Series(0, index=is_holding_df.index)
-
-            event_signs = np.where(rets_aligned >= 0, sign_mult, -sign_mult)
-            event_signs = pd.Series(event_signs, index=is_holding_df.index)
-
-            event_signs_at_start = event_signs.where(is_event_start, np.nan)
-            event_signs_filled = event_signs_at_start.ffill()
-
-            positions_df[country] = positions_df[country] * event_signs_filled.fillna(1)
-    elif strategy in ['long_short', 'short_long']:
-        if z_scores_df is None:
-            raise ValueError(f"z_scores_df required for {strategy} strategy")
-
-        sign_mult = 1 if strategy == 'long_short' else -1
-
-        for country in positions_df.columns:
-            is_event_start = is_holding_df[country] & ~is_holding_df[country].shift(1).fillna(False).astype(bool)
-
-            z_aligned = z_scores_df[country].reindex(is_holding_df.index) if country in z_scores_df.columns else pd.Series(0, index=is_holding_df.index)
-
-            event_signs = np.where(z_aligned > 0, sign_mult, -sign_mult)
-            event_signs = pd.Series(event_signs, index=is_holding_df.index)
-
-            event_signs_at_start = event_signs.where(is_event_start, np.nan)
-            event_signs_filled = event_signs_at_start.ffill()
-
-            positions_df[country] = positions_df[country] * event_signs_filled.fillna(1)
-    else:
-        raise ValueError(f"Unknown strategy: {strategy}")
-
-    return positions_df
-
-
 def scale_by_volatility(positions_df: pd.DataFrame, rets_df: pd.DataFrame,
                         vol_window: int = 63) -> pd.DataFrame:
     """
-    Scale positions by inverse of rolling volatility.
+    Scale positions by inverse rolling volatility, frozen at event entry.
+
+    An earlier version of this function multiplied positions by the
+    daily-recomputed inverse volatility, which made the scaled positions drift
+    every day even during a held event. That drift was charged transaction
+    costs on every holding day, biasing reported Sharpes downward.
+
+    This version freezes the inverse-vol weight at event entry (where
+    "entry" = the first day the country's signed position becomes non-zero,
+    or any subsequent day on which the sign flips) and holds that weight
+    constant for the rest of the holding period. Positions are then
+    renormalized to a gross exposure of one across active countries each day.
+    Note: this daily renormalization causes held-country weights to shift
+    whenever another country enters or exits, so transaction costs also fire
+    on those co-entry/co-exit days, not only on the country's own entry/exit.
 
     Args:
-        positions_df: DataFrame with position signs
-        rets_df: Returns DataFrame for volatility calculation
-        vol_window: Rolling window for volatility calculation
+        positions_df: DataFrame with raw signed positions (typically ±1 or 0).
+        rets_df: Returns DataFrame for volatility calculation.
+        vol_window: Rolling window for volatility calculation.
 
     Returns:
-        DataFrame with volatility-scaled positions
+        DataFrame with volatility-scaled positions; gross exposure equals one
+        on any day with at least one active position, else zero.
     """
-    rolling_vol = rets_df.rolling(window=vol_window, min_periods=vol_window).std()
-    inv_vol = 1 / rolling_vol
-    inv_vol = inv_vol.replace([np.inf, -np.inf], np.nan)
+    # Relax min_periods so holiday/missing-day NaN returns are skipped (not
+    # treated as zero-variance observations that dampen vol).
+    vol_min_periods = max(vol_window // 2, 20)
+    # .shift(1): vol at entry date t uses returns only through t-1 (no lookahead).
+    rolling_vol = rets_df.rolling(window=vol_window, min_periods=vol_min_periods).std().shift(1)
+    inv_vol = (1 / rolling_vol).replace([np.inf, -np.inf], np.nan)
+    inv_vol_aligned = inv_vol.reindex(positions_df.index)
 
-    inv_vol_aligned = inv_vol.reindex(positions_df.index).shift(1)
+    pos_signed = np.sign(positions_df.fillna(0))
+    sign_change = pos_signed != pos_signed.shift(1).fillna(0)
+    is_entry = (pos_signed != 0) & sign_change
 
-    scaled_positions = positions_df * inv_vol_aligned
+    inv_vol_locked = inv_vol_aligned.where(is_entry, np.nan).ffill()
+    inv_vol_locked = inv_vol_locked.where(pos_signed != 0, np.nan)
 
-    row_sums = scaled_positions.abs().sum(axis=1)
-    all_zero_rows = (row_sums == 0)
-    row_sums = row_sums.replace(0, np.nan)
-    scaled_positions = scaled_positions.div(row_sums, axis=0)
+    scaled_positions = positions_df * inv_vol_locked
 
-    # Restore all-zero rows to 0 instead of NaN (no position = 0, not NaN)
-    scaled_positions.loc[all_zero_rows] = 0
+    gross = scaled_positions.abs().sum(axis=1).replace(0, np.nan)
+    scaled_positions = scaled_positions.div(gross, axis=0).fillna(0)
 
     return scaled_positions
 
@@ -456,12 +256,93 @@ def compute_backtest_returns(positions_df: pd.DataFrame, rets_df: pd.DataFrame,
     return net_rets
 
 
+def step_event_state(z_row: pd.Series, ret_row: pd.Series, holiday_row: pd.Series,
+                      holding_days: int, strategy: str, threshold: float,
+                      days_remaining: Dict[str, int], event_start_sign: Dict[str, int],
+                      countries: List[str]) -> Dict[str, float]:
+    """
+    Advance per-country event-trigger state by one day. Mutates
+    ``days_remaining`` and ``event_start_sign`` in place. Returns the
+    position row for this day (one float per country).
+
+    Single source of truth for the event-trigger semantics: both the
+    holding-days optimizer (``compute_sharpe_for_holding_days``) and the
+    deployed backtest (``run_event_study_backtest``) call into this helper
+    so the two paths cannot drift apart. Cooldown is implicit in
+    ``days_remaining`` (set to ``holding_days`` at trigger; decrements only
+    on non-holiday days), so the next eligible re-trigger lands on day
+    ``trigger + holding_days`` by trading-day count.
+
+    Args:
+        z_row: z-score values keyed by country for this day.
+        ret_row: Same-day returns (used by momentum / reversion to set the
+            initial sign at trigger time).
+        holiday_row: Boolean per-country holiday indicator for this day.
+        holding_days: How many trading days a fresh trigger should hold.
+        strategy: One of long, short, momentum, reversion, long_short, short_long.
+        threshold: z-score trigger threshold (compared as ``z > threshold``
+            for unidirectional, ``abs(z) > threshold`` for bidirectional).
+        days_remaining: Per-country countdown; mutated in place.
+        event_start_sign: Per-country sign locked in at last trigger; mutated in place.
+        countries: Iterable of country labels to process.
+
+    Returns:
+        Dictionary mapping country to today's position (-1, 0, or +1).
+    """
+    bidirectional = strategy in ('long_short', 'short_long')
+    positions_row = {}
+
+    for country in countries:
+        z_val = z_row[country] if country in z_row.index else np.nan
+        is_holiday = bool(holiday_row[country]) if country in holiday_row.index else False
+        ret_val = ret_row[country] if country in ret_row.index else 0
+
+        if days_remaining[country] == 0 and not is_holiday:
+            triggered = False
+            trigger_sign = 1
+
+            if bidirectional:
+                if not np.isnan(z_val) and abs(z_val) > threshold:
+                    triggered = True
+                    if strategy == 'long_short':
+                        trigger_sign = 1 if z_val > threshold else -1
+                    else:
+                        trigger_sign = -1 if z_val > threshold else 1
+            elif not np.isnan(z_val) and z_val > threshold:
+                triggered = True
+                if strategy == 'momentum':
+                    trigger_sign = 1 if ret_val >= 0 else -1
+                elif strategy == 'reversion':
+                    trigger_sign = -1 if ret_val >= 0 else 1
+                elif strategy == 'short':
+                    trigger_sign = -1
+                else:
+                    trigger_sign = 1
+
+            if triggered:
+                days_remaining[country] = holding_days
+                event_start_sign[country] = trigger_sign
+
+        if days_remaining[country] > 0:
+            positions_row[country] = float(event_start_sign[country])
+            if not is_holiday:
+                days_remaining[country] -= 1
+        else:
+            positions_row[country] = 0.0
+
+    return positions_row
+
+
 def compute_sharpe_for_holding_days(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
                                      threshold: float, holding_days: int,
                                      strategy: str, is_holiday_df: pd.DataFrame = None,
-                                     transaction_cost_bps: float = 3.0) -> float:
+                                     transaction_cost_bps: float = 3.0,
+                                     eval_start_idx: int = 0) -> float:
     """
-    Compute Sharpe ratio for a given holding_days parameter.
+    Compute Sharpe ratio for a given holding_days parameter over the full input window.
+
+    Uses ``step_event_state`` to drive position generation so the optimizer
+    sees exactly the same per-day semantics as the deployed backtest.
 
     Args:
         z_scores_df: DataFrame with z-scores
@@ -471,6 +352,8 @@ def compute_sharpe_for_holding_days(z_scores_df: pd.DataFrame, rets_df: pd.DataF
         strategy: Positioning strategy
         is_holiday_df: Holiday indicator DataFrame
         transaction_cost_bps: Transaction cost in basis points
+        eval_start_idx: Position-index from which to compute the Sharpe (default 0,
+            full window). Earlier rows are still simulated for state warm-up.
 
     Returns:
         Annualized Sharpe ratio
@@ -483,22 +366,31 @@ def compute_sharpe_for_holding_days(z_scores_df: pd.DataFrame, rets_df: pd.DataF
             is_holiday_df.index = pd.to_datetime(is_holiday_df.index.date)
         is_holiday_df = is_holiday_df.reindex(z_scores_df.index).fillna(False)
 
-    bidirectional = strategy in ['long_short', 'short_long']
+    countries = z_scores_df.columns.tolist()
+    days_remaining = {c: 0 for c in countries}
+    event_start_sign = {c: 1 for c in countries}
 
-    is_event_df = generate_event_signals(z_scores_df, threshold=threshold,
-                                          holding_days=holding_days,
-                                          is_holiday_df=is_holiday_df,
-                                          bidirectional=bidirectional)
+    positions_records = []
+    for date in z_scores_df.index:
+        z_row = z_scores_df.loc[date]
+        ret_row = rets_df.loc[date] if date in rets_df.index else pd.Series(0, index=countries)
+        if is_holiday_df is not None and date in is_holiday_df.index:
+            holiday_row = is_holiday_df.loc[date]
+        else:
+            holiday_row = pd.Series(False, index=countries)
 
-    is_holding_df = get_holding_positions(is_event_df, holding_days, is_holiday_df)
+        pos_row = step_event_state(z_row, ret_row, holiday_row, holding_days, strategy,
+                                    threshold, days_remaining, event_start_sign, countries)
+        positions_records.append({'date': date, **pos_row})
 
-    positions_df = apply_positioning_strategy(is_holding_df, rets_df, strategy,
-                                               z_scores_df=z_scores_df if bidirectional else None)
+    positions_df = pd.DataFrame(positions_records).set_index('date')
+    positions_df = positions_df[countries]
 
     positions_df = scale_by_volatility(positions_df, rets_df, vol_window=63)
-
     net_rets = compute_backtest_returns(positions_df, rets_df, transaction_cost_bps)
 
+    if eval_start_idx > 0:
+        net_rets = net_rets.iloc[eval_start_idx:]
     net_rets = net_rets.dropna()
     if len(net_rets) < 63:
         return np.nan
@@ -513,11 +405,16 @@ def estimate_optimal_holding_days(z_scores_df: pd.DataFrame, rets_df: pd.DataFra
                                    holding_days_range: range = range(1, 16),
                                    transaction_cost_bps: float = 3.0) -> int:
     """
-    Find optimal holding_days that maximizes Sharpe ratio.
+    Find optimal holding_days that maximizes Sharpe ratio on the full training window.
+
+    Uses an expanding-window walk-forward design: the caller passes all data up to
+    train_end_date, and each candidate holding_days is scored on the Sharpe over
+    that entire window. The OOS test is the next retrain_freq-day window in the
+    outer backtest loop; no further train/validation split is needed here.
 
     Args:
-        z_scores_df: DataFrame with z-scores (training period)
-        rets_df: Returns DataFrame (training period)
+        z_scores_df: DataFrame with z-scores (full training period)
+        rets_df: Returns DataFrame (full training period)
         threshold: Z-score threshold
         strategy: Positioning strategy
         is_holiday_df: Holiday indicator DataFrame
@@ -527,18 +424,25 @@ def estimate_optimal_holding_days(z_scores_df: pd.DataFrame, rets_df: pd.DataFra
     Returns:
         Optimal holding_days
     """
-    best_sharpe = -np.inf
-    best_holding_days = 5
+    train_rets = rets_df.reindex(z_scores_df.index)
+    train_holidays = is_holiday_df.reindex(z_scores_df.index) if is_holiday_df is not None else None
 
-    for hd in holding_days_range:
+    hd_list = list(holding_days_range)
+    sharpes_list = []
+    for hd in hd_list:
         sharpe = compute_sharpe_for_holding_days(
-            z_scores_df, rets_df, threshold, hd, strategy,
-            is_holiday_df, transaction_cost_bps
+            z_scores_df, train_rets, threshold, hd, strategy,
+            train_holidays, transaction_cost_bps
         )
-        if pd.notna(sharpe) and sharpe > best_sharpe:
-            best_sharpe = sharpe
-            best_holding_days = hd
+        sharpes_list.append(sharpe)
 
+    sharpes_srs = pd.Series(sharpes_list, index=hd_list, dtype=float)
+    if sharpes_srs.notna().sum() == 0:
+        logging.warning("estimate_optimal_holding_days: training Sharpes are all NaN; "
+                        "falling back to holding_days=5")
+        return 5
+
+    best_holding_days = int(sharpes_srs.idxmax())
     return best_holding_days
 
 
@@ -546,8 +450,12 @@ def align_date_indices(df1: pd.DataFrame, df2: pd.DataFrame) -> Tuple[pd.DataFra
     """
     Align two DataFrames by converting datetime indices to date-only.
 
-    If multiple rows exist for the same date (e.g., different market close times),
-    they are aggregated by taking the mean.
+    Properly preprocessed data has one row per date per asset. Duplicate
+    dates after normalization indicate an upstream aggregation problem
+    (e.g., GDELT snapped at multiple intraday times). A plain mean across
+    duplicates is wrong for sentiment data, which is volume-weighted in the
+    upstream aggregator, so this function raises rather than silently
+    masking the issue.
 
     Args:
         df1: First DataFrame
@@ -565,9 +473,18 @@ def align_date_indices(df1: pd.DataFrame, df2: pd.DataFrame) -> Tuple[pd.DataFra
         df2.index = pd.to_datetime(df2.index.date)
 
     if not df1.index.is_unique:
-        df1 = df1.groupby(df1.index).mean()
+        n_extra = len(df1) - len(df1.index.unique())
+        raise ValueError(
+            f"align_date_indices: df1 has {n_extra} extra duplicate-date rows. "
+            f"Aggregate upstream (use helpers.aggregate_gdelt_volume_weighted for "
+            f"GDELT data) before calling this function."
+        )
     if not df2.index.is_unique:
-        df2 = df2.groupby(df2.index).mean()
+        n_extra = len(df2) - len(df2.index.unique())
+        raise ValueError(
+            f"align_date_indices: df2 has {n_extra} extra duplicate-date rows. "
+            f"Verify returns data preprocessing upstream."
+        )
 
     common_idx = df1.index.intersection(df2.index)
     return df1.loc[common_idx], df2.loc[common_idx]
@@ -651,7 +568,12 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
 
         logging.info(f"Period {test_start_date.date()} to {test_end_date.date()}: optimal_holding_days={current_optimal_hd}")
 
-        # Process each day in the test period with state tracking
+        # Process each day in the test period with state tracking. Existing
+        # events keep their original holding_days (already locked into
+        # days_remaining at trigger time); only fresh triggers see the
+        # newly-estimated current_optimal_hd. step_event_state is the same
+        # helper compute_sharpe_for_holding_days uses, so optimizer and
+        # deployed backtest cannot drift in their per-day semantics.
         for i in range(train_end_idx, test_end_idx):
             date = all_dates[i]
             z_row = z_scores_df.loc[date]
@@ -662,47 +584,10 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
             else:
                 holiday_row = pd.Series(False, index=countries)
 
-            positions_row = {}
-
-            for country in countries:
-                z_val = z_row[country] if country in z_row.index else np.nan
-                is_holiday = holiday_row[country] if country in holiday_row.index else False
-                ret_val = ret_row[country] if country in ret_row.index else 0
-
-                # Check for new event (only if not currently holding)
-                if days_remaining[country] == 0:
-                    triggered = False
-                    trigger_sign = 1
-
-                    if strategy in ['long_short', 'short_long']:
-                        if not np.isnan(z_val) and abs(z_val) > threshold:
-                            triggered = True
-                            if strategy == 'long_short':
-                                trigger_sign = 1 if z_val > threshold else -1
-                            else:
-                                trigger_sign = -1 if z_val > threshold else 1
-                    elif not np.isnan(z_val) and z_val > threshold:
-                        triggered = True
-                        if strategy == 'momentum':
-                            trigger_sign = 1 if ret_val >= 0 else -1
-                        elif strategy == 'reversion':
-                            trigger_sign = -1 if ret_val >= 0 else 1
-                        elif strategy == 'short':
-                            trigger_sign = -1
-                        else:
-                            trigger_sign = 1
-
-                    if triggered:
-                        days_remaining[country] = current_optimal_hd
-                        event_start_sign[country] = trigger_sign
-
-                # Determine position for this day
-                if days_remaining[country] > 0:
-                    positions_row[country] = float(event_start_sign[country])
-                    if not is_holiday:
-                        days_remaining[country] -= 1
-                else:
-                    positions_row[country] = 0.0
+            positions_row = step_event_state(
+                z_row, ret_row, holiday_row, current_optimal_hd, strategy, threshold,
+                days_remaining, event_start_sign, countries
+            )
 
             positions_records.append({'date': date, **positions_row})
 
@@ -743,6 +628,13 @@ def run_full_event_study(asset_class: str, region: str,
     Returns:
         Dictionary with results for all feature/threshold/strategy combinations
     """
+    if use_theme_data and theme is None:
+        raise ValueError(
+            "run_full_event_study: use_theme_data=True requires a specific theme. "
+            "For aggregate analysis use use_theme_data=False, or call "
+            "run_subnarrative_event_study with a subnarrative."
+        )
+
     logging.info(f"Running event study for {asset_class} {region}")
 
     base_dir = params['base_dir']
@@ -767,10 +659,10 @@ def run_full_event_study(asset_class: str, region: str,
                                   params['holidays_subdir'], holidays_file)
 
     logging.info(f"Loading GDELT data from {gdelt_path}")
-    gdelt_df = load_gdelt_data(gdelt_path)
+    gdelt_df = hlp.load_gdelt_data(gdelt_path)
 
     logging.info(f"Loading returns data from {returns_path}")
-    rets_df = load_returns_data(returns_path)
+    rets_df = hlp.load_returns_data(returns_path)
 
     logging.info(f"Loading holidays data from {holidays_path}")
     is_holiday_df = load_holidays_data(holidays_path)
@@ -998,9 +890,10 @@ def run_full_event_study(asset_class: str, region: str,
         # Negative signal: min(-polarity_z, neg_volume_chg_z) - triggers on bad news
         negative_signal = np.minimum(-polarity_z, negvol_z)
 
-        # Create bidirectional z-score: positive when good news, negative when bad news
-        # Use the stronger of the two signals
-        bidirectional_z = positive_signal.where(positive_signal > negative_signal, -negative_signal)
+        # Create bidirectional z-score: positive when good news, negative when bad news.
+        # Use >= for the tie-breaker so an exact tie (positive_signal == negative_signal)
+        # resolves to the positive side, matching the natural reading of the rule.
+        bidirectional_z = positive_signal.where(positive_signal >= negative_signal, -negative_signal)
 
         for threshold in thresholds:
             for strategy in bidirectional_strategies:
@@ -1040,15 +933,22 @@ def parse_config_to_dict(config: str) -> Dict:
     """
     Parse config string into separate parameter columns.
 
+    Also derives a ``trigger_on`` column that disambiguates the polarity
+    sign convention. Unidirectional polarity strategies (long, short,
+    momentum, reversion) negate the z-score so they fire on extreme
+    \\emph{negative} polarity (bad news). Bidirectional polarity strategies
+    (long_short, short_long) use the raw z-score so they fire on either
+    direction. Without this column, polarity rows in the summary table are
+    not directly comparable across strategies.
+
     Args:
         config: Config string like 'polarity_window63_zthresh1_long',
-                'volume_chg_window252_zthresh2_momentum',
                 'neg_volume_chg_window63_zthresh1_long',
                 'pos_volume_chg_window63_zthresh1_long', or
                 'polarity_and_volume_chg_window63_zthresh1_long'
 
     Returns:
-        Dictionary with feature, window, threshold, strategy
+        Dictionary with feature, window, threshold, strategy, trigger_on
     """
     if config.startswith('polarity_and_volume_chg'):
         feature = 'polarity_and_volume_chg'
@@ -1059,9 +959,6 @@ def parse_config_to_dict(config: str) -> Dict:
     elif config.startswith('pos_volume_chg'):
         feature = 'pos_volume_chg'
         remainder = config[len('pos_volume_chg_'):]
-    elif config.startswith('volume_chg'):
-        feature = 'volume_chg'
-        remainder = config[len('volume_chg_'):]
     else:
         parts = config.split('_', 1)
         feature = parts[0]
@@ -1070,13 +967,23 @@ def parse_config_to_dict(config: str) -> Dict:
     parts = remainder.split('_')
     window = int(parts[0].replace('window', ''))
     threshold = float(parts[1].replace('zthresh', ''))
-    strategy = parts[2]
+    strategy = '_'.join(parts[2:])
+
+    if feature in ('polarity', 'polarity_and_volume_chg'):
+        trigger_on = 'either_extreme' if strategy in ('long_short', 'short_long') else 'bad_news'
+    elif feature == 'neg_volume_chg':
+        trigger_on = 'neg_volume_spike'
+    elif feature == 'pos_volume_chg':
+        trigger_on = 'pos_volume_spike'
+    else:
+        trigger_on = 'unknown'
 
     return {
         'feature': feature,
         'window': window,
         'threshold': threshold,
-        'strategy': strategy
+        'strategy': strategy,
+        'trigger_on': trigger_on
     }
 
 
@@ -1106,7 +1013,7 @@ def save_event_study_results(results: Dict, asset_class: str, region: str,
 
     if metrics_list:
         metrics_df = pd.DataFrame(metrics_list)
-        param_cols = ['feature', 'window', 'threshold', 'strategy']
+        param_cols = ['feature', 'window', 'threshold', 'strategy', 'trigger_on']
         metric_cols = [c for c in metrics_df.columns if c not in param_cols]
         metrics_df = metrics_df[param_cols + metric_cols]
         metrics_file = os.path.join(output_dir, f"event_study_metrics_{asset_class}_{region}{theme_suffix}.csv")
@@ -1185,10 +1092,10 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                                   params['holidays_subdir'], holidays_file)
 
     logging.info(f"Loading GDELT data from {gdelt_path}")
-    gdelt_df = load_gdelt_data(gdelt_path)
+    gdelt_df = hlp.load_gdelt_data(gdelt_path)
 
     logging.info(f"Loading returns data from {returns_path}")
-    rets_df = load_returns_data(returns_path)
+    rets_df = hlp.load_returns_data(returns_path)
 
     logging.info(f"Loading holidays data from {holidays_path}")
     is_holiday_df = load_holidays_data(holidays_path)
@@ -1209,13 +1116,9 @@ def run_subnarrative_event_study(asset_class: str, region: str,
         logging.warning(f"No GDELT data found for themes in subnarrative: {subnarrative}")
         return {}
 
-    gdelt_agg = gdelt_filtered.groupby(['Datetime', 'Country']).agg({
-        'Positive_Sentiment': 'mean',
-        'Negative_Sentiment': 'mean',
-        'Positive_Volume': 'sum',
-        'Negative_Volume': 'sum',
-        'Neutral_Volume': 'sum'
-    }).reset_index()
+    gdelt_agg = hlp.aggregate_gdelt_volume_weighted(
+        gdelt_filtered, group_cols=['Datetime', 'Country']
+    )
 
     features_df = compute_features_for_agg_theme(gdelt_agg)
     features_df = add_standardized_features(features_df, group_cols=['Country'])
@@ -1411,7 +1314,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
 
         positive_signal = np.minimum(polarity_z, posvol_z)
         negative_signal = np.minimum(-polarity_z, negvol_z)
-        bidirectional_z = positive_signal.where(positive_signal > negative_signal, -negative_signal)
+        bidirectional_z = positive_signal.where(positive_signal >= negative_signal, -negative_signal)
 
         for threshold in thresholds:
             for strategy in bidirectional_strategies:
@@ -1472,6 +1375,7 @@ def create_results_record(asset_class: str, region: str, config: str,
         'window': config_params['window'],
         'threshold': config_params['threshold'],
         'strategy': config_params['strategy'],
+        'trigger_on': config_params['trigger_on'],
         'sharpe': metrics.get('sharpe', np.nan),
         'sortino': metrics.get('sortino', np.nan),
         'exp_return_ann': metrics.get('exp_return_ann %', np.nan),

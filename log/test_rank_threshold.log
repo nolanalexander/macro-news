@@ -1,163 +1,171 @@
-2026-04-05 00:21:23,528 - INFO - Logging initialized. Log file: ./log/test_rank_threshold.log
-2026-04-05 00:21:23,529 - INFO - Testing Threshold-Based Rebalancing (Rank Change Threshold)
-2026-04-05 00:21:23,529 - INFO - ================================================================================
-2026-04-05 00:21:23,531 - INFO - 
+2026-04-30 13:00:33,764 - INFO - Logging initialized. Log file: ./log/test_rank_threshold.log
+2026-04-30 13:00:33,764 - INFO - Testing Threshold-Based Rebalancing (Rank Change Threshold)
+2026-04-30 13:00:33,764 - INFO - ================================================================================
+2026-04-30 13:00:33,767 - INFO - 
 ================================================================================
-2026-04-05 00:21:23,531 - INFO - Testing equity apac
-2026-04-05 00:21:23,531 - INFO - ================================================================================
-2026-04-05 00:21:26,016 - INFO - 
---- War (9 countries) ---
-2026-04-05 00:21:27,566 - INFO -   rank_thresh=0: Sharpe=-0.223, rebalanced=71, skipped=0
-2026-04-05 00:21:29,085 - INFO -   rank_thresh=1: Sharpe=-0.223, rebalanced=71, skipped=0
-2026-04-05 00:21:30,536 - INFO -   rank_thresh=2: Sharpe=-0.223, rebalanced=71, skipped=0
-2026-04-05 00:21:32,041 - INFO -   rank_thresh=3: Sharpe=-0.259, rebalanced=69, skipped=2
-2026-04-05 00:21:33,559 - INFO -   rank_thresh=4: Sharpe=-0.287, rebalanced=68, skipped=3
-2026-04-05 00:21:33,687 - INFO - 
---- Sanctions (9 countries) ---
-2026-04-05 00:21:35,209 - INFO -   rank_thresh=0: Sharpe=0.044, rebalanced=70, skipped=0
-2026-04-05 00:21:36,701 - INFO -   rank_thresh=1: Sharpe=0.044, rebalanced=70, skipped=0
-2026-04-05 00:21:38,211 - INFO -   rank_thresh=2: Sharpe=0.044, rebalanced=70, skipped=0
-2026-04-05 00:21:39,731 - INFO -   rank_thresh=3: Sharpe=0.044, rebalanced=70, skipped=0
-2026-04-05 00:21:41,252 - INFO -   rank_thresh=4: Sharpe=0.022, rebalanced=67, skipped=3
-2026-04-05 00:21:41,366 - INFO - 
---- Employment (9 countries) ---
-2026-04-05 00:21:42,874 - INFO -   rank_thresh=0: Sharpe=0.276, rebalanced=58, skipped=0
-2026-04-05 00:21:44,400 - INFO -   rank_thresh=1: Sharpe=0.276, rebalanced=58, skipped=0
-2026-04-05 00:21:45,901 - INFO -   rank_thresh=2: Sharpe=0.276, rebalanced=58, skipped=0
-2026-04-05 00:21:47,391 - INFO -   rank_thresh=3: Sharpe=0.276, rebalanced=58, skipped=0
-2026-04-05 00:21:48,899 - INFO -   rank_thresh=4: Sharpe=0.267, rebalanced=54, skipped=4
-2026-04-05 00:21:49,001 - INFO - 
---- Inflation (9 countries) ---
-2026-04-05 00:21:50,489 - INFO -   rank_thresh=0: Sharpe=-0.052, rebalanced=63, skipped=0
-2026-04-05 00:21:51,978 - INFO -   rank_thresh=1: Sharpe=-0.052, rebalanced=63, skipped=0
-2026-04-05 00:21:53,490 - INFO -   rank_thresh=2: Sharpe=-0.052, rebalanced=63, skipped=0
-2026-04-05 00:21:54,980 - INFO -   rank_thresh=3: Sharpe=-0.052, rebalanced=63, skipped=0
-2026-04-05 00:21:56,413 - INFO -   rank_thresh=4: Sharpe=-0.041, rebalanced=59, skipped=4
-2026-04-05 00:21:56,537 - INFO - 
---- Growth (9 countries) ---
-2026-04-05 00:21:58,005 - INFO -   rank_thresh=0: Sharpe=-0.090, rebalanced=72, skipped=0
-2026-04-05 00:21:59,482 - INFO -   rank_thresh=1: Sharpe=-0.090, rebalanced=72, skipped=0
-2026-04-05 00:22:00,974 - INFO -   rank_thresh=2: Sharpe=-0.090, rebalanced=72, skipped=0
-2026-04-05 00:22:02,508 - INFO -   rank_thresh=3: Sharpe=-0.090, rebalanced=72, skipped=0
-2026-04-05 00:22:04,029 - INFO -   rank_thresh=4: Sharpe=-0.161, rebalanced=70, skipped=2
-2026-04-05 00:22:04,029 - INFO - 
+2026-04-30 13:00:33,767 - INFO - Testing equity apac
+2026-04-30 13:00:33,767 - INFO - ================================================================================
+2026-04-30 13:00:36,026 - INFO - 
+--- War (10 countries) ---
+2026-04-30 13:00:37,218 - INFO -   rank_thresh=0: Sharpe=0.122, rebalanced=70, skipped=0
+2026-04-30 13:00:38,406 - INFO -   rank_thresh=1: Sharpe=0.122, rebalanced=70, skipped=0
+2026-04-30 13:00:39,587 - INFO -   rank_thresh=2: Sharpe=0.122, rebalanced=70, skipped=0
+2026-04-30 13:00:40,809 - INFO -   rank_thresh=3: Sharpe=0.122, rebalanced=70, skipped=0
+2026-04-30 13:00:41,988 - INFO -   rank_thresh=4: Sharpe=0.171, rebalanced=68, skipped=2
+2026-04-30 13:00:42,086 - INFO - 
+--- Sanctions (10 countries) ---
+2026-04-30 13:00:43,271 - INFO -   rank_thresh=0: Sharpe=0.158, rebalanced=70, skipped=0
+2026-04-30 13:00:44,455 - INFO -   rank_thresh=1: Sharpe=0.158, rebalanced=70, skipped=0
+2026-04-30 13:00:45,638 - INFO -   rank_thresh=2: Sharpe=0.158, rebalanced=70, skipped=0
+2026-04-30 13:00:46,818 - INFO -   rank_thresh=3: Sharpe=0.158, rebalanced=70, skipped=0
+2026-04-30 13:00:47,999 - INFO -   rank_thresh=4: Sharpe=0.173, rebalanced=69, skipped=1
+2026-04-30 13:00:48,094 - INFO - 
+--- Employment (10 countries) ---
+2026-04-30 13:00:49,267 - INFO -   rank_thresh=0: Sharpe=0.065, rebalanced=58, skipped=0
+2026-04-30 13:00:50,437 - INFO -   rank_thresh=1: Sharpe=0.065, rebalanced=58, skipped=0
+2026-04-30 13:00:51,668 - INFO -   rank_thresh=2: Sharpe=0.065, rebalanced=58, skipped=0
+2026-04-30 13:00:52,839 - INFO -   rank_thresh=3: Sharpe=0.065, rebalanced=58, skipped=0
+2026-04-30 13:00:54,005 - INFO -   rank_thresh=4: Sharpe=0.056, rebalanced=57, skipped=1
+2026-04-30 13:00:54,075 - INFO - 
+--- Inflation (10 countries) ---
+2026-04-30 13:00:55,255 - INFO -   rank_thresh=0: Sharpe=-0.022, rebalanced=64, skipped=0
+2026-04-30 13:00:56,427 - INFO -   rank_thresh=1: Sharpe=-0.022, rebalanced=64, skipped=0
+2026-04-30 13:00:57,601 - INFO -   rank_thresh=2: Sharpe=-0.022, rebalanced=64, skipped=0
+2026-04-30 13:00:58,777 - INFO -   rank_thresh=3: Sharpe=-0.022, rebalanced=64, skipped=0
+2026-04-30 13:00:59,947 - INFO -   rank_thresh=4: Sharpe=0.009, rebalanced=62, skipped=2
+2026-04-30 13:01:00,040 - INFO - 
+--- Growth (10 countries) ---
+2026-04-30 13:01:01,228 - INFO -   rank_thresh=0: Sharpe=-0.026, rebalanced=67, skipped=0
+2026-04-30 13:01:02,415 - INFO -   rank_thresh=1: Sharpe=-0.026, rebalanced=67, skipped=0
+2026-04-30 13:01:03,632 - INFO -   rank_thresh=2: Sharpe=-0.026, rebalanced=67, skipped=0
+2026-04-30 13:01:04,809 - INFO -   rank_thresh=3: Sharpe=-0.026, rebalanced=67, skipped=0
+2026-04-30 13:01:05,988 - INFO -   rank_thresh=4: Sharpe=-0.048, rebalanced=66, skipped=1
+2026-04-30 13:01:05,988 - INFO - 
 ================================================================================
-2026-04-05 00:22:04,029 - INFO - Testing equity europe
-2026-04-05 00:22:04,029 - INFO - ================================================================================
-2026-04-05 00:22:06,037 - INFO - 
+2026-04-30 13:01:05,988 - INFO - Testing equity europe
+2026-04-30 13:01:05,988 - INFO - ================================================================================
+2026-04-30 13:01:07,807 - INFO - 
 --- War (7 countries) ---
-2026-04-05 00:22:07,607 - INFO -   rank_thresh=0: Sharpe=0.347, rebalanced=70, skipped=0
-2026-04-05 00:22:09,192 - INFO -   rank_thresh=1: Sharpe=0.347, rebalanced=70, skipped=0
-2026-04-05 00:22:10,765 - INFO -   rank_thresh=2: Sharpe=0.350, rebalanced=66, skipped=4
-2026-04-05 00:22:12,318 - INFO -   rank_thresh=3: Sharpe=0.350, rebalanced=60, skipped=10
-2026-04-05 00:22:13,890 - INFO -   rank_thresh=4: Sharpe=0.337, rebalanced=41, skipped=29
-2026-04-05 00:22:13,986 - INFO - 
+2026-04-30 13:01:09,030 - INFO -   rank_thresh=0: Sharpe=0.347, rebalanced=70, skipped=0
+2026-04-30 13:01:10,248 - INFO -   rank_thresh=1: Sharpe=0.347, rebalanced=70, skipped=0
+2026-04-30 13:01:11,460 - INFO -   rank_thresh=2: Sharpe=0.349, rebalanced=66, skipped=4
+2026-04-30 13:01:12,664 - INFO -   rank_thresh=3: Sharpe=0.349, rebalanced=60, skipped=10
+2026-04-30 13:01:13,849 - INFO -   rank_thresh=4: Sharpe=0.337, rebalanced=41, skipped=29
+2026-04-30 13:01:13,924 - INFO - 
 --- Sanctions (7 countries) ---
-2026-04-05 00:22:15,552 - INFO -   rank_thresh=0: Sharpe=0.385, rebalanced=62, skipped=0
-2026-04-05 00:22:17,105 - INFO -   rank_thresh=1: Sharpe=0.385, rebalanced=61, skipped=1
-2026-04-05 00:22:18,691 - INFO -   rank_thresh=2: Sharpe=0.385, rebalanced=61, skipped=1
-2026-04-05 00:22:20,231 - INFO -   rank_thresh=3: Sharpe=0.366, rebalanced=51, skipped=11
-2026-04-05 00:22:21,756 - INFO -   rank_thresh=4: Sharpe=0.372, rebalanced=42, skipped=20
-2026-04-05 00:22:21,847 - INFO - 
+2026-04-30 13:01:15,176 - INFO -   rank_thresh=0: Sharpe=0.386, rebalanced=62, skipped=0
+2026-04-30 13:01:16,383 - INFO -   rank_thresh=1: Sharpe=0.386, rebalanced=61, skipped=1
+2026-04-30 13:01:17,587 - INFO -   rank_thresh=2: Sharpe=0.386, rebalanced=61, skipped=1
+2026-04-30 13:01:18,789 - INFO -   rank_thresh=3: Sharpe=0.366, rebalanced=51, skipped=11
+2026-04-30 13:01:19,977 - INFO -   rank_thresh=4: Sharpe=0.374, rebalanced=41, skipped=21
+2026-04-30 13:01:20,050 - INFO - 
 --- Employment (7 countries) ---
-2026-04-05 00:22:23,425 - INFO -   rank_thresh=0: Sharpe=0.372, rebalanced=70, skipped=0
-2026-04-05 00:22:25,001 - INFO -   rank_thresh=1: Sharpe=0.372, rebalanced=70, skipped=0
-2026-04-05 00:22:26,573 - INFO -   rank_thresh=2: Sharpe=0.372, rebalanced=68, skipped=2
-2026-04-05 00:22:28,152 - INFO -   rank_thresh=3: Sharpe=0.368, rebalanced=61, skipped=9
-2026-04-05 00:22:29,726 - INFO -   rank_thresh=4: Sharpe=0.346, rebalanced=47, skipped=23
-2026-04-05 00:22:29,807 - INFO - 
+2026-04-30 13:01:21,259 - INFO -   rank_thresh=0: Sharpe=-0.476, rebalanced=60, skipped=0
+2026-04-30 13:01:22,464 - INFO -   rank_thresh=1: Sharpe=-0.476, rebalanced=60, skipped=0
+2026-04-30 13:01:23,661 - INFO -   rank_thresh=2: Sharpe=-0.531, rebalanced=55, skipped=5
+2026-04-30 13:01:24,854 - INFO -   rank_thresh=3: Sharpe=-0.580, rebalanced=47, skipped=13
+2026-04-30 13:01:26,075 - INFO -   rank_thresh=4: Sharpe=-0.488, rebalanced=34, skipped=26
+2026-04-30 13:01:26,126 - INFO - 
 --- Inflation (7 countries) ---
-2026-04-05 00:22:31,373 - INFO -   rank_thresh=0: Sharpe=0.345, rebalanced=73, skipped=0
-2026-04-05 00:22:32,982 - INFO -   rank_thresh=1: Sharpe=0.345, rebalanced=73, skipped=0
-2026-04-05 00:22:34,532 - INFO -   rank_thresh=2: Sharpe=0.349, rebalanced=69, skipped=4
-2026-04-05 00:22:36,076 - INFO -   rank_thresh=3: Sharpe=0.353, rebalanced=63, skipped=10
-2026-04-05 00:22:37,616 - INFO -   rank_thresh=4: Sharpe=0.370, rebalanced=53, skipped=20
-2026-04-05 00:22:37,709 - INFO - 
+2026-04-30 13:01:27,345 - INFO -   rank_thresh=0: Sharpe=0.345, rebalanced=73, skipped=0
+2026-04-30 13:01:28,559 - INFO -   rank_thresh=1: Sharpe=0.345, rebalanced=73, skipped=0
+2026-04-30 13:01:29,772 - INFO -   rank_thresh=2: Sharpe=0.349, rebalanced=69, skipped=4
+2026-04-30 13:01:30,981 - INFO -   rank_thresh=3: Sharpe=0.353, rebalanced=63, skipped=10
+2026-04-30 13:01:32,181 - INFO -   rank_thresh=4: Sharpe=0.369, rebalanced=53, skipped=20
+2026-04-30 13:01:32,254 - INFO - 
 --- Growth (7 countries) ---
-2026-04-05 00:22:39,252 - INFO -   rank_thresh=0: Sharpe=0.204, rebalanced=64, skipped=0
-2026-04-05 00:22:40,794 - INFO -   rank_thresh=1: Sharpe=0.204, rebalanced=64, skipped=0
-2026-04-05 00:22:42,340 - INFO -   rank_thresh=2: Sharpe=0.182, rebalanced=62, skipped=2
-2026-04-05 00:22:43,893 - INFO -   rank_thresh=3: Sharpe=0.213, rebalanced=57, skipped=7
-2026-04-05 00:22:45,410 - INFO -   rank_thresh=4: Sharpe=0.357, rebalanced=39, skipped=25
-2026-04-05 00:22:45,410 - INFO - 
+2026-04-30 13:01:33,499 - INFO -   rank_thresh=0: Sharpe=0.204, rebalanced=64, skipped=0
+2026-04-30 13:01:34,704 - INFO -   rank_thresh=1: Sharpe=0.204, rebalanced=64, skipped=0
+2026-04-30 13:01:35,946 - INFO -   rank_thresh=2: Sharpe=0.182, rebalanced=62, skipped=2
+2026-04-30 13:01:37,144 - INFO -   rank_thresh=3: Sharpe=0.213, rebalanced=57, skipped=7
+2026-04-30 13:01:38,330 - INFO -   rank_thresh=4: Sharpe=0.357, rebalanced=39, skipped=25
+2026-04-30 13:01:38,330 - INFO - 
 ================================================================================
-2026-04-05 00:22:45,410 - INFO - Testing bond europe
-2026-04-05 00:22:45,410 - INFO - ================================================================================
-2026-04-05 00:22:46,689 - INFO - 
+2026-04-30 13:01:38,330 - INFO - Testing bond europe
+2026-04-30 13:01:38,330 - INFO - ================================================================================
+2026-04-30 13:01:39,521 - INFO - 
 --- War (4 countries) ---
-2026-04-05 00:22:48,239 - INFO -   rank_thresh=0: Sharpe=-0.333, rebalanced=60, skipped=3
-2026-04-05 00:22:49,763 - INFO -   rank_thresh=1: Sharpe=-0.348, rebalanced=48, skipped=15
-2026-04-05 00:22:51,262 - INFO -   rank_thresh=2: Sharpe=-0.357, rebalanced=32, skipped=31
-2026-04-05 00:22:52,712 - INFO -   rank_thresh=3: Sharpe=0.314, rebalanced=1, skipped=62
-2026-04-05 00:22:54,140 - INFO -   rank_thresh=4: Sharpe=0.314, rebalanced=1, skipped=62
-2026-04-05 00:22:54,228 - INFO - 
+2026-04-30 13:01:40,673 - INFO -   rank_thresh=0: Sharpe=0.355, rebalanced=60, skipped=3
+2026-04-30 13:01:41,807 - INFO -   rank_thresh=1: Sharpe=0.227, rebalanced=48, skipped=15
+2026-04-30 13:01:42,929 - INFO -   rank_thresh=2: Sharpe=0.170, rebalanced=32, skipped=31
+2026-04-30 13:01:44,036 - INFO -   rank_thresh=3: Sharpe=nan, rebalanced=1, skipped=62
+2026-04-30 13:01:45,138 - INFO -   rank_thresh=4: Sharpe=nan, rebalanced=1, skipped=62
+2026-04-30 13:01:45,185 - INFO - 
 --- Sanctions (4 countries) ---
-2026-04-05 00:22:55,726 - INFO -   rank_thresh=0: Sharpe=0.426, rebalanced=58, skipped=4
-2026-04-05 00:22:57,212 - INFO -   rank_thresh=1: Sharpe=0.479, rebalanced=53, skipped=9
-2026-04-05 00:22:58,695 - INFO -   rank_thresh=2: Sharpe=0.377, rebalanced=26, skipped=36
-2026-04-05 00:23:00,151 - INFO -   rank_thresh=3: Sharpe=-0.433, rebalanced=1, skipped=61
-2026-04-05 00:23:01,586 - INFO -   rank_thresh=4: Sharpe=-0.433, rebalanced=1, skipped=61
-2026-04-05 00:23:01,646 - INFO - 
+2026-04-30 13:01:46,361 - INFO -   rank_thresh=0: Sharpe=0.047, rebalanced=58, skipped=4
+2026-04-30 13:01:47,488 - INFO -   rank_thresh=1: Sharpe=0.164, rebalanced=53, skipped=9
+2026-04-30 13:01:48,612 - INFO -   rank_thresh=2: Sharpe=0.311, rebalanced=26, skipped=36
+2026-04-30 13:01:49,714 - INFO -   rank_thresh=3: Sharpe=nan, rebalanced=1, skipped=61
+2026-04-30 13:01:50,825 - INFO -   rank_thresh=4: Sharpe=nan, rebalanced=1, skipped=61
+2026-04-30 13:01:50,871 - INFO - 
 --- Employment (4 countries) ---
-2026-04-05 00:23:03,182 - INFO -   rank_thresh=0: Sharpe=0.294, rebalanced=63, skipped=3
-2026-04-05 00:23:04,682 - INFO -   rank_thresh=1: Sharpe=0.424, rebalanced=51, skipped=15
-2026-04-05 00:23:06,171 - INFO -   rank_thresh=2: Sharpe=0.219, rebalanced=26, skipped=40
-2026-04-05 00:23:07,613 - INFO -   rank_thresh=3: Sharpe=-0.339, rebalanced=1, skipped=65
-2026-04-05 00:23:09,079 - INFO -   rank_thresh=4: Sharpe=-0.339, rebalanced=1, skipped=65
-2026-04-05 00:23:09,131 - INFO - 
+2026-04-30 13:01:52,010 - INFO -   rank_thresh=0: Sharpe=0.186, rebalanced=67, skipped=2
+2026-04-30 13:01:53,145 - INFO -   rank_thresh=1: Sharpe=0.323, rebalanced=56, skipped=13
+2026-04-30 13:01:54,258 - INFO -   rank_thresh=2: Sharpe=-0.118, rebalanced=29, skipped=40
+2026-04-30 13:01:55,356 - INFO -   rank_thresh=3: Sharpe=nan, rebalanced=1, skipped=68
+2026-04-30 13:01:56,461 - INFO -   rank_thresh=4: Sharpe=nan, rebalanced=1, skipped=68
+2026-04-30 13:01:56,495 - INFO - 
 --- Inflation (4 countries) ---
-2026-04-05 00:23:10,540 - INFO -   rank_thresh=0: Sharpe=-0.470, rebalanced=62, skipped=3
-2026-04-05 00:23:11,964 - INFO -   rank_thresh=1: Sharpe=-0.466, rebalanced=50, skipped=15
-2026-04-05 00:23:13,399 - INFO -   rank_thresh=2: Sharpe=-0.477, rebalanced=24, skipped=41
-2026-04-05 00:23:14,704 - INFO -   rank_thresh=3: Sharpe=0.566, rebalanced=1, skipped=64
-2026-04-05 00:23:16,082 - INFO -   rank_thresh=4: Sharpe=0.566, rebalanced=1, skipped=64
-2026-04-05 00:23:16,138 - INFO - 
+2026-04-30 13:01:57,646 - INFO -   rank_thresh=0: Sharpe=0.037, rebalanced=62, skipped=3
+2026-04-30 13:01:58,775 - INFO -   rank_thresh=1: Sharpe=-0.021, rebalanced=50, skipped=15
+2026-04-30 13:01:59,892 - INFO -   rank_thresh=2: Sharpe=0.102, rebalanced=24, skipped=41
+2026-04-30 13:02:01,038 - INFO -   rank_thresh=3: Sharpe=nan, rebalanced=1, skipped=64
+2026-04-30 13:02:02,138 - INFO -   rank_thresh=4: Sharpe=nan, rebalanced=1, skipped=64
+2026-04-30 13:02:02,184 - INFO - 
 --- Growth (4 countries) ---
-2026-04-05 00:23:17,597 - INFO -   rank_thresh=0: Sharpe=-0.109, rebalanced=67, skipped=1
-2026-04-05 00:23:18,990 - INFO -   rank_thresh=1: Sharpe=-0.216, rebalanced=50, skipped=18
-2026-04-05 00:23:20,354 - INFO -   rank_thresh=2: Sharpe=0.148, rebalanced=31, skipped=37
-2026-04-05 00:23:21,743 - INFO -   rank_thresh=3: Sharpe=-0.488, rebalanced=1, skipped=67
-2026-04-05 00:23:23,078 - INFO -   rank_thresh=4: Sharpe=-0.488, rebalanced=1, skipped=67
-2026-04-05 00:23:23,079 - INFO - 
+2026-04-30 13:02:03,326 - INFO -   rank_thresh=0: Sharpe=-0.018, rebalanced=66, skipped=1
+2026-04-30 13:02:04,466 - INFO -   rank_thresh=1: Sharpe=-0.069, rebalanced=50, skipped=17
+2026-04-30 13:02:05,588 - INFO -   rank_thresh=2: Sharpe=0.055, rebalanced=31, skipped=36
+2026-04-30 13:02:06,696 - INFO -   rank_thresh=3: Sharpe=nan, rebalanced=1, skipped=66
+2026-04-30 13:02:07,795 - INFO -   rank_thresh=4: Sharpe=nan, rebalanced=1, skipped=66
+2026-04-30 13:02:07,801 - INFO - 
 Results saved to ./data/processed/crosssectional_ranking/tests/rank_threshold_results.csv
-2026-04-05 00:23:23,079 - INFO - 
+2026-04-30 13:02:07,801 - INFO - 
 ================================================================================
-2026-04-05 00:23:23,079 - INFO - ANALYSIS
-2026-04-05 00:23:23,079 - INFO - ================================================================================
-2026-04-05 00:23:23,079 - INFO - 
+2026-04-30 13:02:07,801 - INFO - ANALYSIS
+2026-04-30 13:02:07,801 - INFO - ================================================================================
+2026-04-30 13:02:07,801 - INFO - 
 --- Mean Sharpe by Rank Threshold ---
-2026-04-05 00:23:23,080 - INFO - 
+2026-04-30 13:02:07,801 - INFO - 
                     mean    median       std  count
 rank_threshold                                     
-2               0.100205  0.181830  0.282763     15
-1               0.098844  0.204386  0.310933     15
-0               0.094379  0.204386  0.290888     15
-4               0.080143  0.267133  0.346490     15
-3               0.079240  0.212734  0.336146     15
-2026-04-05 00:23:23,080 - INFO - 
+4               0.131158  0.172258  0.268371     10
+1               0.115038  0.157710  0.222096     15
+0               0.114038  0.122437  0.218968     15
+2               0.103502  0.122437  0.230618     15
+3               0.099844  0.140074  0.280457     10
+2026-04-30 13:02:07,801 - INFO - 
 --- Best Results ---
-2026-04-05 00:23:23,081 - INFO - 
+2026-04-30 13:02:07,802 - INFO - 
    asset_class  region subnarrative        feature  rank_threshold    sharpe        MDD  n_skipped  n_rebalanced
-68        bond  europe    Inflation  polarity_z252               3  0.565715  -4.110602         64             1
-69        bond  europe    Inflation  polarity_z252               4  0.565715  -4.110602         64             1
-56        bond  europe    Sanctions  polarity_z252               1  0.479246  -3.934359          9            53
-55        bond  europe    Sanctions  polarity_z252               0  0.425662  -4.568481          4            58
-61        bond  europe   Employment  polarity_z252               1  0.424011  -5.174564         15            51
-30      equity  europe    Sanctions  polarity_z252               0  0.384991 -10.216291          0            62
-32      equity  europe    Sanctions  polarity_z252               2  0.384631 -10.216291          1            61
-31      equity  europe    Sanctions  polarity_z252               1  0.384631 -10.216291          1            61
-57        bond  europe    Sanctions  polarity_z252               2  0.377203  -3.934482         36            26
-37      equity  europe   Employment  polarity_z252               2  0.372433 -11.167653          2            68
-2026-04-05 00:23:23,081 - INFO - Completed in 1.99 minutes
-2026-04-05 00:23:23,093 - INFO - 
+30      equity  europe    Sanctions  polarity_z252               0  0.385977  -9.482853          0            62
+32      equity  europe    Sanctions  polarity_z252               2  0.385616  -9.482853          1            61
+31      equity  europe    Sanctions  polarity_z252               1  0.385616  -9.482853          1            61
+34      equity  europe    Sanctions  polarity_z252               4  0.374129 -11.633271         21            41
+44      equity  europe    Inflation  polarity_z252               4  0.369147 -12.873611         20            53
+33      equity  europe    Sanctions  polarity_z252               3  0.366002 -12.887001         11            51
+49      equity  europe       Growth  polarity_z252               4  0.357360 -12.342283         25            39
+50        bond  europe          War  polarity_z252               0  0.354966  -5.082248          3            60
+43      equity  europe    Inflation  polarity_z252               3  0.352963 -12.624583         10            63
+28      equity  europe          War  polarity_z252               3  0.349471 -16.254119         10            60
+2026-04-30 13:02:07,802 - INFO - Completed in 1.57 minutes
+2026-04-30 13:02:07,812 - INFO - 
 
 ================================================================================
-2026-04-05 00:23:23,093 - INFO - SUMMARY OF ALL TESTS
-2026-04-05 00:23:23,093 - INFO - ================================================================================
-2026-04-05 00:23:23,093 - INFO - 
+2026-04-30 13:02:07,812 - INFO - SUMMARY OF ALL TESTS
+2026-04-30 13:02:07,812 - INFO - ================================================================================
+2026-04-30 13:02:07,812 - INFO - 
 --- Combined Subnarratives ---
-2026-04-05 00:23:23,093 - INFO - Mean Sharpe: -0.049
-2026-04-05 00:23:23,093 - INFO - Best: 0.377
-2026-04-05 00:23:23,093 - INFO - Positive Sharpe %: 41.7%
-2026-04-05 00:23:23,093 - INFO - 
+2026-04-30 13:02:07,813 - INFO - Mean Sharpe: -0.119
+2026-04-30 13:02:07,813 - INFO - Best: 0.371
+2026-04-30 13:02:07,813 - INFO - Positive Sharpe %: 25.0%
+2026-04-30 13:02:07,813 - INFO - 
 --- Volume Filter ---
+2026-04-30 13:02:07,813 - INFO - Best volume percentile: 50
+2026-04-30 13:02:07,813 - INFO - Mean Sharpe at best: 0.137
+2026-04-30 13:02:07,813 - INFO - 
+--- Rank Threshold ---
+2026-04-30 13:02:07,813 - INFO - Best rank threshold: 4
+2026-04-30 13:02:07,813 - INFO - Mean Sharpe at best: 0.131
+2026-04-30 13:02:07,813 - INFO - Completed in 3.07 minutes
+2026-04-30 13:02:07,813 - INFO - All Additional Improvement Tests Complete

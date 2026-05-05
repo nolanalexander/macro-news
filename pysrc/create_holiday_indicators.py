@@ -16,7 +16,8 @@ mark it as a holiday (1), otherwise mark as not a holiday (0).
 def create_holiday_indicators(returns_df: pd.DataFrame) -> pd.DataFrame:
     """
     Create holiday indicators from returns data.
-    Returns close to 0 are marked as holidays (1), otherwise 0.
+    A NaN return (asset did not trade) or a return ~0 (no price move) is
+    marked as a holiday (1); otherwise 0.
 
     Args:
         returns_df: Dataframe with Date column and return columns for each asset
@@ -30,11 +31,10 @@ def create_holiday_indicators(returns_df: pd.DataFrame) -> pd.DataFrame:
         if col == 'Date':
             continue
 
-        holidays_df[col] = np.where(
-            np.isclose(returns_df[col], 0.0, equal_nan=False),
-            1,
-            0
-        )
+        col_data = returns_df[col]
+        is_nan = col_data.isna().values
+        is_zero = np.isclose(col_data.fillna(-1).values, 0.0)
+        holidays_df[col] = np.where(is_nan | is_zero, 1, 0)
 
     return holidays_df
 
@@ -104,7 +104,7 @@ def main() -> None:
         PARAMS['base_dir'],
         PARAMS['data_dir'],
         PARAMS['data_preprocessed_dir'],
-        PARAMS['asset_returns_subdir']
+        PARAMS['trading_subdir']
     )
 
     holidays_dir = os.path.join(

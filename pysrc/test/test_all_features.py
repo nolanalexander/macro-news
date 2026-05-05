@@ -21,10 +21,10 @@ import portfolio_metrics as pm
 
 def test_all_features():
     """
-    Comprehensive test of all features with multiple configurations.
+    Comprehensive test of polarity features with multiple configurations.
 
     Tests:
-    - All 10 features (polarity and volume_chg variants)
+    - All polarity feature variants (raw, vol-scaled, z-scored)
     - Multiple configurations (baseline, monthly, hybrid approaches)
     - Across multiple asset/region combinations
     - Multiple subnarratives
@@ -52,9 +52,6 @@ def test_all_features():
         'polarity',
         'polarity_vol63', 'polarity_vol252',
         'polarity_z63', 'polarity_z252',
-        'volume_chg',
-        'volume_chg_vol63', 'volume_chg_vol252',
-        'volume_chg_z63', 'volume_chg_z252'
     ]
 
     configurations = [
@@ -148,9 +145,10 @@ def test_all_features():
 
                 for config in configurations:
                     try:
-                        portfolio_rets, is_long_highest, training_info = csr.run_crosssectional_backtest(
+                        portfolio_rets, direction_history, training_info = csr.run_crosssectional_backtest(
                             feat_df, rets_subset,
                             burn_in_days=756,
+                            retrain_freq=63,
                             vol_window=63,
                             transaction_cost_bps=3.0,
                             rebalance_frequency=config['rebalance'],
@@ -159,7 +157,6 @@ def test_all_features():
                             dispersion_percentile=config['disp_pct'],
                             dispersion_method='std'
                         )
-
                         if len(portfolio_rets.dropna()) > 0:
                             metrics = pm.get_portfolio_metrics(portfolio_rets.dropna())
                         else:
@@ -180,7 +177,7 @@ def test_all_features():
                             'ann_vol': metrics.get('vol_ann %', np.nan),
                             'MDD': metrics.get('MDD', np.nan),
                             'win_rate_months': metrics.get('win_rate_months', np.nan),
-                            'is_long_highest': is_long_highest
+                            'pct_long_highest_periods': training_info.get('pct_long_highest_periods')
                         }
                         all_results_list.append(result_dict)
 

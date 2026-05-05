@@ -11,47 +11,11 @@ import helpers as hlp
 import portfolio_metrics as pm
 
 
-def compute_polarity(pos_sent: pd.Series, neg_sent: pd.Series,
-                     pos_vol: pd.Series, neg_vol: pd.Series) -> pd.Series:
-    """
-    Compute polarity feature.
-
-    polarity = positive_sentiment * positive_volume + negative_sentiment * negative_volume
-
-    Args:
-        pos_sent: Positive sentiment series
-        neg_sent: Negative sentiment series
-        pos_vol: Positive volume series
-        neg_vol: Negative volume series
-
-    Returns:
-        Polarity series
-    """
-    return pos_sent * pos_vol + neg_sent * neg_vol
-
-
-def compute_volume_chg(pos_vol: pd.Series, neg_vol: pd.Series,
-                       neutral_vol: pd.Series) -> pd.Series:
-    """
-    Compute volume change feature.
-
-    volume_chg = daily percentage change of total volume
-
-    Args:
-        pos_vol: Positive volume series
-        neg_vol: Negative volume series
-        neutral_vol: Neutral volume series
-
-    Returns:
-        Volume change series (percentage change)
-    """
-    total_vol = pos_vol + neg_vol + neutral_vol
-    return total_vol.pct_change()
-
-
 def scale_by_volatility(feature_srs: pd.Series, window: int = 63) -> pd.Series:
     """
     Scale feature by rolling volatility (divide by vol).
+
+    Uses prior-period volatility (.shift(1)) to avoid lookahead bias.
 
     Args:
         feature_srs: Feature series to scale
@@ -60,7 +24,8 @@ def scale_by_volatility(feature_srs: pd.Series, window: int = 63) -> pd.Series:
     Returns:
         Volatility-scaled feature series
     """
-    rolling_vol = feature_srs.rolling(window=window, min_periods=window).std()
+    rolling_vol = feature_srs.rolling(window=window, min_periods=window).std().shift(1)
+    rolling_vol = rolling_vol.where(rolling_vol > 0, np.nan)
     return feature_srs / rolling_vol
 
 
@@ -68,7 +33,11 @@ def standardize_rolling(feature_srs: pd.Series, window: int = 63) -> pd.Series:
     """
     Standardize feature using rolling mean and std (z-score).
 
-    z = (x - rolling_mean) / rolling_std
+    z = (x_t - rolling_mean_{t-1}) / rolling_std_{t-1}
+
+    The rolling mean and std are calculated using only past values (shifted by 1)
+    to avoid lookahead bias. This ensures the z-score at time t only uses
+    information available up to time t-1 for the standardization parameters.
 
     Args:
         feature_srs: Feature series to standardize
@@ -77,43 +46,15 @@ def standardize_rolling(feature_srs: pd.Series, window: int = 63) -> pd.Series:
     Returns:
         Standardized feature series (z-scores)
     """
-    rolling_mean = feature_srs.rolling(window=window, min_periods=window).mean()
-    rolling_std = feature_srs.rolling(window=window, min_periods=window).std()
+    rolling_mean = feature_srs.rolling(window=window, min_periods=window).mean().shift(1)
+    rolling_std = feature_srs.rolling(window=window, min_periods=window).std().shift(1)
+    rolling_std = rolling_std.where(rolling_std > 0, np.nan)
     return (feature_srs - rolling_mean) / rolling_std
-
-
-def load_gdelt_data(gdelt_path: str) -> pd.DataFrame:
-    """
-    Load GDELT data from CSV file.
-
-    Args:
-        gdelt_path: Path to GDELT CSV file
-
-    Returns:
-        DataFrame with GDELT data, datetime index
-    """
-    gdelt_df = pd.read_csv(gdelt_path)
-    gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime'])
-    return gdelt_df
-
-
-def load_returns_data(returns_path: str) -> pd.DataFrame:
-    """
-    Load returns data from CSV file.
-
-    Args:
-        returns_path: Path to returns CSV file
-
-    Returns:
-        DataFrame with returns, date index and country columns
-    """
-    rets_df = pd.read_csv(returns_path, index_col=0, parse_dates=True)
-    return rets_df
 
 
 def compute_features_for_agg_theme(gdelt_df: pd.DataFrame) -> pd.DataFrame:
     """
-    Compute features (polarity, volume_chg) for aggregate theme GDELT data.
+    Compute features (polarity) for aggregate theme GDELT data.
 
     Args:
         gdelt_df: GDELT aggregate theme DataFrame
@@ -123,20 +64,22 @@ def compute_features_for_agg_theme(gdelt_df: pd.DataFrame) -> pd.DataFrame:
     """
     gdelt_df = gdelt_df.copy()
 
-    gdelt_df['polarity'] = compute_polarity(
+    gdelt_df['polarity'] = hlp.compute_polarity(
         gdelt_df['Positive_Sentiment'],
         gdelt_df['Negative_Sentiment'],
         gdelt_df['Positive_Volume'],
         gdelt_df['Negative_Volume']
     )
 
-    total_vol = gdelt_df['Positive_Volume'] + gdelt_df['Negative_Volume'] + gdelt_df['Neutral_Volume']
-    gdelt_df['total_volume'] = total_vol
-
     gdelt_df = gdelt_df.sort_values(['Country', 'Datetime'])
-    gdelt_df['volume_chg'] = gdelt_df.groupby('Country')['total_volume'].pct_change()
 
     gdelt_df = gdelt_df.set_index(['Datetime', 'Country'])
+    if not gdelt_df.index.is_unique:
+        n_dup = len(gdelt_df) - len(gdelt_df.index.unique())
+        raise ValueError(
+            f"compute_features_for_agg_theme: {n_dup} duplicate (Datetime, Country) "
+            f"rows; upstream snap should yield one row per (date, country)."
+        )
 
     return gdelt_df
 
@@ -151,10 +94,9 @@ def add_feature_variants(features_df: pd.DataFrame,
     - polarity_vol252: polarity / 252d volatility
     - polarity_z63: polarity standardized with 63d window
     - polarity_z252: polarity standardized with 252d window
-    - Same for volume_chg
 
     Args:
-        features_df: DataFrame with polarity and volume_chg columns
+        features_df: DataFrame with polarity column
         group_cols: Columns to group by for rolling calculations
 
     Returns:
@@ -162,7 +104,7 @@ def add_feature_variants(features_df: pd.DataFrame,
     """
     features_df = features_df.copy()
 
-    for feature in ['polarity', 'volume_chg']:
+    for feature in ['polarity']:
         features_df[f'{feature}_vol63'] = features_df.groupby(group_cols)[feature].transform(
             lambda x: scale_by_volatility(x, window=63)
         )
@@ -183,6 +125,13 @@ def align_date_indices(df1: pd.DataFrame, df2: pd.DataFrame) -> Tuple[pd.DataFra
     """
     Align two DataFrames by converting datetime indices to date-only.
 
+    Properly preprocessed data has one row per date per asset. Duplicate
+    dates after normalization indicate an upstream aggregation problem
+    (e.g., GDELT snapped at multiple intraday times). A plain mean across
+    duplicates is wrong for sentiment data, which is volume-weighted in the
+    upstream aggregator, so this function raises rather than silently
+    masking the issue.
+
     Args:
         df1: First DataFrame
         df2: Second DataFrame
@@ -199,9 +148,18 @@ def align_date_indices(df1: pd.DataFrame, df2: pd.DataFrame) -> Tuple[pd.DataFra
         df2.index = pd.to_datetime(df2.index.date)
 
     if not df1.index.is_unique:
-        df1 = df1[~df1.index.duplicated(keep='first')]
+        n_extra = len(df1) - len(df1.index.unique())
+        raise ValueError(
+            f"align_date_indices: df1 has {n_extra} extra duplicate-date rows. "
+            f"Aggregate upstream (use helpers.aggregate_gdelt_volume_weighted for "
+            f"GDELT data) before calling this function."
+        )
     if not df2.index.is_unique:
-        df2 = df2[~df2.index.duplicated(keep='first')]
+        n_extra = len(df2) - len(df2.index.unique())
+        raise ValueError(
+            f"align_date_indices: df2 has {n_extra} extra duplicate-date rows. "
+            f"Verify returns data preprocessing upstream."
+        )
 
     common_idx = df1.index.intersection(df2.index)
     return df1.loc[common_idx], df2.loc[common_idx]
@@ -231,16 +189,22 @@ def compute_linear_interp_weights(ranks: pd.Series) -> pd.Series:
 
 def compute_volatility_scaled_positions(weights: pd.Series, volatilities: pd.Series) -> pd.Series:
     """
-    Scale weights to make portfolio risk-neutral.
+    Compute inverse-vol-weighted positions normalized to gross exposure of 1.
 
-    Ensures sum(long_weight * vol) = sum(short_weight * vol).
+    Each weight is divided by its asset's volatility, then both legs are
+    rescaled so |sum(positions)| has unit gross exposure. Risk-neutrality
+    (sum(long*vol) == sum(short*vol)) is achieved only when the input
+    weight vector is symmetric (e.g. linear-interp weights of [..., +w_k,
+    ..., -w_k, ...] or quintile/decile weights of [+1...+1, -1...-1] with
+    equal counts). Asymmetric weight inputs produce a portfolio whose
+    long/short risk legs are not balanced.
 
     Args:
-        weights: Position weights (-1 to +1)
-        volatilities: Asset volatilities
+        weights: Position weights (-1 to +1), nominally symmetric.
+        volatilities: Asset volatilities (must be positive).
 
     Returns:
-        Volatility-scaled positions that are risk-neutral
+        Volatility-scaled positions; risk-neutral iff inputs are symmetric.
     """
     weights = weights.copy()
     volatilities = volatilities.copy()
@@ -261,8 +225,8 @@ def compute_volatility_scaled_positions(weights: pd.Series, volatilities: pd.Ser
     long_sum = vol_weighted[long_mask].sum()
     short_sum = abs(vol_weighted[short_mask].sum())
 
-    if long_sum > 0 and short_sum > 0:
-        total = long_sum + short_sum
+    total = long_sum + short_sum
+    if total > 0:
         vol_weighted[long_mask] = vol_weighted[long_mask] / total
         vol_weighted[short_mask] = vol_weighted[short_mask] / total
 
@@ -329,6 +293,12 @@ def compute_daily_positions(feature_row: pd.Series, volatility_row: pd.Series,
 
     if portfolio_type in ['quintile', 'decile', 'tercile', 'custom']:
         n_extreme = max(1, int(n_valid * extreme_pct))
+        if 2 * n_extreme > n_valid:
+            raise ValueError(
+                f"compute_daily_positions: extreme_pct={extreme_pct} with n_valid={n_valid} "
+                f"yields n_extreme={n_extreme}, which causes top and bottom masks to overlap. "
+                f"Use extreme_pct <= 0.5 or pick a portfolio_type with smaller extremes."
+            )
 
         top_threshold = n_extreme
         bottom_threshold = n_valid - n_extreme + 1
@@ -359,7 +329,11 @@ def compute_backtest_sharpe(features_df: pd.DataFrame, rets_df: pd.DataFrame,
                              is_long_highest_ranking: bool,
                              vol_window: int = 63,
                              transaction_cost_bps: float = 3.0,
-                             portfolio_type: str = 'full') -> float:
+                             portfolio_type: str = 'full',
+                             rebalance_frequency: int = 1,
+                             rolling_vol: pd.DataFrame = None,
+                             eval_start_idx: int = 0,
+                             is_holiday_df: pd.DataFrame = None) -> float:
     """
     Compute backtest Sharpe ratio for given parameters.
 
@@ -370,22 +344,67 @@ def compute_backtest_sharpe(features_df: pd.DataFrame, rets_df: pd.DataFrame,
         vol_window: Window for volatility calculation
         transaction_cost_bps: Transaction cost in basis points
         portfolio_type: 'full' (all securities), 'quintile' (top/bottom 20%), 'decile' (top/bottom 10%)
+        rebalance_frequency: Rebalance every N days (matches deployed strategy
+            cadence so TC accounting in validation Sharpe matches deployment).
+        rolling_vol: Optional pre-computed rolling vol (DataFrame indexed like
+            features_df). If provided, no in-function vol computation occurs,
+            so the caller can pass vol that uses pre-validation burn-in
+            history rather than wasting the first vol_window days of the
+            validation slice. vol[t] is observable at end of t (the position
+            sized with vol[t] earns rets[t+1] via positions.shift(1)), so no
+            shift is required for non-lookahead use.
+        eval_start_idx: Position-index in features_df from which to compute
+            the Sharpe (earlier days are still used for position formation
+            and TC accounting but excluded from the Sharpe statistic).
+        is_holiday_df: Optional holiday indicator DataFrame. When provided,
+            holiday countries have their prior position carried rather than
+            a fresh position computed, matching the deployed backtest behavior.
 
     Returns:
         Annualized Sharpe ratio
     """
     features_df, rets_df = align_date_indices(features_df, rets_df)
 
-    rolling_vol = rets_df.rolling(window=vol_window, min_periods=vol_window).std().shift(1)
+    if rolling_vol is None:
+        vol_min_periods = max(vol_window // 2, 20)
+        # .shift(1) so the vol used at date t depends only on rets through t-1.
+        # This avoids subtle lookahead for late-closing countries whose rets[t]
+        # has not been realized yet at the regional MIN snap time.
+        rolling_vol = rets_df.rolling(window=vol_window, min_periods=vol_min_periods).std().shift(1)
+    else:
+        rolling_vol = rolling_vol.reindex(features_df.index)
+
+    if is_holiday_df is not None:
+        is_holiday_df = is_holiday_df.reindex(features_df.index)
 
     positions_df = pd.DataFrame(0.0, index=features_df.index, columns=features_df.columns)
+    last_positions = pd.Series(0.0, index=features_df.columns)
 
+    rebalance_counter = 0
     for date in features_df.index:
-        if date not in rolling_vol.index:
-            continue
-        vol_row = rolling_vol.loc[date]
-        feature_row = features_df.loc[date]
-        positions_df.loc[date] = compute_daily_positions(feature_row, vol_row, is_long_highest_ranking, portfolio_type)
+        if rebalance_counter % rebalance_frequency == 0:
+            vol_row = rolling_vol.loc[date]
+            feature_row = features_df.loc[date]
+            new_positions = compute_daily_positions(feature_row, vol_row, is_long_highest_ranking, portfolio_type)
+            if is_holiday_df is not None and date in is_holiday_df.index:
+                holiday_row = is_holiday_df.loc[date]
+                holiday_countries = [c for c in new_positions.index
+                                      if c in holiday_row.index and bool(holiday_row[c])
+                                      and c in last_positions.index]
+                for c in holiday_countries:
+                    new_positions[c] = last_positions[c]
+                holiday_gross = float(sum(abs(new_positions[c]) for c in holiday_countries))
+                non_holiday_mask = ~new_positions.index.isin(holiday_countries)
+                non_holiday_gross = float(new_positions[non_holiday_mask].abs().sum())
+                remaining_budget = max(0.0, 1.0 - holiday_gross)
+                if non_holiday_gross > 0 and remaining_budget > 0:
+                    scale = remaining_budget / non_holiday_gross
+                    new_positions[non_holiday_mask] = new_positions[non_holiday_mask] * scale
+                elif non_holiday_gross > 0:
+                    new_positions[non_holiday_mask] = 0.0
+            last_positions = new_positions
+        positions_df.loc[date] = last_positions
+        rebalance_counter += 1
 
     rets_aligned = rets_df.reindex(positions_df.index)
     gross_rets = (positions_df.shift(1) * rets_aligned).sum(axis=1)
@@ -395,6 +414,8 @@ def compute_backtest_sharpe(features_df: pd.DataFrame, rets_df: pd.DataFrame,
     tc_cost = position_changes.sum(axis=1) * (transaction_cost_bps / 10000)
 
     net_rets = gross_rets - tc_cost
+    if eval_start_idx > 0:
+        net_rets = net_rets.iloc[eval_start_idx:]
     net_rets = net_rets.dropna()
 
     if len(net_rets) < 63:
@@ -406,20 +427,30 @@ def compute_backtest_sharpe(features_df: pd.DataFrame, rets_df: pd.DataFrame,
 
 def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame,
                                   burn_in_days: int = 756,
+                                  retrain_freq: int = 63,
                                   vol_window: int = 63,
                                   transaction_cost_bps: float = 3.0,
                                   rebalance_frequency: int = 1,
                                   portfolio_type: str = 'full',
                                   use_dispersion_filter: bool = False,
                                   dispersion_percentile: float = 50.0,
-                                  dispersion_method: str = 'std') -> Tuple[pd.Series, bool, Dict]:
+                                  dispersion_method: str = 'std',
+                                  is_holiday_df: pd.DataFrame = None) -> Tuple[pd.Series, pd.DataFrame, Dict]:
     """
-    Run cross-sectional ranking backtest.
+    Run cross-sectional ranking backtest with burn-in direction selection.
+
+    The long/short direction (is_long_highest_ranking) is selected ONCE using
+    only the first burn_in_days of data, then locked for the entire OOS period.
+    This avoids repeated direction re-selection which conflates in-sample
+    optimization noise with true alpha direction.
 
     Args:
         features_df: DataFrame with features, columns are countries
         rets_df: Returns DataFrame
-        burn_in_days: Training period for determining is_long_highest_ranking
+        burn_in_days: Initial training period before first OOS prediction;
+            also the period used for the one-time direction selection
+        retrain_freq: Days between window boundaries (dispersion threshold is
+            updated each window; direction is NOT re-selected)
         vol_window: Window for volatility calculation
         transaction_cost_bps: Transaction cost in basis points
         rebalance_frequency: Rebalance every N days (1=daily, 5=weekly, 21=monthly)
@@ -429,93 +460,146 @@ def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame
         dispersion_method: 'std' or 'iqr' for dispersion calculation
 
     Returns:
-        Tuple of (portfolio returns, is_long_highest_ranking, metrics dict)
+        Tuple of (portfolio returns, direction history DataFrame, metrics dict).
+        The direction history records the burn-in direction for each OOS window.
     """
-    logging.info("Running cross-sectional ranking backtest")
+    logging.info("Running cross-sectional ranking backtest (burn-in direction selection)")
 
     features_df, rets_df = align_date_indices(features_df, rets_df)
     all_dates = features_df.index.sort_values()
 
     if len(all_dates) <= burn_in_days:
         logging.warning(f"Not enough data: {len(all_dates)} days, need {burn_in_days}")
-        return pd.Series(dtype=float), None, {}
+        return pd.Series(dtype=float), pd.DataFrame(), {}
 
-    train_end_date = all_dates[burn_in_days - 1]
-    test_start_date = all_dates[burn_in_days]
+    vol_min_periods = max(vol_window // 2, 20)
+    # .shift(1): vol[t] depends only on rets through t-1 to avoid lookahead
+    # for late-closing countries whose rets[t] is not yet realized at snap time.
+    rolling_vol = rets_df.rolling(window=vol_window, min_periods=vol_min_periods).std().shift(1)
 
-    train_features = features_df.loc[:train_end_date]
-    train_rets = rets_df.loc[:train_end_date]
-
-    sharpe_long_highest = compute_backtest_sharpe(
-        train_features, train_rets, is_long_highest_ranking=True,
+    # Select direction ONCE on burn-in data, then lock for the entire OOS period.
+    # Sharpe(short_highest) ≈ -Sharpe(long_highest); the approximation error is
+    # -2 * E[TC] / std(net_rets) * sqrt(252), which is negligible at 3 bps TC.
+    burn_in_features = features_df.iloc[:burn_in_days]
+    burn_in_rets = rets_df.reindex(burn_in_features.index)
+    burn_in_vol = rolling_vol.reindex(burn_in_features.index)
+    burn_in_holidays = is_holiday_df.reindex(burn_in_features.index) if is_holiday_df is not None else None
+    sharpe_long_highest_burnin = compute_backtest_sharpe(
+        burn_in_features, burn_in_rets, is_long_highest_ranking=True,
         vol_window=vol_window, transaction_cost_bps=transaction_cost_bps,
-        portfolio_type=portfolio_type
-    )
-    sharpe_short_highest = compute_backtest_sharpe(
-        train_features, train_rets, is_long_highest_ranking=False,
-        vol_window=vol_window, transaction_cost_bps=transaction_cost_bps,
-        portfolio_type=portfolio_type
+        portfolio_type=portfolio_type, rebalance_frequency=rebalance_frequency,
+        rolling_vol=burn_in_vol, eval_start_idx=vol_window,
+        is_holiday_df=burn_in_holidays
     )
 
-    logging.info(f"Training Sharpe (long highest): {sharpe_long_highest:.3f}")
-    logging.info(f"Training Sharpe (short highest): {sharpe_short_highest:.3f}")
-
-    if pd.isna(sharpe_long_highest) and pd.isna(sharpe_short_highest):
+    if pd.isna(sharpe_long_highest_burnin):
         is_long_highest_ranking = True
-    elif pd.isna(sharpe_long_highest):
-        is_long_highest_ranking = False
-    elif pd.isna(sharpe_short_highest):
-        is_long_highest_ranking = True
+        logging.warning("Burn-in Sharpe is NaN; defaulting to long-highest direction")
     else:
-        is_long_highest_ranking = sharpe_long_highest >= sharpe_short_highest
+        is_long_highest_ranking = sharpe_long_highest_burnin >= 0
 
-    logging.info(f"Selected is_long_highest_ranking: {is_long_highest_ranking}")
+    burnin_sharpe_str = f"{sharpe_long_highest_burnin:.3f}" if pd.notna(sharpe_long_highest_burnin) else "NaN"
+    logging.info(f"Direction selected on burn-in ({burn_in_days} days): "
+                 f"long_highest_sharpe={burnin_sharpe_str}, "
+                 f"selected_long_highest={is_long_highest_ranking}")
 
-    test_features = features_df.loc[test_start_date:]
-    test_rets = rets_df.loc[test_start_date:]
-
-    rolling_vol = rets_df.rolling(window=vol_window, min_periods=vol_window).std().shift(1)
-    rolling_vol = rolling_vol.reindex(test_features.index)
-
-    dispersion_threshold = None
-    if use_dispersion_filter:
-        all_dispersions = features_df.apply(
-            lambda row: compute_cross_sectional_dispersion(row, method=dispersion_method),
-            axis=1
-        )
-        dispersion_threshold = all_dispersions.loc[:train_end_date].quantile(dispersion_percentile / 100.0)
-        logging.info(f"Dispersion filter enabled: threshold={dispersion_threshold:.4f} "
-                    f"({dispersion_percentile}th percentile)")
-
-    positions_df = pd.DataFrame(0.0, index=test_features.index, columns=test_features.columns)
-
-    last_positions = None
+    direction_history_list = []
+    positions_df = pd.DataFrame(0.0, index=features_df.index, columns=features_df.columns)
     n_filtered_days = 0
-    for idx, date in enumerate(test_features.index):
-        if date not in rolling_vol.index:
-            continue
 
-        if idx % rebalance_frequency == 0:
-            feature_row = test_features.loc[date]
+    train_end_idx = burn_in_days
+    # Initialize as zeros so the holiday carry-forward logic on the first OOS
+    # day (`last_positions is not None`) is well-defined and a holiday country
+    # gets a 0 position rather than a fresh feature-driven position.
+    last_positions = pd.Series(0.0, index=features_df.columns)
+    # Counter persists across retrain boundaries so the rebalance cadence is
+    # continuous across retrain windows.
+    rebalance_counter = 0
 
-            if use_dispersion_filter:
-                current_dispersion = compute_cross_sectional_dispersion(feature_row, method=dispersion_method)
-                if pd.isna(current_dispersion) or current_dispersion < dispersion_threshold:
-                    n_filtered_days += 1
-                    if last_positions is not None:
-                        positions_df.loc[date] = last_positions
-                    continue
+    while train_end_idx < len(all_dates):
+        train_end_date = all_dates[train_end_idx - 1]
 
-            vol_row = rolling_vol.loc[date]
-            last_positions = compute_daily_positions(feature_row, vol_row, is_long_highest_ranking, portfolio_type)
-            positions_df.loc[date] = last_positions
-        elif last_positions is not None:
-            positions_df.loc[date] = last_positions
+        if train_end_idx + retrain_freq < len(all_dates):
+            test_end_idx = train_end_idx + retrain_freq
+        else:
+            test_end_idx = len(all_dates)
+
+        test_start_date = all_dates[train_end_idx]
+        test_end_date = all_dates[test_end_idx - 1]
+
+        if use_dispersion_filter:
+            train_features_full = features_df.iloc[:train_end_idx]
+            all_dispersions_train = train_features_full.apply(
+                lambda row: compute_cross_sectional_dispersion(row, method=dispersion_method),
+                axis=1
+            )
+            dispersion_threshold = all_dispersions_train.quantile(dispersion_percentile / 100.0)
+        else:
+            dispersion_threshold = None
+
+        direction_history_list.append({
+            'train_end_date': train_end_date,
+            'test_start_date': test_start_date,
+            'test_end_date': test_end_date,
+            'burnin_sharpe_long_highest': sharpe_long_highest_burnin,
+            'is_long_highest_ranking': is_long_highest_ranking,
+            'dispersion_threshold': dispersion_threshold
+        })
+
+        logging.info(f"Period {test_start_date.date()} to {test_end_date.date()}: "
+                     f"using locked direction long_highest={is_long_highest_ranking}")
+
+        for i in range(train_end_idx, test_end_idx):
+            date = all_dates[i]
+
+            if rebalance_counter % rebalance_frequency == 0:
+                feature_row = features_df.loc[date]
+                if use_dispersion_filter:
+                    current_dispersion = compute_cross_sectional_dispersion(feature_row, method=dispersion_method)
+                    if pd.isna(current_dispersion) or current_dispersion < dispersion_threshold:
+                        n_filtered_days += 1
+                        if last_positions is not None:
+                            positions_df.loc[date] = last_positions
+                        continue
+                vol_row = rolling_vol.loc[date]
+                new_positions = compute_daily_positions(feature_row, vol_row, is_long_highest_ranking, portfolio_type)
+                # On a country's holiday, pin its prior position (market closed,
+                # cannot trade) and scale ONLY the non-holiday slice to fill
+                # the remaining gross-of-1 budget. The previous implementation
+                # carried holidays then renormalized everything together, which
+                # rescaled the holiday weight and produced a spurious "trade"
+                # in TC accounting on a closed market.
+                if is_holiday_df is not None and date in is_holiday_df.index and last_positions is not None:
+                    holiday_row = is_holiday_df.loc[date]
+                    holiday_countries = [c for c in new_positions.index
+                                          if c in holiday_row.index and bool(holiday_row[c])
+                                          and c in last_positions.index]
+                    for c in holiday_countries:
+                        new_positions[c] = last_positions[c]
+                    holiday_gross = float(sum(abs(new_positions[c]) for c in holiday_countries))
+                    non_holiday_mask = ~new_positions.index.isin(holiday_countries)
+                    non_holiday_gross = float(new_positions[non_holiday_mask].abs().sum())
+                    remaining_budget = max(0.0, 1.0 - holiday_gross)
+                    if non_holiday_gross > 0 and remaining_budget > 0:
+                        scale = remaining_budget / non_holiday_gross
+                        new_positions[non_holiday_mask] = new_positions[non_holiday_mask] * scale
+                    elif non_holiday_gross > 0:
+                        new_positions[non_holiday_mask] = 0.0
+                last_positions = new_positions
+                positions_df.loc[date] = last_positions
+            elif last_positions is not None:
+                positions_df.loc[date] = last_positions
+            rebalance_counter += 1
+
+        train_end_idx = test_end_idx
+
+    test_start_date = all_dates[burn_in_days]
+    positions_df = positions_df.loc[test_start_date:]
 
     if use_dispersion_filter:
         logging.info(f"Dispersion filter skipped {n_filtered_days} rebalance days")
 
-    test_rets_aligned = test_rets.reindex(positions_df.index)
+    test_rets_aligned = rets_df.reindex(positions_df.index)
     gross_rets = (positions_df.shift(1) * test_rets_aligned).sum(axis=1)
 
     position_changes = positions_df.diff().abs()
@@ -524,17 +608,19 @@ def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame
 
     net_rets = gross_rets - tc_cost
 
+    direction_history_df = pd.DataFrame(direction_history_list)
+
     training_info = {
-        'train_sharpe_long_highest': sharpe_long_highest,
-        'train_sharpe_short_highest': sharpe_short_highest,
-        'is_long_highest_ranking': is_long_highest_ranking,
-        'train_end_date': train_end_date,
-        'test_start_date': test_start_date,
+        'first_test_date': test_start_date,
         'use_dispersion_filter': use_dispersion_filter,
-        'dispersion_threshold': dispersion_threshold if use_dispersion_filter else None
+        'dispersion_percentile': dispersion_percentile if use_dispersion_filter else None,
+        'retrain_freq': retrain_freq,
+        'burnin_sharpe_long_highest': float(sharpe_long_highest_burnin) if pd.notna(sharpe_long_highest_burnin) else None,
+        'is_long_highest_ranking': is_long_highest_ranking,
+        'pct_long_highest_periods': float(direction_history_df['is_long_highest_ranking'].mean()) if len(direction_history_df) > 0 else None
     }
 
-    return net_rets, is_long_highest_ranking, training_info
+    return net_rets, direction_history_df, training_info
 
 
 def run_full_crosssectional_ranking(asset_class: str, region: str,
@@ -572,26 +658,29 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
                                  params['trading_subdir'], returns_file)
 
     logging.info(f"Loading GDELT data from {gdelt_path}")
-    gdelt_df = load_gdelt_data(gdelt_path)
+    gdelt_df = hlp.load_gdelt_data(gdelt_path)
 
     logging.info(f"Loading returns data from {returns_path}")
-    rets_df = load_returns_data(returns_path)
+    rets_df = hlp.load_returns_data(returns_path)
+
+    holidays_file = f"{asset_class}_fut_holidays.csv"
+    holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
+                                  params['holidays_subdir'], holidays_file)
+    logging.info(f"Loading holidays data from {holidays_path}")
+    is_holiday_df = pd.read_csv(holidays_path, index_col=0, parse_dates=True).astype(bool)
 
     if use_theme_data:
         if theme is not None:
             gdelt_df = gdelt_df[gdelt_df['Theme'] == theme]
         gdelt_df_indexed = gdelt_df.copy()
-        gdelt_df_indexed['polarity'] = compute_polarity(
+        gdelt_df_indexed['polarity'] = hlp.compute_polarity(
             gdelt_df_indexed['Positive_Sentiment'],
             gdelt_df_indexed['Negative_Sentiment'],
             gdelt_df_indexed['Positive_Volume'],
             gdelt_df_indexed['Negative_Volume']
         )
-        total_vol = gdelt_df_indexed['Positive_Volume'] + gdelt_df_indexed['Negative_Volume'] + gdelt_df_indexed['Neutral_Volume']
-        gdelt_df_indexed['total_volume'] = total_vol
 
         gdelt_df_indexed = gdelt_df_indexed.sort_values(['Country', 'Theme', 'Datetime'])
-        gdelt_df_indexed['volume_chg'] = gdelt_df_indexed.groupby(['Country', 'Theme'])['total_volume'].pct_change()
 
         gdelt_df_indexed = gdelt_df_indexed.set_index(['Datetime', 'Country', 'Theme'])
         features_df = add_feature_variants(gdelt_df_indexed, group_cols=['Country', 'Theme'])
@@ -628,11 +717,13 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
         rets_subset = rets_df[common_countries]
 
         try:
-            portfolio_rets, is_long_highest, training_info = run_crosssectional_backtest(
+            portfolio_rets, direction_history, training_info = run_crosssectional_backtest(
                 feat_df, rets_subset,
                 burn_in_days=756,
+                retrain_freq=63,
                 vol_window=63,
-                transaction_cost_bps=3.0
+                transaction_cost_bps=3.0,
+                is_holiday_df=is_holiday_df
             )
 
             if len(portfolio_rets.dropna()) > 0:
@@ -642,13 +733,15 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
 
             results[feature_col] = {
                 'portfolio_returns': portfolio_rets,
-                'is_long_highest_ranking': is_long_highest,
+                'direction_history': direction_history,
                 'training_info': training_info,
                 'metrics': metrics
             }
 
+            pct_long = training_info.get('pct_long_highest_periods')
             logging.info(f"  OOS Sharpe: {metrics.get('sharpe', np.nan):.3f}")
-            logging.info(f"  Direction: {'long highest' if is_long_highest else 'short highest'}")
+            if pct_long is not None:
+                logging.info(f"  Pct of OOS periods using long-highest: {pct_long:.0%}")
 
         except Exception as e:
             logging.error(f"Error in {feature_col}: {str(e)}")
@@ -677,6 +770,7 @@ def save_crosssectional_results(results: Dict, asset_class: str, region: str,
 
     metrics_list = []
     training_params_list = []
+    direction_history_records = []
 
     for key, result in results.items():
         if 'error' not in result:
@@ -687,6 +781,12 @@ def save_crosssectional_results(results: Dict, asset_class: str, region: str,
             training_info = result['training_info'].copy()
             training_info['config'] = key
             training_params_list.append(training_info)
+
+            direction_history = result.get('direction_history')
+            if direction_history is not None and len(direction_history) > 0:
+                direction_history = direction_history.copy()
+                direction_history['config'] = key
+                direction_history_records.append(direction_history)
 
     if metrics_list:
         metrics_df = pd.DataFrame(metrics_list)
@@ -701,6 +801,12 @@ def save_crosssectional_results(results: Dict, asset_class: str, region: str,
         training_file = os.path.join(output_dir, f"crosssec_training_{asset_class}_{region}{theme_suffix}.csv")
         training_df.to_csv(training_file)
         logging.info(f"Saved training params to {training_file}")
+
+    if direction_history_records:
+        direction_df = pd.concat(direction_history_records, ignore_index=True)
+        direction_file = os.path.join(output_dir, f"crosssec_direction_history_{asset_class}_{region}{theme_suffix}.csv")
+        direction_df.to_csv(direction_file, index=False)
+        logging.info(f"Saved direction history to {direction_file}")
 
     for key, result in results.items():
         if 'error' not in result:
@@ -764,10 +870,16 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
                                  params['trading_subdir'], returns_file)
 
     logging.info(f"Loading GDELT data from {gdelt_path}")
-    gdelt_df = load_gdelt_data(gdelt_path)
+    gdelt_df = hlp.load_gdelt_data(gdelt_path)
 
     logging.info(f"Loading returns data from {returns_path}")
-    rets_df = load_returns_data(returns_path)
+    rets_df = hlp.load_returns_data(returns_path)
+
+    holidays_file = f"{asset_class}_fut_holidays.csv"
+    holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
+                                  params['holidays_subdir'], holidays_file)
+    logging.info(f"Loading holidays data from {holidays_path}")
+    is_holiday_df = pd.read_csv(holidays_path, index_col=0, parse_dates=True).astype(bool)
 
     themes_for_subnarrative = theme_groupings_df[
         theme_groupings_df['Subnarrative'] == subnarrative
@@ -785,13 +897,9 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
         logging.warning(f"No GDELT data found for themes in subnarrative: {subnarrative}")
         return {}
 
-    gdelt_agg = gdelt_filtered.groupby(['Datetime', 'Country']).agg({
-        'Positive_Sentiment': 'mean',
-        'Negative_Sentiment': 'mean',
-        'Positive_Volume': 'sum',
-        'Negative_Volume': 'sum',
-        'Neutral_Volume': 'sum'
-    }).reset_index()
+    gdelt_agg = hlp.aggregate_gdelt_volume_weighted(
+        gdelt_filtered, group_cols=['Datetime', 'Country']
+    )
 
     features_df = compute_features_for_agg_theme(gdelt_agg)
     features_df = add_feature_variants(features_df, group_cols=['Country'])
@@ -823,11 +931,13 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
         rets_subset = rets_df[common_countries]
 
         try:
-            portfolio_rets, is_long_highest, training_info = run_crosssectional_backtest(
+            portfolio_rets, direction_history, training_info = run_crosssectional_backtest(
                 feat_df, rets_subset,
                 burn_in_days=756,
+                retrain_freq=63,
                 vol_window=63,
-                transaction_cost_bps=3.0
+                transaction_cost_bps=3.0,
+                is_holiday_df=is_holiday_df
             )
 
             if len(portfolio_rets.dropna()) > 0:
@@ -837,13 +947,15 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
 
             results[feature_col] = {
                 'portfolio_returns': portfolio_rets,
-                'is_long_highest_ranking': is_long_highest,
+                'direction_history': direction_history,
                 'training_info': training_info,
                 'metrics': metrics
             }
 
+            pct_long = training_info.get('pct_long_highest_periods')
             logging.info(f"  OOS Sharpe: {metrics.get('sharpe', np.nan):.3f}")
-            logging.info(f"  Direction: {'long highest' if is_long_highest else 'short highest'}")
+            if pct_long is not None:
+                logging.info(f"  Pct of OOS periods using long-highest: {pct_long:.0%}")
 
         except Exception as e:
             logging.error(f"Error in {feature_col}: {str(e)}")
@@ -914,7 +1026,7 @@ def main():
                                 'subnarrative': subnarrative,
                                 'feature': feature_col,
                                 'sharpe': result['metrics'].get('sharpe', np.nan),
-                                'is_long_highest': result.get('is_long_highest_ranking', None)
+                                'pct_long_highest_periods': result.get('training_info', {}).get('pct_long_highest_periods')
                             })
 
             except Exception as e:

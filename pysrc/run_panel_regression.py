@@ -9,8 +9,6 @@ import itertools
 import warnings
 from sklearn.linear_model import Lasso, ElasticNet, LinearRegression
 from sklearn.preprocessing import StandardScaler
-from scipy.optimize import minimize
-import statsmodels.api as sm
 
 import helpers as hlp
 import portfolio_metrics as pm
@@ -60,48 +58,6 @@ def load_subnarratives_to_include(params: dict) -> List[str]:
     return subnarratives_df['Subnarrative'].tolist()
 
 
-def load_gdelt_theme_data(gdelt_path: str) -> pd.DataFrame:
-    """
-    Load GDELT per-theme data from CSV file.
-
-    Args:
-        gdelt_path: Path to GDELT per-theme CSV file
-
-    Returns:
-        DataFrame with GDELT data
-    """
-    gdelt_df = pd.read_csv(gdelt_path)
-    gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime'])
-    return gdelt_df
-
-
-def load_returns_data(returns_path: str) -> pd.DataFrame:
-    """
-    Load returns data from CSV file.
-
-    Args:
-        returns_path: Path to returns CSV file
-
-    Returns:
-        DataFrame with returns, date index and country columns
-    """
-    rets_df = pd.read_csv(returns_path, index_col=0, parse_dates=True)
-    return rets_df
-
-
-def compute_polarity(pos_sent: pd.Series, neg_sent: pd.Series,
-                     pos_vol: pd.Series, neg_vol: pd.Series) -> pd.Series:
-    """Compute polarity = pos_sent * pos_vol + neg_sent * neg_vol."""
-    return pos_sent * pos_vol + neg_sent * neg_vol
-
-
-def compute_volume_chg(pos_vol: pd.Series, neg_vol: pd.Series,
-                       neutral_vol: pd.Series) -> pd.Series:
-    """Compute volume change as percentage change of total volume."""
-    total_vol = pos_vol + neg_vol + neutral_vol
-    return total_vol.pct_change()
-
-
 def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
                         theme_groupings_df: pd.DataFrame,
                         subnarratives_to_include: List[str],
@@ -111,12 +67,20 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
                         add_surprise: bool = False,
                         add_cross_sectional: bool = False,
                         momentum_windows: List[int] = None,
-                        surprise_window: int = 20) -> pd.DataFrame:
+                        surprise_window: int = 20,
+                        add_direction: bool = False) -> pd.DataFrame:
     """
     Prepare panel data for regression with subnarratives as features.
 
     Features are aggregated by subnarrative, not individual themes, to reduce
     dimensionality and improve regularization effectiveness.
+
+    vol_scaled and standardized transformations are applied only to the raw
+    polarity columns (polarity_{subnarrative}), not to derived features such as
+    momentum differences, surprise deviations, cross-sectional z-scores, or
+    percentile ranks. Derived features have their own natural scales and
+    applying a time-series rolling transformation to them (e.g., vol-scaling a
+    bounded percentile rank) is not meaningful.
 
     Args:
         gdelt_df: GDELT per-theme DataFrame
@@ -130,9 +94,12 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
         add_cross_sectional: Whether to add cross-sectional features (relative to peers)
         momentum_windows: List of lookback windows for momentum (default [5, 21])
         surprise_window: Lookback window for surprise calculation (default 20)
+        add_direction: If True, add a Direction column (1 = positive next-day return,
+            0 = negative, NaN = zero or missing). Used by the logistic regression.
 
     Returns:
-        Panel DataFrame with country-date index and subnarrative features
+        Panel DataFrame with country-date index, subnarrative features, and Return.
+        Also includes Direction if add_direction=True.
     """
     if momentum_windows is None:
         momentum_windows = [5, 21]
@@ -151,39 +118,25 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
 
     logging.info(f"GDELT data filtered to {len(gdelt_df)} rows across {gdelt_df['Subnarrative'].nunique()} subnarratives")
 
-    gdelt_agg = gdelt_df.groupby(['Datetime', 'Country', 'Subnarrative']).agg({
-        'Positive_Sentiment': 'mean',
-        'Negative_Sentiment': 'mean',
-        'Positive_Volume': 'sum',
-        'Negative_Volume': 'sum',
-        'Neutral_Volume': 'sum'
-    }).reset_index()
+    gdelt_agg = hlp.aggregate_gdelt_volume_weighted(
+        gdelt_df, group_cols=['Datetime', 'Country', 'Subnarrative']
+    )
 
-    gdelt_agg['polarity'] = compute_polarity(
+    gdelt_agg['polarity'] = hlp.compute_polarity(
         gdelt_agg['Positive_Sentiment'],
         gdelt_agg['Negative_Sentiment'],
         gdelt_agg['Positive_Volume'],
         gdelt_agg['Negative_Volume']
     )
 
-    gdelt_agg['total_volume'] = (gdelt_agg['Positive_Volume'] +
-                                  gdelt_agg['Negative_Volume'] +
-                                  gdelt_agg['Neutral_Volume'])
-
-    gdelt_agg = gdelt_agg.sort_values(['Country', 'Subnarrative', 'Datetime'])
-    gdelt_agg['volume_chg'] = gdelt_agg.groupby(['Country', 'Subnarrative'])['total_volume'].pct_change()
-
-    polarity_pivot = gdelt_agg.pivot_table(
-        index=['Datetime', 'Country'], columns='Subnarrative', values='polarity', aggfunc='first'
+    polarity_pivot = (
+        gdelt_agg
+        .set_index(['Datetime', 'Country', 'Subnarrative'])['polarity']
+        .unstack('Subnarrative')
     )
-    volume_chg_pivot = gdelt_agg.pivot_table(
-        index=['Datetime', 'Country'], columns='Subnarrative', values='volume_chg', aggfunc='first'
-    )
-
     polarity_pivot.columns = [f'polarity_{s}' for s in polarity_pivot.columns]
-    volume_chg_pivot.columns = [f'volume_chg_{s}' for s in volume_chg_pivot.columns]
 
-    panel_df = pd.concat([polarity_pivot, volume_chg_pivot], axis=1)
+    panel_df = polarity_pivot.copy()
 
     polarity_cols = [c for c in panel_df.columns if c.startswith('polarity_')]
 
@@ -205,7 +158,7 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
         for col in polarity_cols:
             surp_col = f'{col}_surprise'
             rolling_mean = panel_df.groupby('Country')[col].transform(
-                lambda x: x.rolling(window=surprise_window, min_periods=min_periods_surprise).mean()
+                lambda x: x.rolling(window=surprise_window, min_periods=min_periods_surprise).mean().shift(1)
             )
             panel_df[surp_col] = panel_df[col] - rolling_mean
         panel_df = panel_df.set_index(['Datetime', 'Country'])
@@ -227,21 +180,21 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
 
     if feature_type == 'vol_scaled':
         panel_df = panel_df.reset_index()
-        for col in [c for c in panel_df.columns if c not in ['Datetime', 'Country']]:
+        for col in polarity_cols:
             rolling_vol = panel_df.groupby('Country')[col].transform(
-                lambda x: x.rolling(window=vol_window, min_periods=vol_window).std()
+                lambda x: x.rolling(window=vol_window, min_periods=vol_window).std().shift(1)
             )
             panel_df[col] = panel_df[col] / rolling_vol
         panel_df = panel_df.set_index(['Datetime', 'Country'])
 
     elif feature_type == 'standardized':
         panel_df = panel_df.reset_index()
-        for col in [c for c in panel_df.columns if c not in ['Datetime', 'Country']]:
+        for col in polarity_cols:
             rolling_mean = panel_df.groupby('Country')[col].transform(
-                lambda x: x.rolling(window=vol_window, min_periods=vol_window).mean()
+                lambda x: x.rolling(window=vol_window, min_periods=vol_window).mean().shift(1)
             )
             rolling_std = panel_df.groupby('Country')[col].transform(
-                lambda x: x.rolling(window=vol_window, min_periods=vol_window).std()
+                lambda x: x.rolling(window=vol_window, min_periods=vol_window).std().shift(1)
             )
             panel_df[col] = (panel_df[col] - rolling_mean) / rolling_std
         panel_df = panel_df.set_index(['Datetime', 'Country'])
@@ -269,7 +222,15 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
 
     panel_df['Return'] = rets_long['Return']
 
-    logging.info(f"Panel data prepared with {len([c for c in panel_df.columns if c != 'Return'])} features")
+    if add_direction:
+        panel_df['Direction'] = np.where(
+            panel_df['Return'].isna() | (panel_df['Return'] == 0),
+            np.nan,
+            (panel_df['Return'] > 0).astype(float)
+        )
+
+    n_features = len([c for c in panel_df.columns if c not in ['Return', 'Direction']])
+    logging.info(f"Panel data prepared with {n_features} features")
     logging.info("Note: Returns are shifted so features[t] predict returns[t+1] (next day)")
 
     return panel_df
@@ -278,6 +239,14 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
 def apply_fixed_effects(panel_df: pd.DataFrame, X_cols: List[str]) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """
     Apply within transformation for fixed effects (demean within entity).
+
+    The model is trained to predict y - country_mean(y), so raw-output
+    predictions on test data live in DEMEANED-y space. Cross-sectional
+    ranking is performed directly on demeaned predictions to isolate the
+    pure GDELT sentiment signal. Adding back country_means_y would
+    contaminate the ranking with return persistence (countries with higher
+    historical returns would be systematically ranked higher regardless of
+    their current GDELT signal).
 
     Args:
         panel_df: Panel DataFrame with multi-index (date, country)
@@ -296,32 +265,34 @@ def apply_fixed_effects(panel_df: pd.DataFrame, X_cols: List[str]) -> Tuple[pd.D
     return X_demeaned, y_demeaned
 
 
-def apply_random_effects(panel_df: pd.DataFrame, X_cols: List[str]) -> Tuple[pd.DataFrame, pd.Series]:
+def apply_random_effects(panel_df: pd.DataFrame, X_cols: List[str],
+                          theta: Optional[float] = None) -> Tuple[pd.DataFrame, pd.Series]:
     """
     Apply quasi-demeaning for random effects (GLS transformation).
 
     Uses proper within-variance estimation from residuals rather than
     overall_var - between_var approximation.
 
+    IMPORTANT: ``panel_df`` must already have the last training date excluded
+    by the caller (``train_dates = all_dates[:max(0, train_end_idx - 1)]`` in
+    the backtest loop). The Return at the last training panel-date is
+    rets_shifted_df = rets_df.shift(-1) ⇒ first OOS return; including it would
+    leak OOS y into theta. The backtest enforces this; if you call this
+    function from a new code path, do the same exclusion first.
+
     Args:
         panel_df: Panel DataFrame with multi-index (date, country)
         X_cols: Feature column names
+        theta: Pre-computed Swamy-Arora theta. If None, computed from panel_df.
+            Pass the value already computed by the caller to avoid redundant work.
 
     Returns:
         Tuple of (quasi-demeaned X DataFrame, quasi-demeaned y Series)
     """
     panel_df = panel_df.copy()
 
-    country_counts = panel_df.groupby('Country').size()
-    T_bar = country_counts.mean()
-
-    residuals = panel_df['Return'] - panel_df.groupby('Country')['Return'].transform('mean')
-    within_var = residuals.var()
-    between_var = panel_df.groupby('Country')['Return'].mean().var()
-    within_var = max(within_var, 0.001)
-
-    theta = 1 - np.sqrt(within_var / (within_var + T_bar * between_var)) if between_var > 0 else 0
-    theta = np.clip(theta, 0, 1)
+    if theta is None:
+        theta, _ = hlp.compute_re_theta(panel_df, return_col='Return')
 
     country_means = panel_df.groupby('Country')[X_cols + ['Return']].transform('mean')
     overall_means = panel_df[X_cols + ['Return']].mean()
@@ -332,18 +303,19 @@ def apply_random_effects(panel_df: pd.DataFrame, X_cols: List[str]) -> Tuple[pd.
     return X_quasi, y_quasi
 
 
-def fit_lasso(X: np.ndarray, y: np.ndarray, alpha: float = 0.01) -> np.ndarray:
-    """Fit LASSO regression."""
+def fit_lasso(X: np.ndarray, y: np.ndarray, alpha: float = 0.01) -> Tuple[np.ndarray, float]:
+    """Fit LASSO regression. Returns (coef, intercept)."""
     model = Lasso(alpha=alpha, max_iter=10000, random_state=0)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         model.fit(X, y)
-    return model.coef_
+    return model.coef_, float(model.intercept_)
 
 
-def fit_relaxed_lasso(X: np.ndarray, y: np.ndarray, alpha: float = 0.01) -> np.ndarray:
+def fit_relaxed_lasso(X: np.ndarray, y: np.ndarray, alpha: float = 0.01) -> Tuple[np.ndarray, float]:
     """
     Fit Relaxed LASSO (LASSO for selection, OLS on selected features).
+    Returns (coef, intercept).
     """
     lasso = Lasso(alpha=alpha, max_iter=10000, random_state=0)
     with warnings.catch_warnings():
@@ -352,7 +324,7 @@ def fit_relaxed_lasso(X: np.ndarray, y: np.ndarray, alpha: float = 0.01) -> np.n
 
     selected = np.abs(lasso.coef_) > 1e-6
     if selected.sum() == 0:
-        return lasso.coef_
+        return lasso.coef_, float(lasso.intercept_)
 
     ols = LinearRegression()
     ols.fit(X[:, selected], y)
@@ -360,67 +332,68 @@ def fit_relaxed_lasso(X: np.ndarray, y: np.ndarray, alpha: float = 0.01) -> np.n
     coef = np.zeros(X.shape[1])
     coef[selected] = ols.coef_
 
-    return coef
+    return coef, float(ols.intercept_)
 
 
 def fit_elastic_net(X: np.ndarray, y: np.ndarray, alpha: float = 0.01,
-                    l1_ratio: float = 0.5) -> np.ndarray:
-    """Fit Elastic Net regression."""
+                    l1_ratio: float = 0.5) -> Tuple[np.ndarray, float]:
+    """Fit Elastic Net regression. Returns (coef, intercept)."""
     model = ElasticNet(alpha=alpha, l1_ratio=l1_ratio, max_iter=10000, random_state=0)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         model.fit(X, y)
-    return model.coef_
+    return model.coef_, float(model.intercept_)
 
 
-def scad_penalty(theta: float, lam: float, a: float = 3.7) -> float:
-    """
-    SCAD penalty function.
-    """
-    theta_abs = np.abs(theta)
-    if theta_abs <= lam:
-        return lam * theta_abs
-    elif theta_abs <= a * lam:
-        return (2 * a * lam * theta_abs - theta_abs**2 - lam**2) / (2 * (a - 1))
-    else:
-        return lam**2 * (a + 1) / 2
-
-
-def fit_scad(X: np.ndarray, y: np.ndarray, alpha: float = 0.01,
-              a: float = 3.7, max_iter: int = 100, tol: float = 1e-4) -> np.ndarray:
-    """
-    Fit SCAD regression using iterative reweighted LASSO.
-    """
-    lasso = Lasso(alpha=alpha, max_iter=10000, random_state=0)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        lasso.fit(X, y)
-    coef = lasso.coef_.copy()
-
-    for iteration in range(max_iter):
-        old_coef = coef.copy()
-
-        weights = np.ones(len(coef))
-        for j, c in enumerate(coef):
-            c_abs = np.abs(c) + 1e-8
-            if c_abs <= alpha:
-                weights[j] = 1.0
-            elif c_abs <= a * alpha:
-                weights[j] = (a * alpha - c_abs) / ((a - 1) * alpha * c_abs)
-            else:
-                weights[j] = 1e-8
-
-        X_weighted = X * np.sqrt(weights)
-        lasso = Lasso(alpha=alpha, max_iter=10000, random_state=0)
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            lasso.fit(X_weighted, y)
-        coef = lasso.coef_ / (np.sqrt(weights) + 1e-8)
-
-        if np.max(np.abs(coef - old_coef)) < tol:
-            break
-
-    return coef
+# SCAD disabled: keep code commented in case we re-enable later.
+# def scad_penalty(theta: float, lam: float, a: float = 3.7) -> float:
+#     """
+#     SCAD penalty function.
+#     """
+#     theta_abs = np.abs(theta)
+#     if theta_abs <= lam:
+#         return lam * theta_abs
+#     elif theta_abs <= a * lam:
+#         return (2 * a * lam * theta_abs - theta_abs**2 - lam**2) / (2 * (a - 1))
+#     else:
+#         return lam**2 * (a + 1) / 2
+#
+#
+# def fit_scad(X: np.ndarray, y: np.ndarray, alpha: float = 0.01,
+#               a: float = 3.7, max_iter: int = 100, tol: float = 1e-4) -> np.ndarray:
+#     """
+#     Fit SCAD regression using iterative reweighted LASSO.
+#     """
+#     lasso = Lasso(alpha=alpha, max_iter=10000, random_state=0)
+#     with warnings.catch_warnings():
+#         warnings.simplefilter("ignore")
+#         lasso.fit(X, y)
+#     coef = lasso.coef_.copy()
+#
+#     for iteration in range(max_iter):
+#         old_coef = coef.copy()
+#
+#         weights = np.ones(len(coef))
+#         for j, c in enumerate(coef):
+#             c_abs = np.abs(c) + 1e-8
+#             if c_abs <= alpha:
+#                 weights[j] = 1.0
+#             elif c_abs <= a * alpha:
+#                 weights[j] = (a * alpha - c_abs) / ((a - 1) * alpha * c_abs)
+#             else:
+#                 weights[j] = 1e-8
+#
+#         X_weighted = X * np.sqrt(weights)
+#         lasso = Lasso(alpha=alpha, max_iter=10000, random_state=0)
+#         with warnings.catch_warnings():
+#             warnings.simplefilter("ignore")
+#             lasso.fit(X_weighted, y)
+#         coef = lasso.coef_ / (np.sqrt(weights) + 1e-8)
+#
+#         if np.max(np.abs(coef - old_coef)) < tol:
+#             break
+#
+#     return coef
 
 
 def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
@@ -437,7 +410,7 @@ def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
         train_data: Training DataFrame with multi-index (date, country), features, and Return
         X_cols: Feature column names
         panel_type: 'fixed', 'random', or 'pooled'
-        method: 'lasso', 'relaxed_lasso', 'elastic_net', or 'scad'
+        method: 'lasso', 'relaxed_lasso', or 'elastic_net' (scad disabled)
         alphas: List of alpha values to try
         n_splits: Number of CV splits
 
@@ -445,14 +418,24 @@ def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
         Optimal alpha value
     """
     if alphas is None:
-        alphas = [1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 5e-4, 1e-3, 5e-3, 1e-2]
+        # Trimmed alpha grid: drops the 1e-8/1e-7/1e-6 OLS-equivalent values
+        # that previously biased CV toward unregularized fits when in-sample
+        # noise validated better than true shrinkage.
+        alphas = [1e-4, 5e-4, 1e-3, 5e-3, 1e-2, 5e-2, 1e-1]
 
     dates = train_data.index.get_level_values(0).values
     unique_dates = np.unique(dates)
     n_dates = len(unique_dates)
 
-    if n_dates < n_splits + 1:
-        logging.warning(f"Not enough unique dates ({n_dates}) for {n_splits} CV splits, using alpha=0.01")
+    # Always train on at least n_initial_train_folds folds before evaluating
+    # the first validation fold. Without this, the first fold trained on
+    # ~n_dates/(n_splits+1) dates, which for ~30 features is borderline
+    # rank-deficient and contributes mostly noise to alpha selection.
+    n_initial_train_folds = 3
+    total_folds = n_initial_train_folds + n_splits
+    if n_dates < total_folds:
+        logging.warning(f"Not enough unique dates ({n_dates}) for {n_splits} CV splits "
+                        f"with {n_initial_train_folds}-fold initial training, using alpha=0.01")
         return 0.01
 
     best_alpha = alphas[0]
@@ -460,16 +443,22 @@ def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
     best_n_nonzero = 0
 
     for alpha in alphas:
-        scores = []
+        # Pool validation predictions/actuals across all folds and score on the
+        # pooled vector. Per-fold MSE means are dominated by the worst fold;
+        # pooling weights each fold by its actual sample count and gives a
+        # lower-variance estimate of the alpha's expected performance.
+        pooled_y = []
+        pooled_pred = []
         n_nonzero_list = []
 
-        fold_size = n_dates // (n_splits + 1)
+        fold_size = n_dates // total_folds
 
         for i in range(n_splits):
-            train_end_date_idx = (i + 1) * fold_size
+            train_end_date_idx = (n_initial_train_folds + i) * fold_size
             val_end_date_idx = min(train_end_date_idx + fold_size, n_dates)
 
-            train_dates_set = set(unique_dates[:train_end_date_idx])
+            # Exclude the last training date: its Return = return[first val date] (lookahead).
+            train_dates_set = set(unique_dates[:max(1, train_end_date_idx - 1)])
             val_dates_set = set(unique_dates[train_end_date_idx:val_end_date_idx])
 
             train_mask = np.array([d in train_dates_set for d in dates])
@@ -493,15 +482,13 @@ def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
             cv_train_valid = cv_train_data.iloc[valid_train]
             cv_val_valid = cv_val_data.iloc[valid_val]
 
-            scaler = StandardScaler()
             y_scaler = StandardScaler()
 
             if panel_type == 'fixed':
                 country_means = cv_train_valid.groupby('Country')[X_cols].mean()
                 overall_mean = cv_train_valid[X_cols].mean()
                 X_train_fe = cv_train_valid[X_cols] - cv_train_valid.groupby('Country')[X_cols].transform('mean')
-                X_train_cv = np.nan_to_num(X_train_fe.values, nan=0.0)
-                X_train_cv = scaler.fit_transform(X_train_cv)
+                X_train_cv, col_means, col_stds = hlp.fit_transform_standardize_nan_aware(X_train_fe.values)
 
                 y_train_fe = cv_train_valid['Return'] - cv_train_valid.groupby('Country')['Return'].transform('mean')
                 y_train_cv = y_train_fe.values
@@ -518,19 +505,11 @@ def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
                     else:
                         X_val_fe.iloc[idx] = X_val_fe.iloc[idx] - overall_mean
                         y_val_fe.iloc[idx] = y_val_fe.iloc[idx] - overall_mean_y
-                X_val_cv = np.nan_to_num(X_val_fe.values, nan=0.0)
-                X_val_cv = scaler.transform(X_val_cv)
+                X_val_cv = hlp.transform_standardize_nan_aware(X_val_fe.values, col_means, col_stds)
                 y_val_cv = y_val_fe.values
 
             elif panel_type == 'random':
-                country_counts = cv_train_valid.groupby('Country').size()
-                T_bar = country_counts.mean()
-                residuals = cv_train_valid['Return'] - cv_train_valid.groupby('Country')['Return'].transform('mean')
-                within_var = residuals.var()
-                between_var = cv_train_valid.groupby('Country')['Return'].mean().var()
-                within_var = max(within_var, 0.001)
-                theta = 1 - np.sqrt(within_var / (within_var + T_bar * between_var)) if between_var > 0 else 0
-                theta = np.clip(theta, 0, 1)
+                theta, _ = hlp.compute_re_theta(cv_train_valid, return_col='Return')
 
                 country_means = cv_train_valid.groupby('Country')[X_cols].mean()
                 overall_means = cv_train_valid[X_cols].mean()
@@ -539,8 +518,7 @@ def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
 
                 X_train_re = cv_train_valid[X_cols] - theta * cv_train_valid.groupby('Country')[X_cols].transform('mean') + theta * overall_means
                 y_train_re = cv_train_valid['Return'] - theta * cv_train_valid.groupby('Country')['Return'].transform('mean') + theta * overall_mean_y
-                X_train_cv = np.nan_to_num(X_train_re.values, nan=0.0)
-                X_train_cv = scaler.fit_transform(X_train_cv)
+                X_train_cv, col_means, col_stds = hlp.fit_transform_standardize_nan_aware(X_train_re.values)
                 y_train_cv = y_train_re.values
 
                 X_val_re = cv_val_valid[X_cols].copy()
@@ -551,56 +529,45 @@ def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
                     if country in country_means.index:
                         X_val_re.iloc[idx] = X_val_re.iloc[idx] - theta * country_means.loc[country] + theta * overall_means_arr
                         y_val_re.iloc[idx] = y_val_re.iloc[idx] - theta * country_means_y.loc[country] + theta * overall_mean_y
-                X_val_cv = np.nan_to_num(X_val_re.values, nan=0.0)
-                X_val_cv = scaler.transform(X_val_cv)
+                X_val_cv = hlp.transform_standardize_nan_aware(X_val_re.values, col_means, col_stds)
                 y_val_cv = y_val_re.values
 
             else:
-                X_train_cv = np.nan_to_num(cv_train_valid[X_cols].values, nan=0.0)
-                X_train_cv = scaler.fit_transform(X_train_cv)
+                X_train_cv, col_means, col_stds = hlp.fit_transform_standardize_nan_aware(cv_train_valid[X_cols].values)
                 y_train_cv = cv_train_valid['Return'].values
-                X_val_cv = np.nan_to_num(cv_val_valid[X_cols].values, nan=0.0)
-                X_val_cv = scaler.transform(X_val_cv)
+                X_val_cv = hlp.transform_standardize_nan_aware(cv_val_valid[X_cols].values, col_means, col_stds)
                 y_val_cv = cv_val_valid['Return'].values
 
             X_train_cv = np.nan_to_num(X_train_cv, nan=0.0, posinf=0.0, neginf=0.0)
             X_val_cv = np.nan_to_num(X_val_cv, nan=0.0, posinf=0.0, neginf=0.0)
 
-            valid_y_train = ~np.isnan(y_train_cv)
-            valid_y_val = ~np.isnan(y_val_cv)
-            if valid_y_train.sum() < 50 or valid_y_val.sum() < 10:
-                continue
-
-            X_train_cv = X_train_cv[valid_y_train]
-            y_train_cv = y_train_cv[valid_y_train]
-            X_val_cv = X_val_cv[valid_y_val]
-            y_val_cv = y_val_cv[valid_y_val]
-
             y_train_scaled = y_scaler.fit_transform(y_train_cv.reshape(-1, 1)).ravel()
 
             if method == 'lasso':
-                coef = fit_lasso(X_train_cv, y_train_scaled, alpha)
+                coef, intercept = fit_lasso(X_train_cv, y_train_scaled, alpha)
             elif method == 'relaxed_lasso':
-                coef = fit_relaxed_lasso(X_train_cv, y_train_scaled, alpha)
+                coef, intercept = fit_relaxed_lasso(X_train_cv, y_train_scaled, alpha)
             elif method == 'elastic_net':
-                coef = fit_elastic_net(X_train_cv, y_train_scaled, alpha)
-            elif method == 'scad':
-                coef = fit_scad(X_train_cv, y_train_scaled, alpha)
+                coef, intercept = fit_elastic_net(X_train_cv, y_train_scaled, alpha)
+            # elif method == 'scad':
+            #     coef = fit_scad(X_train_cv, y_train_scaled, alpha)
             else:
                 raise ValueError(f"Unknown method: {method}")
 
             n_nonzero_list.append(np.sum(np.abs(coef) > 1e-6))
-            y_pred_scaled = X_val_cv @ coef
+            y_pred_scaled = X_val_cv @ coef + intercept
             y_pred = y_scaler.inverse_transform(y_pred_scaled.reshape(-1, 1)).ravel()
-            mse = np.mean((y_val_cv - y_pred) ** 2)
-            scores.append(-mse)
+            pooled_y.append(y_val_cv)
+            pooled_pred.append(y_pred)
 
-        if scores:
-            mean_score = np.mean(scores)
-            mean_n_nonzero = np.mean(n_nonzero_list)
+        if pooled_y:
+            y_concat = np.concatenate(pooled_y)
+            p_concat = np.concatenate(pooled_pred)
+            score = -float(np.mean((y_concat - p_concat) ** 2))
+            mean_n_nonzero = float(np.mean(n_nonzero_list))
 
-            if mean_score > best_score:
-                best_score = mean_score
+            if score > best_score:
+                best_score = score
                 best_alpha = alpha
                 best_n_nonzero = mean_n_nonzero
 
@@ -614,7 +581,12 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
                                     burn_in_days: int = 756,
                                     retrain_freq: int = 63,
                                     vol_window: int = 63,
-                                    transaction_cost_bps: float = 3.0) -> Tuple[pd.Series, pd.DataFrame]:
+                                    transaction_cost_bps: float = 3.0,
+                                    is_holiday_df: pd.DataFrame = None,
+                                    vol_df: pd.DataFrame = None,
+                                    rebalance_frequency: int = 1,
+                                    returns_calendar: pd.DatetimeIndex = None,
+                                    rets_df: pd.DataFrame = None) -> Tuple[pd.Series, pd.DataFrame]:
     """
     Run panel regression backtest with rolling retraining.
 
@@ -622,11 +594,16 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
         panel_df: Panel DataFrame with features and returns
         X_cols: Feature column names
         panel_type: 'fixed' or 'random'
-        reg_method: 'lasso', 'relaxed_lasso', 'elastic_net', or 'scad'
+        reg_method: 'lasso', 'relaxed_lasso', or 'elastic_net' (scad disabled)
         burn_in_days: Minimum training period
         retrain_freq: Days between retraining
         vol_window: Window for volatility scaling
         transaction_cost_bps: Transaction cost in basis points
+        rets_df: Original (unshifted) returns DataFrame for full-calendar P&L.
+            When provided, positions are expanded to all trading days in
+            returns_calendar (forward-filling across GDELT-gap days) so that
+            held positions earn returns on every calendar day, not just on days
+            that have GDELT data.
 
     Returns:
         Tuple of (portfolio returns, coefficients history DataFrame)
@@ -638,7 +615,16 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
 
     coef_history_list = []
     all_positions_list = []
-    all_returns_list = []
+
+    # Both last_positions_ser and test_date_local_idx persist across retrain
+    # boundaries. Persisting last_positions_ser avoids a spurious TC on the
+    # first day of a new period (holiday-carry-forward falls back to the actual
+    # held position, not zero). Persisting test_date_local_idx keeps the
+    # rebalance cadence continuous: with rebalance_frequency=5 the counter
+    # advances every GDELT day regardless of retrain boundaries, so a retrain
+    # on day 63 does not force an extra rebalance on day 64.
+    last_positions_ser = pd.Series(0.0, index=countries)
+    test_date_local_idx = 0
 
     train_end_idx = burn_in_days
 
@@ -653,13 +639,13 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
         test_start_date = all_dates[train_end_idx]
         test_end_date = all_dates[test_end_idx - 1]
 
-        train_dates = all_dates[:train_end_idx]
+        # Exclude the last training date: panel_df.Return at train_end_date is
+        # return[test_start_date], which is from the out-of-sample period.
+        train_dates = all_dates[:max(0, train_end_idx - 1)]
         train_data = panel_df.loc[panel_df.index.get_level_values(0).isin(train_dates)]
 
         X_train = train_data[X_cols].values
         y_train = train_data['Return'].values
-
-        X_train = np.nan_to_num(X_train, nan=0.0)
 
         valid_mask = ~np.isnan(y_train)
         X_train = X_train[valid_mask]
@@ -670,49 +656,35 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
             train_end_idx = test_end_idx
             continue
 
-        scaler = StandardScaler()
         y_scaler = StandardScaler()
         country_means_X = None
-        country_means_y = None
         theta = None
+        col_means = None
+        col_stds = None
 
         train_data_valid = train_data.iloc[valid_mask]
 
         if panel_type == 'fixed':
             country_means_X = train_data_valid.groupby('Country')[X_cols].mean()
-            country_means_y = train_data_valid.groupby('Country')['Return'].mean()
             X_fe, y_fe = apply_fixed_effects(train_data_valid, X_cols)
-            X_fe_values = np.nan_to_num(X_fe.values, nan=0.0)
-            X_train_scaled = scaler.fit_transform(X_fe_values)
-            X_train_scaled = np.nan_to_num(X_train_scaled, nan=0.0)
+            X_train_scaled, col_means, col_stds = hlp.fit_transform_standardize_nan_aware(X_fe.values)
             y_train = y_fe.values
             valid_mask_fe = ~np.isnan(y_train)
             X_train_scaled = X_train_scaled[valid_mask_fe]
             y_train = y_train[valid_mask_fe]
         elif panel_type == 'random':
-            country_counts = train_data_valid.groupby('Country').size()
-            T_bar = country_counts.mean()
-            residuals = train_data_valid['Return'] - train_data_valid.groupby('Country')['Return'].transform('mean')
-            within_var = residuals.var()
-            between_var = train_data_valid.groupby('Country')['Return'].mean().var()
-            within_var = max(within_var, 0.001)
-            theta = 1 - np.sqrt(within_var / (within_var + T_bar * between_var)) if between_var > 0 else 0
-            theta = np.clip(theta, 0, 1)
+            theta, _ = hlp.compute_re_theta(train_data_valid, return_col='Return')
             country_means_X = train_data_valid.groupby('Country')[X_cols].mean()
-            country_means_y = train_data_valid.groupby('Country')['Return'].mean()
             overall_means_X = train_data_valid[X_cols].mean()
-            overall_mean_y = train_data_valid['Return'].mean()
-            X_re, y_re = apply_random_effects(train_data_valid, X_cols)
-            X_re_values = np.nan_to_num(X_re.values, nan=0.0)
-            X_train_scaled = scaler.fit_transform(X_re_values)
-            X_train_scaled = np.nan_to_num(X_train_scaled, nan=0.0)
+            X_re, y_re = apply_random_effects(train_data_valid, X_cols, theta=theta)
+            X_train_scaled, col_means, col_stds = hlp.fit_transform_standardize_nan_aware(X_re.values)
             y_train = y_re.values
             valid_mask_re = ~np.isnan(y_train)
             X_train_scaled = X_train_scaled[valid_mask_re]
             y_train = y_train[valid_mask_re]
         else:
-            X_train_scaled = scaler.fit_transform(X_train)
-            X_train_scaled = np.nan_to_num(X_train_scaled, nan=0.0)
+            X_train_scaled, col_means, col_stds = hlp.fit_transform_standardize_nan_aware(X_train)
+        X_train_scaled = np.nan_to_num(X_train_scaled, nan=0.0, posinf=0.0, neginf=0.0)
 
         if len(X_train_scaled) < 50:
             train_end_idx = test_end_idx
@@ -723,13 +695,13 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
         alpha = time_series_cv_alpha(train_data_valid, X_cols, panel_type, reg_method)
 
         if reg_method == 'lasso':
-            coef = fit_lasso(X_train_scaled, y_train_scaled, alpha)
+            coef, intercept = fit_lasso(X_train_scaled, y_train_scaled, alpha)
         elif reg_method == 'relaxed_lasso':
-            coef = fit_relaxed_lasso(X_train_scaled, y_train_scaled, alpha)
+            coef, intercept = fit_relaxed_lasso(X_train_scaled, y_train_scaled, alpha)
         elif reg_method == 'elastic_net':
-            coef = fit_elastic_net(X_train_scaled, y_train_scaled, alpha)
-        elif reg_method == 'scad':
-            coef = fit_scad(X_train_scaled, y_train_scaled, alpha)
+            coef, intercept = fit_elastic_net(X_train_scaled, y_train_scaled, alpha)
+        # elif reg_method == 'scad':
+        #     coef = fit_scad(X_train_scaled, y_train_scaled, alpha)
 
         coef_record = {
             'train_end_date': train_end_date,
@@ -748,33 +720,67 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
         test_dates = all_dates[train_end_idx:test_end_idx]
         test_data = panel_df.loc[panel_df.index.get_level_values(0).isin(test_dates)]
 
-        X_test = test_data[X_cols].values
-        X_test = np.nan_to_num(X_test, nan=0.0)
+        X_test = test_data[X_cols].values.astype(float)
 
+        # Track unseen-in-training countries; their predictions cannot be
+        # placed in the same feature space as training (FE: no country-mean
+        # to subtract; RE: quasi-demean reduces to identity, mixing feature
+        # spaces). Mark them and NaN-out their predictions below so they
+        # are excluded from cross-sectional ranking.
+        unseen_test_mask = np.zeros(len(X_test), dtype=bool)
         if panel_type == 'fixed' and country_means_X is not None:
             test_countries = test_data.index.get_level_values('Country')
             country_means_X_filled = country_means_X.fillna(0)
             overall_mean_X = np.nan_to_num(train_data_valid[X_cols].mean().values, nan=0.0)
+            unseen_countries = set()
             for i, country in enumerate(test_countries):
                 if country in country_means_X_filled.index:
                     X_test[i] = X_test[i] - country_means_X_filled.loc[country].values
                 else:
                     X_test[i] = X_test[i] - overall_mean_X
+                    unseen_countries.add(country)
+                    unseen_test_mask[i] = True
+            if unseen_countries:
+                logging.warning(f"Period {test_start_date.date()}: unseen-in-training "
+                                f"countries excluded from ranking (FE country-mean "
+                                f"unavailable): {unseen_countries}")
         elif panel_type == 'random' and country_means_X is not None and theta is not None:
             test_countries = test_data.index.get_level_values('Country')
             overall_means_X = np.nan_to_num(train_data_valid[X_cols].mean().values, nan=0.0)
             country_means_X_filled = country_means_X.fillna(0)
+            unseen_countries = set()
             for i, country in enumerate(test_countries):
                 if country in country_means_X_filled.index:
                     X_test[i] = X_test[i] - theta * country_means_X_filled.loc[country].values + theta * overall_means_X
+                else:
+                    # Unseen-in-training country: trained model expects
+                    # quasi-demeaned features. We have no country mean, so
+                    # any imputation places the country's features in a
+                    # different feature space than training. Exclude the
+                    # country's predictions from the ranking instead of
+                    # producing untrustworthy ones.
+                    unseen_countries.add(country)
+                    unseen_test_mask[i] = True
+            if unseen_countries:
+                logging.warning(f"Period {test_start_date.date()}: unseen-in-training "
+                                f"countries excluded from ranking (RE quasi-demean "
+                                f"requires country mean): {unseen_countries}")
 
-        X_test = np.nan_to_num(X_test, nan=0.0, posinf=0.0, neginf=0.0)
-        X_test_scaled = scaler.transform(X_test)
+        X_test_scaled = hlp.transform_standardize_nan_aware(X_test, col_means, col_stds)
         X_test_scaled = np.nan_to_num(X_test_scaled, nan=0.0, posinf=0.0, neginf=0.0)
 
-        predictions_scaled = X_test_scaled @ coef
+        predictions_scaled = X_test_scaled @ coef + intercept
         predictions = y_scaler.inverse_transform(predictions_scaled.reshape(-1, 1)).ravel()
 
+        if unseen_test_mask.any():
+            predictions = predictions.astype(float)
+            predictions[unseen_test_mask] = np.nan
+
+        # Predictions are in demeaned space (FE: y - country_mean_y;
+        # RE: quasi-demeaned y). Cross-sectional ranking is performed
+        # directly on demeaned predictions to isolate the pure GDELT
+        # sentiment signal without contaminating it with return persistence
+        # (which is what adding back country_mean_y would introduce).
         test_data_with_pred = test_data.copy()
         test_data_with_pred['prediction'] = predictions
 
@@ -783,85 +789,189 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
             if isinstance(day_data, pd.Series):
                 day_data = day_data.to_frame().T
 
-            pred_sorted = day_data['prediction'].sort_values()
-            n = len(pred_sorted)
+            day_countries = (day_data.index.get_level_values('Country')
+                             if hasattr(day_data.index, 'get_level_values')
+                             else day_data.index)
 
-            pred_range = pred_sorted.max() - pred_sorted.min()
-            if pred_range < 1e-10:
-                all_positions_list.append({
-                    'date': date,
-                    **{c: 0.0 for c in countries}
-                })
-                all_returns_list.append({'date': date, 'return': 0.0})
-                continue
+            holiday_set = set()
+            if is_holiday_df is not None and date in is_holiday_df.index:
+                holiday_row = is_holiday_df.loc[date]
+                for c in countries:
+                    if c in holiday_row.index and bool(holiday_row[c]):
+                        holiday_set.add(c)
 
-            if n >= 4:
-                q1 = n // 4
-                long_countries = pred_sorted.index[-q1:]
-                short_countries = pred_sorted.index[:q1]
-            elif n >= 2:
-                long_countries = [pred_sorted.index[-1]]
-                short_countries = [pred_sorted.index[0]]
-            else:
-                continue
+            if test_date_local_idx % rebalance_frequency == 0:
+                # Drop NaN predictions (unseen-in-training countries) before
+                # ranking so they cannot fill the long/short quartiles.
+                pred_sorted = day_data['prediction'].dropna().sort_values()
+                n = len(pred_sorted)
 
-            positions = pd.Series(0.0, index=day_data.index.get_level_values('Country') if hasattr(day_data.index, 'get_level_values') else day_data.index)
+                pred_range = pred_sorted.max() - pred_sorted.min()
+                if pred_range < 1e-10:
+                    last_positions_ser = pd.Series(0.0, index=countries)
+                    all_positions_list.append({'date': date, **{c: 0.0 for c in countries}})
+                    test_date_local_idx += 1
+                    continue
 
-            for c in long_countries:
-                positions[c] = 1.0
-            for c in short_countries:
-                positions[c] = -1.0
-
-            if abs(positions.sum()) > 0.01:
-                pos_sum = positions[positions > 0].sum()
-                neg_sum = abs(positions[positions < 0].sum())
-                if pos_sum > neg_sum:
-                    positions[positions > 0] *= neg_sum / pos_sum
+                if n >= 4:
+                    q1 = n // 4
+                    long_countries = pred_sorted.index[-q1:]
+                    short_countries = pred_sorted.index[:q1]
+                elif n >= 2:
+                    long_countries = [pred_sorted.index[-1]]
+                    short_countries = [pred_sorted.index[0]]
                 else:
-                    positions[positions < 0] *= pos_sum / neg_sum
+                    test_date_local_idx += 1
+                    continue
 
-            total_abs = positions.abs().sum()
-            if total_abs > 0:
-                positions = positions / total_abs
+                positions = pd.Series(0.0, index=day_countries)
 
-            day_returns = day_data['Return']
-            port_return = (positions * day_returns).sum()
+                if vol_df is not None and date in vol_df.index:
+                    vol_row = vol_df.loc[date]
+                    for c in long_countries:
+                        v = vol_row[c] if c in vol_row.index else np.nan
+                        positions[c] = 1.0 / v if not pd.isna(v) and v > 0 else 1.0
+                    for c in short_countries:
+                        v = vol_row[c] if c in vol_row.index else np.nan
+                        positions[c] = -1.0 / v if not pd.isna(v) and v > 0 else -1.0
+                else:
+                    for c in long_countries:
+                        positions[c] = 1.0
+                    for c in short_countries:
+                        positions[c] = -1.0
 
-            all_positions_list.append({
-                'date': date,
-                **{c: positions.get(c, 0) for c in countries}
-            })
-            all_returns_list.append({'date': date, 'return': port_return})
+                # Holiday countries cannot be rebalanced: pin them to their
+                # carried-forward value and scale ONLY the non-holiday slice
+                # to fill the remaining gross-of-1 budget. Renormalizing
+                # holiday + non-holiday together would rescale the holiday
+                # position and produce a spurious "trade" in TC accounting
+                # on a closed market.
+                holiday_in_positions = []
+                if holiday_set:
+                    for c in list(positions.index):
+                        if c in holiday_set:
+                            positions[c] = float(last_positions_ser[c]) if c in last_positions_ser.index else 0.0
+                            holiday_in_positions.append(c)
+
+                if holiday_in_positions:
+                    holiday_gross = float(positions.loc[holiday_in_positions].abs().sum())
+                    non_holiday_mask = ~positions.index.isin(holiday_in_positions)
+                    non_holiday_gross = float(positions[non_holiday_mask].abs().sum())
+                    remaining_budget = max(0.0, 1.0 - holiday_gross)
+                    if non_holiday_gross > 0 and remaining_budget > 0:
+                        scale = remaining_budget / non_holiday_gross
+                        positions[non_holiday_mask] = positions[non_holiday_mask] * scale
+                    elif non_holiday_gross > 0:
+                        positions[non_holiday_mask] = 0.0
+                else:
+                    total_abs = positions.abs().sum()
+                    if total_abs > 0:
+                        positions = positions / total_abs
+
+                last_positions_ser = positions.reindex(countries).fillna(0.0)
+            else:
+                positions = last_positions_ser.reindex(day_countries).fillna(0.0)
+
+            # Record actual held positions so positions_df.diff() at the
+            # rebalance boundary reflects only real trades. Holiday-country
+            # positions are already the carried-forward values from above.
+            position_dict = {c: (positions[c] if c in positions.index else np.nan) for c in countries}
+            all_positions_list.append({'date': date, **position_dict})
+
+            test_date_local_idx += 1
 
         train_end_idx = test_end_idx
 
-    if not all_returns_list:
+    if not all_positions_list:
         return pd.Series(dtype=float), pd.DataFrame()
-
-    returns_df = pd.DataFrame(all_returns_list)
-    returns_df = returns_df.set_index('date')
 
     positions_df = pd.DataFrame(all_positions_list)
     positions_df = positions_df.set_index('date')
 
-    position_changes = positions_df.diff().abs()
-    position_changes.iloc[0] = positions_df.iloc[0].abs()
-    tc_cost = position_changes.sum(axis=1) * (transaction_cost_bps / 10000)
+    # Carry positions for missing-country days (panel temporarily lacks a
+    # country -> hold prior position rather than treating as 0/exit). After
+    # ffill any leading NaN -- a country that never appeared in any day's
+    # panel -- is set to 0.
+    positions_df = positions_df.ffill().fillna(0.0)
 
-    net_returns = returns_df['return'] - tc_cost
+    if rets_df is not None and returns_calendar is not None:
+        # Expand positions to the full returns calendar so that held positions
+        # earn returns on every trading day, not just on days with GDELT data.
+        # Without this expansion, P&L on days between GDELT appearances (where
+        # the portfolio is held but no new GDELT data arrives) is missed.
+        rc_sorted = pd.DatetimeIndex(sorted(returns_calendar))
+        positions_df_full = positions_df.reindex(rc_sorted).ffill().fillna(0.0)
+
+        # positions_df_full[t] = position entered at close of t. The return
+        # earned on day t+1 comes from positions_df_full.shift(1)[t+1] * rets[t+1].
+        rets_aligned = rets_df.reindex(rc_sorted).reindex(columns=positions_df_full.columns)
+        gross_rets = (positions_df_full.shift(1) * rets_aligned).sum(axis=1)
+
+        position_changes = positions_df_full.diff().abs()
+        position_changes.iloc[0] = positions_df_full.iloc[0].abs()
+        tc_cost = position_changes.sum(axis=1) * (transaction_cost_bps / 10000)
+
+        net_returns = (gross_rets - tc_cost).dropna()
+        net_returns.index.name = 'date'
+    else:
+        # Fallback (no rets_df): one-day-ahead P&L from panel_df['Return'] only.
+        # This misses returns on GDELT-gap days; pass rets_df for the full path.
+        all_returns_list = []
+        panel_dates_sorted = pd.Index(sorted(all_dates))
+        next_date_map = dict(zip(panel_dates_sorted[:-1], panel_dates_sorted[1:]))
+        if returns_calendar is not None:
+            rc_sorted_fb = pd.DatetimeIndex(sorted(returns_calendar))
+            next_date_map = {}
+            for d in pd.DatetimeIndex(sorted(all_dates)):
+                next_dates = rc_sorted_fb[rc_sorted_fb > d]
+                if len(next_dates) > 0:
+                    next_date_map[d] = next_dates[0]
+
+        position_changes = positions_df.diff().abs()
+        position_changes.iloc[0] = positions_df.iloc[0].abs()
+        tc_cost = position_changes.sum(axis=1) * (transaction_cost_bps / 10000)
+
+        for date in positions_df.index:
+            if date in panel_df.index.get_level_values(0):
+                day_data = panel_df.loc[date]
+                if isinstance(day_data, pd.Series):
+                    day_data = day_data.to_frame().T
+                day_returns = day_data['Return']
+                pos = positions_df.loc[date].reindex(day_returns.index).fillna(0.0)
+                port_return = (pos * day_returns).sum()
+            else:
+                port_return = 0.0
+            all_returns_list.append({'date': date, 'return': port_return})
+
+        returns_df = pd.DataFrame(all_returns_list).set_index('date')
+        net_returns = returns_df['return'] - tc_cost
+
+        keep_mask = [d in next_date_map for d in net_returns.index]
+        net_returns = net_returns[keep_mask]
+        net_returns.index = pd.Index(
+            [next_date_map[d] for d in net_returns.index], name='date'
+        )
 
     coef_history_df = pd.DataFrame(coef_history_list)
 
     return net_returns, coef_history_df
 
 
+SIGNAL_FEATURE_COMBOS = [
+    ('baseline', {'add_momentum': False, 'add_surprise': False, 'add_cross_sectional': False}),
+    ('momentum', {'add_momentum': True, 'add_surprise': False, 'add_cross_sectional': False}),
+    ('surprise', {'add_momentum': False, 'add_surprise': True, 'add_cross_sectional': False}),
+    ('cross_sectional', {'add_momentum': False, 'add_surprise': False, 'add_cross_sectional': True}),
+    ('all_features', {'add_momentum': True, 'add_surprise': True, 'add_cross_sectional': True}),
+]
+
+
 def run_full_panel_regression(asset_class: str, region: str,
                                 params: dict,
                                 theme_groupings_df: pd.DataFrame,
                                 subnarratives_to_include: List[str],
-                                add_momentum: bool = False,
-                                add_surprise: bool = False,
-                                add_cross_sectional: bool = False) -> Dict:
+                                rebalance_frequency: int = 5,
+                                signal_feature_combos: List = None) -> Dict:
     """
     Run complete panel regression analysis for one asset class and region.
 
@@ -874,16 +984,23 @@ def run_full_panel_regression(asset_class: str, region: str,
         params: Parameters dictionary from PARAMS.yaml
         theme_groupings_df: DataFrame mapping themes to subnarratives
         subnarratives_to_include: List of subnarratives to include as features
-        add_momentum: Whether to add momentum features (changes over time)
-        add_surprise: Whether to add surprise features (deviation from average)
-        add_cross_sectional: Whether to add cross-sectional features (relative to peers)
+        rebalance_frequency: Days between portfolio rebalances. Default 5
+            (weekly). With ~3 bps TC and quartile portfolios, daily
+            (rebalance_frequency=1) flipping at high turnover produced ~7.5%/yr
+            TC drag without commensurate alpha; weekly is a sensible default.
+        signal_feature_combos: List of (name, kwargs) tuples for prepare_panel_data.
+            Defaults to module-level SIGNAL_FEATURE_COMBOS so panel regression
+            and panel logistic sweep the SAME signal datasets.
 
     Returns:
         Dictionary with results for all panel/method combinations
     """
+    if signal_feature_combos is None:
+        signal_feature_combos = SIGNAL_FEATURE_COMBOS
+
     logging.info(f"Running panel regression for {asset_class} {region}")
     logging.info(f"Using {len(subnarratives_to_include)} subnarratives as features")
-    logging.info(f"Feature engineering: momentum={add_momentum}, surprise={add_surprise}, cross_sectional={add_cross_sectional}")
+    logging.info(f"Sweeping {len(signal_feature_combos)} feature-combo datasets x 3 feature_types")
 
     base_dir = params['base_dir']
     data_dir = params['data_dir']
@@ -898,10 +1015,22 @@ def run_full_panel_regression(asset_class: str, region: str,
                                  params['trading_subdir'], returns_file)
 
     logging.info(f"Loading GDELT data from {gdelt_path}")
-    gdelt_df = load_gdelt_theme_data(gdelt_path)
+    gdelt_df = hlp.load_gdelt_data(gdelt_path)
 
     logging.info(f"Loading returns data from {returns_path}")
-    rets_df = load_returns_data(returns_path)
+    rets_df = hlp.load_returns_data(returns_path)
+
+    holidays_file = f"{asset_class}_fut_holidays.csv"
+    holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
+                                  params['holidays_subdir'], holidays_file)
+    logging.info(f"Loading holidays data from {holidays_path}")
+    is_holiday_df = pd.read_csv(holidays_path, index_col=0, parse_dates=True).astype(bool)
+
+    vol_min_periods = max(63 // 2, 20)
+    # .shift(1): vol used at panel-date t depends only on rets through t-1 to
+    # avoid lookahead for late-closing countries whose rets[t] is not yet
+    # realized at the regional snap time.
+    vol_df = rets_df.rolling(window=63, min_periods=vol_min_periods).std().shift(1)
 
     results = {}
 
@@ -909,61 +1038,67 @@ def run_full_panel_regression(asset_class: str, region: str,
     panel_types = ['fixed', 'random']
     reg_methods = ['lasso', 'relaxed_lasso', 'elastic_net']
 
+    returns_calendar = rets_df.index
+
     for feature_type in feature_types:
-        logging.info(f"Preparing panel data with feature_type={feature_type}")
+        for combo_name, combo_kwargs in signal_feature_combos:
+            logging.info(f"Preparing panel data: feature_type={feature_type}, combo={combo_name}")
 
-        try:
-            panel_df = prepare_panel_data(
-                gdelt_df, rets_df,
-                theme_groupings_df=theme_groupings_df,
-                subnarratives_to_include=subnarratives_to_include,
-                feature_type=feature_type,
-                add_momentum=add_momentum,
-                add_surprise=add_surprise,
-                add_cross_sectional=add_cross_sectional
-            )
-        except Exception as e:
-            logging.error(f"Error preparing panel data: {str(e)}")
-            import traceback
-            logging.error(traceback.format_exc())
-            continue
+            try:
+                panel_df = prepare_panel_data(
+                    gdelt_df, rets_df,
+                    theme_groupings_df=theme_groupings_df,
+                    subnarratives_to_include=subnarratives_to_include,
+                    feature_type=feature_type,
+                    **combo_kwargs
+                )
+            except Exception as e:
+                logging.error(f"Error preparing panel data: {str(e)}")
+                import traceback
+                logging.error(traceback.format_exc())
+                continue
 
-        X_cols = [c for c in panel_df.columns if c != 'Return']
+            X_cols = [c for c in panel_df.columns if c != 'Return']
 
-        logging.info(f"Panel data shape: {panel_df.shape}")
-        logging.info(f"Number of features: {len(X_cols)}")
-        logging.info(f"Features: {X_cols[:10]}..." if len(X_cols) > 10 else f"Features: {X_cols}")
+            logging.info(f"Panel data shape: {panel_df.shape}")
+            logging.info(f"Number of features: {len(X_cols)}")
+            logging.info(f"Features: {X_cols[:10]}..." if len(X_cols) > 10 else f"Features: {X_cols}")
 
-        for panel_type in panel_types:
-            for reg_method in reg_methods:
-                key = f"{feature_type}_{panel_type}_{reg_method}"
-                logging.info(f"Running: {key}")
+            for panel_type in panel_types:
+                for reg_method in reg_methods:
+                    key = f"{feature_type}_{combo_name}_{panel_type}_{reg_method}"
+                    logging.info(f"Running: {key}")
 
-                try:
-                    portfolio_rets, coef_history = run_panel_regression_backtest(
-                        panel_df, X_cols, panel_type, reg_method,
-                        burn_in_days=756, retrain_freq=63,
-                        vol_window=63, transaction_cost_bps=3.0
-                    )
+                    try:
+                        portfolio_rets, coef_history = run_panel_regression_backtest(
+                            panel_df, X_cols, panel_type, reg_method,
+                            burn_in_days=756, retrain_freq=63,
+                            vol_window=63, transaction_cost_bps=3.0,
+                            is_holiday_df=is_holiday_df,
+                            vol_df=vol_df,
+                            rebalance_frequency=rebalance_frequency,
+                            returns_calendar=returns_calendar,
+                            rets_df=rets_df
+                        )
 
-                    if len(portfolio_rets.dropna()) > 0:
-                        metrics = pm.get_portfolio_metrics(portfolio_rets.dropna())
-                    else:
-                        metrics = pd.Series({'sharpe': np.nan})
+                        if len(portfolio_rets.dropna()) > 0:
+                            metrics = pm.get_portfolio_metrics(portfolio_rets.dropna())
+                        else:
+                            metrics = pd.Series({'sharpe': np.nan})
 
-                    results[key] = {
-                        'portfolio_returns': portfolio_rets,
-                        'coef_history': coef_history,
-                        'metrics': metrics
-                    }
+                        results[key] = {
+                            'portfolio_returns': portfolio_rets,
+                            'coef_history': coef_history,
+                            'metrics': metrics
+                        }
 
-                    logging.info(f"  OOS Sharpe: {metrics.get('sharpe', np.nan):.3f}")
+                        logging.info(f"  OOS Sharpe: {metrics.get('sharpe', np.nan):.3f}")
 
-                except Exception as e:
-                    logging.error(f"Error in {key}: {str(e)}")
-                    import traceback
-                    logging.error(traceback.format_exc())
-                    results[key] = {'error': str(e)}
+                    except Exception as e:
+                        logging.error(f"Error in {key}: {str(e)}")
+                        import traceback
+                        logging.error(traceback.format_exc())
+                        results[key] = {'error': str(e)}
 
     return results
 
@@ -984,23 +1119,44 @@ def save_panel_regression_results(results: Dict, asset_class: str, region: str,
     """
     hlp.mkdir(output_dir)
 
+    # Key format: f"{feature_type}_{combo_name}_{panel_type}_{reg_method}".
+    # combo_name and reg_method may contain underscores (e.g., "all_features",
+    # "relaxed_lasso"), so parse against the known sets rather than splitting.
+    feature_type_set = {'raw', 'vol_scaled', 'standardized'}
+    panel_type_set = {'fixed', 'random', 'pooled'}
+    reg_method_set = {'lasso', 'relaxed_lasso', 'elastic_net'}
+
+    def _parse_key(key: str):
+        for ft in feature_type_set:
+            if key.startswith(ft + '_'):
+                rest = key[len(ft) + 1:]
+                for rm in reg_method_set:
+                    if rest.endswith('_' + rm):
+                        middle = rest[:-(len(rm) + 1)]
+                        for pt in panel_type_set:
+                            if middle.endswith('_' + pt):
+                                combo = middle[:-(len(pt) + 1)]
+                                return ft, combo, pt, rm
+        return None, None, None, None
+
     metrics_list = []
     for key, result in results.items():
         if 'error' not in result:
             metrics = result['metrics'].copy()
-            parts = key.split('_')
+            ft, combo, pt, rm = _parse_key(key)
             metrics['asset_class'] = asset_class
             metrics['region'] = region
-            metrics['feature_type'] = parts[0]
-            metrics['panel_type'] = parts[1]
-            metrics['reg_method'] = '_'.join(parts[2:])
+            metrics['feature_type'] = ft
+            metrics['signal_combo'] = combo
+            metrics['panel_type'] = pt
+            metrics['reg_method'] = rm
             metrics_list.append(metrics)
 
     metrics_df = pd.DataFrame()
     if metrics_list:
         metrics_df = pd.DataFrame(metrics_list)
-        col_order = ['asset_class', 'region', 'feature_type', 'panel_type', 'reg_method'] + \
-                    [c for c in metrics_df.columns if c not in ['asset_class', 'region', 'feature_type', 'panel_type', 'reg_method']]
+        id_cols = ['asset_class', 'region', 'feature_type', 'signal_combo', 'panel_type', 'reg_method']
+        col_order = id_cols + [c for c in metrics_df.columns if c not in id_cols]
         metrics_df = metrics_df[col_order]
         metrics_file = os.path.join(output_dir, f"panel_metrics_{asset_class}_{region}.csv")
         metrics_df.to_csv(metrics_file, index=False)

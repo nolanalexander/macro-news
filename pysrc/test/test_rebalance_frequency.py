@@ -99,9 +99,10 @@ def test_rebalance_frequencies():
         logging.info(f"{'='*60}")
 
         try:
-            portfolio_rets, is_long_highest, training_info = csr.run_crosssectional_backtest(
+            portfolio_rets, direction_history, training_info = csr.run_crosssectional_backtest(
                 feat_df, rets_subset,
                 burn_in_days=756,
+                retrain_freq=63,
                 vol_window=63,
                 transaction_cost_bps=3.0,
                 rebalance_frequency=freq_value
@@ -127,7 +128,7 @@ def test_rebalance_frequencies():
                 'MDD': metrics.get('MDD', np.nan),
                 'win_rate_days': metrics.get('win_rate_days', np.nan),
                 'win_rate_months': metrics.get('win_rate_months', np.nan),
-                'is_long_highest': is_long_highest
+                'pct_long_highest_periods': training_info.get('pct_long_highest_periods')
             })
 
         except Exception as e:

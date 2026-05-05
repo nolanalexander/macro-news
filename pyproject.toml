@@ -13,6 +13,7 @@ dependencies = [
     "matplotlib>=3.7.0",
     "statsmodels>=0.14.0",
     "linearmodels>=5.0",
+    "xbbg>=0.7.0",
 ]
 
 [build-system]

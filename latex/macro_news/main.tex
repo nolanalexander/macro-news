@@ -35,7 +35,7 @@
 
 	The growth of alternative data in quantitative finance has generated interest in whether news and social media sentiment can predict asset returns. News sentiment is particularly appealing for macro trading because it captures real-time information about economic conditions, geopolitical events, and policy changes that may affect currencies, rates, and equity indices. The Global Database of Events, Language, and Tone (GDELT) provides one of the largest publicly available sources of such data, monitoring news media worldwide and extracting sentiment measures at granular levels.
 
-	We investigate whether GDELT sentiment data can generate profitable trading signals for global equity and bond futures. The analysis focuses on country-level sentiment aggregations across 17 thematic categories and tests three modeling approaches. The first is an event study framework that triggers positions when sentiment reaches extreme z-score thresholds. The second is a panel regression approach that attempts to predict next-day returns using sentiment features. The third is a logistic panel regression that predicts the direction of next-day returns.
+	We investigate whether GDELT sentiment data can generate profitable trading signals for global equity and bond futures. The analysis focuses on country-level sentiment aggregations across 17 thematic categories and tests four modeling approaches. The first is an event study framework that triggers positions when sentiment reaches extreme z-score thresholds. The second is a cross-sectional ranking approach that ranks all countries within a region by the same sentiment feature each rebalance day and trades the relative ordering. The third is a panel regression approach that attempts to predict next-day returns using sentiment features. The fourth is a logistic panel regression that predicts the direction of next-day returns.
 
 	The event study approach treats extreme sentiment as a discrete trading signal rather than a continuous predictor. When sentiment reaches extreme levels (beyond 2 standard deviations), we enter long or short positions depending on the strategy configuration. The holding period is optimized using a rolling training window to avoid lookahead bias. For polarity-based signals, we also test bidirectional strategies that go long on positive sentiment extremes and short on negative extremes (long-short), or vice versa (short-long).
 
@@ -43,7 +43,7 @@
 
 	The paper makes two contributions to the literature on news sentiment and asset returns. First, we show that event-driven frameworks outperform regression-based approaches, indicating that the relationship between sentiment and returns is not linear or continuous. Second, we provide a systematic comparison across asset classes and regions, finding that the signal appears in both equity and bond futures though the best-performing themes vary.
 
-	The remainder of this paper proceeds as follows. Section~\ref{sec:lit_review} reviews related work on news sentiment and asset returns. Section~\ref{sec:data} describes the GDELT data and the construction of sentiment features. Section~\ref{sec:methodology} presents the event study, panel regression, and logistic regression methodologies. Section~\ref{sec:results} reports the empirical results. Section~\ref{sec:conclusion} concludes.
+	The remainder of this paper proceeds as follows. Section~\ref{sec:lit_review} reviews related work on news sentiment and asset returns. Section~\ref{sec:data} describes the GDELT data and the construction of sentiment features. Section~\ref{sec:methodology} presents the event study, cross-sectional ranking, panel regression, and logistic panel regression methodologies. Section~\ref{sec:results} reports the empirical results. Section~\ref{sec:conclusion} concludes.
 
 	\section{Review of News Sentiment and Asset Returns} \label{sec:lit_review}
 
@@ -77,9 +77,20 @@
 
 	\noindent The polarity measure combines the direction of sentiment with its intensity and volume. A large negative polarity indicates many strongly negative articles.
 
-	To align GDELT data with market trading and avoid lookahead bias, we snap sentiment measures to market close times. The snapping methodology differs by model type. For the event study, we snap GDELT data at the underlying market close time for each individual ticker, since positions are taken independently per country. For the panel regression, we snap at the minimum close time across all tickers in the region, ensuring that sentiment data is available for all countries before any trading signals are generated.
+	To align GDELT data with market trading and avoid lookahead bias, we snap sentiment measures to market close times. The snapping methodology differs by model type because the methods consume sentiment in fundamentally different ways. The event study evaluates each country's signal independently---an event in one country triggers a position only in that country, never in another---so each country can be snapped at its own underlying market close. By contrast, the cross-sectional ranking and panel regression methods compare features across all countries at the same point in time (a cross-sectional rank or a panel regression draws strength from contemporaneous information across the entire panel). For these methods we therefore snap at a single time, the minimum underlying close time across all countries in the region, so that the cross-sectional comparison uses an information set that is simultaneously available for every country and no country contributes news that arrived after the snap.
 
 	We use the underlying market close time rather than futures close because liquidity in index and bond futures is highest during underlying market hours. However, this introduces a conservative bias in our performance estimates. Because we only have access to daily futures close prices rather than intraday data, we compute returns using end-of-day prices even though signals are generated at the earlier underlying close time. In practice, a trader could execute at the underlying close when liquidity is highest; our use of futures close prices therefore underestimates potential performance by effectively trading on stale price data.
+
+	\subsection{Subnarrative Aggregation}
+
+	GDELT themes are organized hierarchically: many granular themes (e.g., specific monetary-policy actions) roll up to broader subnarratives (e.g., ``Monetary Policy''). For the panel regression and panel logistic regression, we aggregate over themes within each subnarrative to keep the feature dimensionality manageable for regularized regression: with 17 subnarratives the panel has on the order of tens of features rather than hundreds. The aggregation is volume-weighted within each $(\text{date}, \text{country}, \text{subnarrative})$ group:
+
+	\begin{equation}
+		\bar{s}^{+}_{c,t,k} = \frac{\sum_{j \in k} s^{+}_{c,t,j} \cdot v^{+}_{c,t,j}}{\sum_{j \in k} v^{+}_{c,t,j}}, \qquad
+		\bar{v}^{+}_{c,t,k} = \sum_{j \in k} v^{+}_{c,t,j}
+	\end{equation}
+
+	\noindent where $s^{+}_{c,t,j}$ and $v^{+}_{c,t,j}$ are the positive sentiment and volume for theme $j$ on day $t$ in country $c$, and $k$ indexes the subnarrative. The negative side is aggregated symmetrically. This preserves the additive interpretation of polarity (high-volume themes dominate the aggregate sentiment).
 
 	\subsection{Futures Data}
 
@@ -184,71 +195,122 @@
 
 	\section{Methodology} \label{sec:methodology}
 
+	All four methods share a common walk-forward backtesting structure: we use a 756-day (approximately three-year) burn-in period to seed the first training window, then refit and re-evaluate parameters every 63 trading days on an expanding training window. Returns are realized one day after the signal is observed (positions formed at $t$ are applied to $r_{t+1}$), so all in-sample statistics use information that would have been available in real time. Transaction costs of 3 basis points per dollar of position change are charged whenever the dollar position in any country changes between consecutive days. Holiday data is loaded from each market's exchange calendar; on a country's holiday we hold the prior position constant (no rebalance, no transaction cost), so the cooldown of an event-study holding period and the cadence of cross-sectional ranking and panel rebalances are measured in trading days, not calendar days.
+
 	\subsection{Event Study Framework}
 
 	The event study framework treats extreme sentiment as a discrete trading signal. An event is triggered when the z-score of a sentiment feature exceeds a threshold. We test a threshold of 2.0 standard deviations, which corresponds approximately to the 2.5\% tail of a normal distribution.
 
-	For polarity-based signals, we negate the z-score so that events trigger on extremely negative sentiment. That is, an event occurs when:
+	For polarity-based signals, we negate the z-score so that the (single-direction) ``long'' or ``short'' strategies trigger on extremely \textbf{negative} sentiment (bad news). That is, an event occurs when:
 
 	\begin{equation}
 		-z_{\text{polarity},t} > \theta
 	\end{equation}
 
-	\noindent where $\theta = 2.0$ is the threshold.
+	\noindent where $\theta = 2.0$ is the threshold. The intuition is that extreme bad news may be the more reliably mispriced tail; the long/short label then describes the position taken \emph{after} bad news. Volume-change signals are not negated because a spike in negative-news volume is itself directional.
 
 	Upon triggering, we enter a position according to one of the following strategies:
 
 	\begin{itemize}
-		\item \textbf{Long}: Take a long position when sentiment reaches an extreme
-		\item \textbf{Short}: Take a short position when sentiment reaches an extreme
+		\item \textbf{Long}: Take a long position after triggering
+		\item \textbf{Short}: Take a short position after triggering
+		\item \textbf{Momentum}: Take a position with the same sign as the event-day return
+		\item \textbf{Reversion}: Take a position with the opposite sign to the event-day return
 	\end{itemize}
 
-	For polarity signals, we also test bidirectional strategies that respond to both positive and negative sentiment extremes:
+	For polarity signals, we also test bidirectional strategies that use the raw (un-negated) polarity z-score:
 
 	\begin{itemize}
 		\item \textbf{Long-Short}: Go long when polarity z-score $> +\theta$, short when $< -\theta$
 		\item \textbf{Short-Long}: Go short when polarity z-score $> +\theta$, long when $< -\theta$
 	\end{itemize}
 
-	Positions are held for a fixed number of days, then exited. The optimal holding period is estimated using a rolling training window. We use a burn-in period of 756 days (approximately 3 years) before live trading begins. Every 63 days, we re-estimate the optimal holding period by evaluating Sharpe ratios on the training data for holding periods from 1 to 15 days.
+	We also build a combined polarity-and-volume signal that requires \emph{both} extreme negative polarity \emph{and} a spike in negative-volume change to fire: $z_{\text{combined},t} = \min(-z_{\text{polarity},t}, z_{\text{neg\_vol\_chg},t})$. The bidirectional combined signal symmetrizes this across positive and negative news directions.
 
-	Positions are scaled by inverse volatility to target constant risk. Let $\sigma_{i,t}$ be the rolling 63-day volatility of country $i$ at time $t$. The scaled position is:
+	Positions are held for a fixed number of trading days, then exited. The optimal holding period $h^\star \in \{1, \dots, 15\}$ is re-selected at each retraining boundary by evaluating Sharpe ratios on a held-out validation slice consisting of the last 252 days of the training window (rather than the full training history), which avoids in-sample-bias on Sharpe-based selection. After an event triggers, a cooldown equal to $h^\star$ trading days prevents the same country from re-triggering. Holiday days within the holding period extend the holding period: cooldowns and holding counters decrement only on non-holiday trading days for each country.
+
+	Positions are scaled by inverse rolling volatility to target constant risk. Let $\sigma_{i,t}$ be the rolling 63-day volatility of country $i$, computed using returns through $t-1$ (i.e., $\sigma_{i,t}$ is observable at the close of $t-1$). Each country active in the holding period is given a risk-parity weight using the inverse-volatility weights at \textbf{event entry}, and that weight is held constant through the holding period rather than rebalanced daily:
 
 	\begin{equation}
-		w_{i,t} = \frac{1/\sigma_{i,t}}{\sum_{j} 1/\sigma_{j,t}}
+		w_{i,t} = \frac{1/\sigma_{i,t^\star_i}}{\sum_{j \in \mathcal{C}} 1/\sigma_{j,t^\star_i}}
 	\end{equation}
 
-	\noindent This ensures that positions in more volatile markets are smaller, and the portfolio weights sum to one across active positions.
+	\noindent where $t^\star_i$ is the entry date for country $i$'s current event and $\mathcal{C}$ is the set of all countries in the region. Holding the entry-date weight constant eliminates spurious daily transaction costs that would otherwise be charged for the daily drift of $\sigma_{i,t}$.
 
-	Transaction costs of 3 basis points per trade are applied at entry and exit.
+	Transaction costs of 3 basis points are applied to the dollar change in each country's position between consecutive trading days, capturing entry, exit, and any sign flip. We back out the implementable end-of-period position by accumulating these dollar changes; the realized portfolio return at $t+1$ is then $\sum_i w_{i,t} \, r_{i,t+1}$ minus the transaction-cost charge.
+
+	\subsection{Cross-Sectional Ranking}
+
+	The cross-sectional ranking framework ranks all countries within a region by the same sentiment feature each rebalance day and trades the relative ordering. We use four feature variants: polarity divided by 63-day volatility, polarity divided by 252-day volatility, polarity standardized by 63-day rolling z-score, and polarity standardized by 252-day rolling z-score. The 252-day variant is the same z-score used in the event study, while the volatility-scaled variant preserves the sign of polarity but normalizes its magnitude.
+
+	On each rebalance day $t$, we form a ranking-based long-short portfolio. We test four portfolio constructions: a full linear-interpolation portfolio that weights every country by $w_i = 1 - 2(\text{rank}_i - 1)/(N - 1)$ (so the top-ranked country gets $+1$, the bottom $-1$), and three quantile-based portfolios---tercile (top/bottom 33\%), quintile (top/bottom 20\%), and decile (top/bottom 10\%)---that go long the top group with equal weights and short the bottom group with equal weights, leaving the middle countries un-traded. In all variants, the long and short legs are then inverse-volatility weighted within each leg and re-scaled so that the portfolio's total absolute (gross) exposure sums to one.
+
+	The ranking direction (whether the highest-ranked country goes long or short) is selected by walk-forward at each retraining boundary: at the boundary, we evaluate the in-sample Sharpe of both directions on a held-out 252-day validation slice of the training window and pick the better-performing direction for the next out-of-sample window. This mirrors the validation slice used to select the event-study holding period and reduces the in-sample bias of direction selection.
+
+	An optional cross-sectional dispersion filter only trades on days when the cross-sectional standard deviation (or interquartile range) of the feature exceeds the in-sample $p$-th percentile of dispersions, with the threshold re-estimated each retraining boundary. This filter targets days on which the cross-section disagrees enough to make a ranking-based bet meaningful.
+
+	The model can rebalance daily (\texttt{rebalance\_frequency} $= 1$), weekly ($= 5$), or monthly ($\approx 21$). Between rebalance dates, positions are held constant, so transaction costs are paid only on rebalance days.
 
 	\subsection{Panel Regression}
 
-	The panel regression approach attempts to predict next-day returns using sentiment features. For country $i$ at time $t$, we estimate:
+	The panel regression approach predicts next-day returns from the panel of subnarrative-aggregated features. For country $i$ at time $t$, we estimate
 
 	\begin{equation}
 		r_{i,t+1} = \alpha_i + \bm{\beta}' \bm{x}_{i,t} + \epsilon_{i,t+1}
 	\end{equation}
 
-	\noindent where $r_{i,t+1}$ is the next-day return, $\alpha_i$ is a country fixed effect, and $\bm{x}_{i,t}$ is a vector of sentiment features. We use LASSO regularization with cross-validation to select the penalty parameter.
+	\noindent where $r_{i,t+1}$ is the next-day futures return, $\alpha_i$ is a country effect, and $\bm{x}_{i,t}$ is the vector of subnarrative-aggregated polarity features (with optional momentum, surprise, and cross-sectional engineered features described below). We test three feature transforms: raw polarity, polarity divided by 63-day rolling volatility, and polarity standardized as a 63-day rolling z-score.
 
-	Features include the 17 subnarrative polarity and volume measures. We test raw features, volatility-scaled features, and standardized features. The model is re-estimated every 63 days using an expanding training window.
+	We test two ways of absorbing country heterogeneity. The fixed-effects (within) estimator demeans both $\bm{x}_{i,t}$ and $r_{i,t+1}$ by their country means before fitting, identifying $\bm{\beta}$ from within-country variation only. The random-effects estimator instead applies the Swamy--Arora GLS quasi-demeaning $\tilde{x}_{i,t} = x_{i,t} - \theta \bar{x}_i + \theta \bar{x}$ with
+
+	\begin{equation}
+		\theta = 1 - \sqrt{\frac{\sigma_e^2}{\sigma_e^2 + \bar{T}\, \sigma_u^2}}
+	\end{equation}
+
+	\noindent where $\sigma_e^2$ is the within-residual variance and $\sigma_u^2 = \max\!\big(\widehat{\mathrm{Var}}(\bar{r}_i) - \sigma_e^2/\bar{T},\, 0\big)$ is the bias-corrected between-country variance of country mean returns, and $\bar{T}$ is the average number of observations per country. When the bias-corrected $\sigma_u^2$ is non-positive, $\theta = 0$ and the estimator collapses to pooled OLS; we log $\theta$ at every retrain to make this fallback visible.
+
+	On each refit, the model coefficients are estimated with one of three regularized regressions: LASSO, relaxed LASSO (LASSO selection followed by an OLS refit on the selected coordinates), or elastic net with $\ell_1$ ratio of $0.5$. The penalty strength is selected by panel-aware time-series cross-validation: the training window is split by date into folds (so all observations on a date are either training or validation, never split), and within each fold the panel transformation, feature standardization, and target standardization are re-fit on training data only to avoid leakage. The fold structure is expanding-window: fold $k$ uses dates $[0, k\cdot s]$ for training and $[k\cdot s, (k{+}1)\cdot s]$ for validation, for $k = 1, \dots, 5$ and fold size $s = T_{\text{train}}/6$.
+
+	The next-day prediction $\hat{r}_{i,t+1}$ is then used to rank countries cross-sectionally each day. On each test day we go long the top quartile of predicted returns and short the bottom quartile, with positions normalized so total absolute (gross) exposure equals one.
+
+	\subsubsection{Optional Engineered Features}
+
+	On top of the subnarrative-aggregated polarity features $p_{i,t,k}$, we provide three optional feature-engineering blocks that can be enabled in the panel and panel-logistic models:
+
+	\begin{itemize}
+		\item \emph{Momentum}: $p_{i,t,k} - p_{i,t-w,k}$ for $w \in \{5, 21\}$. Captures changes in the polarity level over short windows.
+		\item \emph{Surprise}: $p_{i,t,k} - \overline{p}_{i,k,(t-w):(t-1)}$, where the rolling mean spans $w = 20$ trading days and excludes the current observation. Captures deviations from the country-specific recent mean.
+		\item \emph{Cross-sectional}: a per-date z-score of $p_{i,t,k}$ across countries on day $t$, plus a per-date percentile rank. Captures relative-to-peers positioning.
+	\end{itemize}
+
+	\noindent All engineered features use only past observations (or contemporaneous cross-sections), so they do not introduce lookahead.
 
 	\subsection{Logistic Panel Regression}
 
-	The logistic regression approach predicts the direction of next-day returns. The dependent variable is:
+	The logistic regression approach predicts the binary direction of the next-day return:
 
 	\begin{equation}
-		y_{i,t+1} = \mathbf{1}[r_{i,t+1} > 0]
+		y_{i,t+1} = \mathbf{1}[r_{i,t+1} > 0],
 	\end{equation}
 
-	\noindent We estimate a logistic regression with L1 or L2 regularization:
+	\noindent treating zero or missing returns as missing labels (no predictable direction). We estimate
 
 	\begin{equation}
-		P(y_{i,t+1} = 1 | \bm{x}_{i,t}) = \frac{1}{1 + \exp(-\alpha_i - \bm{\beta}' \bm{x}_{i,t})}
+		P(y_{i,t+1} = 1 \mid \bm{x}_{i,t}) = \frac{1}{1 + \exp(-\alpha - \bm{\beta}' \bm{x}_{i,t} - \bm{\gamma}' \bar{\bm{x}}_i)}
 	\end{equation}
 
-	\noindent The regularization parameter is selected by cross-validation. Predicted probabilities above 0.5 generate long positions. Positions are scaled by inverse volatility.
+	\noindent with regularization in the penalty form L1, L2, elastic net, or relaxed LASSO (L1 selection followed by an unpenalized refit on the selected coordinates). The within-transformation used for linear fixed effects is not a consistent estimator for non-linear models due to the incidental-parameters problem, so for the logistic specification we use the Mundlak (1978) device for both ``fixed'' and ``random'' panel types: we augment the feature vector with the country-level training means $\bar{\bm{x}}_i$. The within-coefficient on $\bm{x}_{i,t}$ is then asymptotically equivalent to the conditional fixed-effects logit estimator under unrestricted entity-mean coefficients $\bm{\gamma}$, while sidestepping a custom MLE. Since both panel types use the same Mundlak augmentation, we report a single ``mundlak'' specification rather than separate FE and RE rows.
+
+	The regularization parameter $C$ is selected by panel-aware time-series cross-validation maximizing ROC AUC. Within each fold, the Mundlak augmentation, feature standardization, and label assignment are recomputed from training data only.
+
+	Position sizing uses the predicted probability rather than only the binary direction. Define a confidence-weighted signal $s_{i,t} = (\hat{p}_{i,t+1} - 0.5)$. Positions are then risk-parity weighted by inverse volatility:
+
+	\begin{equation}
+		\tilde{w}_{i,t} = \frac{s_{i,t}}{\sigma_{i,t}}, \qquad
+		w_{i,t} = \frac{\tilde{w}_{i,t}}{\sum_j |\tilde{w}_{j,t}|}
+	\end{equation}
+
+	\noindent so that confident predictions receive larger weight, predictions near $\hat{p} = 0.5$ are effectively un-traded, and total gross exposure equals one. We log a warning when more than 5\% of predicted probabilities saturate near $0$ or $1$ as an early signal of quasi-separation.
 
 	\subsection{Performance Metrics}
 

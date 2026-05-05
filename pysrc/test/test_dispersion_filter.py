@@ -121,9 +121,10 @@ def test_dispersion_filter():
                 logging.info(f"\nTesting {config_name}")
 
                 try:
-                    portfolio_rets, is_long_highest, training_info = csr.run_crosssectional_backtest(
+                    portfolio_rets, direction_history, training_info = csr.run_crosssectional_backtest(
                         feat_df, rets_subset,
                         burn_in_days=756,
+                        retrain_freq=63,
                         vol_window=63,
                         transaction_cost_bps=3.0,
                         rebalance_frequency=21,
@@ -146,13 +147,13 @@ def test_dispersion_filter():
                         'feature': feature_col,
                         'dispersion_percentile': disp_pct,
                         'use_filter': use_filter,
-                        'dispersion_threshold': training_info.get('dispersion_threshold', None),
+                        'dispersion_threshold_first': direction_history['dispersion_threshold'].iloc[0] if len(direction_history) > 0 and 'dispersion_threshold' in direction_history.columns else None,
                         'sharpe': metrics.get('sharpe', np.nan),
                         'ann_return': metrics.get('exp_return_ann %', np.nan),
                         'ann_vol': metrics.get('vol_ann %', np.nan),
                         'MDD': metrics.get('MDD', np.nan),
                         'win_rate_months': metrics.get('win_rate_months', np.nan),
-                        'is_long_highest': is_long_highest
+                        'pct_long_highest_periods': training_info.get('pct_long_highest_periods')
                     }
                     all_results_list.append(result_dict)
 

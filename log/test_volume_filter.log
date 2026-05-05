@@ -1,165 +1,165 @@
-2026-04-05 00:25:02,186 - INFO - Logging initialized. Log file: ./log/test_volume_filter.log
-2026-04-05 00:25:02,186 - INFO - Testing Minimum News Volume Filter
-2026-04-05 00:25:02,186 - INFO - ================================================================================
-2026-04-05 00:25:02,188 - INFO - 
+2026-04-30 13:02:24,048 - INFO - Logging initialized. Log file: ./log/test_volume_filter.log
+2026-04-30 13:02:24,048 - INFO - Testing Minimum News Volume Filter
+2026-04-30 13:02:24,048 - INFO - ================================================================================
+2026-04-30 13:02:24,050 - INFO - 
 ================================================================================
-2026-04-05 00:25:02,188 - INFO - Testing equity apac
-2026-04-05 00:25:02,188 - INFO - ================================================================================
-2026-04-05 00:25:04,524 - INFO - 
---- War (9 countries) ---
-2026-04-05 00:25:04,525 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:25:04,525 - INFO -   Features data range: 2015-02-19 05:00:00 to 2025-03-14 05:00:00
-2026-04-05 00:25:05,981 - INFO -   vol_pct=0: Sharpe=-0.035, vol_filtered=23, threshold=26
-2026-04-05 00:25:07,399 - INFO -   vol_pct=10: Sharpe=0.008, vol_filtered=77, threshold=60
-2026-04-05 00:25:08,840 - INFO -   vol_pct=25: Sharpe=-0.027, vol_filtered=83, threshold=75
-2026-04-05 00:25:10,258 - INFO -   vol_pct=50: Sharpe=-0.416, vol_filtered=87, threshold=89
-2026-04-05 00:25:10,415 - INFO - 
---- Sanctions (9 countries) ---
-2026-04-05 00:25:10,415 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:25:10,415 - INFO -   Features data range: 2015-02-19 05:00:00 to 2025-03-14 05:00:00
-2026-04-05 00:25:11,915 - INFO -   vol_pct=0: Sharpe=0.044, vol_filtered=1, threshold=2
-2026-04-05 00:25:13,377 - INFO -   vol_pct=10: Sharpe=0.076, vol_filtered=65, threshold=28
-2026-04-05 00:25:14,818 - INFO -   vol_pct=25: Sharpe=0.041, vol_filtered=75, threshold=35
-2026-04-05 00:25:16,234 - INFO -   vol_pct=50: Sharpe=-0.137, vol_filtered=81, threshold=43
-2026-04-05 00:25:16,348 - INFO - 
---- Employment (9 countries) ---
-2026-04-05 00:25:16,348 - INFO -   Volume data range: 2015-02-22 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:25:16,348 - INFO -   Features data range: 2015-02-22 05:00:00 to 2025-03-14 05:00:00
-2026-04-05 00:25:17,851 - INFO -   vol_pct=0: Sharpe=0.276, vol_filtered=0, threshold=0
-2026-04-05 00:25:19,259 - INFO -   vol_pct=10: Sharpe=-0.121, vol_filtered=76, threshold=85
-2026-04-05 00:25:20,674 - INFO -   vol_pct=25: Sharpe=-0.043, vol_filtered=84, threshold=104
-2026-04-05 00:25:22,085 - INFO -   vol_pct=50: Sharpe=-0.401, vol_filtered=87, threshold=124
-2026-04-05 00:25:22,182 - INFO - 
---- Inflation (9 countries) ---
-2026-04-05 00:25:22,182 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:25:22,182 - INFO -   Features data range: 2015-02-19 05:00:00 to 2025-03-14 05:00:00
-2026-04-05 00:25:23,683 - INFO -   vol_pct=0: Sharpe=-0.052, vol_filtered=3, threshold=1
-2026-04-05 00:25:25,143 - INFO -   vol_pct=10: Sharpe=-0.025, vol_filtered=47, threshold=7
-2026-04-05 00:25:26,598 - INFO -   vol_pct=25: Sharpe=-0.010, vol_filtered=60, threshold=9
-2026-04-05 00:25:28,004 - INFO -   vol_pct=50: Sharpe=0.284, vol_filtered=72, threshold=13
-2026-04-05 00:25:28,129 - INFO - 
---- Growth (9 countries) ---
-2026-04-05 00:25:28,130 - INFO -   Volume data range: 2015-03-02 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:25:28,130 - INFO -   Features data range: 2015-03-02 05:00:00 to 2025-03-14 05:00:00
-2026-04-05 00:25:29,631 - INFO -   vol_pct=0: Sharpe=0.105, vol_filtered=7, threshold=5
-2026-04-05 00:25:31,036 - INFO -   vol_pct=10: Sharpe=-0.357, vol_filtered=61, threshold=18
-2026-04-05 00:25:32,462 - INFO -   vol_pct=25: Sharpe=0.060, vol_filtered=74, threshold=22
-2026-04-05 00:25:33,868 - INFO -   vol_pct=50: Sharpe=-0.169, vol_filtered=84, threshold=28
-2026-04-05 00:25:33,868 - INFO - 
+2026-04-30 13:02:24,050 - INFO - Testing equity apac
+2026-04-30 13:02:24,050 - INFO - ================================================================================
+2026-04-30 13:02:26,255 - INFO - 
+--- War (10 countries) ---
+2026-04-30 13:02:26,255 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:02:26,255 - INFO -   Features data range: 2015-02-19 05:00:00 to 2025-03-14 05:00:00
+2026-04-30 13:02:27,477 - INFO -   vol_pct=0: Sharpe=-0.107, vol_filtered=23, threshold=26
+2026-04-30 13:02:28,621 - INFO -   vol_pct=10: Sharpe=0.002, vol_filtered=77, threshold=60
+2026-04-30 13:02:29,746 - INFO -   vol_pct=25: Sharpe=-0.033, vol_filtered=83, threshold=75
+2026-04-30 13:02:30,876 - INFO -   vol_pct=50: Sharpe=0.392, vol_filtered=87, threshold=89
+2026-04-30 13:02:30,988 - INFO - 
+--- Sanctions (10 countries) ---
+2026-04-30 13:02:30,988 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:02:30,988 - INFO -   Features data range: 2015-02-19 05:00:00 to 2025-03-14 05:00:00
+2026-04-30 13:02:32,178 - INFO -   vol_pct=0: Sharpe=0.158, vol_filtered=1, threshold=2
+2026-04-30 13:02:33,334 - INFO -   vol_pct=10: Sharpe=0.163, vol_filtered=65, threshold=28
+2026-04-30 13:02:34,472 - INFO -   vol_pct=25: Sharpe=0.100, vol_filtered=75, threshold=35
+2026-04-30 13:02:35,610 - INFO -   vol_pct=50: Sharpe=-0.157, vol_filtered=81, threshold=43
+2026-04-30 13:02:35,712 - INFO - 
+--- Employment (10 countries) ---
+2026-04-30 13:02:35,712 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:02:35,712 - INFO -   Features data range: 2015-02-19 05:00:00 to 2025-03-14 05:00:00
+2026-04-30 13:02:36,897 - INFO -   vol_pct=0: Sharpe=0.065, vol_filtered=1, threshold=8
+2026-04-30 13:02:38,033 - INFO -   vol_pct=10: Sharpe=0.559, vol_filtered=79, threshold=96
+2026-04-30 13:02:39,174 - INFO -   vol_pct=25: Sharpe=0.288, vol_filtered=84, threshold=118
+2026-04-30 13:02:40,337 - INFO -   vol_pct=50: Sharpe=0.326, vol_filtered=86, threshold=140
+2026-04-30 13:02:40,417 - INFO - 
+--- Inflation (10 countries) ---
+2026-04-30 13:02:40,417 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:02:40,417 - INFO -   Features data range: 2015-02-19 05:00:00 to 2025-03-14 05:00:00
+2026-04-30 13:02:41,611 - INFO -   vol_pct=0: Sharpe=-0.022, vol_filtered=3, threshold=1
+2026-04-30 13:02:42,766 - INFO -   vol_pct=10: Sharpe=-0.012, vol_filtered=47, threshold=7
+2026-04-30 13:02:43,920 - INFO -   vol_pct=25: Sharpe=-0.015, vol_filtered=60, threshold=9
+2026-04-30 13:02:45,059 - INFO -   vol_pct=50: Sharpe=0.218, vol_filtered=72, threshold=13
+2026-04-30 13:02:45,158 - INFO - 
+--- Growth (10 countries) ---
+2026-04-30 13:02:45,158 - INFO -   Volume data range: 2015-03-02 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:02:45,158 - INFO -   Features data range: 2015-03-02 05:00:00 to 2025-03-14 05:00:00
+2026-04-30 13:02:46,340 - INFO -   vol_pct=0: Sharpe=-0.176, vol_filtered=7, threshold=5
+2026-04-30 13:02:47,484 - INFO -   vol_pct=10: Sharpe=0.133, vol_filtered=61, threshold=18
+2026-04-30 13:02:48,623 - INFO -   vol_pct=25: Sharpe=0.007, vol_filtered=74, threshold=22
+2026-04-30 13:02:49,749 - INFO -   vol_pct=50: Sharpe=0.143, vol_filtered=84, threshold=28
+2026-04-30 13:02:49,749 - INFO - 
 ================================================================================
-2026-04-05 00:25:33,868 - INFO - Testing equity europe
-2026-04-05 00:25:33,868 - INFO - ================================================================================
-2026-04-05 00:25:35,794 - INFO - 
+2026-04-30 13:02:49,749 - INFO - Testing equity europe
+2026-04-30 13:02:49,749 - INFO - ================================================================================
+2026-04-30 13:02:51,561 - INFO - 
 --- War (7 countries) ---
-2026-04-05 00:25:35,794 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:25:35,794 - INFO -   Features data range: 2015-02-19 15:00:00 to 2025-03-14 15:00:00
-2026-04-05 00:25:37,355 - INFO -   vol_pct=0: Sharpe=0.346, vol_filtered=7, threshold=18
-2026-04-05 00:25:38,833 - INFO -   vol_pct=10: Sharpe=-0.387, vol_filtered=78, threshold=89
-2026-04-05 00:25:40,306 - INFO -   vol_pct=25: Sharpe=0.395, vol_filtered=85, threshold=123
-2026-04-05 00:25:41,782 - INFO -   vol_pct=50: Sharpe=0.377, vol_filtered=88, threshold=163
-2026-04-05 00:25:41,877 - INFO - 
+2026-04-30 13:02:51,561 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:02:51,561 - INFO -   Features data range: 2015-02-19 15:00:00 to 2025-03-14 15:00:00
+2026-04-30 13:02:52,789 - INFO -   vol_pct=0: Sharpe=0.345, vol_filtered=7, threshold=18
+2026-04-30 13:02:53,968 - INFO -   vol_pct=10: Sharpe=-0.387, vol_filtered=78, threshold=89
+2026-04-30 13:02:55,176 - INFO -   vol_pct=25: Sharpe=0.395, vol_filtered=85, threshold=123
+2026-04-30 13:02:56,340 - INFO -   vol_pct=50: Sharpe=0.377, vol_filtered=88, threshold=163
+2026-04-30 13:02:56,411 - INFO - 
 --- Sanctions (7 countries) ---
-2026-04-05 00:25:41,878 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:25:41,878 - INFO -   Features data range: 2015-02-19 15:00:00 to 2025-03-14 15:00:00
-2026-04-05 00:25:43,442 - INFO -   vol_pct=0: Sharpe=0.385, vol_filtered=0, threshold=1
-2026-04-05 00:25:44,935 - INFO -   vol_pct=10: Sharpe=-0.369, vol_filtered=68, threshold=38
-2026-04-05 00:25:46,405 - INFO -   vol_pct=25: Sharpe=0.357, vol_filtered=82, threshold=49
-2026-04-05 00:25:47,878 - INFO -   vol_pct=50: Sharpe=0.383, vol_filtered=88, threshold=64
-2026-04-05 00:25:47,967 - INFO - 
+2026-04-30 13:02:56,411 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:02:56,411 - INFO -   Features data range: 2015-02-19 15:00:00 to 2025-03-14 15:00:00
+2026-04-30 13:02:57,606 - INFO -   vol_pct=0: Sharpe=0.386, vol_filtered=0, threshold=1
+2026-04-30 13:02:58,761 - INFO -   vol_pct=10: Sharpe=-0.366, vol_filtered=68, threshold=38
+2026-04-30 13:02:59,900 - INFO -   vol_pct=25: Sharpe=0.357, vol_filtered=82, threshold=49
+2026-04-30 13:03:01,036 - INFO -   vol_pct=50: Sharpe=0.383, vol_filtered=88, threshold=64
+2026-04-30 13:03:01,113 - INFO - 
 --- Employment (7 countries) ---
-2026-04-05 00:25:47,967 - INFO -   Volume data range: 2015-02-22 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:25:47,967 - INFO -   Features data range: 2015-02-22 15:00:00 to 2025-03-14 15:00:00
-2026-04-05 00:25:49,515 - INFO -   vol_pct=0: Sharpe=0.372, vol_filtered=0, threshold=0
-2026-04-05 00:25:50,992 - INFO -   vol_pct=10: Sharpe=-0.424, vol_filtered=68, threshold=92
-2026-04-05 00:25:52,440 - INFO -   vol_pct=25: Sharpe=-0.394, vol_filtered=83, threshold=128
-2026-04-05 00:25:53,920 - INFO -   vol_pct=50: Sharpe=-0.446, vol_filtered=86, threshold=161
-2026-04-05 00:25:53,994 - INFO - 
+2026-04-30 13:03:01,113 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:03:01,113 - INFO -   Features data range: 2015-02-19 15:00:00 to 2025-03-14 15:00:00
+2026-04-30 13:03:02,299 - INFO -   vol_pct=0: Sharpe=-0.476, vol_filtered=1, threshold=12
+2026-04-30 13:03:03,446 - INFO -   vol_pct=10: Sharpe=0.301, vol_filtered=69, threshold=100
+2026-04-30 13:03:04,581 - INFO -   vol_pct=25: Sharpe=-0.237, vol_filtered=83, threshold=139
+2026-04-30 13:03:05,715 - INFO -   vol_pct=50: Sharpe=0.402, vol_filtered=88, threshold=172
+2026-04-30 13:03:05,777 - INFO - 
 --- Inflation (7 countries) ---
-2026-04-05 00:25:53,995 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:25:53,995 - INFO -   Features data range: 2015-02-19 15:00:00 to 2025-03-14 15:00:00
-2026-04-05 00:25:55,539 - INFO -   vol_pct=0: Sharpe=0.345, vol_filtered=6, threshold=1
-2026-04-05 00:25:57,086 - INFO -   vol_pct=10: Sharpe=0.288, vol_filtered=30, threshold=5
-2026-04-05 00:25:58,593 - INFO -   vol_pct=25: Sharpe=-0.868, vol_filtered=41, threshold=7
-2026-04-05 00:26:00,102 - INFO -   vol_pct=50: Sharpe=0.341, vol_filtered=52, threshold=10
-2026-04-05 00:26:00,197 - INFO - 
+2026-04-30 13:03:05,777 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:03:05,777 - INFO -   Features data range: 2015-02-19 15:00:00 to 2025-03-14 15:00:00
+2026-04-30 13:03:06,980 - INFO -   vol_pct=0: Sharpe=0.345, vol_filtered=6, threshold=1
+2026-04-30 13:03:08,177 - INFO -   vol_pct=10: Sharpe=0.288, vol_filtered=30, threshold=5
+2026-04-30 13:03:09,355 - INFO -   vol_pct=25: Sharpe=-0.868, vol_filtered=41, threshold=7
+2026-04-30 13:03:10,521 - INFO -   vol_pct=50: Sharpe=0.341, vol_filtered=52, threshold=10
+2026-04-30 13:03:10,591 - INFO - 
 --- Growth (7 countries) ---
-2026-04-05 00:26:00,198 - INFO -   Volume data range: 2015-03-02 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:26:00,198 - INFO -   Features data range: 2015-03-02 15:00:00 to 2025-03-14 15:00:00
-2026-04-05 00:26:01,747 - INFO -   vol_pct=0: Sharpe=0.184, vol_filtered=5, threshold=1
-2026-04-05 00:26:03,261 - INFO -   vol_pct=10: Sharpe=0.024, vol_filtered=62, threshold=8
-2026-04-05 00:26:04,736 - INFO -   vol_pct=25: Sharpe=-0.456, vol_filtered=78, threshold=10
-2026-04-05 00:26:06,212 - INFO -   vol_pct=50: Sharpe=-0.396, vol_filtered=85, threshold=14
-2026-04-05 00:26:06,212 - INFO - 
+2026-04-30 13:03:10,591 - INFO -   Volume data range: 2015-03-02 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:03:10,591 - INFO -   Features data range: 2015-03-02 15:00:00 to 2025-03-14 15:00:00
+2026-04-30 13:03:11,787 - INFO -   vol_pct=0: Sharpe=0.184, vol_filtered=5, threshold=1
+2026-04-30 13:03:12,950 - INFO -   vol_pct=10: Sharpe=0.024, vol_filtered=62, threshold=8
+2026-04-30 13:03:14,122 - INFO -   vol_pct=25: Sharpe=-0.456, vol_filtered=78, threshold=10
+2026-04-30 13:03:15,258 - INFO -   vol_pct=50: Sharpe=-0.396, vol_filtered=85, threshold=14
+2026-04-30 13:03:15,258 - INFO - 
 ================================================================================
-2026-04-05 00:26:06,212 - INFO - Testing bond europe
-2026-04-05 00:26:06,212 - INFO - ================================================================================
-2026-04-05 00:26:07,491 - INFO - 
+2026-04-30 13:03:15,258 - INFO - Testing bond europe
+2026-04-30 13:03:15,258 - INFO - ================================================================================
+2026-04-30 13:03:16,378 - INFO - 
 --- War (4 countries) ---
-2026-04-05 00:26:07,491 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:26:07,491 - INFO -   Features data range: 2015-02-19 16:00:00 to 2025-03-14 16:00:00
-2026-04-05 00:26:09,016 - INFO -   vol_pct=0: Sharpe=-0.335, vol_filtered=0, threshold=7
-2026-04-05 00:26:10,490 - INFO -   vol_pct=10: Sharpe=0.060, vol_filtered=77, threshold=61
-2026-04-05 00:26:11,939 - INFO -   vol_pct=25: Sharpe=-0.440, vol_filtered=84, threshold=79
-2026-04-05 00:26:13,417 - INFO -   vol_pct=50: Sharpe=-0.536, vol_filtered=86, threshold=102
-2026-04-05 00:26:13,483 - INFO - 
+2026-04-30 13:03:16,378 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:03:16,378 - INFO -   Features data range: 2015-02-19 16:00:00 to 2025-03-14 16:00:00
+2026-04-30 13:03:17,520 - INFO -   vol_pct=0: Sharpe=0.356, vol_filtered=0, threshold=7
+2026-04-30 13:03:18,631 - INFO -   vol_pct=10: Sharpe=-0.036, vol_filtered=77, threshold=61
+2026-04-30 13:03:19,741 - INFO -   vol_pct=25: Sharpe=nan, vol_filtered=84, threshold=79
+2026-04-30 13:03:20,847 - INFO -   vol_pct=50: Sharpe=nan, vol_filtered=86, threshold=102
+2026-04-30 13:03:20,894 - INFO - 
 --- Sanctions (4 countries) ---
-2026-04-05 00:26:13,483 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:26:13,483 - INFO -   Features data range: 2015-02-19 16:00:00 to 2025-03-14 16:00:00
-2026-04-05 00:26:15,022 - INFO -   vol_pct=0: Sharpe=0.353, vol_filtered=0, threshold=1
-2026-04-05 00:26:16,488 - INFO -   vol_pct=10: Sharpe=0.243, vol_filtered=59, threshold=24
-2026-04-05 00:26:17,951 - INFO -   vol_pct=25: Sharpe=-0.388, vol_filtered=70, threshold=31
-2026-04-05 00:26:19,366 - INFO -   vol_pct=50: Sharpe=-0.535, vol_filtered=81, threshold=41
-2026-04-05 00:26:19,422 - INFO - 
+2026-04-30 13:03:20,894 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:03:20,894 - INFO -   Features data range: 2015-02-19 16:00:00 to 2025-03-14 16:00:00
+2026-04-30 13:03:22,038 - INFO -   vol_pct=0: Sharpe=0.045, vol_filtered=0, threshold=1
+2026-04-30 13:03:23,157 - INFO -   vol_pct=10: Sharpe=0.207, vol_filtered=59, threshold=24
+2026-04-30 13:03:24,270 - INFO -   vol_pct=25: Sharpe=-0.361, vol_filtered=70, threshold=31
+2026-04-30 13:03:25,371 - INFO -   vol_pct=50: Sharpe=0.082, vol_filtered=81, threshold=41
+2026-04-30 13:03:25,421 - INFO - 
 --- Employment (4 countries) ---
-2026-04-05 00:26:19,422 - INFO -   Volume data range: 2015-02-22 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:26:19,422 - INFO -   Features data range: 2015-02-22 16:00:00 to 2025-03-14 16:00:00
-2026-04-05 00:26:20,919 - INFO -   vol_pct=0: Sharpe=0.308, vol_filtered=0, threshold=0
-2026-04-05 00:26:22,356 - INFO -   vol_pct=10: Sharpe=-0.122, vol_filtered=67, threshold=74
-2026-04-05 00:26:23,802 - INFO -   vol_pct=25: Sharpe=0.142, vol_filtered=81, threshold=95
-2026-04-05 00:26:25,232 - INFO -   vol_pct=50: Sharpe=-0.319, vol_filtered=84, threshold=116
-2026-04-05 00:26:25,283 - INFO - 
+2026-04-30 13:03:25,421 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:03:25,421 - INFO -   Features data range: 2015-02-19 16:00:00 to 2025-03-14 16:00:00
+2026-04-30 13:03:26,564 - INFO -   vol_pct=0: Sharpe=0.188, vol_filtered=0, threshold=7
+2026-04-30 13:03:27,673 - INFO -   vol_pct=10: Sharpe=0.209, vol_filtered=75, threshold=81
+2026-04-30 13:03:28,779 - INFO -   vol_pct=25: Sharpe=-0.265, vol_filtered=80, threshold=104
+2026-04-30 13:03:29,887 - INFO -   vol_pct=50: Sharpe=nan, vol_filtered=83, threshold=127
+2026-04-30 13:03:29,927 - INFO - 
 --- Inflation (4 countries) ---
-2026-04-05 00:26:25,283 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:26:25,283 - INFO -   Features data range: 2015-02-19 16:00:00 to 2025-03-14 16:00:00
-2026-04-05 00:26:26,779 - INFO -   vol_pct=0: Sharpe=-0.463, vol_filtered=2, threshold=0
-2026-04-05 00:26:28,288 - INFO -   vol_pct=10: Sharpe=-0.395, vol_filtered=32, threshold=3
-2026-04-05 00:26:29,737 - INFO -   vol_pct=25: Sharpe=-0.428, vol_filtered=41, threshold=4
-2026-04-05 00:26:31,235 - INFO -   vol_pct=50: Sharpe=-0.460, vol_filtered=52, threshold=7
-2026-04-05 00:26:31,299 - INFO - 
+2026-04-30 13:03:29,927 - INFO -   Volume data range: 2015-02-19 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:03:29,927 - INFO -   Features data range: 2015-02-19 16:00:00 to 2025-03-14 16:00:00
+2026-04-30 13:03:31,070 - INFO -   vol_pct=0: Sharpe=-0.103, vol_filtered=2, threshold=0
+2026-04-30 13:03:32,206 - INFO -   vol_pct=10: Sharpe=-0.004, vol_filtered=32, threshold=3
+2026-04-30 13:03:33,338 - INFO -   vol_pct=25: Sharpe=-0.052, vol_filtered=41, threshold=4
+2026-04-30 13:03:34,466 - INFO -   vol_pct=50: Sharpe=-0.262, vol_filtered=52, threshold=7
+2026-04-30 13:03:34,513 - INFO - 
 --- Growth (4 countries) ---
-2026-04-05 00:26:31,299 - INFO -   Volume data range: 2015-03-02 00:00:00 to 2025-03-14 00:00:00
-2026-04-05 00:26:31,299 - INFO -   Features data range: 2015-03-02 16:00:00 to 2025-03-14 16:00:00
-2026-04-05 00:26:32,840 - INFO -   vol_pct=0: Sharpe=-0.109, vol_filtered=0, threshold=0
-2026-04-05 00:26:34,286 - INFO -   vol_pct=10: Sharpe=-0.234, vol_filtered=65, threshold=6
-2026-04-05 00:26:35,721 - INFO -   vol_pct=25: Sharpe=-0.049, vol_filtered=76, threshold=8
-2026-04-05 00:26:37,144 - INFO -   vol_pct=50: Sharpe=-0.009, vol_filtered=84, threshold=11
-2026-04-05 00:26:37,146 - INFO - 
+2026-04-30 13:03:34,513 - INFO -   Volume data range: 2015-03-02 00:00:00 to 2025-03-14 00:00:00
+2026-04-30 13:03:34,513 - INFO -   Features data range: 2015-03-02 16:00:00 to 2025-03-14 16:00:00
+2026-04-30 13:03:35,662 - INFO -   vol_pct=0: Sharpe=-0.018, vol_filtered=0, threshold=0
+2026-04-30 13:03:36,780 - INFO -   vol_pct=10: Sharpe=0.173, vol_filtered=65, threshold=6
+2026-04-30 13:03:37,893 - INFO -   vol_pct=25: Sharpe=-0.281, vol_filtered=76, threshold=8
+2026-04-30 13:03:38,991 - INFO -   vol_pct=50: Sharpe=-0.073, vol_filtered=84, threshold=11
+2026-04-30 13:03:38,994 - INFO - 
 Results saved to ./data/processed/crosssectional_ranking/tests/volume_filter_results.csv
-2026-04-05 00:26:37,146 - INFO - 
+2026-04-30 13:03:38,994 - INFO - 
 ================================================================================
-2026-04-05 00:26:37,146 - INFO - ANALYSIS
-2026-04-05 00:26:37,146 - INFO - ================================================================================
-2026-04-05 00:26:37,146 - INFO - 
+2026-04-30 13:03:38,994 - INFO - ANALYSIS
+2026-04-30 13:03:38,995 - INFO - ================================================================================
+2026-04-30 13:03:38,995 - INFO - 
 --- Mean Sharpe by Volume Percentile ---
-2026-04-05 00:26:37,147 - INFO - 
+2026-04-30 13:03:38,996 - INFO - 
                        mean    median       std  count
 volume_percentile                                     
-0                  0.114921  0.184450  0.268924     15
-10                -0.115637 -0.120851  0.236866     15
-25                -0.140472 -0.042653  0.344563     15
-50                -0.162639 -0.319034  0.349753     15
-2026-04-05 00:26:37,147 - INFO - 
+50                 0.136572  0.217968  0.275857     13
+10                 0.083611  0.133087  0.243166     15
+0                  0.077940  0.064518  0.239549     15
+25                -0.101558 -0.042615  0.343488     14
+2026-04-30 13:03:38,996 - INFO - 
 --- Best Results ---
-2026-04-05 00:26:37,148 - INFO - 
+2026-04-30 13:03:38,996 - INFO - 
    asset_class  region subnarrative        feature  volume_percentile    sharpe        MDD  n_volume_filtered  n_dispersion_filtered  volume_threshold
+9       equity    apac   Employment  polarity_z252                 10  0.559209 -12.151845                 79                      1         95.689838
+31      equity  europe   Employment  polarity_z252                 50  0.401557 -11.657249                 88                      0        172.480559
 22      equity  europe          War  polarity_z252                 25  0.395136 -15.457228                 85                      0        122.724376
-24      equity  europe    Sanctions  polarity_z252                  0  0.384991 -10.216291                  0                     27          0.645490
+3       equity    apac          War  polarity_z252                 50  0.391648 -10.233420                 87                      0         88.725099
+24      equity  europe    Sanctions  polarity_z252                  0  0.385977  -9.482853                  0                     27          0.645490
 27      equity  europe    Sanctions  polarity_z252                 50  0.382982 -11.671387                 88                      0         64.247498
 23      equity  europe          War  polarity_z252                 50  0.377094 -11.413138                 88                      0        162.887646
-28      equity  europe   Employment  polarity_z252                  0  0.371546 -11.167653                  0                     19          0.055556
 26      equity  europe    Sanctions  polarity_z252                 25  0.357056 -16.594174                 82                      1         49.490063
-44        bond  europe    Sanctions  polarity_z252                  0  0.353369  -4.568481                  0                     25          1.486259
-20      equity  europe          War  polarity_z252                  0  0.345513 -17.810364                  7                     14         17.936333
-32      equity  europe    Inflation  polarity_z252                  0  0.345327 -16.570717                  6                     10          1.117748
-35      equity  europe    Inflation  polarity_z252                 50  0.340631 -15.503238                 52                      1          9.803246
-2026-04-05 00:26:37,148 - INFO - Completed in 1.58 minutes
+40        bond  europe          War  polarity_z252                  0  0.355851  -5.082248                  0                     24          6.525409
+20      equity  europe          War  polarity_z252                  0  0.345079 -18.135134                  7                     14         17.936333
+2026-04-30 13:03:38,996 - INFO - Completed in 1.25 minutes
