@@ -1,0 +1,16 @@
+Asset,Theme,Signal,Window,Strategy,Sharpe
+bond,Fiscal Policy,combined,252,momentum,1.19
+bond,Fiscal Policy,combined,63,momentum,1.0
+equity,Inflation,combined,252,reversion,0.92
+equity,Tensions,combined,252,reversion,0.91
+equity,Monetary Policy,pos volume chg,63,long,0.89
+bond,Productivity,pos volume chg,63,long,0.89
+equity,Crisis,combined,63,long,0.85
+equity,Macroeconomic Risk,combined,252,short_long,0.8
+equity,Inflation,combined,63,long,0.72
+equity,Innovation,polarity,252,long,0.71
+equity,Macroeconomic Risk,pos volume chg,63,reversion,0.71
+equity,Unrest,combined,252,momentum,0.69
+equity,Productivity,combined,63,long,0.68
+bond,Central Bank Intervention,combined,63,short,0.68
+bond,Unrest,combined,63,reversion,0.66

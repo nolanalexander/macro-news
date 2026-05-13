@@ -1,3 +1,4 @@
+import argparse
 import pandas as pd
 import numpy as np
 import logging
@@ -76,6 +77,77 @@ def load_holidays_data(holidays_path: str) -> pd.DataFrame:
     """
     holidays_df = pd.read_csv(holidays_path, index_col=0, parse_dates=True)
     return holidays_df.astype(bool)
+
+
+GLOBAL_SUBREGIONS = ['americas', 'europe', 'apac']
+
+
+def load_region_data(asset_class: str, region: str, params: dict,
+                      use_theme_data: bool = False
+                      ) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """
+    Load GDELT, returns, and holidays data for a region.
+
+    When region='global', loads each of the three sub-regions and concatenates
+    (GDELT row-wise; returns column-wise, since the country sets are
+    non-overlapping). The combined frames are then handed to the same backtest
+    pipeline that runs per-region, so estimate_optimal_holding_days produces a
+    single holding_days that applies to every country in every region.
+
+    Args:
+        asset_class: 'bond' or 'equity'
+        region: 'americas', 'europe', 'apac', or 'global'
+        params: Parameters dictionary from PARAMS.yaml
+        use_theme_data: If True, load per-theme GDELT; else aggregate-theme
+
+    Returns:
+        Tuple of (gdelt_df, rets_df, is_holiday_df)
+    """
+    base_dir = params['base_dir']
+    data_dir = params['data_dir']
+    preprocessed_dir = params['data_preprocessed_dir']
+    gdelt_snapped_dir = params.get('gdelt_snapped_per_country_subdir', 'snapped_per_country')
+
+    holidays_file = f"{asset_class}_fut_holidays.csv"
+    holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
+                                  params['holidays_subdir'], holidays_file)
+    logging.info(f"Loading holidays data from {holidays_path}")
+    is_holiday_df = load_holidays_data(holidays_path)
+
+    sub_regions_list = GLOBAL_SUBREGIONS if region == 'global' else [region]
+
+    gdelt_df_list = []
+    rets_df_list = []
+    for sub_region in sub_regions_list:
+        if use_theme_data:
+            gdelt_file = f"gdelt_weighted_{asset_class}_{sub_region}.csv"
+        else:
+            gdelt_file = f"gdelt_agg_theme_weighted_{asset_class}_{sub_region}.csv"
+        gdelt_path = os.path.join(base_dir, data_dir, preprocessed_dir,
+                                   params['gdelt_subdir'], gdelt_snapped_dir, gdelt_file)
+        logging.info(f"Loading GDELT data from {gdelt_path}")
+        gdelt_df_list.append(hlp.load_gdelt_data(gdelt_path))
+
+        returns_file = f"{asset_class}_fut_returns_{sub_region}.csv"
+        returns_path = os.path.join(base_dir, data_dir, preprocessed_dir,
+                                     params['trading_subdir'], returns_file)
+        logging.info(f"Loading returns data from {returns_path}")
+        rets_df_list.append(hlp.load_returns_data(returns_path))
+
+    gdelt_df = pd.concat(gdelt_df_list, ignore_index=True) if len(gdelt_df_list) > 1 else gdelt_df_list[0]
+    if len(rets_df_list) > 1:
+        rets_df = pd.concat(rets_df_list, axis=1).sort_index()
+        if not rets_df.columns.is_unique:
+            dup_cols_list = rets_df.columns[rets_df.columns.duplicated()].tolist()
+            raise ValueError(
+                f"load_region_data: duplicate country columns across sub-regions "
+                f"when building global returns: {dup_cols_list}. Sub-regions are "
+                f"expected to have non-overlapping country sets."
+            )
+    else:
+        rets_df = rets_df_list[0]
+
+    return gdelt_df, rets_df, is_holiday_df
 
 
 def compute_features_for_agg_theme(gdelt_df: pd.DataFrame) -> pd.DataFrame:
@@ -637,35 +709,9 @@ def run_full_event_study(asset_class: str, region: str,
 
     logging.info(f"Running event study for {asset_class} {region}")
 
-    base_dir = params['base_dir']
-    data_dir = params['data_dir']
-    preprocessed_dir = params['data_preprocessed_dir']
-
-    if use_theme_data:
-        gdelt_file = f"gdelt_weighted_{asset_class}_{region}.csv"
-    else:
-        gdelt_file = f"gdelt_agg_theme_weighted_{asset_class}_{region}.csv"
-
-    gdelt_snapped_dir = params.get('gdelt_snapped_per_country_subdir', 'snapped_per_country')
-    gdelt_path = os.path.join(base_dir, data_dir, preprocessed_dir,
-                              params['gdelt_subdir'], gdelt_snapped_dir, gdelt_file)
-
-    returns_file = f"{asset_class}_fut_returns_{region}.csv"
-    returns_path = os.path.join(base_dir, data_dir, preprocessed_dir,
-                                 params['trading_subdir'], returns_file)
-
-    holidays_file = f"{asset_class}_fut_holidays.csv"
-    holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
-                                  params['holidays_subdir'], holidays_file)
-
-    logging.info(f"Loading GDELT data from {gdelt_path}")
-    gdelt_df = hlp.load_gdelt_data(gdelt_path)
-
-    logging.info(f"Loading returns data from {returns_path}")
-    rets_df = hlp.load_returns_data(returns_path)
-
-    logging.info(f"Loading holidays data from {holidays_path}")
-    is_holiday_df = load_holidays_data(holidays_path)
+    gdelt_df, rets_df, is_holiday_df = load_region_data(
+        asset_class, region, params, use_theme_data=use_theme_data
+    )
 
     if use_theme_data:
         if theme is not None:
@@ -1074,31 +1120,9 @@ def run_subnarrative_event_study(asset_class: str, region: str,
     """
     logging.info(f"Running event study for {asset_class} {region} - Subnarrative: {subnarrative}")
 
-    base_dir = params['base_dir']
-    data_dir = params['data_dir']
-    preprocessed_dir = params['data_preprocessed_dir']
-
-    gdelt_file = f"gdelt_weighted_{asset_class}_{region}.csv"
-    gdelt_snapped_dir = params.get('gdelt_snapped_per_country_subdir', 'snapped_per_country')
-    gdelt_path = os.path.join(base_dir, data_dir, preprocessed_dir,
-                              params['gdelt_subdir'], gdelt_snapped_dir, gdelt_file)
-
-    returns_file = f"{asset_class}_fut_returns_{region}.csv"
-    returns_path = os.path.join(base_dir, data_dir, preprocessed_dir,
-                                 params['trading_subdir'], returns_file)
-
-    holidays_file = f"{asset_class}_fut_holidays.csv"
-    holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
-                                  params['holidays_subdir'], holidays_file)
-
-    logging.info(f"Loading GDELT data from {gdelt_path}")
-    gdelt_df = hlp.load_gdelt_data(gdelt_path)
-
-    logging.info(f"Loading returns data from {returns_path}")
-    rets_df = hlp.load_returns_data(returns_path)
-
-    logging.info(f"Loading holidays data from {holidays_path}")
-    is_holiday_df = load_holidays_data(holidays_path)
+    gdelt_df, rets_df, is_holiday_df = load_region_data(
+        asset_class, region, params, use_theme_data=True
+    )
 
     themes_for_subnarrative = theme_groupings_df[
         theme_groupings_df['Subnarrative'] == subnarrative
@@ -1409,17 +1433,77 @@ def save_region_summary(results_list: List[Dict], output_dir: str,
     logging.info(f"Saved region summary to {summary_file}")
 
 
+ALL_REGIONS = ['americas', 'europe', 'apac', 'global']
+
+
+def merge_with_existing_summary(new_records_list: List[Dict], summary_path: str,
+                                  regions_run: List[str]) -> pd.DataFrame:
+    """
+    Merge newly-computed result records with an existing summary CSV.
+
+    Drops only rows whose region was rerun in this invocation, so prior runs
+    of unrelated regions stay intact. This is what lets us add 'global'
+    without redoing the 30+ hour per-region pass.
+
+    Caller must check ``new_records_list`` is non-empty before calling; an
+    empty list means no fresh data was produced (e.g. all configs errored)
+    and the existing file should be left alone rather than partially edited.
+
+    Args:
+        new_records_list: List of result dicts produced by this run (must be non-empty).
+        summary_path: Path to the existing summary CSV (may not exist).
+        regions_run: Regions that were rerun in this invocation; their rows
+                     will be replaced rather than duplicated.
+
+    Returns:
+        Combined DataFrame ready to write back, sorted by Sharpe descending.
+    """
+    if not new_records_list:
+        raise ValueError("merge_with_existing_summary called with empty new_records_list")
+
+    new_df = pd.DataFrame(new_records_list)
+
+    if os.path.exists(summary_path):
+        existing_df = pd.read_csv(summary_path)
+        if 'region' in existing_df.columns and len(regions_run) > 0:
+            existing_df = existing_df[~existing_df['region'].isin(regions_run)]
+        combined_df = pd.concat([existing_df, new_df], ignore_index=True)
+    else:
+        combined_df = new_df
+
+    if 'sharpe' in combined_df.columns:
+        combined_df = combined_df.sort_values('sharpe', ascending=False)
+    return combined_df
+
+
+def parse_args() -> argparse.Namespace:
+    """Parse CLI args. --regions chooses which regions to run."""
+    parser = argparse.ArgumentParser(description="Run event study analysis.")
+    parser.add_argument(
+        '--regions', nargs='+', default=ALL_REGIONS, choices=ALL_REGIONS,
+        help=("Regions to process (default: all four). Pass --regions global "
+              "to run only the combined cross-region strategy without redoing "
+              "the per-region runs. The per-region directories and the "
+              "summary CSV rows for regions not specified here are left "
+              "untouched.")
+    )
+    return parser.parse_args()
+
+
 def main():
-    """Main function to run event study for all asset/region combinations."""
+    """Main function to run event study for the requested asset/region combinations."""
     start_time = time.time()
     hlp.setup_logging('run_event_study.log')
 
+    args = parse_args()
+    regions = args.regions
+
     logging.info("Starting Event Study Analysis")
+    logging.info(f"Regions to run: {regions}")
 
     PARAMS = hlp.get_params()
 
     asset_classes = ['bond', 'equity']
-    regions = ['americas', 'europe', 'apac']
 
     output_base = os.path.join(PARAMS['base_dir'], PARAMS['data_dir'],
                                 PARAMS['data_processed_dir'], 'event_study')
@@ -1486,28 +1570,32 @@ def main():
 
         save_region_summary(region_results_list, output_dir, asset_class, region)
 
+    agg_file = os.path.join(output_base, 'all_aggregate_results_summary.csv')
     if all_aggregate_results_list:
-        agg_df = pd.DataFrame(all_aggregate_results_list)
-        agg_df = agg_df.sort_values('sharpe', ascending=False)
-        agg_file = os.path.join(output_base, 'all_aggregate_results_summary.csv')
+        agg_df = merge_with_existing_summary(all_aggregate_results_list, agg_file, regions)
         agg_df.to_csv(agg_file, index=False)
         logging.info(f"Saved aggregate results summary to {agg_file}")
         logging.info(f"\nTop 10 aggregate configs by Sharpe:\n{agg_df.head(10)}")
+    else:
+        logging.warning(f"No aggregate results produced; leaving {agg_file} unchanged.")
 
+    sub_file = os.path.join(output_base, 'all_subnarrative_results_summary.csv')
     if all_subnarrative_results_list:
-        sub_df = pd.DataFrame(all_subnarrative_results_list)
-        sub_df = sub_df.sort_values('sharpe', ascending=False)
-        sub_file = os.path.join(output_base, 'all_subnarrative_results_summary.csv')
+        sub_df = merge_with_existing_summary(all_subnarrative_results_list, sub_file, regions)
         sub_df.to_csv(sub_file, index=False)
         logging.info(f"Saved subnarrative results summary to {sub_file}")
         logging.info(f"\nTop 10 subnarratives by Sharpe:\n{sub_df.head(10)}")
+    else:
+        logging.warning(f"No subnarrative results produced; leaving {sub_file} unchanged.")
 
-    if all_aggregate_results_list or all_subnarrative_results_list:
-        all_df = pd.DataFrame(all_aggregate_results_list + all_subnarrative_results_list)
-        all_df = all_df.sort_values('sharpe', ascending=False)
-        all_file = os.path.join(output_base, 'all_results_summary.csv')
+    all_file = os.path.join(output_base, 'all_results_summary.csv')
+    combined_records_list = all_aggregate_results_list + all_subnarrative_results_list
+    if combined_records_list:
+        all_df = merge_with_existing_summary(combined_records_list, all_file, regions)
         all_df.to_csv(all_file, index=False)
         logging.info(f"Saved combined results summary to {all_file}")
+    else:
+        logging.warning(f"No results produced; leaving {all_file} unchanged.")
 
     hlp.print_completed_time(start_time)
     logging.info("Event Study Analysis Complete")

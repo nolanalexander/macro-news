@@ -1,16 +1,16 @@
 Theme,Signal,Window,Strategy,Region,Sharpe
 Labor Productivity,polarity,252,long,europe,1.92
-Labor Productivity,polarity,63,long,europe,1.41
-Labor Productivity,polarity,252,short_long,europe,1.12
-Labor Productivity,polarity,252,short,europe,1.12
-Monetary Policy,pos volume chg,63,long,americas,1.09
-Crisis,combined,63,short_long,europe,1.01
-Crisis,combined,63,short,europe,1.01
-Labor Productivity,polarity,63,short_long,europe,0.98
-Labor Productivity,polarity,63,short,europe,0.98
-Productivity,combined,63,long,americas,0.91
-Crisis,combined,63,long,europe,0.83
-Macroeconomic Risk,pos volume chg,252,long,americas,0.83
-Employment,polarity,252,long,americas,0.82
-Interest Rates,combined,63,long,apac,0.81
-Growth,combined,63,short_long,americas,0.78
+Labor Productivity,polarity,63,momentum,europe,1.69
+Monetary Policy,pos volume chg,63,long,americas,1.05
+Tensions,combined,252,reversion,apac,1.01
+Innovation,combined,63,long_short,apac,0.94
+Macroeconomic Risk,combined,252,short_long,europe,0.92
+Employment,combined,252,long,americas,0.91
+Employment,polarity,63,long,americas,0.85
+Inflation,neg volume chg,252,reversion,americas,0.84
+Unrest,pos volume chg,63,long,americas,0.81
+Macroeconomic Risk,pos volume chg,252,long,americas,0.81
+Employment,combined,63,reversion,europe,0.8
+Crisis,combined,63,short_long,europe,0.79
+Innovation,polarity,252,long,apac,0.79
+Innovation,combined,252,long_short,americas,0.78
