@@ -3088,14 +3088,8 @@
     <bcf:citekey order="26" intorder="2">petropoulosCanCentralBank2021</bcf:citekey>
     <bcf:citekey order="27" intorder="1">caldaraMeasuringGeopoliticalRisk2022</bcf:citekey>
     <bcf:citekey order="28" intorder="1">caldaraMeasuringGeopoliticalRisk2022</bcf:citekey>
-    <bcf:citekey order="29" intorder="1">welchComprehensiveLookEmpirical2008</bcf:citekey>
-    <bcf:citekey order="30" intorder="1">welchComprehensiveLookEmpirical2008</bcf:citekey>
-    <bcf:citekey order="31" intorder="1">tibshiraniRegressionShrinkageSelection1996a</bcf:citekey>
-    <bcf:citekey order="32" intorder="1">zouRegularizationVariableSelection2005a</bcf:citekey>
-    <bcf:citekey order="33" intorder="1">ardiaQuestioningNewsEconomic2019</bcf:citekey>
-    <bcf:citekey order="34" intorder="1">ardiaQuestioningNewsEconomic2019</bcf:citekey>
-    <bcf:citekey order="35" intorder="1">blanqueBenefitNarrativesPrediction2022</bcf:citekey>
-    <bcf:citekey order="36" intorder="1">blanqueBenefitNarrativesPrediction2022</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">blanqueBenefitNarrativesPrediction2022</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">blanqueBenefitNarrativesPrediction2022</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="apa">
