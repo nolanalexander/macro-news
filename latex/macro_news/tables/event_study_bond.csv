@@ -1,16 +1,14 @@
 Theme,Signal,Window,Strategy,Region,Sharpe
 Labor Productivity,polarity,63,short_long,europe,1.57
+Labor Productivity,polarity,63,long,europe,1.47
 Labor Productivity,polarity,252,long_short,americas,1.43
-Labor Productivity,polarity,252,reversion,europe,1.31
-Unrest,pos volume chg,63,reversion,europe,1.19
 Central Bank Intervention,neg volume chg,252,long,europe,1.01
 Labor Productivity,polarity,63,long,americas,1.0
-Tensions,combined,63,reversion,europe,0.94
-Fiscal Policy,combined,252,momentum,europe,0.91
+Labor Productivity,polarity,252,short,americas,0.93
 Productivity,pos volume chg,63,long,americas,0.89
-Growth,neg volume chg,252,momentum,apac,0.81
-Interest Rates,combined,63,momentum,apac,0.81
-Tensions,combined,252,reversion,europe,0.79
+Productivity,pos volume chg,63,long,global,0.89
+Interest Rates,combined,63,long,apac,0.81
 Employment,combined,63,long,europe,0.79
-Sanctions,combined,252,short,apac,0.77
 Employment,combined,252,long,europe,0.74
+Central Bank Intervention,combined,63,short,global,0.68
+Growth,polarity,252,short,europe,0.68

@@ -281,7 +281,6 @@ def scale_by_volatility(positions_df: pd.DataFrame, rets_df: pd.DataFrame,
     # Relax min_periods so holiday/missing-day NaN returns are skipped (not
     # treated as zero-variance observations that dampen vol).
     vol_min_periods = max(vol_window // 2, 20)
-    # .shift(1): vol at entry date t uses returns only through t-1 (no lookahead).
     rolling_vol = rets_df.rolling(window=vol_window, min_periods=vol_min_periods).std().shift(1)
     inv_vol = (1 / rolling_vol).replace([np.inf, -np.inf], np.nan)
     inv_vol_aligned = inv_vol.reindex(positions_df.index)
@@ -388,8 +387,10 @@ def step_event_state(z_row: pd.Series, ret_row: pd.Series, holiday_row: pd.Serie
                     trigger_sign = -1 if ret_val >= 0 else 1
                 elif strategy == 'short':
                     trigger_sign = -1
-                else:
+                elif strategy == 'long':
                     trigger_sign = 1
+                else:
+                    raise ValueError(f'Undefined strategy: {strategy}')
 
             if triggered:
                 days_remaining[country] = holding_days

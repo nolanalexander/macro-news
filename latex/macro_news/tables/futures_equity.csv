@@ -2,12 +2,15 @@ Country,Region,Ticker,Open_UTC,Close_UTC
 United States,Americas,ES1 Index,14:30,21:00
 Canada,Americas,PT1 Index,14:30,21:00
 Brazil,Americas,BZ1 Index,13:00,20:00
+Mexico,Americas,IS1 Index,14:30,20:00
 United Kingdom,Europe,Z 1 Index,08:00,16:30
+EU,Europe,VG1 Index,08:00,16:30
 France,Europe,CF1 Index,08:00,16:30
 Germany,Europe,GX1 Index,08:00,16:30
 Italy,Europe,ST1 Index,08:00,16:30
 Spain,Europe,IB1 Index,08:00,16:30
 Sweden,Europe,QC1 Index,08:00,16:30
+Norway,Europe,OI1 Index,08:00,15:20
 Switzerland,Europe,SM1 Index,08:00,16:30
 Netherlands,Europe,EO1 Index,08:00,16:30
 Poland,Europe,KRS1 Index,08:00,16:00

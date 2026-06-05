@@ -10,7 +10,5 @@ equity,Macroeconomic Risk,combined,252,short_long,0.8
 equity,Inflation,combined,63,long,0.72
 equity,Innovation,polarity,252,long,0.71
 equity,Macroeconomic Risk,pos volume chg,63,reversion,0.71
-equity,Unrest,combined,252,momentum,0.69
 equity,Productivity,combined,63,long,0.68
 bond,Central Bank Intervention,combined,63,short,0.68
-bond,Unrest,combined,63,reversion,0.66

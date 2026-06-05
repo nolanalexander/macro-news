@@ -1,3 +1,6 @@
 data/*
+!data/processed/
+data/processed/*
+!data/processed/event_study/
 !data/raw/fips_codes.csv
 !data/raw/theme_groupings.csv
