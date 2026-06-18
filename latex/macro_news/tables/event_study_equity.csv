@@ -1,15 +1,16 @@
 Theme,Signal,Window,Strategy,Region,Sharpe
-Labor Productivity,polarity,252,long,europe,1.92
-Labor Productivity,polarity,63,long,europe,1.58
-Labor Productivity,polarity,63,short_long,europe,1.42
-Labor Productivity,polarity,252,short_long,europe,1.4
-Monetary Policy,pos volume chg,63,long,americas,1.05
-Innovation,combined,63,long_short,apac,0.94
-Macroeconomic Risk,combined,252,short_long,europe,0.92
-Employment,combined,252,long,americas,0.91
-Monetary Policy,pos volume chg,63,long,global,0.89
-Employment,polarity,63,long,americas,0.85
-Crisis,combined,63,long,global,0.85
-Macroeconomic Risk,pos volume chg,252,long,americas,0.81
-Macroeconomic Risk,combined,252,short_long,global,0.8
-Crisis,combined,63,short_long,europe,0.79
+Labor Productivity,polarity,63,short_long,europe,2.32
+Labor Productivity,polarity,63,long,europe,1.32
+Fiscal Policy,pos volume chg,63,long,americas,0.97
+Labor Productivity,polarity,252,long,europe,0.95
+Tensions,pos volume chg,63,long,global,0.93
+Fiscal Policy,combined,63,long_short,global,0.91
+Employment,polarity,63,long,americas,0.9
+Monetary Policy,combined,63,long_short,global,0.82
+Employment,polarity,252,long,americas,0.82
+Fiscal Policy,combined,252,long_short,apac,0.81
+Labor Productivity,polarity,63,long,global,0.78
+Employment,combined,63,long_short,americas,0.73
+Labor Productivity,polarity,252,long,global,0.73
+Monetary Policy,combined,63,long,americas,0.72
+Monetary Policy,combined,252,long_short,americas,0.71

@@ -1152,23 +1152,30 @@ def save_panel_regression_results(results: Dict, asset_class: str, region: str,
             metrics['reg_method'] = rm
             metrics_list.append(metrics)
 
+    metrics_dir = os.path.join(output_dir, 'metrics')
+    coef_dir = os.path.join(output_dir, 'coef_history')
+    returns_dir = os.path.join(output_dir, 'returns')
+    hlp.mkdir(metrics_dir)
+    hlp.mkdir(coef_dir)
+    hlp.mkdir(returns_dir)
+
     metrics_df = pd.DataFrame()
     if metrics_list:
         metrics_df = pd.DataFrame(metrics_list)
         id_cols = ['asset_class', 'region', 'feature_type', 'signal_combo', 'panel_type', 'reg_method']
         col_order = id_cols + [c for c in metrics_df.columns if c not in id_cols]
         metrics_df = metrics_df[col_order]
-        metrics_file = os.path.join(output_dir, f"panel_metrics_{asset_class}_{region}.csv")
+        metrics_file = os.path.join(metrics_dir, f"panel_metrics_{asset_class}_{region}.csv")
         metrics_df.to_csv(metrics_file, index=False)
         logging.info(f"Saved metrics to {metrics_file}")
 
     for key, result in results.items():
         if 'error' not in result and 'coef_history' in result:
             safe_key = key.replace('.', '_')
-            coef_file = os.path.join(output_dir, f"coef_history_{safe_key}_{asset_class}_{region}.csv")
+            coef_file = os.path.join(coef_dir, f"coef_history_{safe_key}_{asset_class}_{region}.csv")
             result['coef_history'].to_csv(coef_file, index=False)
 
-            rets_file = os.path.join(output_dir, f"returns_{safe_key}_{asset_class}_{region}.csv")
+            rets_file = os.path.join(returns_dir, f"returns_{safe_key}_{asset_class}_{region}.csv")
             result['portfolio_returns'].to_csv(rets_file)
 
     return metrics_df

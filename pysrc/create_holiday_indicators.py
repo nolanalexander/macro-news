@@ -64,12 +64,8 @@ def combine_regional_returns(
         filepath = os.path.join(preprocessed_dir, filename)
 
         if not os.path.exists(filepath):
-            filepath_data = filepath.replace('.csv', '_data.csv')
-            if os.path.exists(filepath_data):
-                filepath = filepath_data
-            else:
-                logging.warning(f"File not found: {filepath}")
-                continue
+            logging.warning(f"File not found: {filepath}")
+            continue
 
         region_df = pd.read_csv(filepath)
         logging.info(f"Loaded {asset_type} returns for {region.upper()}: {len(region_df)} rows, {len(region_df.columns)-1} countries")

@@ -752,21 +752,54 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
     return results
 
 
+def _write_combined(filepath: str, new_df: pd.DataFrame, theme_name: str) -> None:
+    """
+    Write new_df to filepath, replacing any existing rows for theme_name.
+
+    If the file already exists, rows with the matching theme are removed before
+    appending so re-runs stay idempotent.
+    """
+    if os.path.exists(filepath):
+        existing_df = pd.read_csv(filepath)
+        existing_df = existing_df[existing_df['theme'] != theme_name]
+        combined_df = pd.concat([existing_df, new_df], ignore_index=True)
+    else:
+        combined_df = new_df
+    combined_df.to_csv(filepath, index=False)
+
+
 def save_crosssectional_results(results: Dict, asset_class: str, region: str,
                                   output_dir: str, theme: str = None) -> None:
     """
     Save cross-sectional ranking results to files.
+
+    Results are written to subfolders:
+      output_dir/metrics/crosssec_metrics_{asset_class}_{region}.csv
+      output_dir/training/crosssec_training_{asset_class}_{region}.csv
+      output_dir/direction_history/crosssec_direction_history_{asset_class}_{region}.csv
+      output_dir/returns/returns_{config}_{asset_class}_{region}.csv
+
+    Each file has a 'theme' column. Calling this function multiple times merges
+    results into the combined files.
 
     Args:
         results: Results dictionary from run_full_crosssectional_ranking
         asset_class: 'bond' or 'equity'
         region: 'americas', 'europe', or 'apac'
         output_dir: Directory to save results
-        theme: Theme name if applicable
+        theme: Safe theme name (underscores, no spaces) or None for aggregate
     """
     hlp.mkdir(output_dir)
+    theme_name = theme if theme else 'agg'
 
-    theme_suffix = f"_{theme}" if theme else "_agg"
+    metrics_dir = os.path.join(output_dir, 'metrics')
+    training_dir = os.path.join(output_dir, 'training')
+    direction_dir = os.path.join(output_dir, 'direction_history')
+    returns_dir = os.path.join(output_dir, 'returns')
+    hlp.mkdir(metrics_dir)
+    hlp.mkdir(training_dir)
+    hlp.mkdir(direction_dir)
+    hlp.mkdir(returns_dir)
 
     metrics_list = []
     training_params_list = []
@@ -776,43 +809,55 @@ def save_crosssectional_results(results: Dict, asset_class: str, region: str,
         if 'error' not in result:
             metrics = result['metrics'].copy()
             metrics['config'] = key
+            metrics['theme'] = theme_name
             metrics_list.append(metrics)
 
             training_info = result['training_info'].copy()
             training_info['config'] = key
+            training_info['theme'] = theme_name
             training_params_list.append(training_info)
 
             direction_history = result.get('direction_history')
             if direction_history is not None and len(direction_history) > 0:
                 direction_history = direction_history.copy()
                 direction_history['config'] = key
+                direction_history['theme'] = theme_name
                 direction_history_records.append(direction_history)
 
     if metrics_list:
-        metrics_df = pd.DataFrame(metrics_list)
-        metrics_df = metrics_df.set_index('config')
-        metrics_file = os.path.join(output_dir, f"crosssec_metrics_{asset_class}_{region}{theme_suffix}.csv")
-        metrics_df.to_csv(metrics_file)
-        logging.info(f"Saved metrics to {metrics_file}")
+        new_df = pd.DataFrame(metrics_list)
+        id_cols = ['theme', 'config']
+        other_cols = [c for c in new_df.columns if c not in id_cols]
+        new_df = new_df[id_cols + other_cols]
+        metrics_file = os.path.join(metrics_dir, f"crosssec_metrics_{asset_class}_{region}.csv")
+        _write_combined(metrics_file, new_df, theme_name)
+        logging.info(f"Saved metrics for theme '{theme_name}' to {metrics_file}")
 
     if training_params_list:
-        training_df = pd.DataFrame(training_params_list)
-        training_df = training_df.set_index('config')
-        training_file = os.path.join(output_dir, f"crosssec_training_{asset_class}_{region}{theme_suffix}.csv")
-        training_df.to_csv(training_file)
-        logging.info(f"Saved training params to {training_file}")
+        new_df = pd.DataFrame(training_params_list)
+        id_cols = ['theme', 'config']
+        other_cols = [c for c in new_df.columns if c not in id_cols]
+        new_df = new_df[id_cols + other_cols]
+        training_file = os.path.join(training_dir, f"crosssec_training_{asset_class}_{region}.csv")
+        _write_combined(training_file, new_df, theme_name)
+        logging.info(f"Saved training params for theme '{theme_name}' to {training_file}")
 
     if direction_history_records:
-        direction_df = pd.concat(direction_history_records, ignore_index=True)
-        direction_file = os.path.join(output_dir, f"crosssec_direction_history_{asset_class}_{region}{theme_suffix}.csv")
-        direction_df.to_csv(direction_file, index=False)
-        logging.info(f"Saved direction history to {direction_file}")
+        new_df = pd.concat(direction_history_records, ignore_index=True)
+        direction_file = os.path.join(direction_dir,
+                                       f"crosssec_direction_history_{asset_class}_{region}.csv")
+        _write_combined(direction_file, new_df, theme_name)
+        logging.info(f"Saved direction history for theme '{theme_name}' to {direction_file}")
 
     for key, result in results.items():
         if 'error' not in result:
             safe_key = key.replace('.', '_')
-            rets_file = os.path.join(output_dir, f"returns_{safe_key}_{asset_class}_{region}{theme_suffix}.csv")
-            result['portfolio_returns'].to_csv(rets_file)
+            rets_srs = result['portfolio_returns']
+            rets_df = pd.DataFrame({'date': rets_srs.index, 'return': rets_srs.values,
+                                    'theme': theme_name})
+            rets_file = os.path.join(returns_dir,
+                                     f"returns_{safe_key}_{asset_class}_{region}.csv")
+            _write_combined(rets_file, rets_df, theme_name)
 
 
 def load_subnarrative_mappings(params: dict) -> Tuple[pd.DataFrame, pd.DataFrame]:

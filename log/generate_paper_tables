@@ -1,57 +1,57 @@
-2026-06-03 09:52:08,513 - INFO - Logging initialized. Log file: ./log/generate_paper_tables
-2026-06-03 09:52:08,513 - INFO - Starting paper table generation
-2026-06-03 09:52:08,515 - INFO - Valid themes: ['Innovation', 'Fiscal_Policy', 'Macroeconomic_Risk', 'Employment', 'Growth', 'Productivity', 'Labor_Productivity', 'Central_Bank_Intervention', 'Financial_Markets', 'Interest_Rates', 'Monetary_Policy', 'Inflation', 'Unrest', 'Crisis', 'Sanctions', 'Tensions', 'Trade_Barriers']
-2026-06-03 09:52:08,515 - INFO - Loading event study results from metrics files
-2026-06-03 09:52:08,673 - INFO - Loaded 1796 configs from metrics files (long/short)
-2026-06-03 09:52:08,673 - INFO - Loading long_short and short_long from return files
-2026-06-03 09:52:10,183 - INFO - Loaded 1088 configs from return files (long_short/short_long)
-2026-06-03 09:52:10,184 - INFO - Total event study configs: 2884
-2026-06-03 09:52:10,185 - INFO - Loading panel regression results
-2026-06-03 09:52:10,194 - INFO - Loaded 540 panel regression configs
-2026-06-03 09:52:10,194 - INFO - Loading logistic regression results
-2026-06-03 09:52:10,202 - INFO - Loaded 360 logistic regression configs
-2026-06-03 09:52:10,203 - INFO - Generating event study tables
-2026-06-03 09:52:10,207 - INFO - Saved full event study data to ./data/processed/paper_tables/event_study_all_configs.csv
-2026-06-03 09:52:10,210 - INFO - Saved equity event study table to ./data/processed/paper_tables/event_study_equity.csv
-2026-06-03 09:52:10,211 - INFO - Equity table:
+2026-06-18 17:18:42,797 - INFO - Logging initialized. Log file: ./log/generate_paper_tables
+2026-06-18 17:18:42,797 - INFO - Starting paper table generation
+2026-06-18 17:18:42,799 - INFO - Valid themes: ['Innovation', 'Fiscal_Policy', 'Macroeconomic_Risk', 'Employment', 'Growth', 'Productivity', 'Labor_Productivity', 'Central_Bank_Intervention', 'Financial_Markets', 'Interest_Rates', 'Monetary_Policy', 'Inflation', 'Crisis', 'Tensions']
+2026-06-18 17:18:42,800 - INFO - Loading event study results from metrics files
+2026-06-18 17:18:42,818 - INFO - Loaded 1084 configs from metrics files (long/short)
+2026-06-18 17:18:42,818 - INFO - Loading long_short and short_long from return files
+2026-06-18 17:18:43,867 - INFO - Loaded 888 configs from return files (long_short/short_long)
+2026-06-18 17:18:43,868 - INFO - Total event study configs: 1972
+2026-06-18 17:18:43,870 - INFO - Loading panel regression results
+2026-06-18 17:18:43,881 - INFO - Loaded 540 panel regression configs
+2026-06-18 17:18:43,881 - INFO - Loading logistic regression results
+2026-06-18 17:18:43,887 - INFO - Loaded 360 logistic regression configs
+2026-06-18 17:18:43,887 - INFO - Generating event study tables
+2026-06-18 17:18:43,893 - INFO - Saved full event study data to ./data/processed/paper_tables/event_study_all_configs.csv
+2026-06-18 17:18:43,897 - INFO - Saved equity event study table to ./data/processed/paper_tables/event_study_equity.csv
+2026-06-18 17:18:43,900 - INFO - Equity table:
              Theme         Signal  Window   Strategy   Region  Sharpe
-Labor Productivity       polarity     252       long   europe    1.92
-Labor Productivity       polarity      63       long   europe    1.58
-Labor Productivity       polarity      63 short_long   europe    1.42
-Labor Productivity       polarity     252 short_long   europe    1.40
-   Monetary Policy pos volume chg      63       long americas    1.05
-        Innovation       combined      63 long_short     apac    0.94
-Macroeconomic Risk       combined     252 short_long   europe    0.92
-        Employment       combined     252       long americas    0.91
-   Monetary Policy pos volume chg      63       long   global    0.89
-        Employment       polarity      63       long americas    0.85
-            Crisis       combined      63       long   global    0.85
-            Unrest pos volume chg      63       long americas    0.81
-Macroeconomic Risk pos volume chg     252       long americas    0.81
-Macroeconomic Risk       combined     252 short_long   global    0.80
-            Crisis       combined      63 short_long   europe    0.79
-2026-06-03 09:52:10,213 - INFO - Saved bond event study table to ./data/processed/paper_tables/event_study_bond.csv
-2026-06-03 09:52:10,213 - INFO - Bond table:
-                    Theme         Signal  Window   Strategy   Region  Sharpe
-       Labor Productivity       polarity      63 short_long   europe    1.57
-       Labor Productivity       polarity      63       long   europe    1.47
-       Labor Productivity       polarity     252 long_short americas    1.43
-Central Bank Intervention neg volume chg     252       long   europe    1.01
-       Labor Productivity       polarity      63       long americas    1.00
-       Labor Productivity       polarity     252      short americas    0.93
-             Productivity pos volume chg      63       long americas    0.89
-             Productivity pos volume chg      63       long   global    0.89
-           Interest Rates       combined      63       long     apac    0.81
-               Employment       combined      63       long   europe    0.79
-                Sanctions       combined     252      short     apac    0.77
-               Employment       combined     252       long   europe    0.74
-                Sanctions       combined     252 long_short     apac    0.72
-Central Bank Intervention       combined      63      short   global    0.68
-                   Growth       polarity     252      short   europe    0.68
-2026-06-03 09:52:10,213 - INFO - Generating panel regression table
-2026-06-03 09:52:10,216 - INFO - Saved full panel regression data to ./data/processed/paper_tables/panel_regression_all_configs.csv
-2026-06-03 09:52:10,218 - INFO - Saved panel regression table to ./data/processed/paper_tables/panel_regression.csv
-2026-06-03 09:52:10,219 - INFO - Panel regression table:
+Labor Productivity       polarity      63 short_long   europe    2.32
+Labor Productivity       polarity      63       long   europe    1.32
+     Fiscal Policy pos volume chg      63       long americas    0.97
+Labor Productivity       polarity     252       long   europe    0.95
+          Tensions pos volume chg      63       long   global    0.93
+     Fiscal Policy       combined      63 long_short   global    0.91
+        Employment       polarity      63       long americas    0.90
+   Monetary Policy       combined      63 long_short   global    0.82
+        Employment       polarity     252       long americas    0.82
+     Fiscal Policy       combined     252 long_short     apac    0.81
+Labor Productivity       polarity      63       long   global    0.78
+        Employment       combined      63 long_short americas    0.73
+Labor Productivity       polarity     252       long   global    0.73
+   Monetary Policy       combined      63       long americas    0.72
+   Monetary Policy       combined     252 long_short americas    0.71
+2026-06-18 17:18:43,902 - INFO - Saved bond event study table to ./data/processed/paper_tables/event_study_bond.csv
+2026-06-18 17:18:43,903 - INFO - Bond table:
+             Theme         Signal  Window   Strategy   Region  Sharpe
+Labor Productivity       polarity      63       long     apac    1.38
+Labor Productivity       polarity      63       long americas    0.91
+Labor Productivity       polarity      63      short   europe    0.87
+Labor Productivity       polarity      63      short americas    0.76
+Labor Productivity       polarity      63       long   europe    0.72
+     Fiscal Policy       combined      63 long_short   europe    0.66
+         Inflation pos volume chg      63       long americas    0.64
+         Inflation pos volume chg      63       long   global    0.63
+            Crisis       polarity     252 long_short   europe    0.63
+     Fiscal Policy pos volume chg      63       long     apac    0.62
+Labor Productivity       polarity      63 long_short   global    0.60
+    Interest Rates       combined      63 short_long americas    0.59
+        Innovation       polarity      63       long   global    0.58
+    Interest Rates       polarity     252 short_long americas    0.58
+     Fiscal Policy       combined     252 short_long   global    0.58
+2026-06-18 17:18:43,903 - INFO - Generating panel regression table
+2026-06-18 17:18:43,907 - INFO - Saved full panel regression data to ./data/processed/paper_tables/panel_regression_all_configs.csv
+2026-06-18 17:18:43,910 - INFO - Saved panel regression table to ./data/processed/paper_tables/panel_regression.csv
+2026-06-18 17:18:43,911 - INFO - Panel regression table:
  Asset   Region     Features        Method  Sharpe
   bond   europe   vol_scaled         lasso    0.23
   bond americas   vol_scaled         lasso    0.21
@@ -59,10 +59,10 @@ equity americas   vol_scaled   elastic_net    0.17
 equity   europe          raw relaxed_lasso    0.17
 equity     apac standardized   elastic_net    0.10
   bond     apac   vol_scaled   elastic_net   -0.11
-2026-06-03 09:52:10,219 - INFO - Generating logistic regression table
-2026-06-03 09:52:10,221 - INFO - Saved full logistic regression data to ./data/processed/paper_tables/logistic_regression_all_configs.csv
-2026-06-03 09:52:10,222 - INFO - Saved logistic regression table to ./data/processed/paper_tables/logistic_regression.csv
-2026-06-03 09:52:10,223 - INFO - Logistic regression table:
+2026-06-18 17:18:43,911 - INFO - Generating logistic regression table
+2026-06-18 17:18:43,913 - INFO - Saved full logistic regression data to ./data/processed/paper_tables/logistic_regression_all_configs.csv
+2026-06-18 17:18:43,916 - INFO - Saved logistic regression table to ./data/processed/paper_tables/logistic_regression.csv
+2026-06-18 17:18:43,917 - INFO - Logistic regression table:
  Asset   Region     Features     Method  Sharpe
 equity     apac   vol_scaled         l2    0.30
 equity americas standardized elasticnet    0.24
@@ -70,17 +70,17 @@ equity americas standardized elasticnet    0.24
   bond   europe          raw elasticnet    0.21
 equity   europe standardized elasticnet    0.17
   bond     apac          raw elasticnet   -0.09
-2026-06-03 09:52:10,223 - INFO - Generating futures data tables
-2026-06-03 09:52:10,227 - INFO - Saved equity futures table to ./data/processed/paper_tables/futures_equity.csv
-2026-06-03 09:52:10,227 - INFO - Equity futures (27 contracts):
+2026-06-18 17:18:43,917 - INFO - Generating futures data tables
+2026-06-18 17:18:43,922 - INFO - Saved equity futures table to ./data/processed/paper_tables/futures_equity.csv
+2026-06-18 17:18:43,923 - INFO - Equity futures (27 contracts):
        Country   Region    Ticker Open_UTC Close_UTC
  United States Americas ES1 Index    14:30     21:00
         Canada Americas PT1 Index    14:30     21:00
         Brazil Americas BZ1 Index    13:00     20:00
         Mexico Americas IS1 Index    14:30     20:00
 United Kingdom   Europe Z 1 Index    08:00     16:30
-2026-06-03 09:52:10,229 - INFO - Saved bond futures table to ./data/processed/paper_tables/futures_bond.csv
-2026-06-03 09:52:10,229 - INFO - Bond futures (9 contracts):
+2026-06-18 17:18:43,926 - INFO - Saved bond futures table to ./data/processed/paper_tables/futures_bond.csv
+2026-06-18 17:18:43,927 - INFO - Bond futures (9 contracts):
        Country   Region      Ticker Open_UTC Close_UTC
  United States Americas  TY1 Comdty    13:00     22:00
         Canada Americas  CN1 Comdty    13:00     21:00
@@ -91,38 +91,38 @@ United Kingdom   Europe  G 1 Comdty    08:00     16:30
      Australia     APAC  XM1 Comdty    00:00     06:30
          Japan     APAC  JB1 Comdty    00:00     06:00
    South Korea     APAC KAA1 Comdty    00:00     06:30
-2026-06-03 09:52:10,229 - INFO - Copying tables from ./data/processed/paper_tables to ./latex/macro_news/tables
-2026-06-03 09:52:10,230 - INFO - Copied event_study_equity.csv
-2026-06-03 09:52:10,230 - INFO - Copied event_study_bond.csv
-2026-06-03 09:52:10,230 - INFO - Copied panel_regression.csv
-2026-06-03 09:52:10,230 - INFO - Copied logistic_regression.csv
-2026-06-03 09:52:10,231 - INFO - Copied event_study_all_configs.csv
-2026-06-03 09:52:10,231 - INFO - Copied panel_regression_all_configs.csv
-2026-06-03 09:52:10,231 - INFO - Copied logistic_regression_all_configs.csv
-2026-06-03 09:52:10,231 - INFO - Copied futures_equity.csv
-2026-06-03 09:52:10,231 - INFO - Copied futures_bond.csv
-2026-06-03 09:52:10,232 - INFO - ================================================================================
-2026-06-03 09:52:10,232 - INFO - SUMMARY STATISTICS FOR PAPER
-2026-06-03 09:52:10,232 - INFO - ================================================================================
-2026-06-03 09:52:10,232 - INFO - 
+2026-06-18 17:18:43,927 - INFO - Copying tables from ./data/processed/paper_tables to ./latex/macro_news/tables
+2026-06-18 17:18:43,927 - INFO - Copied event_study_equity.csv
+2026-06-18 17:18:43,928 - INFO - Copied event_study_bond.csv
+2026-06-18 17:18:43,928 - INFO - Copied panel_regression.csv
+2026-06-18 17:18:43,928 - INFO - Copied logistic_regression.csv
+2026-06-18 17:18:43,929 - INFO - Copied event_study_all_configs.csv
+2026-06-18 17:18:43,929 - INFO - Copied panel_regression_all_configs.csv
+2026-06-18 17:18:43,929 - INFO - Copied logistic_regression_all_configs.csv
+2026-06-18 17:18:43,929 - INFO - Copied futures_equity.csv
+2026-06-18 17:18:43,930 - INFO - Copied futures_bond.csv
+2026-06-18 17:18:43,930 - INFO - ================================================================================
+2026-06-18 17:18:43,930 - INFO - SUMMARY STATISTICS FOR PAPER
+2026-06-18 17:18:43,930 - INFO - ================================================================================
+2026-06-18 17:18:43,930 - INFO - 
 Event Study:
-2026-06-03 09:52:10,232 - INFO -   Total configs (long, short, long_short, short_long): 2884
-2026-06-03 09:52:10,232 - INFO -   Configs with Sharpe >= 1.0: 10
-2026-06-03 09:52:10,232 - INFO -   Configs with Sharpe >= 0.5: 106
-2026-06-03 09:52:10,233 - INFO -   Best equity Sharpe: 1.92
-2026-06-03 09:52:10,233 - INFO -   Best bond Sharpe: 1.57
-2026-06-03 09:52:10,233 - INFO - 
+2026-06-18 17:18:43,930 - INFO -   Total configs (long, short, long_short, short_long): 1972
+2026-06-18 17:18:43,930 - INFO -   Configs with Sharpe >= 1.0: 3
+2026-06-18 17:18:43,930 - INFO -   Configs with Sharpe >= 0.5: 82
+2026-06-18 17:18:43,930 - INFO -   Best equity Sharpe: 2.32
+2026-06-18 17:18:43,931 - INFO -   Best bond Sharpe: 1.38
+2026-06-18 17:18:43,931 - INFO - 
 Panel Regression:
-2026-06-03 09:52:10,233 - INFO -   Total configs: 540
-2026-06-03 09:52:10,233 - INFO -   Best Sharpe: 0.23
-2026-06-03 09:52:10,233 - INFO -   Worst Sharpe: -0.62
-2026-06-03 09:52:10,233 - INFO -   Mean Sharpe: -0.12
-2026-06-03 09:52:10,233 - INFO - 
+2026-06-18 17:18:43,931 - INFO -   Total configs: 540
+2026-06-18 17:18:43,931 - INFO -   Best Sharpe: 0.23
+2026-06-18 17:18:43,931 - INFO -   Worst Sharpe: -0.62
+2026-06-18 17:18:43,932 - INFO -   Mean Sharpe: -0.12
+2026-06-18 17:18:43,932 - INFO - 
 Logistic Regression:
-2026-06-03 09:52:10,233 - INFO -   Total configs: 360
-2026-06-03 09:52:10,233 - INFO -   Best Sharpe: 0.30
-2026-06-03 09:52:10,234 - INFO -   Worst Sharpe: -0.59
-2026-06-03 09:52:10,234 - INFO -   Mean Sharpe: -0.12
-2026-06-03 09:52:10,235 - INFO -   Equity mean: -0.06
-2026-06-03 09:52:10,235 - INFO -   Bond mean: -0.20
-2026-06-03 09:52:10,235 - INFO - Completed in 0.03 minutes
+2026-06-18 17:18:43,932 - INFO -   Total configs: 360
+2026-06-18 17:18:43,932 - INFO -   Best Sharpe: 0.30
+2026-06-18 17:18:43,932 - INFO -   Worst Sharpe: -0.59
+2026-06-18 17:18:43,932 - INFO -   Mean Sharpe: -0.12
+2026-06-18 17:18:43,933 - INFO -   Equity mean: -0.06
+2026-06-18 17:18:43,933 - INFO -   Bond mean: -0.20
+2026-06-18 17:18:43,933 - INFO - Completed in 0.02 minutes

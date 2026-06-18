@@ -36,26 +36,22 @@ def load_event_study_results(valid_themes: list) -> pd.DataFrame:
     base_dir = os.path.join(PARAMS['base_dir'], PARAMS['data_dir'],
                             PARAMS['data_processed_dir'], 'event_study')
 
-    files = glob.glob(os.path.join(base_dir, '*', 'event_study_metrics_*.csv'))
-    files = [f for f in files if '_agg.csv' not in f]
+    files = glob.glob(os.path.join(base_dir, '*', 'metrics', 'event_study_metrics_*.csv'))
 
     all_data = []
     for f in files:
         try:
             df = pd.read_csv(f)
-            basename = os.path.basename(f)
-            parts = basename.replace('event_study_metrics_', '').replace('.csv', '')
-            split_parts = parts.split('_')
-            asset = split_parts[0]
-            region = split_parts[1]
-            theme = '_'.join(split_parts[2:])
-
-            if theme not in valid_themes:
+            df = df[(df['theme'] != 'agg') & (df['theme'].isin(valid_themes))]
+            if df.empty:
                 continue
 
+            basename = os.path.basename(f)
+            parts = basename.replace('event_study_metrics_', '').replace('.csv', '').split('_')
+            asset = parts[0]
+            region = parts[1]
             df['asset'] = asset
             df['region'] = region
-            df['theme'] = theme
             all_data.append(df)
         except Exception as e:
             logging.warning(f"Error reading {f}: {e}")
@@ -65,75 +61,66 @@ def load_event_study_results(valid_themes: list) -> pd.DataFrame:
 
     metrics_df = pd.concat(all_data, ignore_index=True)
 
-    # Filter to long and short only from metrics files
     metrics_df = metrics_df[metrics_df['strategy'].isin(['long', 'short'])]
     metrics_df = metrics_df[metrics_df['sharpe'].notna()]
 
     logging.info(f"Loaded {len(metrics_df)} configs from metrics files (long/short)")
 
-    # Load long_short and short_long from return files
     logging.info("Loading long_short and short_long from return files")
 
-    return_files = glob.glob(os.path.join(base_dir, '*', 'returns_*_long_short_*.csv'))
-    return_files += glob.glob(os.path.join(base_dir, '*', 'returns_*_short_long_*.csv'))
+    return_files = glob.glob(os.path.join(base_dir, '*', 'returns', 'returns_*_long_short_*.csv'))
+    return_files += glob.glob(os.path.join(base_dir, '*', 'returns', 'returns_*_short_long_*.csv'))
 
     bidir_results = []
     for f in return_files:
         try:
-            rets = pd.read_csv(f, index_col=0, parse_dates=True)
-            if 'portfolio_return' in rets.columns:
-                rets = rets['portfolio_return']
+            rets_df = pd.read_csv(f, parse_dates=['date'])
+
+            basename = os.path.basename(f)
+            parts = basename.replace('returns_', '').replace('.csv', '')
+
+            if '_long_short_' in parts:
+                strategy = 'long_short'
+                pre_strat, post_strat = parts.split('_long_short_', 1)
             else:
-                rets = rets.iloc[:, 0]
+                strategy = 'short_long'
+                pre_strat, post_strat = parts.split('_short_long_', 1)
 
-            rets = rets.dropna()
-            if len(rets) > 100:
-                sharpe = rets.mean() / rets.std() * np.sqrt(252)
+            if 'polarity_and_volume_chg_window' in pre_strat:
+                feature = 'polarity_and_volume_chg'
+                window = int(pre_strat.split('window')[1].split('_')[0])
+            elif 'polarity_window' in pre_strat:
+                feature = 'polarity'
+                window = int(pre_strat.split('window')[1].split('_')[0])
+            else:
+                continue
 
-                basename = os.path.basename(f)
-                parts = basename.replace('returns_', '').replace('.csv', '')
+            region_parts = post_strat.split('_')
+            asset = region_parts[0]
+            region = region_parts[1]
 
-                if '_long_short_' in parts:
-                    strategy = 'long_short'
-                    pre_strat, post_strat = parts.split('_long_short_')
-                else:
-                    strategy = 'short_long'
-                    pre_strat, post_strat = parts.split('_short_long_')
-
-                if 'polarity_and_volume_chg_window' in pre_strat:
-                    feature = 'polarity_and_volume_chg'
-                    window = int(pre_strat.split('window')[1].split('_')[0])
-                elif 'polarity_window' in pre_strat:
-                    feature = 'polarity'
-                    window = int(pre_strat.split('window')[1].split('_')[0])
-                else:
+            for theme, theme_group in rets_df.groupby('theme'):
+                if theme == 'agg' or theme not in valid_themes:
                     continue
-
-                region_parts = post_strat.split('_')
-                asset = region_parts[0]
-                region = region_parts[1]
-                theme = '_'.join(region_parts[2:]) if len(region_parts) > 2 else 'agg'
-
-                if theme not in valid_themes:
-                    continue
-
-                bidir_results.append({
-                    'feature': feature,
-                    'window': window,
-                    'threshold': 2.0,
-                    'strategy': strategy,
-                    'asset': asset,
-                    'region': region,
-                    'theme': theme,
-                    'sharpe': sharpe
-                })
+                rets = theme_group.set_index('date')['return'].dropna()
+                if len(rets) > 100:
+                    sharpe = rets.mean() / rets.std() * np.sqrt(252)
+                    bidir_results.append({
+                        'feature': feature,
+                        'window': window,
+                        'threshold': 2.0,
+                        'strategy': strategy,
+                        'asset': asset,
+                        'region': region,
+                        'theme': theme,
+                        'sharpe': sharpe
+                    })
         except Exception as e:
             pass
 
     bidir_df = pd.DataFrame(bidir_results)
     logging.info(f"Loaded {len(bidir_df)} configs from return files (long_short/short_long)")
 
-    # Combine all results
     all_event = pd.concat([
         metrics_df[['feature', 'window', 'threshold', 'strategy', 'asset', 'region', 'theme', 'sharpe']],
         bidir_df
@@ -156,7 +143,7 @@ def load_panel_regression_results() -> pd.DataFrame:
     base_dir = os.path.join(PARAMS['base_dir'], PARAMS['data_dir'],
                             PARAMS['data_processed_dir'], 'panel_regression')
 
-    files = glob.glob(os.path.join(base_dir, '*', 'panel_metrics_*.csv'))
+    files = glob.glob(os.path.join(base_dir, '*', 'metrics', 'panel_metrics_*.csv'))
 
     all_data = []
     for f in files:
@@ -187,7 +174,7 @@ def load_logistic_regression_results() -> pd.DataFrame:
     base_dir = os.path.join(PARAMS['base_dir'], PARAMS['data_dir'],
                             PARAMS['data_processed_dir'], 'panel_logistic_regression')
 
-    files = glob.glob(os.path.join(base_dir, '*', 'logistic_metrics_*.csv'))
+    files = glob.glob(os.path.join(base_dir, '*', 'metrics', 'logistic_metrics_*.csv'))
 
     all_data = []
     for f in files:

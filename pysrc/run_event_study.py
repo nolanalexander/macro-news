@@ -731,8 +731,8 @@ def load_existing_holding_days_history(output_dir: str, key: str,
     """
     Load a previously-saved holding_days_history CSV for one config.
 
-    File naming mirrors ``save_event_study_results``:
-    ``holding_days_{safe_key}_{asset_class}_{region}{theme_suffix}.csv``.
+    File is at ``holding_days/holding_days_{safe_key}_{asset_class}_{region}.csv``
+    and contains a 'theme' column; rows are filtered to match ``theme_suffix``.
     Missing/empty/malformed files yield None — callers should treat that as
     "no prior history" and let the backtest recompute every retrain window.
 
@@ -748,8 +748,9 @@ def load_existing_holding_days_history(output_dir: str, key: str,
         DataFrame with columns at least (train_end_date, holding_days), or None.
     """
     safe_key = key.replace('.', '_')
-    hd_file = os.path.join(output_dir,
-                            f"holding_days_{safe_key}_{asset_class}_{region}{theme_suffix}.csv")
+    theme_name = theme_suffix[1:]  # '_agg' -> 'agg', '_Inflation' -> 'Inflation'
+    hd_file = os.path.join(output_dir, 'holding_days',
+                            f"holding_days_{safe_key}_{asset_class}_{region}.csv")
     if not os.path.exists(hd_file):
         return None
     try:
@@ -758,6 +759,8 @@ def load_existing_holding_days_history(output_dir: str, key: str,
         logging.warning(f"Could not read existing holding_days file {hd_file}: {e}; "
                          f"ignoring saved history for this config")
         return None
+    if 'theme' in hd_df.columns:
+        hd_df = hd_df[hd_df['theme'] == theme_name].drop(columns=['theme']).reset_index(drop=True)
     if len(hd_df) == 0 or 'train_end_date' not in hd_df.columns or 'holding_days' not in hd_df.columns:
         return None
     return hd_df
@@ -1152,21 +1155,51 @@ def parse_config_to_dict(config: str) -> Dict:
     }
 
 
+def _write_combined(filepath: str, new_df: pd.DataFrame, theme_name: str) -> None:
+    """
+    Write new_df to filepath, replacing any existing rows for theme_name.
+
+    If the file already exists, rows with the matching theme are removed before
+    appending so re-runs stay idempotent.
+    """
+    if os.path.exists(filepath):
+        existing_df = pd.read_csv(filepath)
+        existing_df = existing_df[existing_df['theme'] != theme_name]
+        combined_df = pd.concat([existing_df, new_df], ignore_index=True)
+    else:
+        combined_df = new_df
+    combined_df.to_csv(filepath, index=False)
+
+
 def save_event_study_results(results: Dict, asset_class: str, region: str,
                               output_dir: str, theme: str = None) -> None:
     """
     Save event study results to files.
+
+    Results are written to subfolders:
+      output_dir/metrics/event_study_metrics_{asset_class}_{region}.csv
+      output_dir/holding_days/holding_days_{config}_{asset_class}_{region}.csv
+      output_dir/returns/returns_{config}_{asset_class}_{region}.csv
+
+    Each file has a 'theme' column. Calling this function multiple times (once
+    for agg, once per subnarrative) merges results into the combined files.
 
     Args:
         results: Results dictionary from run_full_event_study
         asset_class: 'bond' or 'equity'
         region: 'americas', 'europe', or 'apac'
         output_dir: Directory to save results
-        theme: Theme name if applicable
+        theme: Safe theme name (underscores, no spaces) or None for aggregate
     """
     hlp.mkdir(output_dir)
+    theme_name = theme if theme else 'agg'
 
-    theme_suffix = f"_{theme}" if theme else "_agg"
+    metrics_dir = os.path.join(output_dir, 'metrics')
+    hd_dir = os.path.join(output_dir, 'holding_days')
+    returns_dir = os.path.join(output_dir, 'returns')
+    hlp.mkdir(metrics_dir)
+    hlp.mkdir(hd_dir)
+    hlp.mkdir(returns_dir)
 
     metrics_list = []
     for key, result in results.items():
@@ -1177,23 +1210,31 @@ def save_event_study_results(results: Dict, asset_class: str, region: str,
             metrics_list.append(metrics)
 
     if metrics_list:
-        metrics_df = pd.DataFrame(metrics_list)
+        new_metrics_df = pd.DataFrame(metrics_list)
         param_cols = ['feature', 'window', 'threshold', 'strategy', 'trigger_on']
-        metric_cols = [c for c in metrics_df.columns if c not in param_cols]
-        metrics_df = metrics_df[param_cols + metric_cols]
-        metrics_file = os.path.join(output_dir, f"event_study_metrics_{asset_class}_{region}{theme_suffix}.csv")
-        metrics_df.to_csv(metrics_file, index=False)
-        logging.info(f"Saved metrics to {metrics_file}")
+        metric_cols = [c for c in new_metrics_df.columns if c not in param_cols]
+        new_metrics_df = new_metrics_df[param_cols + metric_cols]
+        new_metrics_df.insert(0, 'theme', theme_name)
+        metrics_file = os.path.join(metrics_dir, f"event_study_metrics_{asset_class}_{region}.csv")
+        _write_combined(metrics_file, new_metrics_df, theme_name)
+        logging.info(f"Saved metrics for theme '{theme_name}' to {metrics_file}")
 
     for key, result in results.items():
         if 'error' not in result:
             safe_key = key.replace('.', '_')
 
-            rets_file = os.path.join(output_dir, f"returns_{safe_key}_{asset_class}_{region}{theme_suffix}.csv")
-            result['portfolio_returns'].to_csv(rets_file)
+            rets_srs = result['portfolio_returns']
+            rets_df = pd.DataFrame({'date': rets_srs.index, 'return': rets_srs.values,
+                                    'theme': theme_name})
+            rets_file = os.path.join(returns_dir,
+                                     f"returns_{safe_key}_{asset_class}_{region}.csv")
+            _write_combined(rets_file, rets_df, theme_name)
 
-            hd_file = os.path.join(output_dir, f"holding_days_{safe_key}_{asset_class}_{region}{theme_suffix}.csv")
-            result['holding_days_history'].to_csv(hd_file, index=False)
+            hd_df = result['holding_days_history'].copy()
+            hd_df['theme'] = theme_name
+            hd_file = os.path.join(hd_dir,
+                                    f"holding_days_{safe_key}_{asset_class}_{region}.csv")
+            _write_combined(hd_file, hd_df, theme_name)
 
 
 def load_subnarrative_mappings(params: dict) -> Tuple[pd.DataFrame, pd.DataFrame]:

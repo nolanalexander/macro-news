@@ -886,23 +886,32 @@ def save_logistic_regression_results(results: Dict, asset_class: str, region: st
             metrics['reg_method'] = rm
             metrics_list.append(metrics)
 
+    metrics_dir = os.path.join(output_dir, 'metrics')
+    history_dir = os.path.join(output_dir, 'metrics_history')
+    returns_dir = os.path.join(output_dir, 'returns')
+    hlp.mkdir(metrics_dir)
+    hlp.mkdir(history_dir)
+    hlp.mkdir(returns_dir)
+
     metrics_df = pd.DataFrame()
     if metrics_list:
         metrics_df = pd.DataFrame(metrics_list)
         id_cols = ['asset_class', 'region', 'feature_type', 'signal_combo', 'panel_type', 'reg_method']
         col_order = id_cols + [c for c in metrics_df.columns if c not in id_cols]
         metrics_df = metrics_df[col_order]
-        metrics_file = os.path.join(output_dir, f"logistic_metrics_{asset_class}_{region}.csv")
+        metrics_file = os.path.join(metrics_dir, f"logistic_metrics_{asset_class}_{region}.csv")
         metrics_df.to_csv(metrics_file, index=False)
         logging.info(f"Saved metrics to {metrics_file}")
 
     for key, result in results.items():
         if 'error' not in result and 'metrics_history' in result:
             safe_key = key.replace('.', '_')
-            history_file = os.path.join(output_dir, f"metrics_history_{safe_key}_{asset_class}_{region}.csv")
+            history_file = os.path.join(history_dir,
+                                         f"metrics_history_{safe_key}_{asset_class}_{region}.csv")
             result['metrics_history'].to_csv(history_file, index=False)
 
-            rets_file = os.path.join(output_dir, f"returns_{safe_key}_{asset_class}_{region}.csv")
+            rets_file = os.path.join(returns_dir,
+                                     f"returns_{safe_key}_{asset_class}_{region}.csv")
             result['portfolio_returns'].to_csv(rets_file)
 
     return metrics_df

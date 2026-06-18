@@ -1,14 +1,16 @@
 Theme,Signal,Window,Strategy,Region,Sharpe
-Labor Productivity,polarity,63,short_long,europe,1.57
-Labor Productivity,polarity,63,long,europe,1.47
-Labor Productivity,polarity,252,long_short,americas,1.43
-Central Bank Intervention,neg volume chg,252,long,europe,1.01
-Labor Productivity,polarity,63,long,americas,1.0
-Labor Productivity,polarity,252,short,americas,0.93
-Productivity,pos volume chg,63,long,americas,0.89
-Productivity,pos volume chg,63,long,global,0.89
-Interest Rates,combined,63,long,apac,0.81
-Employment,combined,63,long,europe,0.79
-Employment,combined,252,long,europe,0.74
-Central Bank Intervention,combined,63,short,global,0.68
-Growth,polarity,252,short,europe,0.68
+Labor Productivity,polarity,63,long,apac,1.38
+Labor Productivity,polarity,63,long,americas,0.91
+Labor Productivity,polarity,63,short,europe,0.87
+Labor Productivity,polarity,63,short,americas,0.76
+Labor Productivity,polarity,63,long,europe,0.72
+Fiscal Policy,combined,63,long_short,europe,0.66
+Inflation,pos volume chg,63,long,americas,0.64
+Inflation,pos volume chg,63,long,global,0.63
+Crisis,polarity,252,long_short,europe,0.63
+Fiscal Policy,pos volume chg,63,long,apac,0.62
+Labor Productivity,polarity,63,long_short,global,0.6
+Interest Rates,combined,63,short_long,americas,0.59
+Innovation,polarity,63,long,global,0.58
+Interest Rates,polarity,252,short_long,americas,0.58
+Fiscal Policy,combined,252,short_long,global,0.58
