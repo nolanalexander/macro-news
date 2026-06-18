@@ -4,12 +4,17 @@ import numpy as np
 import logging
 import os
 import time
+import traceback
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from tqdm import tqdm
 from typing import Tuple, Dict, List, Optional
 import itertools
 
 import helpers as hlp
 import portfolio_metrics as pm
+
+
+DEFAULT_N_CORES = 8
 
 
 def compute_neg_volume_chg(neg_vol: pd.Series) -> pd.Series:
@@ -568,7 +573,9 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
                               is_holiday_df: pd.DataFrame = None,
                               burn_in_days: int = 756,
                               retrain_freq: int = 63,
-                              transaction_cost_bps: float = 3.0) -> Tuple[pd.Series, pd.DataFrame]:
+                              transaction_cost_bps: float = 3.0,
+                              existing_holding_days_history_df: pd.DataFrame = None
+                              ) -> Tuple[pd.Series, pd.DataFrame]:
     """
     Run full event study backtest with rolling parameter estimation.
 
@@ -584,6 +591,15 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
         burn_in_days: Minimum training period (default 3 years = 756 days)
         retrain_freq: Days between parameter re-estimation (default 63)
         transaction_cost_bps: Transaction cost in basis points (default 3)
+        existing_holding_days_history_df: Optional DataFrame from a prior run
+            of the same config (loaded from ``holding_days_*.csv``). For each
+            retrain window whose ``train_end_date`` matches a saved row, the
+            saved ``holding_days`` is reused instead of re-running the
+            expensive ``estimate_optimal_holding_days``. New retrain windows
+            (whose train_end_date is past the saved tail) fall through to a
+            fresh estimate. Position generation still runs over the whole
+            date range because ``step_event_state`` is cheap and we need
+            full positions to recompute the returns series.
 
     Returns:
         Tuple of (portfolio returns series, holding_days history DataFrame)
@@ -609,8 +625,21 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
     holding_days_history_list = []
     positions_records = []
 
+    # Build a lookup of saved holding_days keyed by train_end_date. Update mode
+    # uses these to skip estimate_optimal_holding_days for already-computed
+    # retrain windows. If existing history is empty or None, the map stays empty
+    # and every retrain runs a fresh estimate (i.e., full-rerun semantics).
+    saved_hd_map = {}
+    if existing_holding_days_history_df is not None and len(existing_holding_days_history_df) > 0:
+        prior_hd_df = existing_holding_days_history_df.copy()
+        prior_hd_df['train_end_date'] = pd.to_datetime(prior_hd_df['train_end_date'])
+        saved_hd_map = dict(zip(prior_hd_df['train_end_date'], prior_hd_df['holding_days']))
+        logging.info(f"Update mode: {len(saved_hd_map)} saved holding_days entries available")
+
     train_end_idx = burn_in_days
     current_optimal_hd = 5
+    n_reused = 0
+    n_recomputed = 0
 
     while train_end_idx < len(all_dates):
         train_end_date = all_dates[train_end_idx - 1]
@@ -623,14 +652,23 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
         test_start_date = all_dates[train_end_idx]
         test_end_date = all_dates[test_end_idx - 1]
 
-        train_z = z_scores_df.loc[:train_end_date]
-        train_rets = rets_df.loc[:train_end_date]
-        train_holidays = is_holiday_df.loc[:train_end_date] if is_holiday_df is not None else None
+        if train_end_date in saved_hd_map:
+            current_optimal_hd = int(saved_hd_map[train_end_date])
+            n_reused += 1
+            logging.info(f"Period {test_start_date.date()} to {test_end_date.date()}: "
+                          f"reusing saved holding_days={current_optimal_hd}")
+        else:
+            train_z = z_scores_df.loc[:train_end_date]
+            train_rets = rets_df.loc[:train_end_date]
+            train_holidays = is_holiday_df.loc[:train_end_date] if is_holiday_df is not None else None
 
-        current_optimal_hd = estimate_optimal_holding_days(
-            train_z, train_rets, threshold, strategy, train_holidays,
-            holding_days_range=range(1, 16), transaction_cost_bps=transaction_cost_bps
-        )
+            current_optimal_hd = estimate_optimal_holding_days(
+                train_z, train_rets, threshold, strategy, train_holidays,
+                holding_days_range=range(1, 16), transaction_cost_bps=transaction_cost_bps
+            )
+            n_recomputed += 1
+            logging.info(f"Period {test_start_date.date()} to {test_end_date.date()}: "
+                          f"new optimal_holding_days={current_optimal_hd}")
 
         holding_days_history_list.append({
             'train_end_date': train_end_date,
@@ -638,8 +676,6 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
             'test_end_date': test_end_date,
             'holding_days': current_optimal_hd
         })
-
-        logging.info(f"Period {test_start_date.date()} to {test_end_date.date()}: optimal_holding_days={current_optimal_hd}")
 
         # Process each day in the test period with state tracking. Existing
         # events keep their original holding_days (already locked into
@@ -681,12 +717,57 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
 
     holding_days_history_df = pd.DataFrame(holding_days_history_list)
 
+    if saved_hd_map:
+        logging.info(f"Backtest complete: {n_reused} retrain windows reused, "
+                      f"{n_recomputed} re-estimated")
+
     return portfolio_rets, holding_days_history_df
+
+
+def load_existing_holding_days_history(output_dir: str, key: str,
+                                         asset_class: str, region: str,
+                                         theme_suffix: str
+                                         ) -> Optional[pd.DataFrame]:
+    """
+    Load a previously-saved holding_days_history CSV for one config.
+
+    File naming mirrors ``save_event_study_results``:
+    ``holding_days_{safe_key}_{asset_class}_{region}{theme_suffix}.csv``.
+    Missing/empty/malformed files yield None — callers should treat that as
+    "no prior history" and let the backtest recompute every retrain window.
+
+    Args:
+        output_dir: Directory containing prior outputs.
+        key: Config key, e.g. ``polarity_window63_zthresh2_long``.
+        asset_class: 'bond' or 'equity'.
+        region: 'americas', 'europe', 'apac', or 'global'.
+        theme_suffix: ``'_agg'`` for aggregate runs, ``'_{safe_subnarrative}'``
+            for subnarrative runs.
+
+    Returns:
+        DataFrame with columns at least (train_end_date, holding_days), or None.
+    """
+    safe_key = key.replace('.', '_')
+    hd_file = os.path.join(output_dir,
+                            f"holding_days_{safe_key}_{asset_class}_{region}{theme_suffix}.csv")
+    if not os.path.exists(hd_file):
+        return None
+    try:
+        hd_df = pd.read_csv(hd_file)
+    except Exception as e:
+        logging.warning(f"Could not read existing holding_days file {hd_file}: {e}; "
+                         f"ignoring saved history for this config")
+        return None
+    if len(hd_df) == 0 or 'train_end_date' not in hd_df.columns or 'holding_days' not in hd_df.columns:
+        return None
+    return hd_df
 
 
 def run_full_event_study(asset_class: str, region: str,
                           params: dict, use_theme_data: bool = False,
-                          theme: str = None) -> Dict:
+                          theme: str = None,
+                          output_dir: str = None,
+                          force_rerun: bool = False) -> Dict:
     """
     Run complete event study for one asset class and region.
     Uses per-country snapped GDELT data (each country snapped at its own market close).
@@ -697,6 +778,13 @@ def run_full_event_study(asset_class: str, region: str,
         params: Parameters dictionary from PARAMS.yaml
         use_theme_data: If True, use per-theme data; if False, use aggregate
         theme: Theme name if use_theme_data is True
+        output_dir: Directory where prior run's outputs (if any) live. Required
+            for ``force_rerun=False`` to find saved holding_days CSVs.
+        force_rerun: If True, ignore any prior outputs and recompute every
+            retrain window from scratch. If False (default), load saved
+            ``holding_days_*.csv`` per config and reuse those values for any
+            ``train_end_date`` they cover, so only retrain windows past the
+            saved tail trigger ``estimate_optimal_holding_days``.
 
     Returns:
         Dictionary with results for all feature/threshold/strategy combinations
@@ -707,6 +795,12 @@ def run_full_event_study(asset_class: str, region: str,
             "For aggregate analysis use use_theme_data=False, or call "
             "run_subnarrative_event_study with a subnarrative."
         )
+
+    theme_suffix = f"_{theme}" if theme else "_agg"
+    can_load_history = (not force_rerun) and output_dir is not None
+    if can_load_history:
+        logging.info(f"Update mode active for {asset_class} {region}: will reuse "
+                      f"saved holding_days where available")
 
     logging.info(f"Running event study for {asset_class} {region}")
 
@@ -765,12 +859,18 @@ def run_full_event_study(asset_class: str, region: str,
                 logging.info(f"Running backtest: {key}")
 
                 try:
+                    existing_hd_df = (
+                        load_existing_holding_days_history(
+                            output_dir, key, asset_class, region, theme_suffix)
+                        if can_load_history else None
+                    )
                     portfolio_rets, holding_days_history = run_event_study_backtest(
                         z_scores_df, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0
+                        transaction_cost_bps=3.0,
+                        existing_holding_days_history_df=existing_hd_df,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -820,12 +920,18 @@ def run_full_event_study(asset_class: str, region: str,
                 logging.info(f"Running backtest: {key}")
 
                 try:
+                    existing_hd_df = (
+                        load_existing_holding_days_history(
+                            output_dir, key, asset_class, region, theme_suffix)
+                        if can_load_history else None
+                    )
                     portfolio_rets, holding_days_history = run_event_study_backtest(
                         z_scores_df, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0
+                        transaction_cost_bps=3.0,
+                        existing_holding_days_history_df=existing_hd_df,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -887,12 +993,18 @@ def run_full_event_study(asset_class: str, region: str,
                 logging.info(f"Running backtest: {key}")
 
                 try:
+                    existing_hd_df = (
+                        load_existing_holding_days_history(
+                            output_dir, key, asset_class, region, theme_suffix)
+                        if can_load_history else None
+                    )
                     portfolio_rets, holding_days_history = run_event_study_backtest(
                         polarity_and_volume_chg_z, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0
+                        transaction_cost_bps=3.0,
+                        existing_holding_days_history_df=existing_hd_df,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -948,12 +1060,18 @@ def run_full_event_study(asset_class: str, region: str,
                 logging.info(f"Running backtest: {key}")
 
                 try:
+                    existing_hd_df = (
+                        load_existing_holding_days_history(
+                            output_dir, key, asset_class, region, theme_suffix)
+                        if can_load_history else None
+                    )
                     portfolio_rets, holding_days_history = run_event_study_backtest(
                         bidirectional_z, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0
+                        transaction_cost_bps=3.0,
+                        existing_holding_days_history_df=existing_hd_df,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1104,7 +1222,9 @@ def load_subnarrative_mappings(params: dict) -> Tuple[pd.DataFrame, pd.DataFrame
 
 def run_subnarrative_event_study(asset_class: str, region: str,
                                    params: dict, subnarrative: str,
-                                   theme_groupings_df: pd.DataFrame) -> Dict:
+                                   theme_groupings_df: pd.DataFrame,
+                                   output_dir: str = None,
+                                   force_rerun: bool = False) -> Dict:
     """
     Run event study for a specific subnarrative.
     Uses per-country snapped GDELT data (each country snapped at its own market close).
@@ -1115,10 +1235,18 @@ def run_subnarrative_event_study(asset_class: str, region: str,
         params: Parameters dictionary from PARAMS.yaml
         subnarrative: Subnarrative name to analyze
         theme_groupings_df: DataFrame with theme to subnarrative mappings
+        output_dir: Directory where prior run's outputs live; required for
+            update mode to find saved holding_days CSVs.
+        force_rerun: If True, recompute every retrain window from scratch;
+            if False (default), reuse saved holding_days where available.
 
     Returns:
         Dictionary with results for all feature/threshold/strategy combinations
     """
+    safe_subnarrative = subnarrative.replace(' ', '_').replace('/', '_')
+    theme_suffix = f"_{safe_subnarrative}"
+    can_load_history = (not force_rerun) and output_dir is not None
+
     logging.info(f"Running event study for {asset_class} {region} - Subnarrative: {subnarrative}")
 
     gdelt_df, rets_df, is_holiday_df = load_region_data(
@@ -1189,12 +1317,18 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                 logging.info(f"Running backtest: {key}")
 
                 try:
+                    existing_hd_df = (
+                        load_existing_holding_days_history(
+                            output_dir, key, asset_class, region, theme_suffix)
+                        if can_load_history else None
+                    )
                     portfolio_rets, holding_days_history = run_event_study_backtest(
                         z_scores_df, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0
+                        transaction_cost_bps=3.0,
+                        existing_holding_days_history_df=existing_hd_df,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1241,12 +1375,18 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                 logging.info(f"Running backtest: {key}")
 
                 try:
+                    existing_hd_df = (
+                        load_existing_holding_days_history(
+                            output_dir, key, asset_class, region, theme_suffix)
+                        if can_load_history else None
+                    )
                     portfolio_rets, holding_days_history = run_event_study_backtest(
                         z_scores_df, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0
+                        transaction_cost_bps=3.0,
+                        existing_holding_days_history_df=existing_hd_df,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1303,12 +1443,18 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                 logging.info(f"Running backtest: {key}")
 
                 try:
+                    existing_hd_df = (
+                        load_existing_holding_days_history(
+                            output_dir, key, asset_class, region, theme_suffix)
+                        if can_load_history else None
+                    )
                     portfolio_rets, holding_days_history = run_event_study_backtest(
                         polarity_and_volume_chg_z, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0
+                        transaction_cost_bps=3.0,
+                        existing_holding_days_history_df=existing_hd_df,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1347,12 +1493,18 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                 logging.info(f"Running backtest: {key}")
 
                 try:
+                    existing_hd_df = (
+                        load_existing_holding_days_history(
+                            output_dir, key, asset_class, region, theme_suffix)
+                        if can_load_history else None
+                    )
                     portfolio_rets, holding_days_history = run_event_study_backtest(
                         bidirectional_z, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0
+                        transaction_cost_bps=3.0,
+                        existing_holding_days_history_df=existing_hd_df,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1477,8 +1629,116 @@ def merge_with_existing_summary(new_records_list: List[Dict], summary_path: str,
     return combined_df
 
 
+def process_asset_region(asset_class: str, region: str, params: dict,
+                          theme_groupings_df: pd.DataFrame,
+                          subnarratives_to_include: List[str],
+                          output_base: str, log_dir: str,
+                          worker_log: bool = True,
+                          force_rerun: bool = False
+                          ) -> Tuple[List[Dict], List[Dict]]:
+    """
+    Run the full event study for a single (asset_class, region) combination.
+
+    Designed to be a self-contained unit of work that can be dispatched to a
+    ProcessPoolExecutor worker. All inputs are plain-Python / pandas objects
+    that pickle cleanly; outputs are lists of result dicts (no DataFrames
+    leave the worker) so cross-process payloads stay small. Per-region output
+    files are written here, since each worker has an exclusive subdirectory
+    (output_base/{asset_class}_{region}) and cannot collide with peers.
+
+    Args:
+        asset_class: 'bond' or 'equity'.
+        region: 'americas', 'europe', 'apac', or 'global'.
+        params: Parameters dictionary from PARAMS.yaml.
+        theme_groupings_df: Theme groupings DataFrame.
+        subnarratives_to_include: Subnarrative names to evaluate.
+        output_base: Root output directory (data/processed/event_study).
+        log_dir: Directory in which to write the worker log file.
+        worker_log: If True, redirect logging to a per-worker log file. Set
+            to False when running in the parent process (n_cores=1) so we
+            keep the parent's existing run_event_study.log handler.
+        force_rerun: If True, ignore prior outputs and recompute every retrain
+            window from scratch. If False (default), reuse saved holding_days
+            from the per-config ``holding_days_*.csv`` files in
+            ``output_base/{asset_class}_{region}/`` for any retrain windows
+            they cover. Only new windows (whose ``train_end_date`` is past
+            the saved tail) trigger ``estimate_optimal_holding_days``.
+
+    Returns:
+        Tuple of (aggregate_records_list, subnarrative_records_list) where
+        each record is a flat dict produced by create_results_record.
+    """
+    if worker_log:
+        log_filename = f"run_event_study_{asset_class}_{region}.log"
+        hlp.setup_logging(log_filename, log_dir=log_dir)
+        # Drop the StreamHandler so 8 concurrent workers don't all spam the
+        # parent's stderr alongside its tqdm bar. Per-worker file logs still
+        # capture everything; tail them to follow progress.
+        root_logger = logging.getLogger()
+        for handler in list(root_logger.handlers):
+            if isinstance(handler, logging.StreamHandler) and not isinstance(handler, logging.FileHandler):
+                root_logger.removeHandler(handler)
+
+    logging.info(f"{'='*60}")
+    logging.info(f"Processing {asset_class} - {region}")
+    logging.info(f"{'='*60}")
+
+    output_dir = os.path.join(output_base, f"{asset_class}_{region}")
+    aggregate_records_list = []
+    subnarrative_records_list = []
+    region_results_list = []
+
+    try:
+        results = run_full_event_study(asset_class, region, params,
+                                        use_theme_data=False,
+                                        output_dir=output_dir,
+                                        force_rerun=force_rerun)
+        save_event_study_results(results, asset_class, region, output_dir)
+
+        for key, result in results.items():
+            if 'error' not in result:
+                record = create_results_record(
+                    asset_class, region, key, result['metrics'], theme=None
+                )
+                aggregate_records_list.append(record)
+                region_results_list.append(record)
+
+    except Exception as e:
+        logging.error(f"Error processing {asset_class} {region} aggregate: {str(e)}")
+        logging.error(traceback.format_exc())
+
+    for subnarrative in subnarratives_to_include:
+        try:
+            logging.info(f"--- Subnarrative: {subnarrative} ---")
+            results = run_subnarrative_event_study(
+                asset_class, region, params, subnarrative, theme_groupings_df,
+                output_dir=output_dir, force_rerun=force_rerun,
+            )
+
+            if results:
+                safe_subnarrative = subnarrative.replace(' ', '_').replace('/', '_')
+                save_event_study_results(results, asset_class, region, output_dir,
+                                          theme=safe_subnarrative)
+
+                for key, result in results.items():
+                    if 'error' not in result:
+                        record = create_results_record(
+                            asset_class, region, key, result['metrics'], theme=subnarrative
+                        )
+                        subnarrative_records_list.append(record)
+                        region_results_list.append(record)
+
+        except Exception as e:
+            logging.error(f"Error processing {asset_class} {region} {subnarrative}: {str(e)}")
+            logging.error(traceback.format_exc())
+
+    save_region_summary(region_results_list, output_dir, asset_class, region)
+
+    return aggregate_records_list, subnarrative_records_list
+
+
 def parse_args() -> argparse.Namespace:
-    """Parse CLI args. --regions chooses which regions to run."""
+    """Parse CLI args. --regions chooses which regions to run; --n_cores sets parallelism."""
     parser = argparse.ArgumentParser(description="Run event study analysis.")
     parser.add_argument(
         '--regions', nargs='+', default=ALL_REGIONS, choices=ALL_REGIONS,
@@ -1487,6 +1747,23 @@ def parse_args() -> argparse.Namespace:
               "the per-region runs. The per-region directories and the "
               "summary CSV rows for regions not specified here are left "
               "untouched.")
+    )
+    parser.add_argument(
+        '--n_cores', type=int, default=DEFAULT_N_CORES,
+        help=(f"Number of worker processes to use across (asset_class, region) "
+              f"combinations (default: {DEFAULT_N_CORES}). Set to 1 to run "
+              f"sequentially in the parent process (useful for debugging).")
+    )
+    parser.add_argument(
+        '--force_rerun', action='store_true', default=False,
+        help=("Force a full rerun: ignore any saved holding_days_*.csv files "
+              "and recompute every retrain window from scratch. Default is "
+              "incremental-update mode: prior holding_days are reused for "
+              "matching train_end_dates and only new retrain windows trigger "
+              "the expensive estimate_optimal_holding_days call. Use this "
+              "flag when raw data has been retroactively modified or when "
+              "model hyperparameters (burn_in_days, retrain_freq, threshold "
+              "grid, etc.) have changed.")
     )
     return parser.parse_args()
 
@@ -1498,9 +1775,13 @@ def main():
 
     args = parse_args()
     regions = args.regions
+    n_cores = max(1, int(args.n_cores))
+    force_rerun = bool(args.force_rerun)
 
     logging.info("Starting Event Study Analysis")
     logging.info(f"Regions to run: {regions}")
+    logging.info(f"Worker processes: {n_cores}")
+    logging.info(f"Mode: {'full rerun' if force_rerun else 'incremental update'}")
 
     PARAMS = hlp.get_params()
 
@@ -1510,6 +1791,9 @@ def main():
                                 PARAMS['data_processed_dir'], 'event_study')
     hlp.mkdir(output_base)
 
+    log_dir = os.path.join(PARAMS['base_dir'], PARAMS['log_dir'])
+    hlp.mkdir(log_dir)
+
     theme_groupings_df, subnarratives_df = load_subnarrative_mappings(PARAMS)
     subnarratives_to_include = subnarratives_df['Subnarrative'].unique().tolist()
     logging.info(f"Will analyze {len(subnarratives_to_include)} subnarratives: {subnarratives_to_include}")
@@ -1517,59 +1801,51 @@ def main():
     all_aggregate_results_list = []
     all_subnarrative_results_list = []
 
-    for asset_class, region in tqdm(list(itertools.product(asset_classes, regions)),
-                                     desc="Processing asset/region combinations"):
-        logging.info(f"\n{'='*60}")
-        logging.info(f"Processing {asset_class} - {region}")
-        logging.info(f"{'='*60}")
+    combos_list = list(itertools.product(asset_classes, regions))
 
-        output_dir = os.path.join(output_base, f"{asset_class}_{region}")
-        region_results_list = []
+    # Cap workers at the number of (asset_class, region) tasks: extra workers
+    # would idle since the only unit of parallelism is the outer combo.
+    effective_n_cores = min(n_cores, len(combos_list))
 
-        try:
-            results = run_full_event_study(asset_class, region, PARAMS,
-                                            use_theme_data=False)
-            save_event_study_results(results, asset_class, region, output_dir)
+    if effective_n_cores <= 1:
+        logging.info("Running sequentially in the parent process (n_cores<=1)")
+        for asset_class, region in tqdm(combos_list,
+                                         desc="Processing asset/region combinations"):
+            agg_records, sub_records = process_asset_region(
+                asset_class, region, PARAMS, theme_groupings_df,
+                subnarratives_to_include, output_base, log_dir,
+                worker_log=False,
+                force_rerun=force_rerun,
+            )
+            all_aggregate_results_list.extend(agg_records)
+            all_subnarrative_results_list.extend(sub_records)
+    else:
+        logging.info(f"Dispatching {len(combos_list)} combos to {effective_n_cores} workers")
+        with ProcessPoolExecutor(max_workers=effective_n_cores) as executor:
+            future_to_combo_dict = {
+                executor.submit(
+                    process_asset_region, asset_class, region, PARAMS,
+                    theme_groupings_df, subnarratives_to_include,
+                    output_base, log_dir, True, force_rerun,
+                ): (asset_class, region)
+                for asset_class, region in combos_list
+            }
 
-            for key, result in results.items():
-                if 'error' not in result:
-                    record = create_results_record(
-                        asset_class, region, key, result['metrics'], theme=None
+            for future in tqdm(as_completed(future_to_combo_dict),
+                                total=len(future_to_combo_dict),
+                                desc="Processing asset/region combinations"):
+                asset_class, region = future_to_combo_dict[future]
+                try:
+                    agg_records, sub_records = future.result()
+                    all_aggregate_results_list.extend(agg_records)
+                    all_subnarrative_results_list.extend(sub_records)
+                    logging.info(
+                        f"Completed {asset_class} {region}: "
+                        f"{len(agg_records)} aggregate, {len(sub_records)} subnarrative records"
                     )
-                    all_aggregate_results_list.append(record)
-                    region_results_list.append(record)
-
-        except Exception as e:
-            logging.error(f"Error processing {asset_class} {region} aggregate: {str(e)}")
-            import traceback
-            logging.error(traceback.format_exc())
-
-        for subnarrative in subnarratives_to_include:
-            try:
-                logging.info(f"\n--- Subnarrative: {subnarrative} ---")
-                results = run_subnarrative_event_study(
-                    asset_class, region, PARAMS, subnarrative, theme_groupings_df
-                )
-
-                if results:
-                    safe_subnarrative = subnarrative.replace(' ', '_').replace('/', '_')
-                    save_event_study_results(results, asset_class, region, output_dir,
-                                              theme=safe_subnarrative)
-
-                    for key, result in results.items():
-                        if 'error' not in result:
-                            record = create_results_record(
-                                asset_class, region, key, result['metrics'], theme=subnarrative
-                            )
-                            all_subnarrative_results_list.append(record)
-                            region_results_list.append(record)
-
-            except Exception as e:
-                logging.error(f"Error processing {asset_class} {region} {subnarrative}: {str(e)}")
-                import traceback
-                logging.error(traceback.format_exc())
-
-        save_region_summary(region_results_list, output_dir, asset_class, region)
+                except Exception as e:
+                    logging.error(f"Worker failed for {asset_class} {region}: {str(e)}")
+                    logging.error(traceback.format_exc())
 
     agg_file = os.path.join(output_base, 'all_aggregate_results_summary.csv')
     if all_aggregate_results_list:

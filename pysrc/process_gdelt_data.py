@@ -27,18 +27,18 @@ BOND_REGIONS = {
 }
 
 
-def parse_snap_time_to_hour(time_str: str) -> int:
+def parse_snap_time_to_hour(time_str: str) -> tuple:
     """
-    Parse snap time string to hour (0-23).
+    Parse snap time string to (hour, minute) tuple.
 
     Args:
         time_str: Time string in format 'HH:MM:SS AM/PM'
 
     Returns:
-        Hour in 24-hour format (0-23)
+        Tuple of (hour, minute) in 24-hour format
     """
     dt = datetime.strptime(time_str, '%I:%M:%S %p')
-    return dt.hour
+    return dt.hour, dt.minute
 
 
 def winsorize_rolling(
@@ -90,19 +90,21 @@ def winsorize_rolling(
 def filter_gdelt_by_snap_time(
     gdelt_df: pd.DataFrame,
     snap_hour: int,
-    countries: list
+    countries: list,
+    snap_minute: int = 0
 ) -> pd.DataFrame:
     """
-    Filter GDELT data to include only records at the snap time for specified countries.
+    Filter GDELT data to include only records at the exact snap time for specified countries.
     Used for regional snap times (cross-sectional ranking, panel regression).
 
     Args:
         gdelt_df: GDELT dataframe with Datetime and Country columns
         snap_hour: Hour (0-23) at which to snap data
         countries: List of countries to include
+        snap_minute: Minute (0-59) at which to snap data
 
     Returns:
-        Filtered dataframe containing only rows at the snap hour
+        Filtered dataframe containing only rows at the exact snap hour and minute
     """
     gdelt_df = gdelt_df.copy()
 
@@ -113,10 +115,11 @@ def filter_gdelt_by_snap_time(
     gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime'])
 
     gdelt_df['Hour'] = gdelt_df['Datetime'].dt.hour
+    gdelt_df['Minute'] = gdelt_df['Datetime'].dt.minute
 
-    filtered_df = gdelt_df[gdelt_df['Hour'] == snap_hour]
+    filtered_df = gdelt_df[(gdelt_df['Hour'] == snap_hour) & (gdelt_df['Minute'] == snap_minute)]
 
-    filtered_df = filtered_df.drop(columns=['Hour'])
+    filtered_df = filtered_df.drop(columns=['Hour', 'Minute'])
 
     return filtered_df
 
@@ -150,27 +153,29 @@ def filter_gdelt_by_per_country_snap_time(
     gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime'])
 
     gdelt_df['Hour'] = gdelt_df['Datetime'].dt.hour
+    gdelt_df['Minute'] = gdelt_df['Datetime'].dt.minute
 
     snap_times_subset = per_country_snap_times_df[
         per_country_snap_times_df['asset_type'] == asset_type
     ]
 
-    country_to_snap_hour = {}
+    country_to_snap_time = {}
     for _, row in snap_times_subset.iterrows():
         country = row['country']
-        snap_hour = parse_snap_time_to_hour(row['snap_time_utc'])
-        country_to_snap_hour[country] = snap_hour
+        snap_hour, snap_minute = parse_snap_time_to_hour(row['snap_time_utc'])
+        country_to_snap_time[country] = (snap_hour, snap_minute)
 
     filtered_list = []
     for country in countries:
-        if country not in country_to_snap_hour:
+        if country not in country_to_snap_time:
             logging.warning(f"No snap time found for {country} in {asset_type}, skipping")
             continue
 
-        snap_hour = country_to_snap_hour[country]
+        snap_hour, snap_minute = country_to_snap_time[country]
         country_df = gdelt_df[
             (gdelt_df['Country'] == country) &
-            (gdelt_df['Hour'] == snap_hour)
+            (gdelt_df['Hour'] == snap_hour) &
+            (gdelt_df['Minute'] == snap_minute)
         ]
         filtered_list.append(country_df)
 
@@ -180,7 +185,7 @@ def filter_gdelt_by_per_country_snap_time(
         filtered_df = pd.DataFrame()
 
     if 'Hour' in filtered_df.columns:
-        filtered_df = filtered_df.drop(columns=['Hour'])
+        filtered_df = filtered_df.drop(columns=['Hour', 'Minute'])
 
     return filtered_df
 
@@ -228,7 +233,7 @@ def process_gdelt_file(
         region = row['region']
         snap_time_utc = row['snap_time_utc']
 
-        snap_hour = parse_snap_time_to_hour(snap_time_utc)
+        snap_hour, snap_minute = parse_snap_time_to_hour(snap_time_utc)
 
         if asset_type == 'equity':
             regions_dict = EQUITY_REGIONS
@@ -244,9 +249,9 @@ def process_gdelt_file(
             logging.warning(f"No countries found for {asset_type} {region}")
             continue
 
-        logging.info(f"Processing {asset_type} {region}: snap_hour={snap_hour} UTC, {len(countries)} countries")
+        logging.info(f"Processing {asset_type} {region}: snap_hour={snap_hour}, snap_minute={snap_minute} UTC, {len(countries)} countries")
 
-        filtered_df = filter_gdelt_by_snap_time(gdelt_df, snap_hour, countries)
+        filtered_df = filter_gdelt_by_snap_time(gdelt_df, snap_hour, countries, snap_minute=snap_minute)
 
         logging.info(f"Filtered to {len(filtered_df):,} rows")
 
@@ -430,7 +435,7 @@ def main() -> None:
     gdelt_input_dir = os.path.join(
         PARAMS['base_dir'],
         PARAMS['data_dir'],
-        PARAMS['data_preprocessed_dir'],
+        PARAMS['data_raw_dir'],
         PARAMS['gdelt_subdir']
     )
 
