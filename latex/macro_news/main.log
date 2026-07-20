@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  18 JUN 2026 14:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  14 JUL 2026 19:49
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -908,9 +908,39 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 ) [1
 
 {/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2] [3]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmtt' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
  [4]
+Overfull \hbox (74.05164pt too wide) in paragraph at lines 74--94
+ [][] 
+ []
+
 [5{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc
-}] [6] [7] [8] [9] [10] [11] [12] [13] [14] [15] [16] [17] [18] (./main.aux)
+}] [6] [7] [8] [9] [10]
+Overfull \hbox (22.43784pt too wide) in paragraph at lines 298--319
+ [][] 
+ []
+
+[11]
+Overfull \hbox (16.88023pt too wide) in paragraph at lines 327--348
+ [][] 
+ []
+
+[12]
+<plots/sharpe_distribution.png, id=216, 650.43pt x 397.485pt>
+File: plots/sharpe_distribution.png Graphic file (type png)
+<use plots/sharpe_distribution.png>
+Package pdftex.def Info: plots/sharpe_distribution.png  used on input line 365.
+
+(pdftex.def)             Requested size: 327.74895pt x 200.29468pt.
+ [13] [14 <./plots/sharpe_distribution.png>]
+Overfull \hbox (4.47617pt too wide) in paragraph at lines 386--405
+ [][] 
+ []
+
+[15] [16] [17] [18] [19] [20] [21] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -922,13 +952,13 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 26316 strings out of 474116
- 514792 string characters out of 5743682
- 1949187 words of memory out of 5000000
- 48116 multiletter control sequences out of 15000+600000
- 580170 words of font info for 191 fonts, out of 8000000 for 9000
+ 26345 strings out of 474116
+ 515349 string characters out of 5743682
+ 1951187 words of memory out of 5000000
+ 48136 multiletter control sequences out of 15000+600000
+ 580389 words of font info for 193 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 66i,9n,81p,1795b,5237s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 66i,9n,81p,1753b,5237s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></
@@ -946,11 +976,12 @@ ve/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/t
 exmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/te
 xmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texm
-f-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on main.pdf (18 pages, 282399 bytes).
+f-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2024/texmf
+-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
+Output written on main.pdf (21 pages, 378022 bytes).
 PDF statistics:
- 357 PDF objects out of 1000 (max. 8388607)
- 298 compressed objects within 3 object streams
- 69 named destinations out of 1000 (max. 500000)
- 41121 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 392 PDF objects out of 1000 (max. 8388607)
+ 325 compressed objects within 4 object streams
+ 75 named destinations out of 1000 (max. 500000)
+ 41638 words of extra memory for PDF output out of 42996 (max. 10000000)
 

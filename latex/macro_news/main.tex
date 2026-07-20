@@ -26,7 +26,7 @@
 	\maketitle
 
 	\begin{abstract}
-		\noindent This paper explores whether news sentiment and volume data from the Global Database of Events, Language, and Tone (GDELT) can generate trading signals for global equity and bond futures. We aggregate GDELT's tone and volume indicators by country and by subnarrative across a set of 14 economic, political, and social subnarratives. We then implement an event-driven trading framework. Positions trigger when a subnarrative's polarity, positive- or negative-volume change, or combined polarity-and-volume signal reaches an extreme rolling z-score. Holding periods are re-optimized in a walk-forward fashion every quarter. Positions are risk-parity weighted at event entry. The analysis spans equity and bond futures across the Americas, Europe, and Asia-Pacific regions from 2015 to 2026. We run the framework in two configurations. The per-region configuration optimizes the holding period within each region. The pooled global configuration shares one holding period across all countries within each asset class. In the per-region configuration, a small number of subnarrative-specific configurations show strong out-of-sample performance in our sample. Sharpe ratios reach 2.32 for equity and 1.38 for bond futures. Themes such as Labor Productivity, Fiscal Policy, and Employment appear among the best per-region performers. Out of 2{,}016 per-region configurations tested, 3 reach Sharpe ratios above 1.0 and 62 exceed 0.5. The pooled global configuration is weaker at the top of the distribution. Its best Sharpe is 0.93 from an equity Tensions positive-volume-change signal, and none of the 672 configurations exceed 1.0. The cross-section of strong configurations is small. We therefore treat these findings as exploratory rather than definitive.
+		\noindent This paper explores whether news sentiment and volume data from the Global Database of Events, Language, and Tone (GDELT) can generate trading signals for global equity and bond futures. We aggregate GDELT's tone and volume indicators by country and by subnarrative across a set of 14 economic, political, and social subnarratives. We then implement an event-driven trading framework. Positions trigger when a subnarrative's polarity or positive- or negative-volume change reaches an extreme rolling z-score. Holding periods are re-optimized in a walk-forward fashion every quarter. Positions are risk-parity weighted at event entry. The analysis spans equity and bond futures across the Americas, Europe, and Asia-Pacific regions from 2015 to 2026. We run the framework in two configurations. The per-region configuration optimizes the holding period within each region. The pooled global configuration shares one holding period across all countries within each asset class. In the per-region configuration, a small number of subnarrative-specific configurations show strong out-of-sample performance in our sample. Sharpe ratios reach 2.32 for equity and 1.38 for bond futures. Themes such as Labor Productivity, Fiscal Policy, and Employment appear among the best per-region performers. Out of 974 per-region configurations tested, 3 reach Sharpe ratios above 1.0 and 52 exceed 0.5. The pooled global configuration is weaker at the top of the distribution. Its best Sharpe is 0.93 from an equity Tensions positive-volume-change signal, and none of the 372 configurations exceed 1.0. The cross-section of strong configurations is small. We therefore treat these findings as exploratory rather than definitive.
 	\end{abstract}
 
 	\noindent Keywords: news sentiment, event study, GDELT, systematic trading, macro trading, alternative data
@@ -35,13 +35,13 @@
 
 	The growth of alternative data in quantitative finance has generated interest in whether news and social media sentiment can predict asset returns. News sentiment is particularly appealing for macro trading because it captures real-time information about economic conditions, geopolitical events, and policy changes that may affect currencies, rates, and equity indices. The Global Database of Events, Language, and Tone (GDELT) provides one of the largest publicly available sources of such data, monitoring news media worldwide and extracting sentiment measures at granular levels.
 
-	We investigate whether GDELT sentiment data can generate tradable signals for global equity and bond futures. The analysis builds country-level sentiment series for each of 14 thematic subnarratives. We test an event-driven trading framework on these series. The framework treats extreme sentiment as a discrete trading signal. An event triggers when a country's rolling z-score exceeds a threshold on one of four features. The features are polarity, positive-volume change, negative-volume change, and a combined polarity-and-volume signal. After a trigger we enter a position and hold it for a fixed number of trading days. The holding period is re-selected at each quarterly retraining boundary. We pick the value that maximizes the in-sample Sharpe over an expanding training window.
+	We investigate whether GDELT sentiment data can generate tradable signals for global equity and bond futures. The analysis builds country-level sentiment series for each of 14 thematic subnarratives. We test an event-driven trading framework on these series. The framework treats extreme sentiment as a discrete trading signal. An event triggers when a country's rolling z-score exceeds a threshold on one of three features. The features are polarity, positive-volume change, and negative-volume change. After a trigger we enter a position and hold it for a fixed number of trading days. The holding period is re-selected at each quarterly retraining boundary. We pick the value that maximizes the in-sample Sharpe over an expanding training window.
 
 	We run the pipeline in two configurations. The per-region configuration treats Americas, Europe, and Asia-Pacific separately. It optimizes the holding period and forms positions only within the regional country set. The pooled global configuration runs one backtest per asset class in which all countries from all regions share a single holding-period hyperparameter, selected on the pooled in-sample Sharpe. We report results from both configurations and compare them.
 
-	Our main finding is that a small number of subnarrative-specific configurations stand out in the per-region out-of-sample results. Labor Productivity polarity reaches a Sharpe of 2.32 in European equities and 1.38 in Asia-Pacific bonds. Fiscal Policy positive-volume-change reaches 0.97 in Americas equities. Employment polarity reaches 0.90 in Americas equities. Of 2{,}016 per-region configurations tested, 3 reach Sharpe ratios above 1.0 and 62 exceed 0.5. The median Sharpe across the per-region population is slightly negative. The pooled global configuration is weaker at the top of the distribution. Its best Sharpe is 0.93 from an equity Tensions positive-volume-change signal. None of the 672 global configurations exceed 1.0. The strong Labor Productivity polarity signal seen at the per-region level also weakens substantially when one shared holding period is forced across all countries. The cross-section of strong configurations is small, so we treat the findings as exploratory.
+	Our main finding is that a small number of subnarrative-specific configurations stand out in the per-region out-of-sample results. Labor Productivity polarity reaches a Sharpe of 2.32 in European equities and 1.38 in Asia-Pacific bonds. Fiscal Policy positive-volume-change reaches 0.97 in Americas equities. Employment polarity reaches 0.90 in Americas equities. Of 974 per-region configurations tested, 3 reach Sharpe ratios above 1.0 and 52 exceed 0.5. The median Sharpe across the per-region population is slightly negative. The pooled global configuration is weaker at the top of the distribution. Its best Sharpe is 0.93 from an equity Tensions positive-volume-change signal. None of the 372 global configurations exceed 1.0. The strong Labor Productivity polarity signal seen at the per-region level also weakens substantially when one shared holding period is forced across all countries. The cross-section of strong configurations is small, so we treat the findings as exploratory.
 
-	The paper aims to make two contributions to the literature on news sentiment and asset returns. First, we provide a systematic comparison across 14 thematic subnarratives, four signal types, four trading-strategy variants, three regions, and two asset classes (equity and bond futures). The comparison suggests that the cross-section of theme-strategy-region combinations is sparse. Only a small minority of configurations appear to carry tradable signal. Second, we directly compare per-region and pooled global holding-period optimization on the same pipeline. The per-region runs reach higher Sharpe ratios at the top of the distribution than the pooled global run. One reading is that the optimal holding period may not be common across regional regimes in our sample.
+	The paper aims to make two contributions to the literature on news sentiment and asset returns. First, we provide a systematic comparison across 14 thematic subnarratives, three signal types, four trading-strategy variants, three regions, and two asset classes (equity and bond futures). The comparison suggests that the cross-section of theme-strategy-region combinations is sparse. Only a small minority of configurations appear to carry tradable signal. Second, we directly compare per-region and pooled global holding-period optimization on the same pipeline. The per-region runs reach higher Sharpe ratios at the top of the distribution than the pooled global run. One reading is that the optimal holding period may not be common across regional regimes in our sample.
 
 	The remainder of this paper proceeds as follows. Section~\ref{sec:lit_review} reviews related work on news sentiment and asset returns. Section~\ref{sec:data} describes the GDELT data and the construction of sentiment features. Section~\ref{sec:methodology} presents the event-study methodology. Section~\ref{sec:results} reports the empirical results. Section~\ref{sec:conclusion} concludes.
 
@@ -59,9 +59,39 @@
 
 	\subsection{GDELT Data}
 
-	The Global Database of Events, Language, and Tone (GDELT) monitors news media worldwide and extracts structured information about events, actors, and sentiment. We use the Global Knowledge Graph (GKG) component, which provides article-level sentiment scores and thematic classifications. The data spans from February 2015 to April 2026.
+	The Global Database of Events, Language, and Tone (GDELT) monitors news media worldwide and extracts structured information about events, actors, and sentiment. We use the Global Knowledge Graph (GKG) component of GDELT 2.0. The specific records are the GKG 2.1 files published every 15 minutes to the GDELT 2.0 masterfile at \texttt{data.gdeltproject.org/gdeltv2/}. GKG 2.1 provides article-level sentiment scores and thematic classifications. The GDELT 2.0 archive begins on February 18, 2015. Our sample runs from that start through April 2026.
 
-	GDELT provides several sentiment fields per article. We use a positive-tone score (the average tone among positively-toned mentions, taken as a non-negative number) and a negative-tone score (the average tone among negatively-toned mentions, taken as a non-positive number). Both are reported on a $\pm 100$ scale. We also extract the volume of positive and negative mentions. Articles are tagged with themes from a taxonomy that includes economic, political, and social categories. Following \citet{blanqueBenefitNarrativesPrediction2022}, we aggregate GDELT's granular theme codes into broader market-relevant categories. We selected a set of 14 subnarratives covering topics such as Monetary Policy, Inflation, Employment, Fiscal Policy, Labor Productivity, and Crisis. We exclude themes that are either too narrow, where article counts are insufficient for reliable rolling statistics, or too broad, where the categories lack specificity for market prediction.
+	GDELT provides several sentiment fields per article. We use a positive-tone score (the average tone among positively-toned mentions, taken as a non-negative number) and a negative-tone score (the average tone among negatively-toned mentions, taken as a non-positive number). Both are reported on a $\pm 100$ scale. We also extract the volume of positive and negative mentions. Articles are tagged with themes from a taxonomy that includes economic, political, and social categories. Following \citet{blanqueBenefitNarrativesPrediction2022}, we aggregate GDELT's granular theme codes into broader market-relevant categories. We selected a set of 14 subnarratives covering economic, monetary, fiscal, labor-market, and geopolitical topics. The full list appears in Table~\ref{tab:gdelt_summary}. We exclude themes that are either too narrow, where article counts are insufficient for reliable rolling statistics, or too broad, where the categories lack specificity for market prediction.
+
+	Table~\ref{tab:gdelt_summary} reports the 14 subnarratives, the number of underlying GDELT themes rolled up into each, the number of country-day observations available in the sample, and the median daily positive- and negative-mention volume aggregated across the constituent themes. Volume medians are computed at the (country, day, subnarrative) grain using the country-level equity-close snapshots described in Section~\ref{sec:data}. Coverage varies across subnarratives. Themes with wider news coverage, such as Tensions and Crisis, generate higher daily volumes than narrower themes such as Central Bank Intervention or Interest Rates.
+
+	% Data source: latex/macro_news/tables/gdelt_summary.csv
+	\begin{table}[H]
+		\centering
+		\caption{GDELT Subnarrative Summary Statistics}
+		\label{tab:gdelt_summary}
+		\small
+		\begin{tabular}{lrrrr}
+			\toprule
+			Subnarrative & N Themes & N Country-Day Obs & Median Pos Vol & Median Neg Vol \\
+			\midrule
+			Central Bank Intervention & 3 & 97{,}231 & 0.00 & 0.02 \\
+			Crisis & 9 & 97{,}985 & 1.13 & 3.36 \\
+			Employment & 9 & 98{,}404 & 0.96 & 0.49 \\
+			Financial Markets & 4 & 64{,}333 & 0.00 & 0.00 \\
+			Fiscal Policy & 19 & 98{,}115 & 0.17 & 0.16 \\
+			Growth & 8 & 98{,}079 & 0.06 & 0.03 \\
+			Inflation & 2 & 97{,}519 & 0.00 & 0.03 \\
+			Innovation & 14 & 98{,}346 & 0.38 & 0.01 \\
+			Interest Rates & 5 & 97{,}221 & 0.00 & 0.02 \\
+			Labor Productivity & 1 & 12{,}229 & 0.00 & 0.00 \\
+			Macroeconomic Risk & 5 & 98{,}094 & 0.07 & 0.16 \\
+			Monetary Policy & 5 & 97{,}370 & 0.00 & 0.03 \\
+			Productivity & 2 & 89{,}509 & 0.00 & 0.00 \\
+			Tensions & 17 & 98{,}413 & 1.43 & 4.47 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
 
 	\subsection{Country-Level Aggregation}
 
@@ -183,10 +213,9 @@
 		\item \emph{Polarity z-score} $z^{\text{pol}}_{c,t,w}$.
 		\item \emph{Positive-volume-change z-score} $z^{\text{pv}}_{c,t,w}$, computed on the daily percentage change of positive volume.
 		\item \emph{Negative-volume-change z-score} $z^{\text{nv}}_{c,t,w}$, computed on the daily percentage change of negative volume.
-		\item \emph{Combined polarity-and-volume signal}: $z^{\text{comb}}_{c,t,w} = \min\!\big(-z^{\text{pol}}_{c,t,w},\ z^{\text{nv}}_{c,t,w}\big)$, which fires only when polarity is extremely negative \emph{and} negative-volume change is extremely positive.
 	\end{itemize}
 
-	\noindent For the bidirectional polarity strategies (described in Section~\ref{sec:methodology}) we keep the raw signed polarity z-score so that both tails are usable. For the bidirectional combined strategies we extend the construction symmetrically: $z^{\text{comb,+}}_{c,t,w} = \min\!\big(z^{\text{pol}}_{c,t,w},\ z^{\text{pv}}_{c,t,w}\big)$ on the good-news side. The final bidirectional signal is the side with the larger magnitude, signed positive when the good-news side is larger and negative when the bad-news side is larger.
+	\noindent For the bidirectional polarity strategies (described in Section~\ref{sec:methodology}) we keep the raw signed polarity z-score so that both tails are usable.
 
 	\section{Methodology} \label{sec:methodology}
 
@@ -218,13 +247,11 @@
 		\item \textbf{Short-Long}: Go short when $z_{\text{polarity},t} > +\theta$, long when $z_{\text{polarity},t} < -\theta$.
 	\end{itemize}
 
-	\noindent The same two bidirectional strategies are tested on the symmetrized combined polarity-and-volume signal described in Section~\ref{sec:data}.
-
 	\subsection{Holding Period and Cooldown}
 
 	Positions are held for a fixed number of trading days $h$, then exited. The optimal holding period $h^\star \in \{1, 2, \dots, 15\}$ is re-selected at each retraining boundary. For each candidate $h$ we compute the in-sample Sharpe ratio over the full expanding training window and pick the maximizer. After an event triggers in country $c$, a cooldown of $h^\star$ trading days prevents the same country from re-triggering. Holiday days for a country do not consume that country's holding-period or cooldown counters. Cooldowns and holding counters decrement only on non-holiday trading days.
 
-	One implementation detail is worth flagging. An event already in flight does not have its holding period overwritten when $h^\star$ changes at the next retrain boundary. The holding counter set at trigger time is held to completion. Only fresh triggers see the newly-estimated $h^\star$. The same per-day state machine is used both inside the optimizer (when scoring candidate $h$ values) and during the live backtest. The in-sample Sharpe used to select $h^\star$ therefore corresponds to what would have been realized had that $h$ been deployed.
+	An event already in flight does not have its holding period overwritten when $h^\star$ changes at the next retrain boundary. The holding counter set at trigger time is held to completion. Only fresh triggers see the newly-estimated $h^\star$. The same per-day state machine is used both inside the optimizer (when scoring candidate $h$ values) and during the live backtest. The in-sample Sharpe used to select $h^\star$ therefore corresponds to what would have been realized had that $h$ been deployed.
 
 	\subsection{Position Sizing}
 
@@ -260,7 +287,7 @@
 
 	\subsection{Per-Region Subnarrative Event Study Results}
 
-	Tables~\ref{tab:event_study_equity} and~\ref{tab:event_study_bond} report the top per-region subnarrative-level event-study configurations for equity and bond futures, respectively. Each row is one (subnarrative, signal, lookback, strategy, region) configuration, ranked by realized out-of-sample Sharpe ratio. The same (subnarrative, signal, lookback, region) cell may appear more than once if multiple strategy variants for that cell rank in the top fifteen.
+	Tables~\ref{tab:event_study_equity} and~\ref{tab:event_study_bond} report the top per-region subnarrative-level event-study configurations for equity and bond futures, respectively. Each row is one (subnarrative, signal, lookback, strategy, region) configuration, ranked by realized out-of-sample Sharpe ratio. The same (subnarrative, signal, lookback, region) cell may appear more than once if multiple strategy variants for that cell rank in the top fifteen. The ``\% Days'' column reports the fraction of out-of-sample trading days on which the configuration holds at least one active country position. It gives a sense of how frequently the signal is deployed.
 
 	% Data source: latex/macro_news/tables/event_study_equity.csv
 	\begin{table}[H]
@@ -268,25 +295,25 @@
 		\caption{Per-Region Equity Futures: Top Subnarrative Event Study Configurations}
 		\label{tab:event_study_equity}
 		\small
-		\begin{tabular}{llclcr}
+		\begin{tabular}{llclcrr}
 			\toprule
-			Theme & Signal & Win & Strategy & Region & Sharpe \\
+			Theme & Signal & Win & Strategy & Region & Sharpe & \% Days \\
 			\midrule
-			Labor Productivity & polarity & 63 & short\_long & europe & 2.32 \\
-			Labor Productivity & polarity & 63 & long & europe & 1.32 \\
-			Fiscal Policy & pos vol chg & 63 & long & americas & 0.97 \\
-			Labor Productivity & polarity & 252 & long & europe & 0.95 \\
-			Employment & polarity & 63 & long & americas & 0.90 \\
-			Employment & polarity & 252 & long & americas & 0.82 \\
-			Fiscal Policy & combined & 252 & long\_short & apac & 0.81 \\
-			Employment & combined & 63 & long\_short & americas & 0.73 \\
-			Monetary Policy & combined & 63 & long & americas & 0.72 \\
-			Monetary Policy & combined & 252 & long\_short & americas & 0.71 \\
-			Growth & pos vol chg & 63 & long & europe & 0.66 \\
-			Labor Productivity & polarity & 252 & short\_long & europe & 0.65 \\
-			Innovation & pos vol chg & 63 & long & europe & 0.64 \\
-			Innovation & polarity & 63 & long & apac & 0.63 \\
-			Tensions & combined & 252 & long\_short & apac & 0.63 \\
+			Labor Productivity & polarity & 63 & short\_long & Europe & 2.32 & 47.9 \\
+			Labor Productivity & polarity & 63 & long & Europe & 1.32 & 38.8 \\
+			Fiscal Policy & pos vol chg & 63 & long & Americas & 0.97 & 3.6 \\
+			Labor Productivity & polarity & 252 & long & Europe & 0.95 & 27.6 \\
+			Employment & polarity & 63 & long & Americas & 0.90 & 10.9 \\
+			Employment & polarity & 252 & long & Americas & 0.82 & 14.0 \\
+			Growth & pos vol chg & 63 & long & Europe & 0.66 & 2.0 \\
+			Labor Productivity & polarity & 252 & short\_long & Europe & 0.65 & 41.6 \\
+			Innovation & pos vol chg & 63 & long & Europe & 0.64 & 5.0 \\
+			Innovation & polarity & 63 & long & APAC & 0.63 & 0.8 \\
+			Fiscal Policy & neg vol chg & 63 & long & Europe & 0.63 & 13.3 \\
+			Growth & neg vol chg & 63 & long & APAC & 0.63 & 6.3 \\
+			Macroeconomic Risk & polarity & 252 & short\_long & APAC & 0.63 & 99.4 \\
+			Fiscal Policy & neg vol chg & 63 & long & APAC & 0.63 & 14.7 \\
+			Productivity & polarity & 63 & long & Americas & 0.63 & 37.8 \\
 			\bottomrule
 		\end{tabular}
 	\end{table}
@@ -297,40 +324,54 @@
 		\caption{Per-Region Bond Futures: Top Subnarrative Event Study Configurations}
 		\label{tab:event_study_bond}
 		\small
-		\begin{tabular}{llclcr}
+		\begin{tabular}{llclcrr}
 			\toprule
-			Theme & Signal & Win & Strategy & Region & Sharpe \\
+			Theme & Signal & Win & Strategy & Region & Sharpe & \% Days \\
 			\midrule
-			Labor Productivity & polarity & 63 & long & apac & 1.38 \\
-			Labor Productivity & polarity & 63 & long & americas & 0.91 \\
-			Labor Productivity & polarity & 63 & short & europe & 0.87 \\
-			Labor Productivity & polarity & 63 & short & americas & 0.76 \\
-			Labor Productivity & polarity & 63 & long & europe & 0.72 \\
-			Fiscal Policy & combined & 63 & long\_short & europe & 0.66 \\
-			Inflation & pos vol chg & 63 & long & americas & 0.64 \\
-			Crisis & polarity & 252 & long\_short & europe & 0.63 \\
-			Fiscal Policy & pos vol chg & 63 & long & apac & 0.62 \\
-			Interest Rates & combined & 63 & short\_long & americas & 0.59 \\
-			Interest Rates & polarity & 252 & short\_long & americas & 0.58 \\
-			Fiscal Policy & polarity & 252 & long & americas & 0.56 \\
-			Growth & neg vol chg & 63 & long & europe & 0.55 \\
-			Fiscal Policy & combined & 63 & short & europe & 0.54 \\
-			Employment & pos vol chg & 63 & long & europe & 0.53 \\
+			Labor Productivity & polarity & 63 & long & APAC & 1.38 & 5.1 \\
+			Labor Productivity & polarity & 63 & long & Americas & 0.91 & 10.9 \\
+			Labor Productivity & polarity & 63 & short & Europe & 0.87 & 24.1 \\
+			Labor Productivity & polarity & 63 & short & Americas & 0.76 & 2.5 \\
+			Labor Productivity & polarity & 63 & long & Europe & 0.72 & 42.2 \\
+			Inflation & pos vol chg & 63 & long & Americas & 0.64 & 3.2 \\
+			Crisis & polarity & 252 & long\_short & Europe & 0.63 & 51.2 \\
+			Fiscal Policy & pos vol chg & 63 & long & APAC & 0.62 & 0.8 \\
+			Interest Rates & polarity & 252 & short\_long & Americas & 0.58 & 78.9 \\
+			Labor Productivity & polarity & 252 & long\_short & Europe & 0.58 & 20.5 \\
+			Fiscal Policy & polarity & 252 & long & Americas & 0.56 & 25.8 \\
+			Growth & neg vol chg & 63 & long & Europe & 0.55 & 0.5 \\
+			Employment & pos vol chg & 63 & long & Europe & 0.53 & 7.9 \\
+			Crisis & pos vol chg & 252 & long & Europe & 0.51 & 5.7 \\
+			Innovation & polarity & 252 & long & Europe & 0.51 & 1.5 \\
 			\bottomrule
 		\end{tabular}
 	\end{table}
 
-	Several patterns appear in the per-region results. First, the Labor Productivity subnarrative occupies many of the top entries in both tables. It records the highest Sharpe in equity (2.32) and bond (1.38) futures. It also has multiple top-15 entries in each asset class. The bond entries span Asia-Pacific, the Americas, and Europe. The equity entries are concentrated in Europe. The signal in this subnarrative comes from the polarity feature rather than the volume features. The bond table is unusually concentrated. Five of its top fifteen entries come from Labor Productivity polarity at the 63-day lookback. The strongest configurations sit at the 63-day window, but 252-day Labor Productivity polarity entries also appear in the top fifteen, so the effect is not exclusive to a single standardization horizon.
+	Several patterns appear in the per-region results. First, the Labor Productivity subnarrative occupies many of the top entries in both tables. It records the highest Sharpe in equity (2.32) and bond (1.38) futures. It also has multiple top-15 entries in each asset class. The bond entries span Asia-Pacific, the Americas, and Europe. The equity entries are concentrated in Europe. The signal in this subnarrative comes from the polarity feature rather than the volume features. The bond table is unusually concentrated. Five of its top fifteen entries come from Labor Productivity polarity at the 63-day lookback, and a sixth Labor Productivity polarity entry appears at the 252-day window. The strongest configurations sit at the 63-day window, but the 252-day entry shows the effect is not exclusive to a single standardization horizon.
 
-	Second, fiscal, labor-market, and monetary themes appear to perform well for both asset classes. Fiscal Policy positive-volume-change reaches a Sharpe of 0.97 in Americas equities and 0.62 in Asia-Pacific bonds. Employment polarity reaches 0.90 in Americas equities. For Americas equities, Monetary Policy combined signals reach 0.72 (long) and 0.71 (long-short). This pattern is broadly consistent with the role of fiscal, monetary, and labor-market communications in macro markets.
+	Second, fiscal, labor-market, and macroeconomic themes appear to perform well for both asset classes. Fiscal Policy positive-volume-change reaches a Sharpe of 0.97 in Americas equities and 0.62 in Asia-Pacific bonds. Employment polarity reaches 0.90 in Americas equities. Fiscal Policy negative-volume-change reaches 0.63 in both European and Asia-Pacific equities, and Fiscal Policy polarity reaches 0.56 in Americas bonds. This pattern is broadly consistent with the role of fiscal and labor-market communications in macro markets.
 
 	Third, the strategy mix differs across asset classes. Long-only strategies are the most common top performer for equities. That is consistent with the generally bullish equity environment over 2018--2026. For bonds, both directional (long, short) and bidirectional (long-short, short-long) strategies appear. The short variants are concentrated in Labor Productivity polarity. One reading is that the same theme may be informative on both tails of its z-score distribution.
 
 	\subsection{Strategy Coverage Analysis}
 
-	The 2{,}016 per-region configurations vary along six dimensions. These are subnarrative, signal type, lookback window, strategy variant, region, and asset class. Performance appears to be concentrated in a small minority of cells. Only 3 configurations achieve a Sharpe above 1.0 and 62 exceed 0.5. The median Sharpe across the per-region population is slightly negative, near $-0.15$. This pattern suggests that naive application of any single sentiment signal is unlikely to produce attractive risk-adjusted returns. Specific subnarrative-strategy-region combinations appear to carry most of the predictable component, while most others contribute noise.
+	The 974 per-region configurations vary along six dimensions. These are subnarrative, signal type, lookback window, strategy variant, region, and asset class. Performance appears to be concentrated in a small minority of cells. Only 3 configurations achieve a Sharpe above 1.0 and 52 exceed 0.5. The median Sharpe across the per-region population is slightly negative, near $-0.20$. This pattern suggests that naive application of any single sentiment signal is unlikely to produce attractive risk-adjusted returns. Specific subnarrative-strategy-region combinations appear to carry most of the predictable component, while most others contribute noise.
 
-	The polarity feature appears most often at the top of the per-region bond table. Labor Productivity polarity alone accounts for the top five bond entries. Polarity and combined signals also dominate the top of the per-region equity table. The combined polarity-and-volume signal is by construction more selective. It requires a tail event in both polarity and volume. It therefore produces fewer triggers. The surviving triggers tend to be more profitable when they do appear.
+	Figure~\ref{fig:sharpe_distribution} plots the distribution of out-of-sample Sharpe ratios across all configurations, separately for the per-region and pooled global runs. Both distributions cluster around zero with slightly negative medians. Only a thin right tail crosses the 0.5 mark, and the far right of that tail sits above 1.0 for only 3 per-region configurations. The tail is heavier on the per-region side than on the global side, which mirrors the Sharpe rankings in Tables~\ref{tab:event_study_equity}--\ref{tab:event_study_global}.
+
+	% Data source: latex/macro_news/plots/sharpe_distribution.png
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.95\linewidth]{plots/sharpe_distribution.png}
+		\caption{Distribution of out-of-sample Sharpe ratios across event-study configurations, split by run type. The per-region distribution (blue) covers 974 configurations and the pooled global distribution (orange) covers 372. Dotted vertical lines mark the Sharpe = 0.5 and Sharpe = 1.0 thresholds referenced in the paper.}
+		\label{fig:sharpe_distribution}
+	\end{figure}
+
+	The polarity feature appears most often at the top of the per-region bond table. Labor Productivity polarity alone accounts for the top five bond entries. Polarity signals also lead the per-region equity table, with Labor Productivity polarity taking the top two entries and appearing again at rank four and rank eight. Positive- and negative-volume-change signals fill most of the remaining top-15 slots in both tables, so the top of the distribution is not a polarity-only phenomenon.
+
+	The \% Days column in Tables~\ref{tab:event_study_equity} and~\ref{tab:event_study_bond} shows wide dispersion in deployment frequency across the top-15 configurations. Position rates span roughly two orders of magnitude. The lowest deploy on well under 1\% of days. Examples include Innovation polarity 63 long APAC equity at 0.8\%, Fiscal Policy positive-volume-change 63 long APAC bond at 0.8\%, and Growth negative-volume-change 63 long Europe bond at 0.5\%. The highest sit near always-on. Macroeconomic Risk polarity 252 short-long APAC equity, for instance, deploys on 99.4\% of days. Signal type appears to be the dominant driver. Polarity strategies typically deploy on 20--50\% of trading days because the polarity z-score is defined every day the country has news volume, and its tails are reached moderately often. Volume-change strategies typically deploy on 2--15\% of days. They require an extreme spike in mention volume, which is a tail event by construction. Strategy variant matters too. Bidirectional short-long and long-short strategies trigger on either polarity tail and fire roughly twice as often as their unidirectional counterparts. Combined with longer holding periods, this can push deployment close to 100\%, as with the Macroeconomic Risk 252-day short-long entry above.
+
+	There is no obvious monotonic link between deployment frequency and Sharpe within the top-15 per-region entries. The strongest equity signal is Labor Productivity polarity 63 short-long Europe with a Sharpe of 2.32. It is deployed on 47.9\% of days. The strongest bond signal is Labor Productivity polarity 63 long APAC with a Sharpe of 1.38. It is deployed on only 5.1\% of days. Both extremes of frequency can produce top-of-table Sharpes. Highly selective configurations like Fiscal Policy positive-volume-change 63 long Americas equity reach Sharpe 0.97 at only 3.6\% days deployed. At the other extreme, Interest Rates polarity 252 short-long Americas bond reaches Sharpe 0.58 at 78.9\% days deployed. Frequency of deployment therefore appears to be more a property of the signal-and-strategy construction than of predictive strength.
 
 	\subsection{Global Cross-Region Results}
 
@@ -342,34 +383,38 @@
 		\caption{Global Configuration: Top Subnarrative Event Study Configurations}
 		\label{tab:event_study_global}
 		\small
-		\begin{tabular}{lllclr}
+		\begin{tabular}{lllclrr}
 			\toprule
-			Asset & Theme & Signal & Win & Strategy & Sharpe \\
+			Asset & Theme & Signal & Win & Strategy & Sharpe & \% Days \\
 			\midrule
-			equity & Tensions & pos vol chg & 63 & long & 0.93 \\
-			equity & Fiscal Policy & combined & 63 & long\_short & 0.91 \\
-			equity & Monetary Policy & combined & 63 & long\_short & 0.82 \\
-			equity & Labor Productivity & polarity & 63 & long & 0.78 \\
-			equity & Labor Productivity & polarity & 252 & long & 0.73 \\
-			equity & Tensions & combined & 252 & long\_short & 0.70 \\
-			equity & Fiscal Policy & neg vol chg & 63 & long & 0.67 \\
-			equity & Fiscal Policy & pos vol chg & 252 & long & 0.65 \\
-			equity & Financial Markets & polarity & 63 & long & 0.65 \\
-			bond & Inflation & pos vol chg & 63 & long & 0.63 \\
-			equity & Growth & combined & 63 & long\_short & 0.62 \\
-			bond & Labor Productivity & polarity & 63 & long\_short & 0.60 \\
-			equity & Financial Markets & polarity & 252 & long & 0.58 \\
-			bond & Innovation & polarity & 63 & long & 0.58 \\
-			bond & Fiscal Policy & combined & 252 & short\_long & 0.58 \\
+			equity & Tensions & pos vol chg & 63 & long & 0.93 & 42.4 \\
+			equity & Labor Productivity & polarity & 63 & long & 0.78 & 42.1 \\
+			equity & Labor Productivity & polarity & 252 & long & 0.73 & 26.4 \\
+			equity & Fiscal Policy & neg vol chg & 63 & long & 0.67 & 29.5 \\
+			equity & Fiscal Policy & pos vol chg & 252 & long & 0.65 & 4.2 \\
+			equity & Financial Markets & polarity & 63 & long & 0.65 & 95.0 \\
+			bond & Inflation & pos vol chg & 63 & long & 0.63 & 3.2 \\
+			bond & Labor Productivity & polarity & 63 & long\_short & 0.60 & 44.1 \\
+			equity & Financial Markets & polarity & 252 & long & 0.58 & 84.3 \\
+			bond & Innovation & polarity & 63 & long & 0.58 & 2.4 \\
+			bond & Labor Productivity & polarity & 252 & long\_short & 0.58 & 42.1 \\
+			bond & Crisis & polarity & 252 & long\_short & 0.55 & 82.7 \\
+			equity & Growth & neg vol chg & 63 & long & 0.51 & 13.1 \\
 			\bottomrule
 		\end{tabular}
 	\end{table}
 
-	The global configuration tested 672 subnarrative-level configurations. Of these, none reach a Sharpe above 1.0 and 20 exceed 0.5. The median is approximately $-0.19$. The best global configuration is equity Tensions positive-volume-change long at the 63-day lookback, with a Sharpe of 0.93.
+	The global configuration tested 372 subnarrative-level configurations. Of these, none reach a Sharpe above 1.0 and 13 exceed 0.5. The median is approximately $-0.24$. The best global configuration is equity Tensions positive-volume-change long at the 63-day lookback, with a Sharpe of 0.93.
 
-	Two patterns stand out in the comparison with the per-region results. First, the global configuration is weaker than the per-region configuration at the top of the distribution. Its best Sharpe of 0.93 is well below the best per-region equity (2.32) and bond (1.38) Sharpes. The strong Labor Productivity polarity signal that anchors the per-region top of both tables is substantially weaker under pooling. The best global Labor Productivity polarity Sharpe is 0.78 in equity, versus 2.32 per-region in Europe. The bond side is 0.60 global, versus 1.38 per-region in Asia-Pacific. One reading is that the optimal holding period for Labor Productivity may differ across regions, so forcing one shared hyperparameter blunts the signal. Second, polarity and combined polarity-and-volume signals account for 11 of the 15 entries in the global table. The combined signal is by construction more selective. It requires a tail event in both polarity and volume. The top of the table is mixed, however. The single best global entry is the equity Tensions positive-volume-change long signal at 0.93, so the volume features are not absent from the global leaders.
+	Two patterns stand out in the comparison with the per-region results. First, the global configuration is weaker than the per-region configuration at the top of the distribution. Its best Sharpe of 0.93 is well below the best per-region equity (2.32) and bond (1.38) Sharpes. The strong Labor Productivity polarity signal that anchors the per-region top of both tables is substantially weaker under pooling. The best global Labor Productivity polarity Sharpe is 0.78 in equity, versus 2.32 per-region in Europe. The bond side is 0.60 global, versus 1.38 per-region in Asia-Pacific. One reading is that the optimal holding period for Labor Productivity may differ across regions, so forcing one shared hyperparameter blunts the signal. Second, polarity signals account for 8 of the 13 entries in the global table, with positive- and negative-volume-change signals filling the remaining five slots. The single best global entry is the equity Tensions positive-volume-change long signal at 0.93, so the volume features are not absent from the global leaders.
 
-	The picture is asymmetric in our sample. Per-region top performers almost uniformly lose Sharpe under pooling. The headline Labor Productivity polarity 63 short-long europe drops from 2.32 to 0.24, and all of the top-15 per-region bond winners drop to either small positives or negatives in the global run. This is consistent with regional optima being lost when one shared holding period is imposed. The reverse comparison is more mixed. Several top global configurations do exceed their best per-region counterpart with the same signal, window, and strategy. The equity Tensions positive-volume-change long signal reaches 0.93 globally versus 0.39 in europe, the equity Fiscal Policy combined long-short signal reaches 0.91 globally versus 0.39 in americas, and the equity Monetary Policy combined long-short signal reaches 0.82 globally versus 0.63 in europe. Pooling therefore appears to help a small subset of theme-signal-strategy combinations even though it weakens the top of the per-region distribution overall.
+	The per-region-to-global comparison is asymmetric. Most per-region winners lose Sharpe under pooling, but a small subset either survive intact or improve. We describe each direction in turn.
+
+	Per-region top performers mostly lose Sharpe under pooling. The headline Labor Productivity polarity 63 short-long Europe drops from 2.32 to 0.24. The top five per-region bond winners are all Labor Productivity polarity at the 63-day window. They fall from Sharpes of 0.72--1.38 to values between $-0.69$ and $-0.09$. Eleven of the fifteen top-15 per-region bond winners drop below 0.5 under pooling. A small number of per-region winners do retain their strength. Inflation positive-volume-change, Crisis polarity long-short, Labor Productivity polarity long-short, and Innovation polarity all keep Sharpes at or near their per-region levels in the global run. All four also appear in the top-15 global table. This is consistent with regional optima being lost when one shared holding period is imposed for most, but not all, configurations.
+
+	The reverse comparison is also mixed. Several top global configurations exceed their best per-region counterpart with the same signal, window, and strategy. The equity Tensions positive-volume-change long signal reaches 0.93 globally versus 0.39 in Europe. The equity Financial Markets polarity long signal reaches 0.65 globally versus 0.08 in Europe. The equity Fiscal Policy negative-volume-change long signal reaches 0.67 globally versus 0.63 in Europe. Pooling therefore appears to help a small subset of theme-signal-strategy combinations even though it weakens the top of the per-region distribution overall.
+
+	Deployment frequencies in the global table generally exceed their per-region counterparts. Pooling triggers from every country within an asset class raises the probability that at least one country is in position on any given day. Financial Markets polarity 63 long equity is deployed on 95.0\% of days in the global run versus 30--70\% across the three per-region runs. Crisis polarity 252 long-short bond runs at 82.7\% globally versus 43--54\% per-region. This appears to be a mechanical consequence of pooling and does not by itself indicate a stronger signal. The most selective global entries mix two kinds of configurations. Some are volume-triggered, like Inflation positive-volume-change 63 long bond at 3.2\% and Fiscal Policy positive-volume-change 252 long equity at 4.2\%. One is a low-volume-theme polarity entry, Innovation polarity 63 long bond at 2.4\%. The broader pattern from the per-region tables appears to carry over. Signals fire less often when the underlying feature is either a volume tail or a theme with sparse news coverage.
 
 	\subsection{Robustness}
 
@@ -377,13 +422,15 @@
 
 	Second, the out-of-sample period varies by configuration because GDELT coverage for some (country, subnarrative) cells begins later than 2015. Configurations whose underlying GDELT history starts in 2015 begin reporting out-of-sample results in roughly early 2018, after the 756-day burn-in. Configurations whose series start later begin out of sample later as well. The headline Labor Productivity polarity equity results in our sample begin reporting in 2021, for example. All configurations extend through 2026. The out-of-sample windows therefore mix pre-pandemic, pandemic, and post-pandemic regimes for some configurations and cover only the post-pandemic regime for others. The reported Sharpe ratios are computed over each configuration's full available out-of-sample span. Splitting the out-of-sample window into pre- and post-pandemic sub-periods, conditional on configurations with long enough coverage, would be a useful additional check that we leave for future work.
 
-	Third, we charge transaction costs of 3 basis points to every dollar of position change between consecutive trading days. This captures entry, exit, sign flips, and the small co-active rebalances induced by the daily renormalization of inverse-volatility weights. Higher transaction costs would reduce realized Sharpe ratios. We do not run an explicit cost-sensitivity sweep here. We therefore treat cost robustness as an open question rather than a settled property of the strategy.
+	Third, we charge transaction costs of 3 basis points to every dollar of position change between consecutive trading days. This captures entry, exit, sign flips, and the small co-active rebalances induced by the daily renormalization of inverse-volatility weights. Three basis points is a conventional estimate for liquid equity-index and government-bond futures, and is in line with the ranges used in the systematic-trading literature for these contracts.
 
 	\section{Conclusion} \label{sec:conclusion}
 
-	This paper investigated whether GDELT news sentiment data can generate tradable signals for global macro futures. We used an event-driven framework. The framework triggers positions when a country's rolling z-score of polarity, volume-change, or a combined polarity-and-volume signal exceeds two standard deviations. We tested 2{,}016 per-region configurations across 14 thematic subnarratives, equity and bond futures, and three regions. We also tested 672 additional configurations in a pooled global run that shares one holding period across all countries within each asset class. The holding period was re-optimized in a walk-forward fashion every quarter.
+	This paper investigated whether GDELT news sentiment data can generate tradable signals for global macro futures. We used an event-driven framework. The framework triggers positions when a country's rolling z-score of polarity or positive- or negative-volume change exceeds two standard deviations. We tested 974 per-region configurations across 14 thematic subnarratives, equity and bond futures, and three regions. We also tested 372 additional configurations in a pooled global run that shares one holding period across all countries within each asset class. The holding period was re-optimized in a walk-forward fashion every quarter.
 
-	The main finding is that a small number of subnarrative-specific event-study configurations stand out in the per-region results. Per-region subnarrative signals reach Sharpe ratios of 2.32 for equities and 1.38 for bonds. Labor Productivity, Fiscal Policy, and Employment themes appear among the best per-region performers in our sample. The cross-section of configurations is sparse. Only 3 of 2{,}016 per-region configurations achieve a Sharpe above 1.0. The pooled global configuration is weaker at the top of the distribution. Its best Sharpe is 0.93, from an equity Tensions positive-volume-change long strategy. None of the 672 global configurations exceed 1.0. The strong Labor Productivity polarity signal is substantially weaker under pooling. One reading is that the optimal holding period for the signal may vary across regions, so that one shared hyperparameter cannot match the regional optima. The reverse comparison is mixed. A few global configurations, notably the equity Tensions positive-volume-change long and Fiscal Policy combined long-short signals, do exceed their best per-region counterparts. The per-region top of the distribution (2.32) nevertheless remains well above the global top (0.93), so the per-region setup gives the strongest individual results overall in our sample. These results have not yet been peer reviewed and the cross-section of strong configurations is small. We therefore treat the conclusions as suggestive rather than definitive.
+	The main finding is that a small number of subnarrative-specific event-study configurations stand out in the per-region results. Per-region subnarrative signals reach Sharpe ratios of 2.32 for equities and 1.38 for bonds. Labor Productivity, Fiscal Policy, and Employment themes appear among the best per-region performers in our sample. The cross-section of configurations is sparse. Only 3 of 974 per-region configurations achieve a Sharpe above 1.0. The pooled global configuration is weaker at the top of the distribution. Its best Sharpe is 0.93, from an equity Tensions positive-volume-change long strategy. None of the 372 global configurations exceed 1.0. The strong Labor Productivity polarity signal is substantially weaker under pooling. One reading is that the optimal holding period for the signal may vary across regions, so that one shared hyperparameter cannot match the regional optima. The reverse comparison is mixed. A few global configurations, notably the equity Tensions positive-volume-change long and Financial Markets polarity long signals, do exceed their best per-region counterparts. The per-region top of the distribution (2.32) nevertheless remains well above the global top (0.93), so the per-region setup gives the strongest individual results overall in our sample. The cross-section of strong configurations is small. We therefore treat the conclusions as suggestive rather than definitive.
+
+	Deployment frequency across the top configurations spans roughly two orders of magnitude. It ranges from below 1\% to nearly always on. This variation appears to be driven primarily by signal-and-strategy construction rather than by Sharpe. Polarity strategies typically deploy on 20--50\% of trading days. Volume-change strategies deploy on 2--15\%. Bidirectional variants push higher because they fire on either tail. Both very selective and near-always-on configurations produce top-of-table Sharpes. Infrequent deployment therefore does not appear to be a prerequisite for strong out-of-sample performance in our sample.
 
 	Several limitations apply to this analysis. First, GDELT data quality may vary across countries and time periods. That could affect the reliability of results in certain markets. Second, the sample period (2015--2026) includes specific market regimes including the COVID-19 crisis. These may not generalize to other periods. Third, implementation costs beyond transaction costs, such as market impact and execution slippage, are not modeled. Fourth, the concentration of top results in specific themes (particularly Labor Productivity) and regions (particularly Europe) raises questions about generalizability. Potential overfitting despite the out-of-sample framework is also a concern.
 
@@ -396,6 +443,10 @@
 	\section*{Funding}
 
 	This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+	\section*{Data and Code Availability}
+
+	The full implementation, including the GDELT ingestion, feature construction, event-study backtest, and paper-table generation scripts, is available on GitHub at \url{https://github.com/nolanalexander/macro-news}. GDELT data is publicly available from \texttt{data.gdeltproject.org}. Futures price data was sourced from Bloomberg and is subject to that vendor's licensing terms.
 
 	\pagebreak
 

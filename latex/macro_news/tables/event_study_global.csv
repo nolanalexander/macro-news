@@ -1,16 +1,14 @@
-Asset,Theme,Signal,Window,Strategy,Sharpe
-equity,Tensions,pos volume chg,63,long,0.93
-equity,Fiscal Policy,combined,63,long_short,0.91
-equity,Monetary Policy,combined,63,long_short,0.82
-equity,Labor Productivity,polarity,63,long,0.78
-equity,Labor Productivity,polarity,252,long,0.73
-equity,Tensions,combined,252,long_short,0.7
-equity,Fiscal Policy,neg volume chg,63,long,0.67
-equity,Fiscal Policy,pos volume chg,252,long,0.65
-equity,Financial Markets,polarity,63,long,0.65
-bond,Inflation,pos volume chg,63,long,0.63
-equity,Growth,combined,63,long_short,0.62
-bond,Labor Productivity,polarity,63,long_short,0.6
-equity,Financial Markets,polarity,252,long,0.58
-bond,Innovation,polarity,63,long,0.58
-bond,Fiscal Policy,combined,252,short_long,0.58
+Asset,Theme,Signal,Window,Strategy,Sharpe,Pct Days Active
+equity,Tensions,pos volume chg,63,long,0.93,42.4
+equity,Labor Productivity,polarity,63,long,0.78,42.1
+equity,Labor Productivity,polarity,252,long,0.73,26.4
+equity,Fiscal Policy,neg volume chg,63,long,0.67,29.5
+equity,Fiscal Policy,pos volume chg,252,long,0.65,4.2
+equity,Financial Markets,polarity,63,long,0.65,95.0
+bond,Inflation,pos volume chg,63,long,0.63,3.2
+bond,Labor Productivity,polarity,63,long_short,0.6,44.1
+equity,Financial Markets,polarity,252,long,0.58,84.3
+bond,Innovation,polarity,63,long,0.58,2.4
+bond,Labor Productivity,polarity,252,long_short,0.58,42.1
+bond,Crisis,polarity,252,long_short,0.55,82.7
+equity,Growth,neg volume chg,63,long,0.51,13.1

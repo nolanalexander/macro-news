@@ -152,7 +152,8 @@ def time_series_cv_regularization(train_data: pd.DataFrame, X_cols: List[str],
         X_cols: Feature column names
         panel_type: 'mundlak' (entity-mean augmentation) or anything else (pooled).
                     See apply_mundlak for why FE/RE are not separate options here.
-        reg_method: 'l1', 'l2', or 'elasticnet'
+        reg_method: 'lasso', 'elastic_net', or 'relaxed_lasso' (relaxed_lasso is mapped
+            to 'lasso' by the caller before being passed here).
         C_values: List of C values to try (inverse of regularization strength)
         n_splits: Number of CV splits
 
@@ -178,10 +179,8 @@ def time_series_cv_regularization(train_data: pd.DataFrame, X_cols: List[str],
     best_C = C_values[0]
     best_score = -np.inf
 
-    if reg_method == 'l1':
+    if reg_method == 'lasso':
         l1_ratio = 1.0
-    elif reg_method == 'l2':
-        l1_ratio = 0.0
     else:
         l1_ratio = 0.5
 
@@ -321,7 +320,7 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
         vol_df: Volatility DataFrame for position sizing
         panel_type: 'mundlak' (entity-mean augmentation) or anything else (pooled).
                     See apply_mundlak for why FE/RE are not separate options here.
-        reg_method: 'l1', 'l2', 'elasticnet', or 'relaxed_lasso'
+        reg_method: 'lasso', 'elastic_net', or 'relaxed_lasso'
         burn_in_days: Minimum training period
         retrain_freq: Days between retraining
         vol_window: Window for volatility scaling
@@ -401,11 +400,11 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
             train_end_idx = test_end_idx
             continue
 
-        cv_method = 'l1' if reg_method == 'relaxed_lasso' else reg_method
+        cv_method = 'lasso' if reg_method == 'relaxed_lasso' else reg_method
         C = time_series_cv_regularization(train_data_valid, X_cols, panel_type, cv_method)
 
         period_label = f"{test_start_date.date()}|{reg_method}"
-        if reg_method == 'l1':
+        if reg_method == 'lasso':
             l1_ratio = 1.0
             model = LogisticRegression(
                 penalty='elasticnet',
@@ -416,18 +415,7 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
                 random_state=0
             )
             _fit_with_convergence_log(model, X_train_scaled, y_train, period_label)
-        elif reg_method == 'l2':
-            l1_ratio = 0.0
-            model = LogisticRegression(
-                penalty='elasticnet',
-                C=C,
-                solver='saga',
-                l1_ratio=l1_ratio,
-                max_iter=2000,
-                random_state=0
-            )
-            _fit_with_convergence_log(model, X_train_scaled, y_train, period_label)
-        elif reg_method == 'elasticnet':
+        elif reg_method == 'elastic_net':
             l1_ratio = 0.5
             model = LogisticRegression(
                 penalty='elasticnet',
@@ -771,7 +759,7 @@ def run_full_logistic_regression(asset_class: str, region: str,
 
     feature_types = ['raw', 'vol_scaled', 'standardized']
     panel_types = ['mundlak']
-    reg_methods = ['l1', 'l2', 'elasticnet', 'relaxed_lasso']
+    reg_methods = ['lasso', 'relaxed_lasso', 'elastic_net']
     returns_calendar = rets_df.index
 
     for feature_type in feature_types:
@@ -858,7 +846,7 @@ def save_logistic_regression_results(results: Dict, asset_class: str, region: st
     # underscores) are not split incorrectly.
     feature_type_set = {'raw', 'vol_scaled', 'standardized'}
     panel_type_set = {'mundlak', 'pooled'}
-    reg_method_set = {'l1', 'l2', 'elasticnet', 'relaxed_lasso'}
+    reg_method_set = {'lasso', 'relaxed_lasso', 'elastic_net'}
 
     def _parse_key(key: str):
         for ft in feature_type_set:

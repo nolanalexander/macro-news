@@ -23,13 +23,13 @@ PARAMS = hlp.get_params()
 
 def load_event_study_results(valid_themes: list) -> pd.DataFrame:
     """
-    Load event study results for long, short, long_short, short_long strategies.
+    Load event study results from metrics files for every strategy.
 
     Args:
         valid_themes: List of valid theme names to include
 
     Returns:
-        DataFrame with all event study results
+        DataFrame with all event study results (per-region and global)
     """
     logging.info("Loading event study results from metrics files")
 
@@ -59,74 +59,24 @@ def load_event_study_results(valid_themes: list) -> pd.DataFrame:
     if not all_data:
         raise ValueError("No event study metrics files found")
 
-    metrics_df = pd.concat(all_data, ignore_index=True)
+    all_event = pd.concat(all_data, ignore_index=True)
+    all_event = all_event[all_event['sharpe'].notna()]
 
-    metrics_df = metrics_df[metrics_df['strategy'].isin(['long', 'short'])]
-    metrics_df = metrics_df[metrics_df['sharpe'].notna()]
+    keep_cols = ['feature', 'window', 'threshold', 'strategy',
+                 'asset', 'region', 'theme', 'sharpe']
+    if 'pct_days_in_position' in all_event.columns:
+        keep_cols.append('pct_days_in_position')
+    else:
+        logging.warning("pct_days_in_position missing from metrics files; "
+                        "run backfill_position_days.py to populate it")
+        all_event['pct_days_in_position'] = np.nan
+        keep_cols.append('pct_days_in_position')
+    all_event = all_event[keep_cols]
 
-    logging.info(f"Loaded {len(metrics_df)} configs from metrics files (long/short)")
-
-    logging.info("Loading long_short and short_long from return files")
-
-    return_files = glob.glob(os.path.join(base_dir, '*', 'returns', 'returns_*_long_short_*.csv'))
-    return_files += glob.glob(os.path.join(base_dir, '*', 'returns', 'returns_*_short_long_*.csv'))
-
-    bidir_results = []
-    for f in return_files:
-        try:
-            rets_df = pd.read_csv(f, parse_dates=['date'])
-
-            basename = os.path.basename(f)
-            parts = basename.replace('returns_', '').replace('.csv', '')
-
-            if '_long_short_' in parts:
-                strategy = 'long_short'
-                pre_strat, post_strat = parts.split('_long_short_', 1)
-            else:
-                strategy = 'short_long'
-                pre_strat, post_strat = parts.split('_short_long_', 1)
-
-            if 'polarity_and_volume_chg_window' in pre_strat:
-                feature = 'polarity_and_volume_chg'
-                window = int(pre_strat.split('window')[1].split('_')[0])
-            elif 'polarity_window' in pre_strat:
-                feature = 'polarity'
-                window = int(pre_strat.split('window')[1].split('_')[0])
-            else:
-                continue
-
-            region_parts = post_strat.split('_')
-            asset = region_parts[0]
-            region = region_parts[1]
-
-            for theme, theme_group in rets_df.groupby('theme'):
-                if theme == 'agg' or theme not in valid_themes:
-                    continue
-                rets = theme_group.set_index('date')['return'].dropna()
-                if len(rets) > 100:
-                    sharpe = rets.mean() / rets.std() * np.sqrt(252)
-                    bidir_results.append({
-                        'feature': feature,
-                        'window': window,
-                        'threshold': 2.0,
-                        'strategy': strategy,
-                        'asset': asset,
-                        'region': region,
-                        'theme': theme,
-                        'sharpe': sharpe
-                    })
-        except Exception as e:
-            pass
-
-    bidir_df = pd.DataFrame(bidir_results)
-    logging.info(f"Loaded {len(bidir_df)} configs from return files (long_short/short_long)")
-
-    all_event = pd.concat([
-        metrics_df[['feature', 'window', 'threshold', 'strategy', 'asset', 'region', 'theme', 'sharpe']],
-        bidir_df
-    ], ignore_index=True)
-
-    logging.info(f"Total event study configs: {len(all_event)}")
+    logging.info(f"Loaded {len(all_event)} total event study configs")
+    logging.info(f"  regions: {sorted(all_event['region'].unique())}")
+    logging.info(f"  strategies: {sorted(all_event['strategy'].unique())}")
+    logging.info(f"  features: {sorted(all_event['feature'].unique())}")
 
     return all_event
 
@@ -197,8 +147,11 @@ def generate_event_study_tables(event_df: pd.DataFrame, output_dir: str) -> None
     """
     Generate event study tables for the paper.
 
+    Excludes the combined polarity-and-volume signal and the momentum/reversion
+    strategy variants from every table (raw metrics files still hold them).
+
     Args:
-        event_df: DataFrame with all event study results
+        event_df: DataFrame with all event study results (per-region + global)
         output_dir: Directory to save tables
     """
     logging.info("Generating event study tables")
@@ -208,37 +161,81 @@ def generate_event_study_tables(event_df: pd.DataFrame, output_dir: str) -> None
     event_df.to_csv(full_path, index=False)
     logging.info(f"Saved full event study data to {full_path}")
 
-    # Top equity configs
-    equity_top = event_df[(event_df['asset'] == 'equity') & (event_df['sharpe'] >= 0.5)].copy()
+    # Exclude combined signal and momentum/reversion strategies from every paper table
+    display_df = event_df[
+        (event_df['feature'] != 'polarity_and_volume_chg')
+        & (event_df['strategy'].isin(['long', 'short', 'long_short', 'short_long']))
+    ].copy()
+    logging.info(
+        f"Filtered {len(event_df) - len(display_df)} rows (combined signal / momentum / reversion); "
+        f"{len(display_df)} rows remain for display tables")
+
+    per_region_df = display_df[display_df['region'] != 'global'].copy()
+    global_df = display_df[display_df['region'] == 'global'].copy()
+    logging.info(f"Per-region configs: {len(per_region_df)}, global configs: {len(global_df)}")
+
+    # Top per-region equity configs
+    equity_top = per_region_df[(per_region_df['asset'] == 'equity') & (per_region_df['sharpe'] >= 0.5)].copy()
     equity_top = equity_top.sort_values('sharpe', ascending=False)
     equity_top = equity_top.drop_duplicates(subset=['theme', 'region', 'feature', 'window', 'sharpe'])
 
-    equity_table = equity_top[['theme', 'feature', 'window', 'strategy', 'region', 'sharpe']].head(15).copy()
+    equity_table = equity_top[['theme', 'feature', 'window', 'strategy', 'region',
+                                'sharpe', 'pct_days_in_position']].head(15).copy()
     equity_table['theme'] = equity_table['theme'].str.replace('_', ' ')
-    equity_table['feature'] = equity_table['feature'].str.replace('_', ' ').str.replace('polarity and volume chg', 'combined')
+    equity_table['feature'] = equity_table['feature'].str.replace('_', ' ')
+    equity_table['region'] = equity_table['region'].map(
+        {'americas': 'Americas', 'europe': 'Europe', 'apac': 'APAC'}
+    ).fillna(equity_table['region'])
     equity_table['sharpe'] = equity_table['sharpe'].round(2)
-    equity_table.columns = ['Theme', 'Signal', 'Window', 'Strategy', 'Region', 'Sharpe']
+    equity_table['pct_days_in_position'] = equity_table['pct_days_in_position'].round(1)
+    equity_table.columns = ['Theme', 'Signal', 'Window', 'Strategy', 'Region',
+                             'Sharpe', 'Pct Days Active']
 
     equity_path = os.path.join(output_dir, 'event_study_equity.csv')
     equity_table.to_csv(equity_path, index=False)
     logging.info(f"Saved equity event study table to {equity_path}")
     logging.info(f"Equity table:\n{equity_table.to_string(index=False)}")
 
-    # Top bond configs
-    bond_top = event_df[(event_df['asset'] == 'bond') & (event_df['sharpe'] >= 0.5)].copy()
+    # Top per-region bond configs
+    bond_top = per_region_df[(per_region_df['asset'] == 'bond') & (per_region_df['sharpe'] >= 0.5)].copy()
     bond_top = bond_top.sort_values('sharpe', ascending=False)
     bond_top = bond_top.drop_duplicates(subset=['theme', 'region', 'feature', 'window', 'sharpe'])
 
-    bond_table = bond_top[['theme', 'feature', 'window', 'strategy', 'region', 'sharpe']].head(15).copy()
+    bond_table = bond_top[['theme', 'feature', 'window', 'strategy', 'region',
+                            'sharpe', 'pct_days_in_position']].head(15).copy()
     bond_table['theme'] = bond_table['theme'].str.replace('_', ' ')
-    bond_table['feature'] = bond_table['feature'].str.replace('_', ' ').str.replace('polarity and volume chg', 'combined')
+    bond_table['feature'] = bond_table['feature'].str.replace('_', ' ')
+    bond_table['region'] = bond_table['region'].map(
+        {'americas': 'Americas', 'europe': 'Europe', 'apac': 'APAC'}
+    ).fillna(bond_table['region'])
     bond_table['sharpe'] = bond_table['sharpe'].round(2)
-    bond_table.columns = ['Theme', 'Signal', 'Window', 'Strategy', 'Region', 'Sharpe']
+    bond_table['pct_days_in_position'] = bond_table['pct_days_in_position'].round(1)
+    bond_table.columns = ['Theme', 'Signal', 'Window', 'Strategy', 'Region',
+                           'Sharpe', 'Pct Days Active']
 
     bond_path = os.path.join(output_dir, 'event_study_bond.csv')
     bond_table.to_csv(bond_path, index=False)
     logging.info(f"Saved bond event study table to {bond_path}")
     logging.info(f"Bond table:\n{bond_table.to_string(index=False)}")
+
+    # Top global configs (both assets, pooled across regions)
+    global_top = global_df[global_df['sharpe'] >= 0.5].copy()
+    global_top = global_top.sort_values('sharpe', ascending=False)
+    global_top = global_top.drop_duplicates(subset=['asset', 'theme', 'feature', 'window', 'sharpe'])
+
+    global_table = global_top[['asset', 'theme', 'feature', 'window', 'strategy',
+                                'sharpe', 'pct_days_in_position']].head(15).copy()
+    global_table['theme'] = global_table['theme'].str.replace('_', ' ')
+    global_table['feature'] = global_table['feature'].str.replace('_', ' ')
+    global_table['sharpe'] = global_table['sharpe'].round(2)
+    global_table['pct_days_in_position'] = global_table['pct_days_in_position'].round(1)
+    global_table.columns = ['Asset', 'Theme', 'Signal', 'Window', 'Strategy',
+                             'Sharpe', 'Pct Days Active']
+
+    global_path = os.path.join(output_dir, 'event_study_global.csv')
+    global_table.to_csv(global_path, index=False)
+    logging.info(f"Saved global event study table to {global_path}")
+    logging.info(f"Global table:\n{global_table.to_string(index=False)}")
 
 
 def generate_panel_regression_table(panel_df: pd.DataFrame, output_dir: str) -> None:
@@ -382,6 +379,7 @@ def copy_tables_to_latex(data_dir: str, latex_dir: str) -> None:
     tables_to_copy = [
         'event_study_equity.csv',
         'event_study_bond.csv',
+        'event_study_global.csv',
         'panel_regression.csv',
         'logistic_regression.csv',
         'event_study_all_configs.csv',
@@ -415,12 +413,32 @@ def print_summary_statistics(event_df: pd.DataFrame, panel_df: pd.DataFrame,
     logging.info("SUMMARY STATISTICS FOR PAPER")
     logging.info("="*80)
 
-    logging.info(f"\nEvent Study:")
-    logging.info(f"  Total configs (long, short, long_short, short_long): {len(event_df)}")
-    logging.info(f"  Configs with Sharpe >= 1.0: {len(event_df[event_df['sharpe'] >= 1.0])}")
-    logging.info(f"  Configs with Sharpe >= 0.5: {len(event_df[event_df['sharpe'] >= 0.5])}")
-    logging.info(f"  Best equity Sharpe: {event_df[event_df['asset'] == 'equity']['sharpe'].max():.2f}")
-    logging.info(f"  Best bond Sharpe: {event_df[event_df['asset'] == 'bond']['sharpe'].max():.2f}")
+    # The paper reports counts after excluding combined signal + momentum/reversion
+    filtered = event_df[
+        (event_df['feature'] != 'polarity_and_volume_chg')
+        & (event_df['strategy'].isin(['long', 'short', 'long_short', 'short_long']))
+    ]
+    per_region = filtered[filtered['region'] != 'global']
+    global_ = filtered[filtered['region'] == 'global']
+
+    logging.info(f"\nEvent Study (raw metrics rows, all strategies/features): {len(event_df)}")
+    logging.info(f"After filter (drop combined + momentum/reversion): {len(filtered)}")
+
+    logging.info(f"\nPer-region:")
+    logging.info(f"  Total configs: {len(per_region)}")
+    logging.info(f"  Sharpe >= 1.0: {len(per_region[per_region['sharpe'] >= 1.0])}")
+    logging.info(f"  Sharpe >= 0.5: {len(per_region[per_region['sharpe'] >= 0.5])}")
+    logging.info(f"  Median Sharpe: {per_region['sharpe'].median():.4f}")
+    logging.info(f"  Best equity Sharpe: {per_region[per_region['asset'] == 'equity']['sharpe'].max():.4f}")
+    logging.info(f"  Best bond Sharpe: {per_region[per_region['asset'] == 'bond']['sharpe'].max():.4f}")
+
+    logging.info(f"\nGlobal:")
+    logging.info(f"  Total configs: {len(global_)}")
+    logging.info(f"  Sharpe >= 1.0: {len(global_[global_['sharpe'] >= 1.0])}")
+    logging.info(f"  Sharpe >= 0.5: {len(global_[global_['sharpe'] >= 0.5])}")
+    logging.info(f"  Median Sharpe: {global_['sharpe'].median():.4f}")
+    logging.info(f"  Best Sharpe (equity): {global_[global_['asset'] == 'equity']['sharpe'].max():.4f}")
+    logging.info(f"  Best Sharpe (bond): {global_[global_['asset'] == 'bond']['sharpe'].max():.4f}")
 
     logging.info(f"\nPanel Regression:")
     logging.info(f"  Total configs: {len(panel_df)}")

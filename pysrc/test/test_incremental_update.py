@@ -74,7 +74,7 @@ def assert_history_equal(a: pd.DataFrame, b: pd.DataFrame, label: str):
 def test_no_history_baseline_unchanged():
     """existing_holding_days_history_df=None reproduces original semantics."""
     z, rets, hol = make_synthetic_data(n_dates=1100, n_countries=3)
-    rets_a, hist_a = r.run_event_study_backtest(
+    rets_a, hist_a, _ = r.run_event_study_backtest(
         z, rets, threshold=2.0, strategy='long', is_holiday_df=hol,
         burn_in_days=252, retrain_freq=63, transaction_cost_bps=3.0,
         existing_holding_days_history_df=None,
@@ -86,11 +86,11 @@ def test_no_history_baseline_unchanged():
 def test_full_saved_history_reused():
     """Passing full saved history back: every window reused, output identical."""
     z, rets, hol = make_synthetic_data(n_dates=1100, n_countries=3)
-    rets_full, hist_full = r.run_event_study_backtest(
+    rets_full, hist_full, _ = r.run_event_study_backtest(
         z, rets, threshold=2.0, strategy='long', is_holiday_df=hol,
         burn_in_days=252, retrain_freq=63, transaction_cost_bps=3.0,
     )
-    rets_reuse, hist_reuse = r.run_event_study_backtest(
+    rets_reuse, hist_reuse, _ = r.run_event_study_backtest(
         z, rets, threshold=2.0, strategy='long', is_holiday_df=hol,
         burn_in_days=252, retrain_freq=63, transaction_cost_bps=3.0,
         existing_holding_days_history_df=hist_full,
@@ -103,13 +103,13 @@ def test_full_saved_history_reused():
 def test_truncated_saved_history_matches_full_rerun():
     """Partial cache: early windows reused, late windows recomputed. Output equal."""
     z, rets, hol = make_synthetic_data(n_dates=1100, n_countries=3)
-    rets_full, hist_full = r.run_event_study_backtest(
+    rets_full, hist_full, _ = r.run_event_study_backtest(
         z, rets, threshold=2.0, strategy='long', is_holiday_df=hol,
         burn_in_days=252, retrain_freq=63, transaction_cost_bps=3.0,
     )
     half = max(1, len(hist_full) // 2)
     hist_partial = hist_full.iloc[:half].copy()
-    rets_partial_cache, hist_partial_cache = r.run_event_study_backtest(
+    rets_partial_cache, hist_partial_cache, _ = r.run_event_study_backtest(
         z, rets, threshold=2.0, strategy='long', is_holiday_df=hol,
         burn_in_days=252, retrain_freq=63, transaction_cost_bps=3.0,
         existing_holding_days_history_df=hist_partial,
@@ -133,17 +133,17 @@ def test_appended_data_realistic_scenario():
     rets_old = rets_full.iloc[:900]
     hol_old = hol_full.iloc[:900]
 
-    _, hist_old = r.run_event_study_backtest(
+    _, hist_old, _ = r.run_event_study_backtest(
         z_old, rets_old, threshold=2.0, strategy='long', is_holiday_df=hol_old,
         burn_in_days=252, retrain_freq=63, transaction_cost_bps=3.0,
     )
 
-    rets_full_run, hist_full_run = r.run_event_study_backtest(
+    rets_full_run, hist_full_run, _ = r.run_event_study_backtest(
         z_full, rets_full, threshold=2.0, strategy='long', is_holiday_df=hol_full,
         burn_in_days=252, retrain_freq=63, transaction_cost_bps=3.0,
     )
 
-    rets_incremental, hist_incremental = r.run_event_study_backtest(
+    rets_incremental, hist_incremental, _ = r.run_event_study_backtest(
         z_full, rets_full, threshold=2.0, strategy='long', is_holiday_df=hol_full,
         burn_in_days=252, retrain_freq=63, transaction_cost_bps=3.0,
         existing_holding_days_history_df=hist_old,

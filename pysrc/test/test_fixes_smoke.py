@@ -50,7 +50,7 @@ def smoke_event_study():
     z_scores_df = z_scores_df[common]
     rets_subset = rets_df[common]
 
-    portfolio_rets, hd_history = es.run_event_study_backtest(
+    portfolio_rets, hd_history, _ = es.run_event_study_backtest(
         z_scores_df, rets_subset, threshold=2.0, strategy='long',
         is_holiday_df=is_holiday_df, burn_in_days=756, retrain_freq=63,
     )

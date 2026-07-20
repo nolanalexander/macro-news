@@ -575,7 +575,7 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
                               retrain_freq: int = 63,
                               transaction_cost_bps: float = 3.0,
                               existing_holding_days_history_df: pd.DataFrame = None
-                              ) -> Tuple[pd.Series, pd.DataFrame]:
+                              ) -> Tuple[pd.Series, pd.DataFrame, pd.DataFrame]:
     """
     Run full event study backtest with rolling parameter estimation.
 
@@ -602,7 +602,9 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
             full positions to recompute the returns series.
 
     Returns:
-        Tuple of (portfolio returns series, holding_days history DataFrame)
+        Tuple of (portfolio returns series, holding_days history DataFrame,
+        raw signed positions DataFrame indexed by date with country columns
+        holding ±1 during a held event and 0 otherwise).
     """
     logging.info(f"Running event study backtest: threshold={threshold}, strategy={strategy}")
 
@@ -704,16 +706,18 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
 
     if not positions_records:
         logging.warning("No test periods generated")
-        return pd.Series(dtype=float), pd.DataFrame()
+        return pd.Series(dtype=float), pd.DataFrame(), pd.DataFrame()
 
-    # Convert to DataFrame
-    positions_df = pd.DataFrame(positions_records).set_index('date')
-    positions_df = positions_df[countries]
+    # Convert to DataFrame. Keep the raw ±1/0 positions before volatility
+    # scaling so downstream consumers can measure days-in-position without
+    # the sizing weights confusing "was there a position" checks.
+    raw_positions_df = pd.DataFrame(positions_records).set_index('date')
+    raw_positions_df = raw_positions_df[countries]
 
-    # Apply volatility scaling
-    positions_df = scale_by_volatility(positions_df, rets_df, vol_window=63)
+    # Apply volatility scaling for return computation only
+    scaled_positions_df = scale_by_volatility(raw_positions_df, rets_df, vol_window=63)
 
-    portfolio_rets = compute_backtest_returns(positions_df, rets_df, transaction_cost_bps)
+    portfolio_rets = compute_backtest_returns(scaled_positions_df, rets_df, transaction_cost_bps)
 
     holding_days_history_df = pd.DataFrame(holding_days_history_list)
 
@@ -721,7 +725,7 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
         logging.info(f"Backtest complete: {n_reused} retrain windows reused, "
                       f"{n_recomputed} re-estimated")
 
-    return portfolio_rets, holding_days_history_df
+    return portfolio_rets, holding_days_history_df, raw_positions_df
 
 
 def load_existing_holding_days_history(output_dir: str, key: str,
@@ -867,7 +871,7 @@ def run_full_event_study(asset_class: str, region: str,
                             output_dir, key, asset_class, region, theme_suffix)
                         if can_load_history else None
                     )
-                    portfolio_rets, holding_days_history = run_event_study_backtest(
+                    portfolio_rets, holding_days_history, positions_df = run_event_study_backtest(
                         z_scores_df, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
@@ -884,6 +888,7 @@ def run_full_event_study(asset_class: str, region: str,
                     results[key] = {
                         'portfolio_returns': portfolio_rets,
                         'holding_days_history': holding_days_history,
+                        'positions_df': positions_df,
                         'metrics': metrics
                     }
 
@@ -928,7 +933,7 @@ def run_full_event_study(asset_class: str, region: str,
                             output_dir, key, asset_class, region, theme_suffix)
                         if can_load_history else None
                     )
-                    portfolio_rets, holding_days_history = run_event_study_backtest(
+                    portfolio_rets, holding_days_history, positions_df = run_event_study_backtest(
                         z_scores_df, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
@@ -945,6 +950,7 @@ def run_full_event_study(asset_class: str, region: str,
                     results[key] = {
                         'portfolio_returns': portfolio_rets,
                         'holding_days_history': holding_days_history,
+                        'positions_df': positions_df,
                         'metrics': metrics
                     }
 
@@ -1001,7 +1007,7 @@ def run_full_event_study(asset_class: str, region: str,
                             output_dir, key, asset_class, region, theme_suffix)
                         if can_load_history else None
                     )
-                    portfolio_rets, holding_days_history = run_event_study_backtest(
+                    portfolio_rets, holding_days_history, positions_df = run_event_study_backtest(
                         polarity_and_volume_chg_z, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
@@ -1018,6 +1024,7 @@ def run_full_event_study(asset_class: str, region: str,
                     results[key] = {
                         'portfolio_returns': portfolio_rets,
                         'holding_days_history': holding_days_history,
+                        'positions_df': positions_df,
                         'metrics': metrics
                     }
 
@@ -1068,7 +1075,7 @@ def run_full_event_study(asset_class: str, region: str,
                             output_dir, key, asset_class, region, theme_suffix)
                         if can_load_history else None
                     )
-                    portfolio_rets, holding_days_history = run_event_study_backtest(
+                    portfolio_rets, holding_days_history, positions_df = run_event_study_backtest(
                         bidirectional_z, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
@@ -1085,6 +1092,7 @@ def run_full_event_study(asset_class: str, region: str,
                     results[key] = {
                         'portfolio_returns': portfolio_rets,
                         'holding_days_history': holding_days_history,
+                        'positions_df': positions_df,
                         'metrics': metrics
                     }
 
@@ -1197,9 +1205,11 @@ def save_event_study_results(results: Dict, asset_class: str, region: str,
     metrics_dir = os.path.join(output_dir, 'metrics')
     hd_dir = os.path.join(output_dir, 'holding_days')
     returns_dir = os.path.join(output_dir, 'returns')
+    positions_dir = os.path.join(output_dir, 'positions')
     hlp.mkdir(metrics_dir)
     hlp.mkdir(hd_dir)
     hlp.mkdir(returns_dir)
+    hlp.mkdir(positions_dir)
 
     metrics_list = []
     for key, result in results.items():
@@ -1207,6 +1217,19 @@ def save_event_study_results(results: Dict, asset_class: str, region: str,
             metrics = result['metrics'].to_dict()
             config_params = parse_config_to_dict(key)
             metrics.update(config_params)
+            # Fraction of OOS trading days on which at least one country holds
+            # a nonzero position. Rounded to two decimals; NaN when positions
+            # are unavailable (older runs) or the series is empty.
+            pos_df = result.get('positions_df')
+            if pos_df is not None and not pos_df.empty:
+                active_days_srs = (pos_df.fillna(0) != 0).any(axis=1)
+                total_days = int(len(active_days_srs))
+                metrics['pct_days_in_position'] = (
+                    round(100.0 * int(active_days_srs.sum()) / total_days, 2)
+                    if total_days > 0 else np.nan
+                )
+            else:
+                metrics['pct_days_in_position'] = np.nan
             metrics_list.append(metrics)
 
     if metrics_list:
@@ -1235,6 +1258,17 @@ def save_event_study_results(results: Dict, asset_class: str, region: str,
             hd_file = os.path.join(hd_dir,
                                     f"holding_days_{safe_key}_{asset_class}_{region}.csv")
             _write_combined(hd_file, hd_df, theme_name)
+
+            if 'positions_df' in result and result['positions_df'] is not None:
+                pos_df = result['positions_df']
+                if not pos_df.empty:
+                    long_pos_df = pos_df.reset_index().melt(
+                        id_vars='date', var_name='country', value_name='position')
+                    long_pos_df['theme'] = theme_name
+                    long_pos_df = long_pos_df[['date', 'theme', 'country', 'position']]
+                    pos_file = os.path.join(positions_dir,
+                                             f"positions_{safe_key}_{asset_class}_{region}.csv")
+                    _write_combined(pos_file, long_pos_df, theme_name)
 
 
 def load_subnarrative_mappings(params: dict) -> Tuple[pd.DataFrame, pd.DataFrame]:
@@ -1363,7 +1397,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                             output_dir, key, asset_class, region, theme_suffix)
                         if can_load_history else None
                     )
-                    portfolio_rets, holding_days_history = run_event_study_backtest(
+                    portfolio_rets, holding_days_history, positions_df = run_event_study_backtest(
                         z_scores_df, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
@@ -1380,6 +1414,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                     results[key] = {
                         'portfolio_returns': portfolio_rets,
                         'holding_days_history': holding_days_history,
+                        'positions_df': positions_df,
                         'metrics': metrics
                     }
 
@@ -1421,7 +1456,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                             output_dir, key, asset_class, region, theme_suffix)
                         if can_load_history else None
                     )
-                    portfolio_rets, holding_days_history = run_event_study_backtest(
+                    portfolio_rets, holding_days_history, positions_df = run_event_study_backtest(
                         z_scores_df, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
@@ -1438,6 +1473,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                     results[key] = {
                         'portfolio_returns': portfolio_rets,
                         'holding_days_history': holding_days_history,
+                        'positions_df': positions_df,
                         'metrics': metrics
                     }
 
@@ -1489,7 +1525,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                             output_dir, key, asset_class, region, theme_suffix)
                         if can_load_history else None
                     )
-                    portfolio_rets, holding_days_history = run_event_study_backtest(
+                    portfolio_rets, holding_days_history, positions_df = run_event_study_backtest(
                         polarity_and_volume_chg_z, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
@@ -1506,6 +1542,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                     results[key] = {
                         'portfolio_returns': portfolio_rets,
                         'holding_days_history': holding_days_history,
+                        'positions_df': positions_df,
                         'metrics': metrics
                     }
 
@@ -1539,7 +1576,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                             output_dir, key, asset_class, region, theme_suffix)
                         if can_load_history else None
                     )
-                    portfolio_rets, holding_days_history = run_event_study_backtest(
+                    portfolio_rets, holding_days_history, positions_df = run_event_study_backtest(
                         bidirectional_z, rets_subset, threshold, strategy,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
@@ -1556,6 +1593,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                     results[key] = {
                         'portfolio_returns': portfolio_rets,
                         'holding_days_history': holding_days_history,
+                        'positions_df': positions_df,
                         'metrics': metrics
                     }
 
