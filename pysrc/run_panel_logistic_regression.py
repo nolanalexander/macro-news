@@ -3,6 +3,9 @@ import numpy as np
 import logging
 import os
 import time
+import argparse
+import traceback
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from tqdm import tqdm
 from typing import Tuple, Dict, List, Optional
 import itertools
@@ -16,6 +19,8 @@ import portfolio_metrics as pm
 from run_panel_regression import SIGNAL_FEATURE_COMBOS, prepare_panel_data
 
 warnings.filterwarnings('ignore', category=RuntimeWarning)
+
+DEFAULT_N_CORES = 4
 warnings.filterwarnings('ignore', category=FutureWarning, module='sklearn.linear_model._logistic')
 warnings.filterwarnings('ignore', category=UserWarning, module='sklearn.linear_model._logistic')
 # ConvergenceWarning is a UserWarning subclass; the module-level UserWarning
@@ -139,9 +144,11 @@ def apply_mundlak(panel_df: pd.DataFrame, X_cols: List[str]) -> Tuple[pd.DataFra
 def time_series_cv_regularization(train_data: pd.DataFrame, X_cols: List[str],
                                    panel_type: str, reg_method: str,
                                    C_values: List[float] = None,
-                                   n_splits: int = 5) -> float:
+                                   l1_ratios: List[float] = None,
+                                   n_splits: int = 5) -> Tuple[float, float]:
     """
-    Select optimal regularization strength using time-series cross-validation.
+    Select optimal regularization strength (and l1_ratio for elastic_net) using
+    time-series cross-validation.
 
     Splits by date to properly handle panel data structure, ensuring all observations
     for a given date are either in train or validation, never split across them.
@@ -155,13 +162,28 @@ def time_series_cv_regularization(train_data: pd.DataFrame, X_cols: List[str],
         reg_method: 'lasso', 'elastic_net', or 'relaxed_lasso' (relaxed_lasso is mapped
             to 'lasso' by the caller before being passed here).
         C_values: List of C values to try (inverse of regularization strength)
+        l1_ratios: List of l1_ratio values to try (elastic_net only; ignored otherwise).
+            Defaults to [0.1, 0.3, 0.5, 0.7, 0.9].
         n_splits: Number of CV splits
 
     Returns:
-        Optimal C value
+        Tuple of (optimal C, optimal l1_ratio). l1_ratio is 1.0 for lasso (unused by
+        the caller-remapped lasso solver but returned so the caller has a uniform interface).
     """
     if C_values is None:
-        C_values = [0.001, 0.01, 0.1, 1.0, 10.0]
+        # Trimmed C grid: drops C=0.001 (strongest shrinkage) which CV kept
+        # picking on weak-signal configs and collapsed all coefficients to
+        # zero -> constant 0.5 probability -> no trades.
+        C_values = [0.01, 0.1, 1.0, 10.0]
+    if l1_ratios is None:
+        l1_ratios = [0.1, 0.3, 0.5, 0.7, 0.9]
+
+    # Only elastic_net uses l1_ratio; for lasso collapse the l1_ratio dimension
+    # to a single fixed value (1.0 = pure L1).
+    if reg_method == 'lasso':
+        l1_ratios_effective = [1.0]
+    else:
+        l1_ratios_effective = l1_ratios
 
     dates = train_data.index.get_level_values(0).values
     unique_dates = np.unique(dates)
@@ -174,17 +196,14 @@ def time_series_cv_regularization(train_data: pd.DataFrame, X_cols: List[str],
     if n_dates < total_folds:
         logging.warning(f"Not enough unique dates ({n_dates}) for {n_splits} CV splits "
                         f"with {n_initial_train_folds}-fold initial training, using C=0.1")
-        return 0.1
+        return 0.1, (0.5 if reg_method != 'lasso' else 1.0)
 
     best_C = C_values[0]
+    best_l1_ratio = l1_ratios_effective[0]
     best_score = -np.inf
 
-    if reg_method == 'lasso':
-        l1_ratio = 1.0
-    else:
-        l1_ratio = 0.5
-
-    for C in C_values:
+    for l1_ratio in l1_ratios_effective:
+     for C in C_values:
         # Pool validation predictions across folds and score on the pooled
         # vector. Per-fold mean log-loss is dominated by small folds; pooling
         # gives a lower-variance estimate of the C's expected calibration.
@@ -294,16 +313,21 @@ def time_series_cv_regularization(train_data: pd.DataFrame, X_cols: List[str],
             if score > best_score:
                 best_score = score
                 best_C = C
+                best_l1_ratio = l1_ratio
 
-    logging.info(f"CV selected C={best_C:.4f}, best neg-log-loss={best_score:.4f}")
+    if reg_method != 'lasso':
+        logging.info(f"CV selected C={best_C:.4f}, l1_ratio={best_l1_ratio:.2f}, "
+                     f"best neg-log-loss={best_score:.4f}")
+    else:
+        logging.info(f"CV selected C={best_C:.4f}, best neg-log-loss={best_score:.4f}")
 
-    return best_C
+    return best_C, best_l1_ratio
 
 
 def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
                                       vol_df: pd.DataFrame,
                                       panel_type: str, reg_method: str,
-                                      burn_in_days: int = 756,
+                                      burn_in_days: int = 1260,
                                       retrain_freq: int = 63,
                                       vol_window: int = 63,
                                       transaction_cost_bps: float = 3.0,
@@ -364,9 +388,11 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
         test_start_date = all_dates[train_end_idx]
         test_end_date = all_dates[test_end_idx - 1]
 
+        # Rolling 5-year training window: use the last burn_in_days dates.
         # Exclude the last training date: panel_df.Direction at train_end_date is
         # sign(return[test_start_date]), which is from the out-of-sample period.
-        train_dates = all_dates[:max(0, train_end_idx - 1)]
+        train_start_idx = max(0, train_end_idx - 1 - burn_in_days)
+        train_dates = all_dates[train_start_idx:max(0, train_end_idx - 1)]
         train_data = panel_df.loc[panel_df.index.get_level_values(0).isin(train_dates)]
 
         X_train = train_data[X_cols].values.astype(float)
@@ -401,7 +427,7 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
             continue
 
         cv_method = 'lasso' if reg_method == 'relaxed_lasso' else reg_method
-        C = time_series_cv_regularization(train_data_valid, X_cols, panel_type, cv_method)
+        C, cv_l1_ratio = time_series_cv_regularization(train_data_valid, X_cols, panel_type, cv_method)
 
         period_label = f"{test_start_date.date()}|{reg_method}"
         if reg_method == 'lasso':
@@ -416,7 +442,7 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
             )
             _fit_with_convergence_log(model, X_train_scaled, y_train, period_label)
         elif reg_method == 'elastic_net':
-            l1_ratio = 0.5
+            l1_ratio = cv_l1_ratio
             model = LogisticRegression(
                 penalty='elasticnet',
                 C=C,
@@ -459,12 +485,17 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
             'test_start_date': test_start_date,
             'test_end_date': test_end_date,
             'C': C,
+            'l1_ratio': cv_l1_ratio if reg_method == 'elastic_net' else np.nan,
             'n_nonzero': n_nonzero
         }
         metrics_history_list.append(metrics_record)
 
-        logging.info(f"Period {test_start_date.date()} to {test_end_date.date()}: "
-                     f"C={C:.4f}, n_nonzero={n_nonzero}")
+        if reg_method == 'elastic_net':
+            logging.info(f"Period {test_start_date.date()} to {test_end_date.date()}: "
+                         f"C={C:.4f}, l1_ratio={cv_l1_ratio:.2f}, n_nonzero={n_nonzero}")
+        else:
+            logging.info(f"Period {test_start_date.date()} to {test_end_date.date()}: "
+                         f"C={C:.4f}, n_nonzero={n_nonzero}")
 
         test_dates = all_dates[train_end_idx:test_end_idx]
         test_data = panel_df.loc[panel_df.index.get_level_values(0).isin(test_dates)]
@@ -589,27 +620,42 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
 
                     positions[country] = centered_signal / vol
 
-                # Normalize so sum of absolute weights = 1, but pin carried-forward
-                # positions (holidays + NaN-vol) and scale ONLY the freshly-sized
-                # slice to fill the remaining gross budget. Renormalizing pinned
-                # positions together with fresh ones rescales the pinned weight and
-                # produces a spurious "trade" in TC accounting on a country we did
-                # not actually trade.
+                # Normalize each side independently so long side sums to +1 and
+                # short side sums to -1 (gross=2, net=0, dollar-neutral by
+                # construction). Pinned positions (holidays + NaN-vol) are
+                # debited from their side's ±1 budget so we do not over-book
+                # gross. Renormalizing pinned positions together with fresh ones
+                # would rescale the pinned weight and produce a spurious "trade"
+                # in TC accounting on a country we did not actually trade.
                 pinned_in_positions = [c for c in positions.index if c in pinned_countries]
-                if pinned_in_positions:
-                    pinned_gross = float(positions.loc[pinned_in_positions].abs().sum())
-                    fresh_mask = ~positions.index.isin(pinned_in_positions)
-                    fresh_gross = float(positions[fresh_mask].abs().sum())
-                    remaining_budget = max(0.0, 1.0 - pinned_gross)
-                    if fresh_gross > 0 and remaining_budget > 0:
-                        scale = remaining_budget / fresh_gross
-                        positions[fresh_mask] = positions[fresh_mask] * scale
-                    elif fresh_gross > 0:
-                        positions[fresh_mask] = 0.0
-                else:
-                    total_abs = positions.abs().sum()
-                    if total_abs > 0:
-                        positions = positions / total_abs
+                pinned_long_gross = float(positions.loc[pinned_in_positions][
+                    positions.loc[pinned_in_positions] > 0].sum()) if pinned_in_positions else 0.0
+                pinned_short_gross = float(positions.loc[pinned_in_positions][
+                    positions.loc[pinned_in_positions] < 0].sum()) if pinned_in_positions else 0.0
+
+                fresh_mask = ~positions.index.isin(pinned_in_positions)
+                fresh_positions = positions[fresh_mask]
+                fresh_long_mask = fresh_mask & (positions > 0)
+                fresh_short_mask = fresh_mask & (positions < 0)
+                fresh_long_gross = float(positions[fresh_long_mask].sum())
+                fresh_short_gross = float(-positions[fresh_short_mask].sum())
+
+                long_budget = max(0.0, 1.0 - pinned_long_gross)
+                short_budget = max(0.0, 1.0 + pinned_short_gross)  # +neg shrinks
+
+                if fresh_long_gross > 0 and long_budget > 0:
+                    positions[fresh_long_mask] = (
+                        positions[fresh_long_mask] / fresh_long_gross * long_budget
+                    )
+                elif fresh_long_gross > 0:
+                    positions[fresh_long_mask] = 0.0
+
+                if fresh_short_gross > 0 and short_budget > 0:
+                    positions[fresh_short_mask] = (
+                        positions[fresh_short_mask] / fresh_short_gross * short_budget
+                    )
+                elif fresh_short_gross > 0:
+                    positions[fresh_short_mask] = 0.0
 
                 last_positions_ser = positions.reindex(countries).fillna(0.0)
             else:
@@ -795,7 +841,7 @@ def run_full_logistic_regression(asset_class: str, region: str,
                     try:
                         portfolio_rets, metrics_history = run_logistic_regression_backtest(
                             panel_df, X_cols, vol_df, panel_type, reg_method,
-                            burn_in_days=756, retrain_freq=63,
+                            burn_in_days=1260, retrain_freq=63,
                             vol_window=63, transaction_cost_bps=3.0,
                             is_holiday_df=is_holiday_df,
                             rebalance_frequency=rebalance_frequency,
@@ -905,13 +951,86 @@ def save_logistic_regression_results(results: Dict, asset_class: str, region: st
     return metrics_df
 
 
+def process_asset_region_logistic(asset_class: str, region: str, params: dict,
+                                    theme_groupings_df: pd.DataFrame,
+                                    subnarratives_to_include: List[str],
+                                    output_base: str, log_dir: str,
+                                    worker_log: bool = True
+                                    ) -> Optional[pd.DataFrame]:
+    """
+    Run the full panel logistic regression for a single (asset_class, region) combination.
+
+    Designed to be dispatched to a ProcessPoolExecutor worker. Per-region output
+    files are written here since each worker has an exclusive subdirectory
+    (output_base/{asset_class}_{region}) and cannot collide with peers. Returns
+    the per-region metrics DataFrame so the parent can concatenate.
+
+    Args:
+        asset_class: 'bond' or 'equity'.
+        region: 'americas', 'europe', or 'apac'.
+        params: Parameters dictionary from PARAMS.yaml.
+        theme_groupings_df: Theme groupings DataFrame.
+        subnarratives_to_include: Subnarrative names to include as features.
+        output_base: Root output directory (data/processed/panel_logistic_regression).
+        log_dir: Directory in which to write the worker log file.
+        worker_log: If True, redirect logging to a per-worker log file. Set
+            to False when running in the parent process (n_cores=1) so we
+            keep the parent's existing log handler.
+
+    Returns:
+        Per-region metrics DataFrame, or None on failure.
+    """
+    if worker_log:
+        log_filename = f"run_panel_logistic_regression_{asset_class}_{region}.log"
+        hlp.setup_logging(log_filename, log_dir=log_dir)
+        root_logger = logging.getLogger()
+        for handler in list(root_logger.handlers):
+            if isinstance(handler, logging.StreamHandler) and not isinstance(handler, logging.FileHandler):
+                root_logger.removeHandler(handler)
+
+    logging.info(f"{'='*60}")
+    logging.info(f"Processing {asset_class} - {region}")
+    logging.info(f"{'='*60}")
+
+    output_dir = os.path.join(output_base, f"{asset_class}_{region}")
+
+    try:
+        results = run_full_logistic_regression(
+            asset_class, region, params,
+            theme_groupings_df=theme_groupings_df,
+            subnarratives_to_include=subnarratives_to_include
+        )
+        metrics_df = save_logistic_regression_results(results, asset_class, region, output_dir)
+        return metrics_df if len(metrics_df) > 0 else None
+    except Exception as e:
+        logging.error(f"Error processing {asset_class} {region}: {str(e)}")
+        logging.error(traceback.format_exc())
+        return None
+
+
+def parse_args() -> argparse.Namespace:
+    """Parse CLI args. --n_cores sets outer-loop parallelism across (asset_class, region) combos."""
+    parser = argparse.ArgumentParser(description="Run panel logistic regression analysis.")
+    parser.add_argument(
+        '--n_cores', type=int, default=DEFAULT_N_CORES,
+        help=(f"Number of worker processes to use across (asset_class, region) "
+              f"combinations (default: {DEFAULT_N_CORES}). Set to 1 to run "
+              f"sequentially in the parent process (useful for debugging).")
+    )
+    return parser.parse_args()
+
+
 def main():
     """Main function to run logistic regression for all asset/region combinations."""
     start_time = time.time()
     hlp.setup_logging('run_panel_logistic_regression.log')
 
+    args = parse_args()
+    n_cores = max(1, int(args.n_cores))
+
     logging.info("Starting Panel Logistic Regression Analysis")
     logging.info("Predicting direction of next-day returns with volatility-weighted positions")
+    logging.info(f"Worker processes: {n_cores}")
 
     PARAMS = hlp.get_params()
 
@@ -928,30 +1047,52 @@ def main():
                                 PARAMS['data_processed_dir'], 'panel_logistic_regression')
     hlp.mkdir(output_base)
 
+    log_dir = os.path.join(PARAMS['base_dir'], PARAMS['log_dir'])
+    hlp.mkdir(log_dir)
+
     all_metrics_list = []
 
-    for asset_class, region in tqdm(list(itertools.product(asset_classes, regions)),
-                                     desc="Processing asset/region combinations"):
-        logging.info(f"\n{'='*60}")
-        logging.info(f"Processing {asset_class} - {region}")
-        logging.info(f"{'='*60}")
+    combos_list = list(itertools.product(asset_classes, regions))
+    effective_n_cores = min(n_cores, len(combos_list))
 
-        output_dir = os.path.join(output_base, f"{asset_class}_{region}")
-
-        try:
-            results = run_full_logistic_regression(
-                asset_class, region, PARAMS,
-                theme_groupings_df=theme_groupings_df,
-                subnarratives_to_include=subnarratives_to_include
+    if effective_n_cores <= 1:
+        logging.info("Running sequentially in the parent process (n_cores<=1)")
+        for asset_class, region in tqdm(combos_list,
+                                         desc="Processing asset/region combinations"):
+            metrics_df = process_asset_region_logistic(
+                asset_class, region, PARAMS, theme_groupings_df,
+                subnarratives_to_include, output_base, log_dir,
+                worker_log=False,
             )
-            metrics_df = save_logistic_regression_results(results, asset_class, region, output_dir)
-            if len(metrics_df) > 0:
+            if metrics_df is not None:
                 all_metrics_list.append(metrics_df)
+    else:
+        logging.info(f"Dispatching {len(combos_list)} combos to {effective_n_cores} workers")
+        with ProcessPoolExecutor(max_workers=effective_n_cores) as executor:
+            future_to_combo_dict = {
+                executor.submit(
+                    process_asset_region_logistic, asset_class, region, PARAMS,
+                    theme_groupings_df, subnarratives_to_include,
+                    output_base, log_dir, True,
+                ): (asset_class, region)
+                for asset_class, region in combos_list
+            }
 
-        except Exception as e:
-            logging.error(f"Error processing {asset_class} {region}: {str(e)}")
-            import traceback
-            logging.error(traceback.format_exc())
+            for future in tqdm(as_completed(future_to_combo_dict),
+                                total=len(future_to_combo_dict),
+                                desc="Processing asset/region combinations"):
+                asset_class, region = future_to_combo_dict[future]
+                try:
+                    metrics_df = future.result()
+                    if metrics_df is not None:
+                        all_metrics_list.append(metrics_df)
+                        logging.info(
+                            f"Completed {asset_class} {region}: "
+                            f"{len(metrics_df)} configs"
+                        )
+                except Exception as e:
+                    logging.error(f"Worker failed for {asset_class} {region}: {str(e)}")
+                    logging.error(traceback.format_exc())
 
     if all_metrics_list:
         combined_metrics_df = pd.concat(all_metrics_list, ignore_index=True)
