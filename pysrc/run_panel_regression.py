@@ -73,7 +73,8 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
                         add_cross_sectional: bool = False,
                         momentum_windows: List[int] = None,
                         surprise_window: int = 20,
-                        add_direction: bool = False) -> pd.DataFrame:
+                        add_direction: bool = False,
+                        forecast_horizon: int = 1) -> pd.DataFrame:
     """
     Prepare panel data for regression with subnarratives as features.
 
@@ -204,7 +205,17 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
             panel_df[col] = (panel_df[col] - rolling_mean) / rolling_std
         panel_df = panel_df.set_index(['Datetime', 'Country'])
 
-    rets_shifted_df = rets_df.shift(-1)
+    # H-day forward return: at date t, Return = sum(rets[t+1 .. t+H]).
+    # For H=1 this reduces to rets_df.shift(-1) — the original next-day-return
+    # behavior — and produces identical values day-by-day. For H>1 we sum H
+    # future daily returns; rolling() defaults to min_periods=window, so any
+    # NaN in the H-day window (holidays / missing data) yields NaN, matching
+    # the strictness of the H=1 case. The exclusion of the last H training
+    # dates (to avoid lookahead) is handled in run_panel_regression_backtest
+    # and time_series_cv_alpha.
+    if forecast_horizon < 1:
+        raise ValueError(f"forecast_horizon must be >= 1, got {forecast_horizon}")
+    rets_shifted_df = rets_df.rolling(forecast_horizon).sum().shift(-forecast_horizon)
     rets_long = rets_shifted_df.stack().reset_index()
     rets_long.columns = ['Datetime', 'Country', 'Return']
     rets_long['Datetime'] = pd.to_datetime(rets_long['Datetime'])
@@ -236,7 +247,11 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
 
     n_features = len([c for c in panel_df.columns if c not in ['Return', 'Direction']])
     logging.info(f"Panel data prepared with {n_features} features")
-    logging.info("Note: Returns are shifted so features[t] predict returns[t+1] (next day)")
+    if forecast_horizon == 1:
+        logging.info("Note: Returns are shifted so features[t] predict returns[t+1] (next day)")
+    else:
+        logging.info(f"Note: Returns are H-day forward sum: features[t] predict "
+                     f"sum(returns[t+1..t+{forecast_horizon}])")
 
     return panel_df
 
@@ -405,7 +420,8 @@ def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
                           panel_type: str, method: str,
                           alphas: List[float] = None,
                           l1_ratios: List[float] = None,
-                          n_splits: int = 5) -> Tuple[float, float]:
+                          n_splits: int = 5,
+                          forecast_horizon: int = 1) -> Tuple[float, float]:
     """
     Select optimal alpha (and l1_ratio for elastic_net) using time-series cross-validation
     with proper panel structure.
@@ -480,8 +496,10 @@ def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
             train_end_date_idx = (n_initial_train_folds + i) * fold_size
             val_end_date_idx = min(train_end_date_idx + fold_size, n_dates)
 
-            # Exclude the last training date: its Return = return[first val date] (lookahead).
-            train_dates_set = set(unique_dates[:max(1, train_end_date_idx - 1)])
+            # Exclude the last forecast_horizon training dates: each one's
+            # Return[t] = sum(rets[t+1..t+H]) partially overlaps the validation
+            # period. For H=1 this drops one date (the original behavior).
+            train_dates_set = set(unique_dates[:max(1, train_end_date_idx - forecast_horizon)])
             val_dates_set = set(unique_dates[train_end_date_idx:val_end_date_idx])
 
             train_mask = np.array([d in train_dates_set for d in dates])
@@ -615,7 +633,8 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
                                     vol_df: pd.DataFrame = None,
                                     rebalance_frequency: int = 1,
                                     returns_calendar: pd.DatetimeIndex = None,
-                                    rets_df: pd.DataFrame = None) -> Tuple[pd.Series, pd.DataFrame]:
+                                    rets_df: pd.DataFrame = None,
+                                    forecast_horizon: int = 1) -> Tuple[pd.Series, pd.DataFrame]:
     """
     Run panel regression backtest with rolling retraining.
 
@@ -669,10 +688,13 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
         test_end_date = all_dates[test_end_idx - 1]
 
         # Rolling 5-year training window: use the last burn_in_days dates.
-        # Exclude the last training date: panel_df.Return at train_end_date is
-        # return[test_start_date], which is from the out-of-sample period.
-        train_start_idx = max(0, train_end_idx - 1 - burn_in_days)
-        train_dates = all_dates[train_start_idx:max(0, train_end_idx - 1)]
+        # Exclude the last forecast_horizon training dates: at each of those
+        # dates, panel_df.Return is a sum over rets that partially overlap the
+        # out-of-sample period (Return[train_end_date] uses future returns
+        # through train_end_date + forecast_horizon). For H=1 this drops the
+        # single last training date, matching the original behavior.
+        train_start_idx = max(0, train_end_idx - forecast_horizon - burn_in_days)
+        train_dates = all_dates[train_start_idx:max(0, train_end_idx - forecast_horizon)]
         train_data = panel_df.loc[panel_df.index.get_level_values(0).isin(train_dates)]
 
         X_train = train_data[X_cols].values
@@ -723,7 +745,8 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
 
         y_train_scaled = y_scaler.fit_transform(y_train.reshape(-1, 1)).ravel()
 
-        alpha, l1_ratio = time_series_cv_alpha(train_data_valid, X_cols, panel_type, reg_method)
+        alpha, l1_ratio = time_series_cv_alpha(train_data_valid, X_cols, panel_type, reg_method,
+                                                 forecast_horizon=forecast_horizon)
 
         if reg_method == 'lasso':
             coef, intercept = fit_lasso(X_train_scaled, y_train_scaled, alpha)
@@ -1027,12 +1050,61 @@ SIGNAL_FEATURE_COMBOS = [
 ]
 
 
+def _load_completed_configs(metrics_file: str, id_cols: List[str]) -> set:
+    """
+    Load an existing per-region metrics CSV and return the set of already-
+    completed config tuples for checkpointing.
+
+    Args:
+        metrics_file: Path to the existing metrics CSV. Missing file -> empty set.
+        id_cols: Columns identifying a unique config (must all be present in the
+            file for a row to count as complete).
+
+    Returns:
+        Set of tuples of config values, one tuple per already-completed row.
+    """
+    if not os.path.exists(metrics_file):
+        return set()
+    try:
+        existing_df = pd.read_csv(metrics_file)
+    except Exception as e:
+        logging.warning(f"Could not read existing metrics {metrics_file}: {e}; will recompute all")
+        return set()
+    missing = [c for c in id_cols if c not in existing_df.columns]
+    # Legacy files pre-date newer id_cols. Auto-backfill in memory so pre-
+    # existing runs still count as completed for the checkpoint lookup.
+    # 'horizon' was added first; before that everything was horizon=1 by construction.
+    # 'rebalance_freq' was added second; before that everything used the module
+    # default of 5 (weekly). Both were the only values ever used pre-schema-change.
+    legacy_tags_only = set(missing).issubset({'horizon', 'rebalance_freq'})
+    if legacy_tags_only:
+        existing_df = existing_df.copy()
+        tag_summary = []
+        if 'horizon' in missing:
+            existing_df['horizon'] = 1
+            tag_summary.append('horizon=1')
+        if 'rebalance_freq' in missing:
+            existing_df['rebalance_freq'] = 5
+            tag_summary.append('rebalance_freq=5')
+        logging.info(f"Existing {metrics_file} lacks {missing}; treating all "
+                     f"{len(existing_df)} rows as {', '.join(tag_summary)} for checkpoint lookup")
+    elif missing:
+        logging.warning(f"Existing metrics {metrics_file} missing id_cols {missing}; "
+                        f"will recompute all")
+        return set()
+    completed = set(tuple(row) for row in existing_df[id_cols].itertuples(index=False, name=None))
+    logging.info(f"Loaded {len(completed)} already-completed configs from {metrics_file}")
+    return completed
+
+
 def run_full_panel_regression(asset_class: str, region: str,
                                 params: dict,
                                 theme_groupings_df: pd.DataFrame,
                                 subnarratives_to_include: List[str],
-                                rebalance_frequency: int = 5,
-                                signal_feature_combos: List = None) -> Dict:
+                                signal_feature_combos: List = None,
+                                forecast_horizons: List[int] = None,
+                                rebalance_frequencies: List[int] = None,
+                                output_dir: str = None) -> Dict:
     """
     Run complete panel regression analysis for one asset class and region.
 
@@ -1045,23 +1117,51 @@ def run_full_panel_regression(asset_class: str, region: str,
         params: Parameters dictionary from PARAMS.yaml
         theme_groupings_df: DataFrame mapping themes to subnarratives
         subnarratives_to_include: List of subnarratives to include as features
-        rebalance_frequency: Days between portfolio rebalances. Default 5
-            (weekly). With ~3 bps TC and quartile portfolios, daily
-            (rebalance_frequency=1) flipping at high turnover produced ~7.5%/yr
-            TC drag without commensurate alpha; weekly is a sensible default.
         signal_feature_combos: List of (name, kwargs) tuples for prepare_panel_data.
             Defaults to module-level SIGNAL_FEATURE_COMBOS so panel regression
             and panel logistic sweep the SAME signal datasets.
+        forecast_horizons: List of return-forecasting horizons to sweep.
+            Defaults to [1, 5]. Each horizon runs the full sweep independently
+            and produces separate rows in the metrics DataFrame (distinguished
+            by the ``horizon`` column). H=1 predicts next-day returns; H=5
+            predicts the 5-day forward-sum return.
+        rebalance_frequencies: List of portfolio rebalance frequencies (days)
+            to sweep. Defaults to [5]. Each frequency runs the full sweep
+            independently and produces separate rows (distinguished by the
+            ``rebalance_freq`` column). R=1 = daily, R=5 = weekly.
+        output_dir: If provided, checkpoint-load the existing metrics CSV in
+            ``{output_dir}/metrics/panel_metrics_{asset_class}_{region}.csv``
+            and skip any (feature_type, signal_combo, panel_type, reg_method,
+            horizon, rebalance_freq) tuple already present. Enables incremental
+            multi-horizon and multi-rebalance runs.
 
     Returns:
-        Dictionary with results for all panel/method combinations
+        Dictionary keyed by
+        ``"{feature_type}_{combo}_{panel_type}_{reg_method}_h{H}_r{R}"`` with
+        results for all newly-run configurations.
     """
     if signal_feature_combos is None:
         signal_feature_combos = SIGNAL_FEATURE_COMBOS
+    if forecast_horizons is None:
+        forecast_horizons = [1, 5]
+    if rebalance_frequencies is None:
+        rebalance_frequencies = [5]
 
     logging.info(f"Running panel regression for {asset_class} {region}")
     logging.info(f"Using {len(subnarratives_to_include)} subnarratives as features")
-    logging.info(f"Sweeping {len(signal_feature_combos)} feature-combo datasets x 3 feature_types")
+    logging.info(f"Sweeping {len(signal_feature_combos)} feature-combo datasets x 3 feature_types "
+                 f"x {len(forecast_horizons)} horizons {forecast_horizons} "
+                 f"x {len(rebalance_frequencies)} rebalance freqs {rebalance_frequencies}")
+
+    # Checkpoint: load existing metrics file (if any) to skip already-completed
+    # (feature_type, signal_combo, panel_type, reg_method, horizon, rebalance_freq) tuples.
+    id_cols = ['feature_type', 'signal_combo', 'panel_type', 'reg_method',
+               'horizon', 'rebalance_freq']
+    completed_configs = set()
+    if output_dir is not None:
+        metrics_file = os.path.join(output_dir, 'metrics',
+                                     f"panel_metrics_{asset_class}_{region}.csv")
+        completed_configs = _load_completed_configs(metrics_file, id_cols)
 
     base_dir = params['base_dir']
     data_dir = params['data_dir']
@@ -1101,33 +1201,54 @@ def run_full_panel_regression(asset_class: str, region: str,
 
     returns_calendar = rets_df.index
 
-    for feature_type in feature_types:
-        for combo_name, combo_kwargs in signal_feature_combos:
-            logging.info(f"Preparing panel data: feature_type={feature_type}, combo={combo_name}")
+    for horizon in forecast_horizons:
+        for feature_type in feature_types:
+            for combo_name, combo_kwargs in signal_feature_combos:
+                # prepare_panel_data depends only on (horizon, feature_type, combo);
+                # rebalance_freq only affects backtest execution. So we prepare
+                # panel_df once per (horizon, ft, combo) and reuse across every
+                # (rebalance, panel_type, reg_method) config that is pending.
+                # pending_configs is a flat list of 3-tuples so the inner loop
+                # stays single-level for readability and diff clarity.
+                pending_configs = [
+                    (rebalance, pt, rm)
+                    for rebalance in rebalance_frequencies
+                    for pt in panel_types for rm in reg_methods
+                    if (feature_type, combo_name, pt, rm, horizon, rebalance) not in completed_configs
+                ]
+                if not pending_configs:
+                    logging.info(f"Skipping (horizon={horizon}, feature_type={feature_type}, "
+                                 f"combo={combo_name}): all "
+                                 f"{len(rebalance_frequencies) * len(panel_types) * len(reg_methods)} "
+                                 f"configs already in checkpoint")
+                    continue
 
-            try:
-                panel_df = prepare_panel_data(
-                    gdelt_df, rets_df,
-                    theme_groupings_df=theme_groupings_df,
-                    subnarratives_to_include=subnarratives_to_include,
-                    feature_type=feature_type,
-                    **combo_kwargs
-                )
-            except Exception as e:
-                logging.error(f"Error preparing panel data: {str(e)}")
-                import traceback
-                logging.error(traceback.format_exc())
-                continue
+                logging.info(f"Preparing panel data: horizon={horizon}, "
+                             f"feature_type={feature_type}, combo={combo_name}")
 
-            X_cols = [c for c in panel_df.columns if c != 'Return']
+                try:
+                    panel_df = prepare_panel_data(
+                        gdelt_df, rets_df,
+                        theme_groupings_df=theme_groupings_df,
+                        subnarratives_to_include=subnarratives_to_include,
+                        feature_type=feature_type,
+                        forecast_horizon=horizon,
+                        **combo_kwargs
+                    )
+                except Exception as e:
+                    logging.error(f"Error preparing panel data: {str(e)}")
+                    import traceback
+                    logging.error(traceback.format_exc())
+                    continue
 
-            logging.info(f"Panel data shape: {panel_df.shape}")
-            logging.info(f"Number of features: {len(X_cols)}")
-            logging.info(f"Features: {X_cols[:10]}..." if len(X_cols) > 10 else f"Features: {X_cols}")
+                X_cols = [c for c in panel_df.columns if c != 'Return']
 
-            for panel_type in panel_types:
-                for reg_method in reg_methods:
-                    key = f"{feature_type}_{combo_name}_{panel_type}_{reg_method}"
+                logging.info(f"Panel data shape: {panel_df.shape}")
+                logging.info(f"Number of features: {len(X_cols)}")
+                logging.info(f"Features: {X_cols[:10]}..." if len(X_cols) > 10 else f"Features: {X_cols}")
+
+                for rebalance, panel_type, reg_method in pending_configs:
+                    key = f"{feature_type}_{combo_name}_{panel_type}_{reg_method}_h{horizon}_r{rebalance}"
                     logging.info(f"Running: {key}")
 
                     try:
@@ -1137,9 +1258,10 @@ def run_full_panel_regression(asset_class: str, region: str,
                             vol_window=63, transaction_cost_bps=3.0,
                             is_holiday_df=is_holiday_df,
                             vol_df=vol_df,
-                            rebalance_frequency=rebalance_frequency,
+                            rebalance_frequency=rebalance,
                             returns_calendar=returns_calendar,
-                            rets_df=rets_df
+                            rets_df=rets_df,
+                            forecast_horizon=horizon,
                         )
 
                         if len(portfolio_rets.dropna()) > 0:
@@ -1167,27 +1289,47 @@ def run_full_panel_regression(asset_class: str, region: str,
 def save_panel_regression_results(results: Dict, asset_class: str, region: str,
                                     output_dir: str) -> pd.DataFrame:
     """
-    Save panel regression results to files.
+    Save panel regression results to files. Appends to any existing per-region
+    metrics CSV so a multi-horizon incremental run can accumulate results across
+    invocations (e.g., first pass runs horizon=1, second pass runs horizon=5).
 
     Args:
-        results: Results dictionary
+        results: Results dictionary. Keys are of the form
+            ``"{feature_type}_{combo}_{panel_type}_{reg_method}_h{horizon}"``.
         asset_class: 'bond' or 'equity'
         region: 'americas', 'europe', or 'apac'
         output_dir: Directory to save results
 
     Returns:
-        DataFrame with metrics for this asset/region combination
+        DataFrame with the full per-region metrics (existing + newly-run rows).
     """
     hlp.mkdir(output_dir)
 
-    # Key format: f"{feature_type}_{combo_name}_{panel_type}_{reg_method}".
+    # Key format: f"{feature_type}_{combo_name}_{panel_type}_{reg_method}_h{H}_r{R}".
     # combo_name and reg_method may contain underscores (e.g., "all_features",
     # "relaxed_lasso"), so parse against the known sets rather than splitting.
+    # The suffix strippers use rpartition + isdigit check, which is safe even
+    # when the base key contains "_r" (as in "relaxed_lasso") — the check fails
+    # unless the suffix is purely digits, so no false hits.
     feature_type_set = {'raw', 'vol_scaled', 'standardized'}
     panel_type_set = {'fixed', 'random', 'pooled'}
     reg_method_set = {'lasso', 'relaxed_lasso', 'elastic_net'}
 
     def _parse_key(key: str):
+        # Strip trailing _r{rebalance} suffix if present (default 5 for legacy).
+        rebalance = 5
+        if '_r' in key:
+            base, sep, r_suffix = key.rpartition('_r')
+            if sep and r_suffix.isdigit():
+                rebalance = int(r_suffix)
+                key = base
+        # Strip trailing _h{horizon} suffix if present (default 1 for legacy).
+        horizon = 1
+        if '_h' in key:
+            base, sep, h_suffix = key.rpartition('_h')
+            if sep and h_suffix.isdigit():
+                horizon = int(h_suffix)
+                key = base
         for ft in feature_type_set:
             if key.startswith(ft + '_'):
                 rest = key[len(ft) + 1:]
@@ -1197,20 +1339,22 @@ def save_panel_regression_results(results: Dict, asset_class: str, region: str,
                         for pt in panel_type_set:
                             if middle.endswith('_' + pt):
                                 combo = middle[:-(len(pt) + 1)]
-                                return ft, combo, pt, rm
-        return None, None, None, None
+                                return ft, combo, pt, rm, horizon, rebalance
+        return None, None, None, None, horizon, rebalance
 
     metrics_list = []
     for key, result in results.items():
         if 'error' not in result:
             metrics = result['metrics'].copy()
-            ft, combo, pt, rm = _parse_key(key)
+            ft, combo, pt, rm, horizon, rebalance = _parse_key(key)
             metrics['asset_class'] = asset_class
             metrics['region'] = region
             metrics['feature_type'] = ft
             metrics['signal_combo'] = combo
             metrics['panel_type'] = pt
             metrics['reg_method'] = rm
+            metrics['horizon'] = horizon
+            metrics['rebalance_freq'] = rebalance
             metrics_list.append(metrics)
 
     metrics_dir = os.path.join(output_dir, 'metrics')
@@ -1220,18 +1364,78 @@ def save_panel_regression_results(results: Dict, asset_class: str, region: str,
     hlp.mkdir(coef_dir)
     hlp.mkdir(returns_dir)
 
+    id_cols = ['asset_class', 'region', 'feature_type', 'signal_combo',
+               'panel_type', 'reg_method', 'horizon', 'rebalance_freq']
+    metrics_file = os.path.join(metrics_dir, f"panel_metrics_{asset_class}_{region}.csv")
+
     metrics_df = pd.DataFrame()
     if metrics_list:
-        metrics_df = pd.DataFrame(metrics_list)
-        id_cols = ['asset_class', 'region', 'feature_type', 'signal_combo', 'panel_type', 'reg_method']
+        new_metrics_df = pd.DataFrame(metrics_list)
+        col_order = id_cols + [c for c in new_metrics_df.columns if c not in id_cols]
+        new_metrics_df = new_metrics_df[col_order]
+
+        # Merge with any existing metrics file (checkpoint-aware append).
+        if os.path.exists(metrics_file):
+            try:
+                existing_df = pd.read_csv(metrics_file)
+                missing = [c for c in id_cols if c not in existing_df.columns]
+                # Legacy files pre-date the horizon and/or rebalance_freq
+                # columns. Auto-tag with the (only) values used before each
+                # column was introduced: horizon=1 (H=1 was the only regime
+                # pre-schema-change), rebalance_freq=5 (weekly was the only
+                # regime pre-schema-change). Safe as long as no future run
+                # writes a file with only some of the id_cols and different
+                # implicit values — which the code cannot do.
+                legacy_tags_only = set(missing).issubset({'horizon', 'rebalance_freq'})
+                if legacy_tags_only and missing:
+                    tag_summary = []
+                    if 'horizon' in missing:
+                        existing_df['horizon'] = 1
+                        tag_summary.append('horizon=1')
+                    if 'rebalance_freq' in missing:
+                        existing_df['rebalance_freq'] = 5
+                        tag_summary.append('rebalance_freq=5')
+                    logging.info(f"Existing {metrics_file} lacks {missing}; "
+                                 f"treating all {len(existing_df)} rows as "
+                                 f"{', '.join(tag_summary)} for merge")
+                    missing = []
+                if not missing:
+                    # Drop any existing rows that we are recomputing (matched on id_cols).
+                    merge_keys = new_metrics_df[id_cols].apply(tuple, axis=1).tolist()
+                    existing_keys = existing_df[id_cols].apply(tuple, axis=1)
+                    existing_df = existing_df[~existing_keys.isin(merge_keys)]
+                    metrics_df = pd.concat([existing_df, new_metrics_df], ignore_index=True)
+                    logging.info(f"Appended {len(new_metrics_df)} new rows to {len(existing_df)} "
+                                 f"existing rows in {metrics_file}")
+                else:
+                    logging.warning(f"Existing {metrics_file} missing id_cols {missing}; overwriting")
+                    metrics_df = new_metrics_df
+            except Exception as e:
+                logging.warning(f"Could not merge with existing metrics: {e}; overwriting")
+                metrics_df = new_metrics_df
+        else:
+            metrics_df = new_metrics_df
+
+        # Re-order columns so id_cols come first.
         col_order = id_cols + [c for c in metrics_df.columns if c not in id_cols]
         metrics_df = metrics_df[col_order]
-        metrics_file = os.path.join(metrics_dir, f"panel_metrics_{asset_class}_{region}.csv")
         metrics_df.to_csv(metrics_file, index=False)
         logging.info(f"Saved metrics to {metrics_file}")
+    elif os.path.exists(metrics_file):
+        # No new results — return existing file's contents so the parent
+        # sees the accumulated per-region metrics for its combined CSV.
+        metrics_df = pd.read_csv(metrics_file)
+        # Auto-tag legacy rows so the parent's aggregated CSV has a consistent
+        # schema across regions.
+        if 'horizon' not in metrics_df.columns:
+            metrics_df['horizon'] = 1
+        if 'rebalance_freq' not in metrics_df.columns:
+            metrics_df['rebalance_freq'] = 5
 
     for key, result in results.items():
         if 'error' not in result and 'coef_history' in result:
+            # key already contains the _h{horizon} suffix, so per-config files
+            # are naturally horizon-distinct.
             safe_key = key.replace('.', '_')
             coef_file = os.path.join(coef_dir, f"coef_history_{safe_key}_{asset_class}_{region}.csv")
             result['coef_history'].to_csv(coef_file, index=False)
@@ -1246,7 +1450,9 @@ def process_asset_region_panel(asset_class: str, region: str, params: dict,
                                 theme_groupings_df: pd.DataFrame,
                                 subnarratives_to_include: List[str],
                                 output_base: str, log_dir: str,
-                                worker_log: bool = True
+                                worker_log: bool = True,
+                                forecast_horizons: List[int] = None,
+                                rebalance_frequencies: List[int] = None,
                                 ) -> Optional[pd.DataFrame]:
     """
     Run the full panel regression for a single (asset_class, region) combination.
@@ -1293,7 +1499,10 @@ def process_asset_region_panel(asset_class: str, region: str, params: dict,
         results = run_full_panel_regression(
             asset_class, region, params,
             theme_groupings_df=theme_groupings_df,
-            subnarratives_to_include=subnarratives_to_include
+            subnarratives_to_include=subnarratives_to_include,
+            forecast_horizons=forecast_horizons,
+            rebalance_frequencies=rebalance_frequencies,
+            output_dir=output_dir,
         )
         metrics_df = save_panel_regression_results(results, asset_class, region, output_dir)
         return metrics_df if len(metrics_df) > 0 else None
@@ -1304,13 +1513,28 @@ def process_asset_region_panel(asset_class: str, region: str, params: dict,
 
 
 def parse_args() -> argparse.Namespace:
-    """Parse CLI args. --n_cores sets outer-loop parallelism across (asset_class, region) combos."""
+    """Parse CLI args. --n_cores sets outer-loop parallelism; --horizons and --rebalances select what to sweep."""
     parser = argparse.ArgumentParser(description="Run panel regression analysis.")
     parser.add_argument(
         '--n_cores', type=int, default=DEFAULT_N_CORES,
         help=(f"Number of worker processes to use across (asset_class, region) "
               f"combinations (default: {DEFAULT_N_CORES}). Set to 1 to run "
               f"sequentially in the parent process (useful for debugging).")
+    )
+    parser.add_argument(
+        '--horizons', type=int, nargs='+', default=[1, 5],
+        help=("Return-forecasting horizons to sweep (default: 1 5). Each horizon "
+              "runs the full sweep independently. Checkpointing skips tuples already "
+              "in the per-region metrics CSV, so e.g. --horizons 5 after a completed "
+              "horizon=1 run only computes the horizon=5 rows and appends.")
+    )
+    parser.add_argument(
+        '--rebalances', type=int, nargs='+', default=[5],
+        help=("Portfolio rebalance frequencies in days to sweep (default: 5, i.e. "
+              "weekly — matches the pre-multi-rebalance sweep). Pass e.g. --rebalances "
+              "1 to add the daily-rebalance variant, or --rebalances 1 5 to run both. "
+              "Checkpointing keys are (feature_type, signal_combo, panel_type, "
+              "reg_method, horizon, rebalance_freq).")
     )
     return parser.parse_args()
 
@@ -1322,10 +1546,14 @@ def main():
 
     args = parse_args()
     n_cores = max(1, int(args.n_cores))
+    forecast_horizons = list(args.horizons)
+    rebalance_frequencies = list(args.rebalances)
 
     logging.info("Starting Panel Regression Analysis")
     logging.info("Using subnarratives (not individual themes) as features")
     logging.info(f"Worker processes: {n_cores}")
+    logging.info(f"Forecast horizons: {forecast_horizons}")
+    logging.info(f"Rebalance frequencies: {rebalance_frequencies}")
 
     PARAMS = hlp.get_params()
 
@@ -1361,6 +1589,8 @@ def main():
                 asset_class, region, PARAMS, theme_groupings_df,
                 subnarratives_to_include, output_base, log_dir,
                 worker_log=False,
+                forecast_horizons=forecast_horizons,
+                rebalance_frequencies=rebalance_frequencies,
             )
             if metrics_df is not None:
                 all_metrics_list.append(metrics_df)
@@ -1371,7 +1601,7 @@ def main():
                 executor.submit(
                     process_asset_region_panel, asset_class, region, PARAMS,
                     theme_groupings_df, subnarratives_to_include,
-                    output_base, log_dir, True,
+                    output_base, log_dir, True, forecast_horizons, rebalance_frequencies,
                 ): (asset_class, region)
                 for asset_class, region in combos_list
             }
