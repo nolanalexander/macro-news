@@ -1,0 +1,7 @@
+Model,Horizon,Rebalance,N Configs,N Valid,Median Sharpe,Best Sharpe,N Above 0.5
+Panel Logistic,1,1,270,216,-0.347,0.159,0
+Panel Logistic,1,5,270,216,-0.143,0.274,0
+Panel Logistic,5,5,270,250,-0.093,0.264,0
+Panel Regression,1,1,540,457,-0.605,0.25,0
+Panel Regression,1,5,540,457,-0.108,0.328,0
+Panel Regression,5,5,540,506,-0.229,0.259,0

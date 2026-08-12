@@ -308,6 +308,99 @@ def generate_logistic_regression_table(logistic_df: pd.DataFrame, output_dir: st
     logging.info(f"Logistic regression table:\n{logistic_table.to_string(index=False)}")
 
 
+def generate_panel_regime_table(panel_df: pd.DataFrame, model_type: str,
+                                  horizon: int, rebalance_freq: int,
+                                  output_dir: str, top_n: int = 15,
+                                  min_sharpe: float = None) -> None:
+    """
+    Generate a top-N table for a single (horizon, rebalance_freq) regime of a
+    panel model. Written as the paper's per-regime results tables.
+
+    Args:
+        panel_df: DataFrame with panel-model results (must contain 'horizon' and
+            'rebalance_freq' columns; auto-tagged if missing).
+        model_type: 'regression' or 'logistic'; drives filename and label.
+        horizon: Forecasting horizon (H) to filter to.
+        rebalance_freq: Rebalance frequency (R) to filter to.
+        output_dir: Directory to save the CSV.
+        top_n: Number of rows to keep (default 15, matching event-study tables).
+        min_sharpe: If set, only keep rows with sharpe >= this threshold before
+            taking top-N. Leave None to keep the full top-N regardless of sign.
+    """
+    logging.info(f"Generating panel {model_type} table for (H={horizon}, R={rebalance_freq})")
+
+    df = panel_df.copy()
+    # Auto-tag legacy files that lack the newer id columns so downstream code
+    # can filter on them uniformly.
+    if 'horizon' not in df.columns:
+        df['horizon'] = 1
+    if 'rebalance_freq' not in df.columns:
+        df['rebalance_freq'] = 5
+    subset = df[(df['horizon'] == horizon) & (df['rebalance_freq'] == rebalance_freq)].copy()
+    subset = subset[subset['sharpe'].notna()].sort_values('sharpe', ascending=False)
+    if min_sharpe is not None:
+        subset = subset[subset['sharpe'] >= min_sharpe]
+    subset = subset.head(top_n)
+
+    display = subset[['asset_class', 'region', 'feature_type', 'signal_combo',
+                       'panel_type', 'reg_method', 'sharpe']].copy()
+    display['asset_class'] = display['asset_class'].map(
+        {'bond': 'Bond', 'equity': 'Equity'}).fillna(display['asset_class'])
+    display['region'] = display['region'].map(
+        {'americas': 'Americas', 'europe': 'Europe', 'apac': 'APAC'}).fillna(display['region'])
+    display['feature_type'] = display['feature_type'].str.replace('_', ' ')
+    display['signal_combo'] = display['signal_combo'].str.replace('_', ' ')
+    display['reg_method'] = display['reg_method'].str.replace('_', ' ')
+    display['sharpe'] = display['sharpe'].round(3)
+    display.columns = ['Asset', 'Region', 'Features', 'Signal Combo',
+                        'Panel Type', 'Method', 'Sharpe']
+
+    fname = f'panel_{model_type}_h{horizon}_r{rebalance_freq}.csv'
+    out_path = os.path.join(output_dir, fname)
+    display.to_csv(out_path, index=False)
+    logging.info(f"Saved {out_path} ({len(display)} rows)")
+    logging.info(f"Contents:\n{display.to_string(index=False)}")
+
+
+def generate_panel_distribution_summary(panel_df: pd.DataFrame,
+                                         logistic_df: pd.DataFrame,
+                                         output_dir: str) -> None:
+    """
+    Generate a compact distribution-summary table for the paper. For each
+    (model, horizon, rebalance_freq) cell, report count of configurations,
+    count with a valid Sharpe, median Sharpe, best Sharpe, and count of
+    configurations that reach Sharpe >= 0.5.
+    """
+    logging.info("Generating panel distribution-summary table")
+
+    rows = []
+    for model_name, df in [('Panel Regression', panel_df),
+                             ('Panel Logistic', logistic_df)]:
+        d = df.copy()
+        if 'horizon' not in d.columns:
+            d['horizon'] = 1
+        if 'rebalance_freq' not in d.columns:
+            d['rebalance_freq'] = 5
+        for (h, r), sub in d.groupby(['horizon', 'rebalance_freq']):
+            valid = sub['sharpe'].dropna()
+            rows.append({
+                'Model': model_name,
+                'Horizon': int(h),
+                'Rebalance': int(r),
+                'N Configs': len(sub),
+                'N Valid': int(len(valid)),
+                'Median Sharpe': round(valid.median(), 3) if len(valid) else float('nan'),
+                'Best Sharpe': round(valid.max(), 3) if len(valid) else float('nan'),
+                'N Above 0.5': int((valid >= 0.5).sum()),
+            })
+
+    summary = pd.DataFrame(rows).sort_values(['Model', 'Horizon', 'Rebalance'])
+    out_path = os.path.join(output_dir, 'panel_distribution_summary.csv')
+    summary.to_csv(out_path, index=False)
+    logging.info(f"Saved {out_path}")
+    logging.info(f"Contents:\n{summary.to_string(index=False)}")
+
+
 def generate_futures_data_tables(output_dir: str) -> None:
     """
     Generate futures data tables from refdata files.
@@ -382,6 +475,11 @@ def copy_tables_to_latex(data_dir: str, latex_dir: str) -> None:
         'event_study_global.csv',
         'panel_regression.csv',
         'logistic_regression.csv',
+        'panel_regression_h1_r1.csv',
+        'panel_regression_h5_r5.csv',
+        'panel_logistic_h1_r1.csv',
+        'panel_logistic_h5_r5.csv',
+        'panel_distribution_summary.csv',
         'event_study_all_configs.csv',
         'panel_regression_all_configs.csv',
         'logistic_regression_all_configs.csv',
@@ -483,6 +581,13 @@ def main():
     generate_event_study_tables(event_df, output_dir)
     generate_panel_regression_table(panel_df, output_dir)
     generate_logistic_regression_table(logistic_df, output_dir)
+    # Aligned-regime top-15 tables for the paper's panel-model sections.
+    # Only the two horizon/rebalance combinations that align prediction and
+    # rebalance cadence are reported: daily (H=1, R=1) and weekly (H=5, R=5).
+    for h, r in [(1, 1), (5, 5)]:
+        generate_panel_regime_table(panel_df, 'regression', h, r, output_dir)
+        generate_panel_regime_table(logistic_df, 'logistic', h, r, output_dir)
+    generate_panel_distribution_summary(panel_df, logistic_df, output_dir)
     generate_futures_data_tables(output_dir)
 
     # Copy to latex folder

@@ -747,6 +747,54 @@
       \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1993.tb04702.x
       \endverb
     \endentry
+    \entry{kozakShrinkingCrossSection2020}{article}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=c2d9ba386c8db2695ff9e82934e0c1ab}{%
+           family={Kozak},
+           familyi={K\bibinitperiod},
+           given={Serhiy},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3e3b96d363a3296b8845dc3004816b5a}{%
+           family={Nagel},
+           familyi={N\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=dff5dc2d02ef9a85e3eb3de38c4bb868}{%
+           family={Santosh},
+           familyi={S\bibinitperiod},
+           given={Shrihari},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9f893500baaddefc9b220fdff04a109d}
+      \strng{fullhash}{aea9858ea215756fc728e5fac263217c}
+      \strng{bibnamehash}{aea9858ea215756fc728e5fac263217c}
+      \strng{authorbibnamehash}{aea9858ea215756fc728e5fac263217c}
+      \strng{authornamehash}{9f893500baaddefc9b220fdff04a109d}
+      \strng{authorfullhash}{aea9858ea215756fc728e5fac263217c}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0304-405X}
+      \field{journaltitle}{Journal of Financial Economics}
+      \field{month}{5}
+      \field{number}{2}
+      \field{title}{Shrinking the Cross-Section}
+      \field{volume}{135}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \field{pages}{271\bibrangedash 292}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1016/j.jfineco.2019.06.008
+      \endverb
+    \endentry
     \entry{leetaruGDELTGlobalData}{article}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=8ffcde8e4087e7c21e0e913f26bcc015}{%
@@ -778,6 +826,42 @@
       \field{title}{{{GDELT}}: {{Global Data}} on {{Events}}, {{Location}} and {{Tone}},}
       \verb{file}
       \verb /Users/nolanalexander/Zotero/storage/GDVPVNDQ/Leetaru and Schrodt - GDELT Global Data on Events, Location and Tone,.pdf
+      \endverb
+    \endentry
+    \entry{mundlakPoolingTimeSeries1978}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d3ad9680b97dfd697a0d4f7d702bbf14}{%
+           family={Mundlak},
+           familyi={M\bibinitperiod},
+           given={Yair},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{fullhash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{bibnamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{authorbibnamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{authornamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{authorfullhash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0012-9682}
+      \field{journaltitle}{Econometrica}
+      \field{month}{1}
+      \field{number}{1}
+      \field{title}{On the {{Pooling}} of {{Time Series}} and {{Cross Section Data}}}
+      \field{volume}{46}
+      \field{year}{1978}
+      \field{dateera}{ce}
+      \field{pages}{69\bibrangedash 85}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.2307/1913646
       \endverb
     \endentry
     \entry{petropoulosCanCentralBank2021}{article}{}
@@ -1024,6 +1108,58 @@
       \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2008.01362.x
       \endverb
     \endentry
+    \entry{tibshiraniRegressionShrinkageSelection1996a}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=88eea600247d798f8b2ce0b2dc614492}{%
+           family={Tibshirani},
+           familyi={T\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{fullhash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{bibnamehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{authorbibnamehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{authornamehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{authorfullhash}{88eea600247d798f8b2ce0b2dc614492}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We propose a new method for estimation in linear models. The ‘lasso’ minimizes the residual sum of squares subject to the sum of the absolute value of the coefficients being less than a constant. Because of the nature of this constraint it tends to produce some coefficients that are exactly 0 and hence gives interpretable models. Our simulation studies suggest that the lasso enjoys some of the favourable properties of both subset selection and ridge regression. It produces interpretable models like subset selection and exhibits the stability of ridge regression. There is also an interesting relationship with recent work in adaptive function estimation by Donoho and Johnstone. The lasso idea is quite general and can be applied in a variety of statistical models: extensions to generalized regression models and tree-based models are briefly described.}
+      \field{day}{1}
+      \field{issn}{0035-9246}
+      \field{journaltitle}{Journal of the Royal Statistical Society: Series B (Methodological)}
+      \field{month}{1}
+      \field{number}{1}
+      \field{shortjournal}{Royal Statistical Society. Journal. Series B: Methodological}
+      \field{title}{Regression {{Shrinkage}} and {{Selection Via}} the {{Lasso}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{58}
+      \field{year}{1996}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{267\bibrangedash 288}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1111/j.2517-6161.1996.tb02080.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/M93PF3HS/Tibshirani - 1996 - Regression Shrinkage and Selection Via the Lasso.pdf;/Users/nolanalexander/Zotero/storage/H9GHW9YI/j.2517-6161.1996.tb02080.html
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
+      \endverb
+    \endentry
     \entry{tillyMacroeconomicForecastingNews2021}{article}{}
       \name{author}{3}{}{%
         {{un=0,uniquepart=base,hash=89a822e9443707edc2a79e71bfb21b7b}{%
@@ -1087,6 +1223,64 @@
       \verb https://www.sciencedirect.com/science/article/pii/S0957417421002013
       \endverb
       \keyw{Big data,Natural language processing,News sentiment,Time series forecasting}
+    \endentry
+    \entry{zouRegularizationVariableSelection2005a}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=f15b129e88b4820c7ed982265e79986b}{%
+           family={Zou},
+           familyi={Z\bibinitperiod},
+           given={Hui},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0cb8fe4210baa81c4b0e67913b4d2768}{%
+           family={Hastie},
+           familyi={H\bibinitperiod},
+           given={Trevor},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{c346171da05683239c65d0053413406e}
+      \strng{fullhash}{c346171da05683239c65d0053413406e}
+      \strng{bibnamehash}{c346171da05683239c65d0053413406e}
+      \strng{authorbibnamehash}{c346171da05683239c65d0053413406e}
+      \strng{authornamehash}{c346171da05683239c65d0053413406e}
+      \strng{authorfullhash}{c346171da05683239c65d0053413406e}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We propose the elastic net, a new regularization and variable selection method. Real world data and a simulation study show that the elastic net often outperforms the lasso, while enjoying a similar sparsity of representation. In addition, the elastic net encourages a grouping effect, where strongly correlated predictors tend to be in or out of the model together. The elastic net is particularly useful when the number of predictors (p) is much bigger than the number of observations (n). By contrast, the lasso is not a very satisfactory variable selection method in the p≫n case. An algorithm called LARS-EN is proposed for computing elastic net regularization paths efficiently, much like algorithm LARS does for the lasso.}
+      \field{day}{1}
+      \field{issn}{1369-7412}
+      \field{journaltitle}{Journal of the Royal Statistical Society Series B: Statistical Methodology}
+      \field{month}{4}
+      \field{number}{2}
+      \field{shortjournal}{J. R. Stat. Soc. Ser. B. Stat. Methodol.}
+      \field{title}{Regularization and {{Variable Selection Via}} the {{Elastic Net}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{67}
+      \field{year}{2005}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{301\bibrangedash 320}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1111/j.1467-9868.2005.00503.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/86SPNFQG/Zou and Hastie - 2005 - Regularization and Variable Selection Via the Elastic Net.pdf;/Users/nolanalexander/Zotero/storage/PZCIZ4C4/j.1467-9868.2005.00503.html
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1111/j.1467-9868.2005.00503.x
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1111/j.1467-9868.2005.00503.x
+      \endverb
     \endentry
   \enddatalist
   \datalist[entry]{apa/global//global/global}
@@ -1818,6 +2012,54 @@
       \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1993.tb04702.x
       \endverb
     \endentry
+    \entry{kozakShrinkingCrossSection2020}{article}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=c2d9ba386c8db2695ff9e82934e0c1ab}{%
+           family={Kozak},
+           familyi={K\bibinitperiod},
+           given={Serhiy},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3e3b96d363a3296b8845dc3004816b5a}{%
+           family={Nagel},
+           familyi={N\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=dff5dc2d02ef9a85e3eb3de38c4bb868}{%
+           family={Santosh},
+           familyi={S\bibinitperiod},
+           given={Shrihari},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9f893500baaddefc9b220fdff04a109d}
+      \strng{fullhash}{aea9858ea215756fc728e5fac263217c}
+      \strng{bibnamehash}{aea9858ea215756fc728e5fac263217c}
+      \strng{authorbibnamehash}{aea9858ea215756fc728e5fac263217c}
+      \strng{authornamehash}{9f893500baaddefc9b220fdff04a109d}
+      \strng{authorfullhash}{aea9858ea215756fc728e5fac263217c}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0304-405X}
+      \field{journaltitle}{Journal of Financial Economics}
+      \field{month}{5}
+      \field{number}{2}
+      \field{title}{Shrinking the Cross-Section}
+      \field{volume}{135}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \field{pages}{271\bibrangedash 292}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1016/j.jfineco.2019.06.008
+      \endverb
+    \endentry
     \entry{leetaruGDELTGlobalData}{article}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=8ffcde8e4087e7c21e0e913f26bcc015}{%
@@ -1849,6 +2091,42 @@
       \field{title}{{{GDELT}}: {{Global Data}} on {{Events}}, {{Location}} and {{Tone}},}
       \verb{file}
       \verb /Users/nolanalexander/Zotero/storage/GDVPVNDQ/Leetaru and Schrodt - GDELT Global Data on Events, Location and Tone,.pdf
+      \endverb
+    \endentry
+    \entry{mundlakPoolingTimeSeries1978}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d3ad9680b97dfd697a0d4f7d702bbf14}{%
+           family={Mundlak},
+           familyi={M\bibinitperiod},
+           given={Yair},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{fullhash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{bibnamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{authorbibnamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{authornamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{authorfullhash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0012-9682}
+      \field{journaltitle}{Econometrica}
+      \field{month}{1}
+      \field{number}{1}
+      \field{title}{On the {{Pooling}} of {{Time Series}} and {{Cross Section Data}}}
+      \field{volume}{46}
+      \field{year}{1978}
+      \field{dateera}{ce}
+      \field{pages}{69\bibrangedash 85}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.2307/1913646
       \endverb
     \endentry
     \entry{petropoulosCanCentralBank2021}{article}{}
@@ -2095,6 +2373,58 @@
       \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2008.01362.x
       \endverb
     \endentry
+    \entry{tibshiraniRegressionShrinkageSelection1996a}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=88eea600247d798f8b2ce0b2dc614492}{%
+           family={Tibshirani},
+           familyi={T\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{fullhash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{bibnamehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{authorbibnamehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{authornamehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{authorfullhash}{88eea600247d798f8b2ce0b2dc614492}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We propose a new method for estimation in linear models. The ‘lasso’ minimizes the residual sum of squares subject to the sum of the absolute value of the coefficients being less than a constant. Because of the nature of this constraint it tends to produce some coefficients that are exactly 0 and hence gives interpretable models. Our simulation studies suggest that the lasso enjoys some of the favourable properties of both subset selection and ridge regression. It produces interpretable models like subset selection and exhibits the stability of ridge regression. There is also an interesting relationship with recent work in adaptive function estimation by Donoho and Johnstone. The lasso idea is quite general and can be applied in a variety of statistical models: extensions to generalized regression models and tree-based models are briefly described.}
+      \field{day}{1}
+      \field{issn}{0035-9246}
+      \field{journaltitle}{Journal of the Royal Statistical Society: Series B (Methodological)}
+      \field{month}{1}
+      \field{number}{1}
+      \field{shortjournal}{Royal Statistical Society. Journal. Series B: Methodological}
+      \field{title}{Regression {{Shrinkage}} and {{Selection Via}} the {{Lasso}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{58}
+      \field{year}{1996}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{267\bibrangedash 288}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1111/j.2517-6161.1996.tb02080.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/M93PF3HS/Tibshirani - 1996 - Regression Shrinkage and Selection Via the Lasso.pdf;/Users/nolanalexander/Zotero/storage/H9GHW9YI/j.2517-6161.1996.tb02080.html
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
+      \endverb
+    \endentry
     \entry{tillyMacroeconomicForecastingNews2021}{article}{}
       \name{author}{3}{}{%
         {{un=0,uniquepart=base,hash=89a822e9443707edc2a79e71bfb21b7b}{%
@@ -2158,6 +2488,64 @@
       \verb https://www.sciencedirect.com/science/article/pii/S0957417421002013
       \endverb
       \keyw{Big data,Natural language processing,News sentiment,Time series forecasting}
+    \endentry
+    \entry{zouRegularizationVariableSelection2005a}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=f15b129e88b4820c7ed982265e79986b}{%
+           family={Zou},
+           familyi={Z\bibinitperiod},
+           given={Hui},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0cb8fe4210baa81c4b0e67913b4d2768}{%
+           family={Hastie},
+           familyi={H\bibinitperiod},
+           given={Trevor},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{c346171da05683239c65d0053413406e}
+      \strng{fullhash}{c346171da05683239c65d0053413406e}
+      \strng{bibnamehash}{c346171da05683239c65d0053413406e}
+      \strng{authorbibnamehash}{c346171da05683239c65d0053413406e}
+      \strng{authornamehash}{c346171da05683239c65d0053413406e}
+      \strng{authorfullhash}{c346171da05683239c65d0053413406e}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We propose the elastic net, a new regularization and variable selection method. Real world data and a simulation study show that the elastic net often outperforms the lasso, while enjoying a similar sparsity of representation. In addition, the elastic net encourages a grouping effect, where strongly correlated predictors tend to be in or out of the model together. The elastic net is particularly useful when the number of predictors (p) is much bigger than the number of observations (n). By contrast, the lasso is not a very satisfactory variable selection method in the p≫n case. An algorithm called LARS-EN is proposed for computing elastic net regularization paths efficiently, much like algorithm LARS does for the lasso.}
+      \field{day}{1}
+      \field{issn}{1369-7412}
+      \field{journaltitle}{Journal of the Royal Statistical Society Series B: Statistical Methodology}
+      \field{month}{4}
+      \field{number}{2}
+      \field{shortjournal}{J. R. Stat. Soc. Ser. B. Stat. Methodol.}
+      \field{title}{Regularization and {{Variable Selection Via}} the {{Elastic Net}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{67}
+      \field{year}{2005}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{301\bibrangedash 320}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1111/j.1467-9868.2005.00503.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/86SPNFQG/Zou and Hastie - 2005 - Regularization and Variable Selection Via the Elastic Net.pdf;/Users/nolanalexander/Zotero/storage/PZCIZ4C4/j.1467-9868.2005.00503.html
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1111/j.1467-9868.2005.00503.x
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1111/j.1467-9868.2005.00503.x
+      \endverb
     \endentry
   \enddatalist
 \endrefsection

@@ -1,0 +1,16 @@
+Asset,Region,Features,Signal Combo,Panel Type,Method,Sharpe
+Bond,APAC,standardized,cross sectional,mundlak,relaxed lasso,0.264
+Bond,APAC,standardized,cross sectional,mundlak,lasso,0.264
+Bond,Americas,vol scaled,cross sectional,mundlak,relaxed lasso,0.22
+Equity,Americas,standardized,baseline,mundlak,elastic net,0.203
+Bond,Americas,vol scaled,cross sectional,mundlak,lasso,0.194
+Equity,APAC,raw,momentum,mundlak,relaxed lasso,0.19
+Equity,Americas,vol scaled,baseline,mundlak,elastic net,0.182
+Bond,Americas,vol scaled,surprise,mundlak,relaxed lasso,0.179
+Bond,Americas,vol scaled,surprise,mundlak,lasso,0.179
+Bond,Americas,vol scaled,baseline,mundlak,lasso,0.173
+Equity,Americas,standardized,cross sectional,mundlak,elastic net,0.171
+Equity,Americas,standardized,surprise,mundlak,elastic net,0.164
+Equity,Americas,standardized,all features,mundlak,elastic net,0.164
+Bond,Americas,vol scaled,baseline,mundlak,relaxed lasso,0.161
+Equity,APAC,raw,momentum,mundlak,elastic net,0.155

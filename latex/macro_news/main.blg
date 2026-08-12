@@ -1,19 +1,19 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
 [0] Config.pm:310> INFO - Logfile is 'main.blg'
-[30] biber-darwin:340> INFO - === Thu Jun 18, 2026, 13:53:08
-[37] Biber.pm:419> INFO - Reading 'main.bcf'
-[72] Biber.pm:979> INFO - Found 18 citekeys in bib section 0
-[80] Biber.pm:4419> INFO - Processing section 0
-[84] Biber.pm:4610> INFO - Looking for bibtex file 'macro_news.bib' for section 0
-[86] bibtex.pm:1713> INFO - LaTeX decoding ...
-[102] bibtex.pm:1519> INFO - Found BibTeX data source 'macro_news.bib'
-[169] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[169] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[169] Biber.pm:4239> INFO - Sorting list 'apa/apasortcite//global/global' of type 'entry' with template 'apa' and locale 'en-US'
-[169] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
-[184] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[184] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[184] Biber.pm:4239> INFO - Sorting list 'apa/global//global/global' of type 'entry' with template 'apa' and locale 'en-US'
-[184] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
-[194] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[204] bbl.pm:763> INFO - Output to main.bbl
+[21] biber-darwin:340> INFO - === Wed Aug 12, 2026, 16:54:47
+[26] Biber.pm:419> INFO - Reading 'main.bcf'
+[55] Biber.pm:979> INFO - Found 22 citekeys in bib section 0
+[61] Biber.pm:4419> INFO - Processing section 0
+[64] Biber.pm:4610> INFO - Looking for bibtex file 'macro_news.bib' for section 0
+[66] bibtex.pm:1713> INFO - LaTeX decoding ...
+[79] bibtex.pm:1519> INFO - Found BibTeX data source 'macro_news.bib'
+[139] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[139] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[140] Biber.pm:4239> INFO - Sorting list 'apa/apasortcite//global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[140] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[154] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[154] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[154] Biber.pm:4239> INFO - Sorting list 'apa/global//global/global' of type 'entry' with template 'apa' and locale 'en-US'
+[154] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[164] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[174] bbl.pm:763> INFO - Output to main.bbl
