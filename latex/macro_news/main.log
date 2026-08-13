@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  12 AUG 2026 19:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  12 AUG 2026 21:41
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -833,12 +833,13 @@ Overfull \hbox (16.88023pt too wide) in paragraph at lines 348--369
 [14]
 Package microtype Info: Fixing zero \fontdimen 6 for font `U/dsrom/m/n/8'
 (microtype)             (new value: 8.0pt) on input line 379.
-<plots/sharpe_distribution.png, id=258, 650.43pt x 397.485pt>
+ [15]
+<plots/sharpe_distribution.png, id=268, 650.43pt x 397.485pt>
 File: plots/sharpe_distribution.png Graphic file (type png)
 <use plots/sharpe_distribution.png>
 Package pdftex.def Info: plots/sharpe_distribution.png  used on input line 386.
 (pdftex.def)             Requested size: 327.74895pt x 200.29468pt.
- [15] [16 <./plots/sharpe_distribution.png>]
+ [16 <./plots/sharpe_distribution.png>]
 Overfull \hbox (4.47617pt too wide) in paragraph at lines 407--426
  [][] 
  []
@@ -858,17 +859,17 @@ Overfull \hbox (12.85683pt too wide) in paragraph at lines 510--531
  [][] 
  []
 
-
+[20]
 Overfull \hbox (13.9499pt too wide) in paragraph at lines 539--560
  [][] 
  []
 
-[20]
+[21]
 Overfull \hbox (123.87796pt too wide) in paragraph at lines 574--584
  [][] 
  []
 
-[21] [22] [23] [24] [25] [26] [27] (./main.aux)
+[22] [23] [24] [25] [26] [27] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -880,18 +881,18 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 26469 strings out of 474116
- 518545 string characters out of 5743682
+ 26472 strings out of 474116
+ 518586 string characters out of 5743682
  1951187 words of memory out of 5000000
- 48215 multiletter control sequences out of 15000+600000
- 581490 words of font info for 206 fonts, out of 8000000 for 9000
+ 48216 multiletter control sequences out of 15000+600000
+ 581541 words of font info for 207 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 66i,9n,81p,1977b,5237s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 66i,9n,81p,1859b,5237s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/doublestroke/dsrom10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on main.pdf (27 pages, 458963 bytes).
+Output written on main.pdf (27 pages, 458857 bytes).
 PDF statistics:
- 513 PDF objects out of 1000 (max. 8388607)
- 421 compressed objects within 5 object streams
+ 514 PDF objects out of 1000 (max. 8388607)
+ 422 compressed objects within 5 object streams
  96 named destinations out of 1000 (max. 500000)
  41678 words of extra memory for PDF output out of 42996 (max. 10000000)
 
