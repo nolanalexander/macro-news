@@ -16,9 +16,10 @@ Fills all non-leading NANs with 0s and saves to preprocessed/asset_returns/.
 EQUITY_REGIONS = {
     'americas': ['Brazil', 'Mexico', 'United States', 'Canada'],
     'europe': ['Turkey', 'France', 'Netherlands', 'Germany', 'Spain', 'Poland',
-               'Sweden', 'Norway', 'Switzerland', 'Italy', 'EU', 'United Kingdom'],
+               'Sweden', 'Norway', 'Switzerland', 'Italy', 'EU', 'United Kingdom',
+               'South Africa'],
     'apac': ['Hong Kong', 'Malaysia', 'South Korea', 'Japan', 'Singapore',
-             'Taiwan', 'Australia', 'China', 'South Africa', 'Thailand', 'India']
+             'Taiwan', 'Australia', 'China', 'Thailand', 'India']
 }
 
 BOND_REGIONS = {

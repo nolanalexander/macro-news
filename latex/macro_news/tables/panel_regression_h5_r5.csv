@@ -1,16 +1,16 @@
-Asset,Region,Features,Signal Combo,Panel Type,Method,Sharpe
-Equity,Europe,standardized,baseline,fixed,relaxed lasso,0.259
-Equity,Europe,standardized,cross sectional,fixed,relaxed lasso,0.259
-Equity,Europe,standardized,cross sectional,fixed,lasso,0.259
-Equity,APAC,vol scaled,cross sectional,fixed,relaxed lasso,0.23
-Equity,APAC,vol scaled,cross sectional,random,relaxed lasso,0.198
-Equity,Europe,raw,surprise,fixed,elastic net,0.164
-Equity,Europe,raw,surprise,fixed,lasso,0.161
-Equity,Europe,raw,surprise,fixed,relaxed lasso,0.16
-Equity,APAC,vol scaled,baseline,fixed,lasso,0.148
-Equity,APAC,vol scaled,cross sectional,fixed,lasso,0.14
-Equity,APAC,raw,baseline,fixed,elastic net,0.136
-Equity,APAC,raw,cross sectional,random,relaxed lasso,0.126
-Equity,APAC,standardized,all features,random,lasso,0.119
-Equity,Europe,standardized,all features,fixed,relaxed lasso,0.115
-Equity,Americas,standardized,cross sectional,random,relaxed lasso,0.114
+Asset,Region,Features,Signal Combo,Panel Type,Method,Sharpe,DSR
+Equity,Europe,standardized,baseline,fixed,relaxed lasso,0.259,0.01
+Equity,Europe,standardized,cross sectional,fixed,relaxed lasso,0.259,0.01
+Equity,Europe,standardized,cross sectional,fixed,lasso,0.259,0.01
+Equity,APAC,vol scaled,cross sectional,fixed,relaxed lasso,0.23,0.009
+Equity,APAC,vol scaled,cross sectional,random,relaxed lasso,0.198,0.005
+Equity,Europe,raw,surprise,fixed,elastic net,0.164,0.0
+Equity,Europe,raw,surprise,fixed,lasso,0.161,0.0
+Equity,Europe,raw,surprise,fixed,relaxed lasso,0.16,0.0
+Equity,APAC,vol scaled,baseline,fixed,lasso,0.148,0.002
+Equity,APAC,vol scaled,cross sectional,fixed,lasso,0.14,0.002
+Equity,APAC,raw,baseline,fixed,elastic net,0.136,0.002
+Equity,APAC,raw,cross sectional,random,relaxed lasso,0.126,0.002
+Equity,APAC,standardized,all features,random,lasso,0.119,0.001
+Equity,Europe,standardized,all features,fixed,relaxed lasso,0.115,0.001
+Equity,Americas,standardized,cross sectional,random,relaxed lasso,0.114,0.001

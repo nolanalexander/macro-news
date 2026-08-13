@@ -87,6 +87,47 @@
       \endverb
       \keyw{Event Studies,Foreign Exchange,Foreign Exchange International Financial Markets Information and Market Efficiency,Information and Market Efficiency; Event Studies; Insider Trading,Insider Trading,International Financial Markets}
     \endentry
+    \entry{baileyDeflatedSharpeRatio2014}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=dfd392c230fed420a844e8b2f567a39c}{%
+           family={Bailey},
+           familyi={B\bibinitperiod},
+           given={David\bibnamedelima H.},
+           giveni={D\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9a324b3e027531fed3766b6ed67a9ac8}{%
+           family={{López de Prado}},
+           familyi={L\bibinitperiod},
+           given={Marcos},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b4530fd66aecd99ab6a940e43b44acba}
+      \strng{fullhash}{b4530fd66aecd99ab6a940e43b44acba}
+      \strng{bibnamehash}{b4530fd66aecd99ab6a940e43b44acba}
+      \strng{authorbibnamehash}{b4530fd66aecd99ab6a940e43b44acba}
+      \strng{authornamehash}{b4530fd66aecd99ab6a940e43b44acba}
+      \strng{authorfullhash}{b4530fd66aecd99ab6a940e43b44acba}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{With the aid of a proper backtest, one can measure the historical performance of an investment strategy. In the context of investment strategy selection, selection bias arises when the researcher runs many backtests and reports only the best strategy. The Deflated Sharpe Ratio (DSR) computes the probability that the Sharpe Ratio is statistically significant after controlling for the inflationary effect of multiple trials, data dredging, non-normal returns, and shorter sample lengths.}
+      \field{journaltitle}{The Journal of Portfolio Management}
+      \field{number}{5}
+      \field{title}{The Deflated {{Sharpe}} Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality}
+      \field{volume}{40}
+      \field{year}{2014}
+      \field{dateera}{ce}
+      \field{pages}{94\bibrangedash 107}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.3905/jpm.2014.40.5.094
+      \endverb
+    \endentry
     \entry{bakerInvestorSentimentCrossSection2006}{article}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=ea81fcdd9f9956f47bcacdcc401eab2d}{%
@@ -806,9 +847,12 @@
         {{un=0,uniquepart=base,hash=8722f5205f1161d5e5d06e4de474dc2f}{%
            family={Schrodt},
            familyi={S\bibinitperiod},
-           given={Philip\bibnamedelima A},
+           given={Philip\bibnamedelima A.},
            giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod},
            givenun=0}}%
+      }
+      \list{location}{1}{%
+        {San Francisco, CA}%
       }
       \strng{namehash}{f0cd661c05aa90e742ca2907f4840ff7}
       \strng{fullhash}{f0cd661c05aa90e742ca2907f4840ff7}
@@ -818,12 +862,17 @@
       \strng{authorfullhash}{f0cd661c05aa90e742ca2907f4840ff7}
       \field{sortinit}{L}
       \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
-      \field{labeldatesource}{nodate}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
       \true{uniqueprimaryauthor}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
+      \field{journaltitle}{International Studies Association Annual Convention}
       \field{langid}{english}
-      \field{title}{{{GDELT}}: {{Global Data}} on {{Events}}, {{Location}} and {{Tone}},}
+      \field{month}{4}
+      \field{title}{{{GDELT}}: {{Global Data}} on {{Events}}, {{Location}}, and {{Tone}}, 1979--2012}
+      \field{year}{2013}
+      \field{dateera}{ce}
       \verb{file}
       \verb /Users/nolanalexander/Zotero/storage/GDVPVNDQ/Leetaru and Schrodt - GDELT Global Data on Events, Location and Tone,.pdf
       \endverb
@@ -1352,6 +1401,47 @@
       \endverb
       \keyw{Event Studies,Foreign Exchange,Foreign Exchange International Financial Markets Information and Market Efficiency,Information and Market Efficiency; Event Studies; Insider Trading,Insider Trading,International Financial Markets}
     \endentry
+    \entry{baileyDeflatedSharpeRatio2014}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=dfd392c230fed420a844e8b2f567a39c}{%
+           family={Bailey},
+           familyi={B\bibinitperiod},
+           given={David\bibnamedelima H.},
+           giveni={D\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9a324b3e027531fed3766b6ed67a9ac8}{%
+           family={{López de Prado}},
+           familyi={L\bibinitperiod},
+           given={Marcos},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b4530fd66aecd99ab6a940e43b44acba}
+      \strng{fullhash}{b4530fd66aecd99ab6a940e43b44acba}
+      \strng{bibnamehash}{b4530fd66aecd99ab6a940e43b44acba}
+      \strng{authorbibnamehash}{b4530fd66aecd99ab6a940e43b44acba}
+      \strng{authornamehash}{b4530fd66aecd99ab6a940e43b44acba}
+      \strng{authorfullhash}{b4530fd66aecd99ab6a940e43b44acba}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{With the aid of a proper backtest, one can measure the historical performance of an investment strategy. In the context of investment strategy selection, selection bias arises when the researcher runs many backtests and reports only the best strategy. The Deflated Sharpe Ratio (DSR) computes the probability that the Sharpe Ratio is statistically significant after controlling for the inflationary effect of multiple trials, data dredging, non-normal returns, and shorter sample lengths.}
+      \field{journaltitle}{The Journal of Portfolio Management}
+      \field{number}{5}
+      \field{title}{The Deflated {{Sharpe}} Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality}
+      \field{volume}{40}
+      \field{year}{2014}
+      \field{dateera}{ce}
+      \field{pages}{94\bibrangedash 107}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.3905/jpm.2014.40.5.094
+      \endverb
+    \endentry
     \entry{bakerInvestorSentimentCrossSection2006}{article}{}
       \name{author}{2}{}{%
         {{un=0,uniquepart=base,hash=ea81fcdd9f9956f47bcacdcc401eab2d}{%
@@ -2071,9 +2161,12 @@
         {{un=0,uniquepart=base,hash=8722f5205f1161d5e5d06e4de474dc2f}{%
            family={Schrodt},
            familyi={S\bibinitperiod},
-           given={Philip\bibnamedelima A},
+           given={Philip\bibnamedelima A.},
            giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod},
            givenun=0}}%
+      }
+      \list{location}{1}{%
+        {San Francisco, CA}%
       }
       \strng{namehash}{f0cd661c05aa90e742ca2907f4840ff7}
       \strng{fullhash}{f0cd661c05aa90e742ca2907f4840ff7}
@@ -2083,12 +2176,17 @@
       \strng{authorfullhash}{f0cd661c05aa90e742ca2907f4840ff7}
       \field{sortinit}{L}
       \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
-      \field{labeldatesource}{nodate}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
       \true{uniqueprimaryauthor}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
+      \field{journaltitle}{International Studies Association Annual Convention}
       \field{langid}{english}
-      \field{title}{{{GDELT}}: {{Global Data}} on {{Events}}, {{Location}} and {{Tone}},}
+      \field{month}{4}
+      \field{title}{{{GDELT}}: {{Global Data}} on {{Events}}, {{Location}}, and {{Tone}}, 1979--2012}
+      \field{year}{2013}
+      \field{dateera}{ce}
       \verb{file}
       \verb /Users/nolanalexander/Zotero/storage/GDVPVNDQ/Leetaru and Schrodt - GDELT Global Data on Events, Location and Tone,.pdf
       \endverb

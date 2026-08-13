@@ -1,16 +1,16 @@
-Asset,Region,Features,Signal Combo,Panel Type,Method,Sharpe
-Equity,Americas,raw,baseline,random,lasso,0.25
-Equity,Americas,raw,surprise,fixed,elastic net,0.154
-Equity,Americas,vol scaled,surprise,fixed,elastic net,0.154
-Equity,Americas,raw,baseline,fixed,elastic net,0.147
-Equity,Americas,standardized,surprise,fixed,elastic net,0.102
-Equity,Americas,vol scaled,baseline,random,elastic net,0.089
-Equity,Americas,raw,baseline,random,elastic net,0.086
-Equity,Americas,standardized,baseline,random,elastic net,0.08
-Equity,Americas,standardized,surprise,random,elastic net,0.07
-Equity,Americas,standardized,all features,random,elastic net,0.069
-Equity,Americas,vol scaled,surprise,random,elastic net,0.067
-Equity,Americas,vol scaled,momentum,fixed,elastic net,0.064
-Equity,Americas,standardized,baseline,random,lasso,0.059
-Equity,Americas,standardized,baseline,fixed,elastic net,0.056
-Equity,Americas,standardized,baseline,fixed,lasso,0.055
+Asset,Region,Features,Signal Combo,Panel Type,Method,Sharpe,DSR
+Equity,Americas,raw,baseline,random,lasso,0.25,0.0
+Equity,Americas,raw,surprise,fixed,elastic net,0.154,0.0
+Equity,Americas,vol scaled,surprise,fixed,elastic net,0.154,0.0
+Equity,Americas,raw,baseline,fixed,elastic net,0.147,0.0
+Equity,Americas,standardized,surprise,fixed,elastic net,0.102,0.0
+Equity,Americas,vol scaled,baseline,random,elastic net,0.089,0.0
+Equity,Americas,raw,baseline,random,elastic net,0.086,0.0
+Equity,Americas,standardized,baseline,random,elastic net,0.08,0.0
+Equity,Americas,standardized,surprise,random,elastic net,0.07,0.0
+Equity,Americas,standardized,all features,random,elastic net,0.069,0.0
+Equity,Americas,vol scaled,surprise,random,elastic net,0.067,0.0
+Equity,Americas,vol scaled,momentum,fixed,elastic net,0.064,0.0
+Equity,Americas,standardized,baseline,random,lasso,0.059,0.0
+Equity,Americas,standardized,baseline,fixed,elastic net,0.056,0.0
+Equity,Americas,standardized,baseline,fixed,lasso,0.055,0.0

@@ -15,9 +15,10 @@ Saves filtered data to preprocessed/gdelt/snapped/ directory.
 EQUITY_REGIONS = {
     'Americas': ['Brazil', 'Mexico', 'United States', 'Canada'],
     'Europe': ['Turkey', 'France', 'Netherlands', 'Germany', 'Spain', 'Poland',
-               'Sweden', 'Norway', 'Switzerland', 'Italy', 'EU', 'United Kingdom'],
+               'Sweden', 'Norway', 'Switzerland', 'Italy', 'EU', 'United Kingdom',
+               'South Africa'],
     'APAC': ['Hong Kong', 'Malaysia', 'South Korea', 'Japan', 'Singapore',
-             'Taiwan', 'Australia', 'China', 'South Africa', 'Thailand', 'India']
+             'Taiwan', 'Australia', 'China', 'Thailand', 'India']
 }
 
 BOND_REGIONS = {

@@ -17,8 +17,11 @@ import logging
 import time
 
 import helpers as hlp
+from deflated_sharpe import compute_dsr_family
 
 PARAMS = hlp.get_params()
+
+DSR_THRESHOLD = 0.95
 
 
 def load_event_study_results(valid_themes: list) -> pd.DataFrame:
@@ -63,7 +66,7 @@ def load_event_study_results(valid_themes: list) -> pd.DataFrame:
     all_event = all_event[all_event['sharpe'].notna()]
 
     keep_cols = ['feature', 'window', 'threshold', 'strategy',
-                 'asset', 'region', 'theme', 'sharpe']
+                 'asset', 'region', 'theme', 'sharpe', 'Skew', 'Kurtosis']
     if 'pct_days_in_position' in all_event.columns:
         keep_cols.append('pct_days_in_position')
     else:
@@ -143,6 +146,177 @@ def load_logistic_regression_results() -> pd.DataFrame:
     return logistic_df
 
 
+def compute_event_study_n_obs(event_df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Attach an ``n_obs`` column to every event-study row by counting the
+    non-null return observations for the row's (asset, region, theme)
+    cell. All strategies within an (asset, region, theme) cell share the
+    same date range, so one lookup per cell is sufficient.
+
+    Args:
+        event_df: DataFrame of event-study metrics rows.
+
+    Returns:
+        Same DataFrame with an added integer ``n_obs`` column.
+    """
+    logging.info("Computing event-study observation counts from returns files")
+
+    base_dir = os.path.join(PARAMS['base_dir'], PARAMS['data_dir'],
+                             PARAMS['data_processed_dir'], 'event_study')
+
+    cell_counts_dict = {}
+    unique_cells = event_df[['asset', 'region', 'feature', 'window',
+                              'threshold', 'strategy']].drop_duplicates()
+    for _, cell in unique_cells.iterrows():
+        asset = cell['asset']
+        region = cell['region']
+        feature = cell['feature']
+        window = int(cell['window'])
+        threshold = cell['threshold']
+        strategy = cell['strategy']
+
+        thresh_int = int(threshold)
+        thresh_str = f"zthresh{thresh_int}"
+        fname = (f"returns_{feature}_window{window}_{thresh_str}_"
+                 f"{strategy}_{asset}_{region}.csv")
+        rpath = os.path.join(base_dir, f"{asset}_{region}", 'returns', fname)
+        if not os.path.exists(rpath):
+            continue
+
+        try:
+            returns_df = pd.read_csv(rpath, usecols=['return', 'theme'])
+            counts_srs = (returns_df.dropna(subset=['return'])
+                                     .groupby('theme').size())
+            for theme, count in counts_srs.items():
+                cell_counts_dict[(asset, region, feature, window,
+                                   threshold, strategy, theme)] = int(count)
+        except Exception as e:
+            logging.warning(f"Failed to read {rpath}: {e}")
+
+    def lookup(row):
+        key = (row['asset'], row['region'], row['feature'], int(row['window']),
+                row['threshold'], row['strategy'], row['theme'])
+        return cell_counts_dict.get(key, np.nan)
+
+    event_df = event_df.copy()
+    event_df['n_obs'] = event_df.apply(lookup, axis=1)
+    n_missing = event_df['n_obs'].isna().sum()
+    if n_missing:
+        logging.warning(f"Could not resolve n_obs for {n_missing} event-study rows")
+    logging.info(f"Event-study n_obs summary:\n{event_df['n_obs'].describe()}")
+    return event_df
+
+
+def compute_panel_n_obs(panel_df: pd.DataFrame, base_subdir: str) -> pd.DataFrame:
+    """
+    Attach an ``n_obs`` column to every panel-model row by counting the
+    non-null return observations in the corresponding returns file.
+    Panel returns files store one column of daily portfolio returns per
+    (feature_type, signal_combo, panel_type, reg_method, horizon,
+    rebalance_freq, asset, region) configuration.
+
+    Args:
+        panel_df: DataFrame of panel-model metrics rows.
+        base_subdir: Subdirectory name under ``data/processed/`` that
+            holds the model outputs. Typically ``'panel_regression'`` or
+            ``'panel_logistic_regression'``.
+
+    Returns:
+        Same DataFrame with an added integer ``n_obs`` column.
+    """
+    logging.info(f"Computing panel n_obs from returns files under {base_subdir}")
+
+    base_dir = os.path.join(PARAMS['base_dir'], PARAMS['data_dir'],
+                             PARAMS['data_processed_dir'], base_subdir)
+
+    file_n_obs_dict = {}
+    for asset_region_dir in glob.glob(os.path.join(base_dir, '*')):
+        rets_dir = os.path.join(asset_region_dir, 'returns')
+        if not os.path.isdir(rets_dir):
+            continue
+        for rets_file in glob.glob(os.path.join(rets_dir, '*.csv')):
+            try:
+                rets_df = pd.read_csv(rets_file)
+                value_col = rets_df.columns[1]
+                file_n_obs_dict[os.path.basename(rets_file)] = int(
+                    rets_df[value_col].dropna().shape[0])
+            except Exception as e:
+                logging.warning(f"Failed to read {rets_file}: {e}")
+
+    def build_candidate_filenames(row) -> list:
+        asset = row['asset_class']
+        region = row['region']
+        feature = row['feature_type']
+        combo = row['signal_combo']
+        panel = row['panel_type']
+        method = row['reg_method']
+        horizon = int(row.get('horizon', 1))
+        rebalance = int(row.get('rebalance_freq', 5))
+        prefix = f"returns_{feature}_{combo}_{panel}_{method}"
+        suffix = f"_{asset}_{region}.csv"
+        candidates = [
+            f"{prefix}_h{horizon}_r{rebalance}{suffix}",
+            f"{prefix}_h{horizon}{suffix}",
+            f"{prefix}{suffix}",
+        ]
+        return candidates
+
+    def lookup(row):
+        for cand in build_candidate_filenames(row):
+            if cand in file_n_obs_dict:
+                return file_n_obs_dict[cand]
+        return np.nan
+
+    panel_df = panel_df.copy()
+    panel_df['n_obs'] = panel_df.apply(lookup, axis=1)
+    n_missing = panel_df['n_obs'].isna().sum()
+    if n_missing:
+        logging.warning(f"Could not resolve n_obs for {n_missing} panel rows in {base_subdir}")
+    logging.info(f"Panel n_obs summary ({base_subdir}):\n"
+                  f"{panel_df['n_obs'].describe()}")
+    return panel_df
+
+
+def attach_dsr_within_family(df: pd.DataFrame, family_cols: list,
+                              freq: int = 252) -> pd.DataFrame:
+    """
+    Attach a Deflated Sharpe Ratio ``dsr`` column to df, computing DSR
+    within each unique combination of ``family_cols``. Every configuration
+    in the same family contributes to the family variance and trial count
+    used in the DSR formula.
+
+    Args:
+        df: DataFrame of configuration-level metrics with ``sharpe``,
+            ``Skew``, ``Kurtosis``, and ``n_obs`` columns populated.
+        family_cols: Columns whose unique combinations define testing
+            families. Pass an empty list to treat all rows as one family.
+        freq: Periods per year for annualization (252 for daily).
+
+    Returns:
+        Copy of df with a new ``dsr`` column populated.
+    """
+    df_out = df.copy()
+    df_out['dsr'] = np.nan
+    if not family_cols:
+        family_iter = [((), df_out)]
+    else:
+        family_iter = df_out.groupby(family_cols, dropna=False)
+
+    for family_key, family_rows in family_iter:
+        dsr_vals = compute_dsr_family(
+            sharpes_annual=family_rows['sharpe'].values,
+            n_obs_arr=family_rows['n_obs'].values,
+            skews=family_rows['Skew'].values,
+            excess_kurtoses=family_rows['Kurtosis'].values,
+            freq=freq,
+        )
+        df_out.loc[family_rows.index, 'dsr'] = dsr_vals
+        logging.info(f"DSR family {family_key}: {len(family_rows)} trials, "
+                      f"top DSR = {np.nanmax(dsr_vals):.4f}, "
+                      f"n above {DSR_THRESHOLD} = {int(np.nansum(dsr_vals >= DSR_THRESHOLD))}")
+    return df_out
+
+
 def generate_event_study_tables(event_df: pd.DataFrame, output_dir: str) -> None:
     """
     Generate event study tables for the paper.
@@ -174,22 +348,28 @@ def generate_event_study_tables(event_df: pd.DataFrame, output_dir: str) -> None
     global_df = display_df[display_df['region'] == 'global'].copy()
     logging.info(f"Per-region configs: {len(per_region_df)}, global configs: {len(global_df)}")
 
+    if 'dsr' not in per_region_df.columns:
+        per_region_df = attach_dsr_within_family(per_region_df, family_cols=[])
+    if 'dsr' not in global_df.columns:
+        global_df = attach_dsr_within_family(global_df, family_cols=[])
+
     # Top per-region equity configs
     equity_top = per_region_df[(per_region_df['asset'] == 'equity') & (per_region_df['sharpe'] >= 0.5)].copy()
     equity_top = equity_top.sort_values('sharpe', ascending=False)
     equity_top = equity_top.drop_duplicates(subset=['theme', 'region', 'feature', 'window', 'sharpe'])
 
     equity_table = equity_top[['theme', 'feature', 'window', 'strategy', 'region',
-                                'sharpe', 'pct_days_in_position']].head(15).copy()
+                                'sharpe', 'dsr', 'pct_days_in_position']].head(15).copy()
     equity_table['theme'] = equity_table['theme'].str.replace('_', ' ')
     equity_table['feature'] = equity_table['feature'].str.replace('_', ' ')
     equity_table['region'] = equity_table['region'].map(
         {'americas': 'Americas', 'europe': 'Europe', 'apac': 'APAC'}
     ).fillna(equity_table['region'])
     equity_table['sharpe'] = equity_table['sharpe'].round(2)
+    equity_table['dsr'] = equity_table['dsr'].round(3)
     equity_table['pct_days_in_position'] = equity_table['pct_days_in_position'].round(1)
     equity_table.columns = ['Theme', 'Signal', 'Window', 'Strategy', 'Region',
-                             'Sharpe', 'Pct Days Active']
+                             'Sharpe', 'DSR', 'Pct Days Active']
 
     equity_path = os.path.join(output_dir, 'event_study_equity.csv')
     equity_table.to_csv(equity_path, index=False)
@@ -202,16 +382,17 @@ def generate_event_study_tables(event_df: pd.DataFrame, output_dir: str) -> None
     bond_top = bond_top.drop_duplicates(subset=['theme', 'region', 'feature', 'window', 'sharpe'])
 
     bond_table = bond_top[['theme', 'feature', 'window', 'strategy', 'region',
-                            'sharpe', 'pct_days_in_position']].head(15).copy()
+                            'sharpe', 'dsr', 'pct_days_in_position']].head(15).copy()
     bond_table['theme'] = bond_table['theme'].str.replace('_', ' ')
     bond_table['feature'] = bond_table['feature'].str.replace('_', ' ')
     bond_table['region'] = bond_table['region'].map(
         {'americas': 'Americas', 'europe': 'Europe', 'apac': 'APAC'}
     ).fillna(bond_table['region'])
     bond_table['sharpe'] = bond_table['sharpe'].round(2)
+    bond_table['dsr'] = bond_table['dsr'].round(3)
     bond_table['pct_days_in_position'] = bond_table['pct_days_in_position'].round(1)
     bond_table.columns = ['Theme', 'Signal', 'Window', 'Strategy', 'Region',
-                           'Sharpe', 'Pct Days Active']
+                           'Sharpe', 'DSR', 'Pct Days Active']
 
     bond_path = os.path.join(output_dir, 'event_study_bond.csv')
     bond_table.to_csv(bond_path, index=False)
@@ -224,18 +405,26 @@ def generate_event_study_tables(event_df: pd.DataFrame, output_dir: str) -> None
     global_top = global_top.drop_duplicates(subset=['asset', 'theme', 'feature', 'window', 'sharpe'])
 
     global_table = global_top[['asset', 'theme', 'feature', 'window', 'strategy',
-                                'sharpe', 'pct_days_in_position']].head(15).copy()
+                                'sharpe', 'dsr', 'pct_days_in_position']].head(15).copy()
     global_table['theme'] = global_table['theme'].str.replace('_', ' ')
     global_table['feature'] = global_table['feature'].str.replace('_', ' ')
     global_table['sharpe'] = global_table['sharpe'].round(2)
+    global_table['dsr'] = global_table['dsr'].round(3)
     global_table['pct_days_in_position'] = global_table['pct_days_in_position'].round(1)
     global_table.columns = ['Asset', 'Theme', 'Signal', 'Window', 'Strategy',
-                             'Sharpe', 'Pct Days Active']
+                             'Sharpe', 'DSR', 'Pct Days Active']
 
     global_path = os.path.join(output_dir, 'event_study_global.csv')
     global_table.to_csv(global_path, index=False)
     logging.info(f"Saved global event study table to {global_path}")
     logging.info(f"Global table:\n{global_table.to_string(index=False)}")
+
+    # Persist the full DSR-annotated per-region and global sets for the paper
+    # summary tables and for the distribution figure.
+    per_region_df.to_csv(os.path.join(output_dir, 'event_study_per_region_with_dsr.csv'),
+                          index=False)
+    global_df.to_csv(os.path.join(output_dir, 'event_study_global_with_dsr.csv'),
+                      index=False)
 
 
 def generate_panel_regression_table(panel_df: pd.DataFrame, output_dir: str) -> None:
@@ -343,7 +532,7 @@ def generate_panel_regime_table(panel_df: pd.DataFrame, model_type: str,
     subset = subset.head(top_n)
 
     display = subset[['asset_class', 'region', 'feature_type', 'signal_combo',
-                       'panel_type', 'reg_method', 'sharpe']].copy()
+                       'panel_type', 'reg_method', 'sharpe', 'dsr']].copy()
     display['asset_class'] = display['asset_class'].map(
         {'bond': 'Bond', 'equity': 'Equity'}).fillna(display['asset_class'])
     display['region'] = display['region'].map(
@@ -352,8 +541,9 @@ def generate_panel_regime_table(panel_df: pd.DataFrame, model_type: str,
     display['signal_combo'] = display['signal_combo'].str.replace('_', ' ')
     display['reg_method'] = display['reg_method'].str.replace('_', ' ')
     display['sharpe'] = display['sharpe'].round(3)
+    display['dsr'] = display['dsr'].round(3)
     display.columns = ['Asset', 'Region', 'Features', 'Signal Combo',
-                        'Panel Type', 'Method', 'Sharpe']
+                        'Panel Type', 'Method', 'Sharpe', 'DSR']
 
     fname = f'panel_{model_type}_h{horizon}_r{rebalance_freq}.csv'
     out_path = os.path.join(output_dir, fname)
@@ -383,6 +573,7 @@ def generate_panel_distribution_summary(panel_df: pd.DataFrame,
             d['rebalance_freq'] = 5
         for (h, r), sub in d.groupby(['horizon', 'rebalance_freq']):
             valid = sub['sharpe'].dropna()
+            dsr_valid = sub['dsr'].dropna() if 'dsr' in sub.columns else pd.Series(dtype=float)
             rows.append({
                 'Model': model_name,
                 'Horizon': int(h),
@@ -392,6 +583,8 @@ def generate_panel_distribution_summary(panel_df: pd.DataFrame,
                 'Median Sharpe': round(valid.median(), 3) if len(valid) else float('nan'),
                 'Best Sharpe': round(valid.max(), 3) if len(valid) else float('nan'),
                 'N Above 0.5': int((valid >= 0.5).sum()),
+                'Best DSR': round(dsr_valid.max(), 3) if len(dsr_valid) else float('nan'),
+                'N DSR Above 0.95': int((dsr_valid >= DSR_THRESHOLD).sum()),
             })
 
     summary = pd.DataFrame(rows).sort_values(['Model', 'Horizon', 'Rebalance'])
@@ -529,6 +722,9 @@ def print_summary_statistics(event_df: pd.DataFrame, panel_df: pd.DataFrame,
     logging.info(f"  Median Sharpe: {per_region['sharpe'].median():.4f}")
     logging.info(f"  Best equity Sharpe: {per_region[per_region['asset'] == 'equity']['sharpe'].max():.4f}")
     logging.info(f"  Best bond Sharpe: {per_region[per_region['asset'] == 'bond']['sharpe'].max():.4f}")
+    if 'dsr' in per_region.columns:
+        logging.info(f"  Best DSR: {per_region['dsr'].max():.4f}")
+        logging.info(f"  DSR >= 0.95: {int((per_region['dsr'] >= DSR_THRESHOLD).sum())}")
 
     logging.info(f"\nGlobal:")
     logging.info(f"  Total configs: {len(global_)}")
@@ -537,6 +733,9 @@ def print_summary_statistics(event_df: pd.DataFrame, panel_df: pd.DataFrame,
     logging.info(f"  Median Sharpe: {global_['sharpe'].median():.4f}")
     logging.info(f"  Best Sharpe (equity): {global_[global_['asset'] == 'equity']['sharpe'].max():.4f}")
     logging.info(f"  Best Sharpe (bond): {global_[global_['asset'] == 'bond']['sharpe'].max():.4f}")
+    if 'dsr' in global_.columns:
+        logging.info(f"  Best DSR: {global_['dsr'].max():.4f}")
+        logging.info(f"  DSR >= 0.95: {int((global_['dsr'] >= DSR_THRESHOLD).sum())}")
 
     logging.info(f"\nPanel Regression:")
     logging.info(f"  Total configs: {len(panel_df)}")
@@ -576,6 +775,45 @@ def main():
     event_df = load_event_study_results(valid_themes)
     panel_df = load_panel_regression_results()
     logistic_df = load_logistic_regression_results()
+
+    # Attach n_obs (T) and Deflated Sharpe Ratio (DSR) to every configuration
+    # before generating any display tables. DSR is computed within families
+    # matching how the paper reports results: per-region and pooled global for
+    # the event study, and per (horizon, rebalance_freq) regime for the two
+    # panel models.
+    event_df = compute_event_study_n_obs(event_df)
+    panel_df = compute_panel_n_obs(panel_df, 'panel_regression')
+    logistic_df = compute_panel_n_obs(logistic_df, 'panel_logistic_regression')
+    for panel_var_df in [panel_df, logistic_df]:
+        if 'horizon' not in panel_var_df.columns:
+            panel_var_df['horizon'] = 1
+        if 'rebalance_freq' not in panel_var_df.columns:
+            panel_var_df['rebalance_freq'] = 5
+    panel_df = attach_dsr_within_family(panel_df,
+                                         family_cols=['horizon', 'rebalance_freq'])
+    logistic_df = attach_dsr_within_family(logistic_df,
+                                            family_cols=['horizon', 'rebalance_freq'])
+
+    # Also attach DSR to the display-filtered event-study set (matching the
+    # 974 per-region and 372 global configuration counts reported in the paper).
+    display_event_df = event_df[
+        (event_df['feature'] != 'polarity_and_volume_chg')
+        & (event_df['strategy'].isin(['long', 'short', 'long_short', 'short_long']))
+    ].copy()
+    per_region_display_df = display_event_df[display_event_df['region'] != 'global'].copy()
+    global_display_df = display_event_df[display_event_df['region'] == 'global'].copy()
+    per_region_display_df = attach_dsr_within_family(per_region_display_df,
+                                                       family_cols=[])
+    global_display_df = attach_dsr_within_family(global_display_df, family_cols=[])
+    # Merge DSR back onto the full event_df so downstream generators and the
+    # summary printer see the same values that populate the display tables.
+    dsr_lookup_df = pd.concat([per_region_display_df, global_display_df],
+                                ignore_index=True)[
+        ['asset', 'region', 'feature', 'window', 'threshold', 'strategy',
+         'theme', 'dsr']]
+    event_df = event_df.merge(dsr_lookup_df, how='left',
+                               on=['asset', 'region', 'feature', 'window',
+                                    'threshold', 'strategy', 'theme'])
 
     # Generate tables
     generate_event_study_tables(event_df, output_dir)
