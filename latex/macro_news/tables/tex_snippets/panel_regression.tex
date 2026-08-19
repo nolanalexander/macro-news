@@ -1,0 +1,25 @@
+\begin{tabular}{llllllrr}
+\toprule
+Asset & Region & Features & Signal Combo & Panel Type & Method & Sharpe & DSR \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$, Rebalance $=1$)}} \\
+Equity & Americas & raw & baseline & random & lasso & 0.250 & 0.000 \\
+Equity & Americas & raw & surprise & fixed & elastic net & 0.154 & 0.000 \\
+Equity & Americas & vol scaled & surprise & fixed & elastic net & 0.154 & 0.000 \\
+Equity & Americas & raw & baseline & fixed & elastic net & 0.147 & 0.000 \\
+Equity & Americas & standardized & surprise & fixed & elastic net & 0.102 & 0.000 \\
+Equity & Americas & vol scaled & baseline & random & elastic net & 0.089 & 0.000 \\
+Equity & Americas & raw & baseline & random & elastic net & 0.086 & 0.000 \\
+Equity & Americas & standardized & baseline & random & elastic net & 0.080 & 0.000 \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$, Rebalance $=5$)}} \\
+Equity & Europe & standardized & cross sectional & fixed & relaxed lasso & 0.259 & 0.005 \\
+Equity & Europe & standardized & baseline & fixed & relaxed lasso & 0.259 & 0.005 \\
+Equity & APAC & raw & momentum & fixed & relaxed lasso & 0.222 & 0.002 \\
+Equity & APAC & raw & all features & fixed & relaxed lasso & 0.222 & 0.002 \\
+Equity & APAC & vol scaled & all features & fixed & relaxed lasso & 0.222 & 0.002 \\
+Equity & APAC & standardized & momentum & fixed & relaxed lasso & 0.222 & 0.002 \\
+Equity & APAC & vol scaled & momentum & fixed & relaxed lasso & 0.222 & 0.002 \\
+Equity & APAC & standardized & all features & fixed & relaxed lasso & 0.222 & 0.002 \\
+\bottomrule
+\end{tabular}

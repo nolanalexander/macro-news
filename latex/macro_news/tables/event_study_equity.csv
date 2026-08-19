@@ -1,16 +1,16 @@
 Theme,Signal,Window,Strategy,Region,Sharpe,DSR,Pct Days Active
-Labor Productivity,polarity,63,short_long,Europe,2.32,0.864,47.9
-Labor Productivity,polarity,63,long,Europe,1.32,0.437,38.8
-Labor Productivity,polarity,252,long,Europe,0.95,0.285,27.6
-Innovation,pos volume chg,63,long,Americas,0.75,0.013,3.4
-Productivity,polarity,252,long,Americas,0.74,0.017,38.7
-Employment,polarity,252,long,Americas,0.68,0.007,15.0
-Labor Productivity,polarity,252,short_long,Europe,0.65,0.172,41.6
+Labor Productivity,polarity,63,short_long,Europe,2.1,0.798,53.2
+Labor Productivity,polarity,63,long,Europe,1.36,0.459,39.5
+Labor Productivity,polarity,252,long,Europe,0.94,0.287,27.0
+Productivity,polarity,252,long_short,APAC,0.86,0.042,93.2
+Innovation,pos volume chg,63,long,Americas,0.75,0.015,3.4
+Productivity,polarity,252,long,Americas,0.74,0.019,38.7
+Employment,polarity,252,long,Americas,0.68,0.008,15.0
 Fiscal Policy,pos volume chg,252,long,Europe,0.63,0.0,0.2
-Crisis,polarity,252,short_long,Americas,0.61,0.007,58.4
-Innovation,polarity,252,long_short,Americas,0.6,0.006,65.2
-Central Bank Intervention,polarity,63,long,Americas,0.59,0.007,62.5
+Crisis,polarity,252,short_long,Americas,0.61,0.008,58.4
+Innovation,polarity,252,long_short,Americas,0.6,0.007,65.2
+Central Bank Intervention,polarity,63,long,Americas,0.59,0.008,62.5
 Innovation,pos volume chg,63,long,Europe,0.59,0.003,5.1
-Employment,polarity,63,long,Americas,0.59,0.003,12.7
-Productivity,polarity,63,long,Americas,0.58,0.005,42.1
-Crisis,pos volume chg,63,long,Americas,0.57,0.005,20.0
+Employment,polarity,63,long,Americas,0.59,0.004,12.7
+Productivity,polarity,63,long,Americas,0.58,0.006,42.1
+Crisis,pos volume chg,63,long,Americas,0.57,0.006,20.0

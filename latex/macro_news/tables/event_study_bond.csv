@@ -1,16 +1,16 @@
 Theme,Signal,Window,Strategy,Region,Sharpe,DSR,Pct Days Active
-Labor Productivity,polarity,63,long,APAC,1.38,0.44,5.1
-Labor Productivity,polarity,63,long,Americas,0.91,0.269,10.9
-Labor Productivity,polarity,63,short,Europe,0.87,0.345,24.1
-Labor Productivity,polarity,63,short,Americas,0.76,0.196,2.5
-Labor Productivity,polarity,63,long,Europe,0.72,0.35,42.2
-Innovation,polarity,63,long,Europe,0.67,0.0,1.4
-Fiscal Policy,polarity,63,short_long,Americas,0.66,0.01,54.4
-Inflation,pos volume chg,63,long,Americas,0.64,0.004,3.2
-Crisis,polarity,252,long_short,Europe,0.61,0.006,60.0
-Crisis,polarity,252,short,Europe,0.61,0.006,57.6
-Interest Rates,polarity,252,short_long,Americas,0.58,0.005,78.9
+Labor Productivity,polarity,252,short,Europe,1.81,0.599,20.5
+Labor Productivity,polarity,63,long,APAC,1.38,0.453,5.1
+Labor Productivity,polarity,63,long,Americas,0.91,0.276,10.9
+Labor Productivity,polarity,63,short,Europe,0.87,0.35,24.1
+Labor Productivity,polarity,63,short,Americas,0.76,0.203,2.5
+Labor Productivity,polarity,63,long,Europe,0.72,0.354,42.2
+Fiscal Policy,polarity,63,short_long,Americas,0.66,0.011,54.4
+Inflation,pos volume chg,63,long,Americas,0.64,0.005,3.2
+Financial Markets,polarity,252,short,Europe,0.58,0.005,33.1
+Interest Rates,polarity,252,short_long,Americas,0.58,0.006,78.9
 Crisis,neg volume chg,252,short,Europe,0.58,0.002,4.4
-Labor Productivity,polarity,252,long_short,Europe,0.58,0.286,20.5
-Fiscal Policy,polarity,252,short_long,Americas,0.57,0.004,44.9
-Innovation,polarity,252,long,Europe,0.51,0.0,1.0
+Fiscal Policy,polarity,252,short_long,Americas,0.57,0.005,44.9
+Innovation,polarity,63,long,Europe,0.54,0.0,1.0
+Crisis,polarity,252,short,Europe,0.52,0.003,55.6
+Growth,neg volume chg,63,long,Europe,0.51,0.0,0.1

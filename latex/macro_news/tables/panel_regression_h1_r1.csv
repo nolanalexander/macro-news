@@ -11,6 +11,6 @@ Equity,Americas,standardized,surprise,random,elastic net,0.07,0.0
 Equity,Americas,standardized,all features,random,elastic net,0.069,0.0
 Equity,Americas,vol scaled,surprise,random,elastic net,0.067,0.0
 Equity,Americas,vol scaled,momentum,fixed,elastic net,0.064,0.0
+Equity,APAC,raw,cross sectional,fixed,elastic net,0.059,0.0
 Equity,Americas,standardized,baseline,random,lasso,0.059,0.0
 Equity,Americas,standardized,baseline,fixed,elastic net,0.056,0.0
-Equity,Americas,standardized,baseline,fixed,lasso,0.055,0.0

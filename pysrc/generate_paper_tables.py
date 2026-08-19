@@ -832,6 +832,17 @@ def main():
     latex_dir = os.path.join(PARAMS['base_dir'], 'latex', 'macro_news', 'tables')
     copy_tables_to_latex(output_dir, latex_dir)
 
+    # Regenerate LaTeX tabular snippets so main.tex \input targets stay in sync.
+    import generate_latex_snippets
+    generate_latex_snippets.gen_gdelt_summary()
+    generate_latex_snippets.gen_event_study_per_region()
+    generate_latex_snippets.gen_event_study_global()
+    generate_latex_snippets.gen_panel_regression()
+    generate_latex_snippets.gen_panel_logistic()
+    generate_latex_snippets.gen_panel_summary()
+    generate_latex_snippets.gen_futures_equity()
+    generate_latex_snippets.gen_futures_bond()
+
     # Print summary
     print_summary_statistics(event_df, panel_df, logistic_df)
 

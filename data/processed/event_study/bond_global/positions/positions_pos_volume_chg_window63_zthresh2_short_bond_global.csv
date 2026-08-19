@@ -31640,13 +31640,13 @@ date,theme,country,position
 2024-08-27 00:00:00,Fiscal_Policy,United States,0.0
 2024-08-28 00:00:00,Fiscal_Policy,United States,0.0
 2024-08-29 00:00:00,Fiscal_Policy,United States,0.0
-2024-08-30 00:00:00,Fiscal_Policy,United States,0.0
-2024-09-02 00:00:00,Fiscal_Policy,United States,0.0
-2024-09-03 00:00:00,Fiscal_Policy,United States,0.0
-2024-09-04 00:00:00,Fiscal_Policy,United States,0.0
-2024-09-05 00:00:00,Fiscal_Policy,United States,0.0
-2024-09-06 00:00:00,Fiscal_Policy,United States,0.0
-2024-09-09 00:00:00,Fiscal_Policy,United States,0.0
+2024-08-30 00:00:00,Fiscal_Policy,United States,-1.0
+2024-09-02 00:00:00,Fiscal_Policy,United States,-1.0
+2024-09-03 00:00:00,Fiscal_Policy,United States,-1.0
+2024-09-04 00:00:00,Fiscal_Policy,United States,-1.0
+2024-09-05 00:00:00,Fiscal_Policy,United States,-1.0
+2024-09-06 00:00:00,Fiscal_Policy,United States,-1.0
+2024-09-09 00:00:00,Fiscal_Policy,United States,-1.0
 2024-09-10 00:00:00,Fiscal_Policy,United States,-1.0
 2024-09-11 00:00:00,Fiscal_Policy,United States,-1.0
 2024-09-12 00:00:00,Fiscal_Policy,United States,-1.0
@@ -31660,14 +31660,14 @@ date,theme,country,position
 2024-09-24 00:00:00,Fiscal_Policy,United States,-1.0
 2024-09-25 00:00:00,Fiscal_Policy,United States,-1.0
 2024-09-26 00:00:00,Fiscal_Policy,United States,-1.0
-2024-09-27 00:00:00,Fiscal_Policy,United States,0.0
-2024-09-30 00:00:00,Fiscal_Policy,United States,0.0
-2024-10-01 00:00:00,Fiscal_Policy,United States,0.0
-2024-10-02 00:00:00,Fiscal_Policy,United States,0.0
-2024-10-03 00:00:00,Fiscal_Policy,United States,0.0
-2024-10-04 00:00:00,Fiscal_Policy,United States,0.0
-2024-10-07 00:00:00,Fiscal_Policy,United States,0.0
-2024-10-08 00:00:00,Fiscal_Policy,United States,0.0
+2024-09-27 00:00:00,Fiscal_Policy,United States,-1.0
+2024-09-30 00:00:00,Fiscal_Policy,United States,-1.0
+2024-10-01 00:00:00,Fiscal_Policy,United States,-1.0
+2024-10-02 00:00:00,Fiscal_Policy,United States,-1.0
+2024-10-03 00:00:00,Fiscal_Policy,United States,-1.0
+2024-10-04 00:00:00,Fiscal_Policy,United States,-1.0
+2024-10-07 00:00:00,Fiscal_Policy,United States,-1.0
+2024-10-08 00:00:00,Fiscal_Policy,United States,-1.0
 2024-10-09 00:00:00,Fiscal_Policy,United States,0.0
 2024-10-10 00:00:00,Fiscal_Policy,United States,0.0
 2024-10-11 00:00:00,Fiscal_Policy,United States,0.0
@@ -31854,16 +31854,16 @@ date,theme,country,position
 2025-07-10 00:00:00,Fiscal_Policy,United States,-1.0
 2025-07-11 00:00:00,Fiscal_Policy,United States,-1.0
 2025-07-14 00:00:00,Fiscal_Policy,United States,-1.0
-2025-07-15 00:00:00,Fiscal_Policy,United States,0.0
-2025-07-16 00:00:00,Fiscal_Policy,United States,0.0
-2025-07-17 00:00:00,Fiscal_Policy,United States,0.0
-2025-07-18 00:00:00,Fiscal_Policy,United States,0.0
-2025-07-21 00:00:00,Fiscal_Policy,United States,0.0
-2025-07-22 00:00:00,Fiscal_Policy,United States,0.0
-2025-07-23 00:00:00,Fiscal_Policy,United States,0.0
-2025-07-24 00:00:00,Fiscal_Policy,United States,0.0
-2025-07-25 00:00:00,Fiscal_Policy,United States,0.0
-2025-07-28 00:00:00,Fiscal_Policy,United States,0.0
+2025-07-15 00:00:00,Fiscal_Policy,United States,-1.0
+2025-07-16 00:00:00,Fiscal_Policy,United States,-1.0
+2025-07-17 00:00:00,Fiscal_Policy,United States,-1.0
+2025-07-18 00:00:00,Fiscal_Policy,United States,-1.0
+2025-07-21 00:00:00,Fiscal_Policy,United States,-1.0
+2025-07-22 00:00:00,Fiscal_Policy,United States,-1.0
+2025-07-23 00:00:00,Fiscal_Policy,United States,-1.0
+2025-07-24 00:00:00,Fiscal_Policy,United States,-1.0
+2025-07-25 00:00:00,Fiscal_Policy,United States,-1.0
+2025-07-28 00:00:00,Fiscal_Policy,United States,-1.0
 2025-07-29 00:00:00,Fiscal_Policy,United States,0.0
 2025-07-30 00:00:00,Fiscal_Policy,United States,0.0
 2025-07-31 00:00:00,Fiscal_Policy,United States,0.0
@@ -31876,16 +31876,16 @@ date,theme,country,position
 2025-08-11 00:00:00,Fiscal_Policy,United States,-1.0
 2025-08-12 00:00:00,Fiscal_Policy,United States,-1.0
 2025-08-13 00:00:00,Fiscal_Policy,United States,-1.0
-2025-08-14 00:00:00,Fiscal_Policy,United States,0.0
-2025-08-15 00:00:00,Fiscal_Policy,United States,0.0
-2025-08-18 00:00:00,Fiscal_Policy,United States,0.0
-2025-08-19 00:00:00,Fiscal_Policy,United States,0.0
-2025-08-20 00:00:00,Fiscal_Policy,United States,0.0
-2025-08-21 00:00:00,Fiscal_Policy,United States,0.0
-2025-08-22 00:00:00,Fiscal_Policy,United States,0.0
-2025-08-25 00:00:00,Fiscal_Policy,United States,0.0
-2025-08-26 00:00:00,Fiscal_Policy,United States,0.0
-2025-08-27 00:00:00,Fiscal_Policy,United States,0.0
+2025-08-14 00:00:00,Fiscal_Policy,United States,-1.0
+2025-08-15 00:00:00,Fiscal_Policy,United States,-1.0
+2025-08-18 00:00:00,Fiscal_Policy,United States,-1.0
+2025-08-19 00:00:00,Fiscal_Policy,United States,-1.0
+2025-08-20 00:00:00,Fiscal_Policy,United States,-1.0
+2025-08-21 00:00:00,Fiscal_Policy,United States,-1.0
+2025-08-22 00:00:00,Fiscal_Policy,United States,-1.0
+2025-08-25 00:00:00,Fiscal_Policy,United States,-1.0
+2025-08-26 00:00:00,Fiscal_Policy,United States,-1.0
+2025-08-27 00:00:00,Fiscal_Policy,United States,-1.0
 2025-08-28 00:00:00,Fiscal_Policy,United States,0.0
 2025-08-29 00:00:00,Fiscal_Policy,United States,0.0
 2025-09-01 00:00:00,Fiscal_Policy,United States,0.0
@@ -31896,30 +31896,30 @@ date,theme,country,position
 2025-09-08 00:00:00,Fiscal_Policy,United States,-1.0
 2025-09-09 00:00:00,Fiscal_Policy,United States,-1.0
 2025-09-10 00:00:00,Fiscal_Policy,United States,-1.0
-2025-09-11 00:00:00,Fiscal_Policy,United States,0.0
-2025-09-12 00:00:00,Fiscal_Policy,United States,0.0
+2025-09-11 00:00:00,Fiscal_Policy,United States,-1.0
+2025-09-12 00:00:00,Fiscal_Policy,United States,-1.0
 2025-09-15 00:00:00,Fiscal_Policy,United States,-1.0
 2025-09-16 00:00:00,Fiscal_Policy,United States,-1.0
 2025-09-17 00:00:00,Fiscal_Policy,United States,-1.0
-2025-09-18 00:00:00,Fiscal_Policy,United States,0.0
-2025-09-19 00:00:00,Fiscal_Policy,United States,0.0
+2025-09-18 00:00:00,Fiscal_Policy,United States,-1.0
+2025-09-19 00:00:00,Fiscal_Policy,United States,-1.0
 2025-09-22 00:00:00,Fiscal_Policy,United States,-1.0
 2025-09-23 00:00:00,Fiscal_Policy,United States,-1.0
-2025-09-24 00:00:00,Fiscal_Policy,United States,-1.0
+2025-09-24 00:00:00,Fiscal_Policy,United States,0.0
 2025-09-25 00:00:00,Fiscal_Policy,United States,0.0
 2025-09-26 00:00:00,Fiscal_Policy,United States,0.0
 2025-09-29 00:00:00,Fiscal_Policy,United States,-1.0
 2025-09-30 00:00:00,Fiscal_Policy,United States,-1.0
 2025-10-01 00:00:00,Fiscal_Policy,United States,-1.0
-2025-10-02 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-03 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-06 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-07 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-08 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-09 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-10 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-13 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-14 00:00:00,Fiscal_Policy,United States,0.0
+2025-10-02 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-03 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-06 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-07 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-08 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-09 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-10 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-13 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-14 00:00:00,Fiscal_Policy,United States,-1.0
 2025-10-15 00:00:00,Fiscal_Policy,United States,0.0
 2025-10-16 00:00:00,Fiscal_Policy,United States,0.0
 2025-10-17 00:00:00,Fiscal_Policy,United States,0.0
@@ -31928,28 +31928,28 @@ date,theme,country,position
 2025-10-22 00:00:00,Fiscal_Policy,United States,-1.0
 2025-10-23 00:00:00,Fiscal_Policy,United States,-1.0
 2025-10-24 00:00:00,Fiscal_Policy,United States,-1.0
-2025-10-27 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-28 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-29 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-30 00:00:00,Fiscal_Policy,United States,0.0
-2025-10-31 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-03 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-04 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-05 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-06 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-07 00:00:00,Fiscal_Policy,United States,0.0
+2025-10-27 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-28 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-29 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-30 00:00:00,Fiscal_Policy,United States,-1.0
+2025-10-31 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-03 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-04 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-05 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-06 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-07 00:00:00,Fiscal_Policy,United States,-1.0
 2025-11-10 00:00:00,Fiscal_Policy,United States,-1.0
 2025-11-11 00:00:00,Fiscal_Policy,United States,-1.0
 2025-11-12 00:00:00,Fiscal_Policy,United States,-1.0
-2025-11-13 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-14 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-17 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-18 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-19 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-20 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-21 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-24 00:00:00,Fiscal_Policy,United States,0.0
-2025-11-25 00:00:00,Fiscal_Policy,United States,0.0
+2025-11-13 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-14 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-17 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-18 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-19 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-20 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-21 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-24 00:00:00,Fiscal_Policy,United States,-1.0
+2025-11-25 00:00:00,Fiscal_Policy,United States,-1.0
 2025-11-26 00:00:00,Fiscal_Policy,United States,0.0
 2025-11-27 00:00:00,Fiscal_Policy,United States,0.0
 2025-11-28 00:00:00,Fiscal_Policy,United States,0.0
@@ -34032,17 +34032,17 @@ date,theme,country,position
 2025-09-15 00:00:00,Fiscal_Policy,Canada,-1.0
 2025-09-16 00:00:00,Fiscal_Policy,Canada,-1.0
 2025-09-17 00:00:00,Fiscal_Policy,Canada,-1.0
-2025-09-18 00:00:00,Fiscal_Policy,Canada,0.0
-2025-09-19 00:00:00,Fiscal_Policy,Canada,0.0
-2025-09-22 00:00:00,Fiscal_Policy,Canada,0.0
-2025-09-23 00:00:00,Fiscal_Policy,Canada,0.0
-2025-09-24 00:00:00,Fiscal_Policy,Canada,0.0
-2025-09-25 00:00:00,Fiscal_Policy,Canada,0.0
-2025-09-26 00:00:00,Fiscal_Policy,Canada,0.0
-2025-09-29 00:00:00,Fiscal_Policy,Canada,0.0
-2025-09-30 00:00:00,Fiscal_Policy,Canada,0.0
-2025-10-01 00:00:00,Fiscal_Policy,Canada,0.0
-2025-10-02 00:00:00,Fiscal_Policy,Canada,0.0
+2025-09-18 00:00:00,Fiscal_Policy,Canada,-1.0
+2025-09-19 00:00:00,Fiscal_Policy,Canada,-1.0
+2025-09-22 00:00:00,Fiscal_Policy,Canada,-1.0
+2025-09-23 00:00:00,Fiscal_Policy,Canada,-1.0
+2025-09-24 00:00:00,Fiscal_Policy,Canada,-1.0
+2025-09-25 00:00:00,Fiscal_Policy,Canada,-1.0
+2025-09-26 00:00:00,Fiscal_Policy,Canada,-1.0
+2025-09-29 00:00:00,Fiscal_Policy,Canada,-1.0
+2025-09-30 00:00:00,Fiscal_Policy,Canada,-1.0
+2025-10-01 00:00:00,Fiscal_Policy,Canada,-1.0
+2025-10-02 00:00:00,Fiscal_Policy,Canada,-1.0
 2025-10-03 00:00:00,Fiscal_Policy,Canada,0.0
 2025-10-06 00:00:00,Fiscal_Policy,Canada,0.0
 2025-10-07 00:00:00,Fiscal_Policy,Canada,0.0
@@ -38279,16 +38279,16 @@ date,theme,country,position
 2025-08-25 00:00:00,Fiscal_Policy,France,-1.0
 2025-08-26 00:00:00,Fiscal_Policy,France,-1.0
 2025-08-27 00:00:00,Fiscal_Policy,France,-1.0
-2025-08-28 00:00:00,Fiscal_Policy,France,0.0
-2025-08-29 00:00:00,Fiscal_Policy,France,0.0
-2025-09-01 00:00:00,Fiscal_Policy,France,0.0
-2025-09-02 00:00:00,Fiscal_Policy,France,0.0
-2025-09-03 00:00:00,Fiscal_Policy,France,0.0
-2025-09-04 00:00:00,Fiscal_Policy,France,0.0
-2025-09-05 00:00:00,Fiscal_Policy,France,0.0
-2025-09-08 00:00:00,Fiscal_Policy,France,0.0
-2025-09-09 00:00:00,Fiscal_Policy,France,0.0
-2025-09-10 00:00:00,Fiscal_Policy,France,0.0
+2025-08-28 00:00:00,Fiscal_Policy,France,-1.0
+2025-08-29 00:00:00,Fiscal_Policy,France,-1.0
+2025-09-01 00:00:00,Fiscal_Policy,France,-1.0
+2025-09-02 00:00:00,Fiscal_Policy,France,-1.0
+2025-09-03 00:00:00,Fiscal_Policy,France,-1.0
+2025-09-04 00:00:00,Fiscal_Policy,France,-1.0
+2025-09-05 00:00:00,Fiscal_Policy,France,-1.0
+2025-09-08 00:00:00,Fiscal_Policy,France,-1.0
+2025-09-09 00:00:00,Fiscal_Policy,France,-1.0
+2025-09-10 00:00:00,Fiscal_Policy,France,-1.0
 2025-09-11 00:00:00,Fiscal_Policy,France,0.0
 2025-09-12 00:00:00,Fiscal_Policy,France,0.0
 2025-09-15 00:00:00,Fiscal_Policy,France,0.0
@@ -188857,11 +188857,11 @@ date,theme,country,position
 2025-07-30 00:00:00,Crisis,United States,-1.0
 2025-07-31 00:00:00,Crisis,United States,-1.0
 2025-08-01 00:00:00,Crisis,United States,-1.0
-2025-08-04 00:00:00,Crisis,United States,-1.0
-2025-08-05 00:00:00,Crisis,United States,-1.0
-2025-08-06 00:00:00,Crisis,United States,-1.0
-2025-08-07 00:00:00,Crisis,United States,-1.0
-2025-08-08 00:00:00,Crisis,United States,-1.0
+2025-08-04 00:00:00,Crisis,United States,0.0
+2025-08-05 00:00:00,Crisis,United States,0.0
+2025-08-06 00:00:00,Crisis,United States,0.0
+2025-08-07 00:00:00,Crisis,United States,0.0
+2025-08-08 00:00:00,Crisis,United States,0.0
 2025-08-11 00:00:00,Crisis,United States,0.0
 2025-08-12 00:00:00,Crisis,United States,0.0
 2025-08-13 00:00:00,Crisis,United States,0.0
@@ -188884,11 +188884,11 @@ date,theme,country,position
 2025-09-05 00:00:00,Crisis,United States,-1.0
 2025-09-08 00:00:00,Crisis,United States,-1.0
 2025-09-09 00:00:00,Crisis,United States,-1.0
-2025-09-10 00:00:00,Crisis,United States,-1.0
-2025-09-11 00:00:00,Crisis,United States,-1.0
-2025-09-12 00:00:00,Crisis,United States,-1.0
-2025-09-15 00:00:00,Crisis,United States,-1.0
-2025-09-16 00:00:00,Crisis,United States,-1.0
+2025-09-10 00:00:00,Crisis,United States,0.0
+2025-09-11 00:00:00,Crisis,United States,0.0
+2025-09-12 00:00:00,Crisis,United States,0.0
+2025-09-15 00:00:00,Crisis,United States,0.0
+2025-09-16 00:00:00,Crisis,United States,0.0
 2025-09-17 00:00:00,Crisis,United States,0.0
 2025-09-18 00:00:00,Crisis,United States,0.0
 2025-09-19 00:00:00,Crisis,United States,0.0
@@ -188917,17 +188917,17 @@ date,theme,country,position
 2025-10-22 00:00:00,Crisis,United States,-1.0
 2025-10-23 00:00:00,Crisis,United States,-1.0
 2025-10-24 00:00:00,Crisis,United States,-1.0
-2025-10-27 00:00:00,Crisis,United States,-1.0
-2025-10-28 00:00:00,Crisis,United States,-1.0
-2025-10-29 00:00:00,Crisis,United States,-1.0
-2025-10-30 00:00:00,Crisis,United States,-1.0
-2025-10-31 00:00:00,Crisis,United States,-1.0
-2025-11-03 00:00:00,Crisis,United States,-1.0
-2025-11-04 00:00:00,Crisis,United States,-1.0
-2025-11-05 00:00:00,Crisis,United States,-1.0
-2025-11-06 00:00:00,Crisis,United States,-1.0
-2025-11-07 00:00:00,Crisis,United States,-1.0
-2025-11-10 00:00:00,Crisis,United States,-1.0
+2025-10-27 00:00:00,Crisis,United States,0.0
+2025-10-28 00:00:00,Crisis,United States,0.0
+2025-10-29 00:00:00,Crisis,United States,0.0
+2025-10-30 00:00:00,Crisis,United States,0.0
+2025-10-31 00:00:00,Crisis,United States,0.0
+2025-11-03 00:00:00,Crisis,United States,0.0
+2025-11-04 00:00:00,Crisis,United States,0.0
+2025-11-05 00:00:00,Crisis,United States,0.0
+2025-11-06 00:00:00,Crisis,United States,0.0
+2025-11-07 00:00:00,Crisis,United States,0.0
+2025-11-10 00:00:00,Crisis,United States,0.0
 2025-11-11 00:00:00,Crisis,United States,0.0
 2025-11-12 00:00:00,Crisis,United States,0.0
 2025-11-13 00:00:00,Crisis,United States,0.0
@@ -190972,19 +190972,19 @@ date,theme,country,position
 2025-06-11 00:00:00,Crisis,Canada,-1.0
 2025-06-12 00:00:00,Crisis,Canada,-1.0
 2025-06-13 00:00:00,Crisis,Canada,-1.0
-2025-07-02 00:00:00,Crisis,Canada,-1.0
-2025-07-03 00:00:00,Crisis,Canada,-1.0
-2025-07-04 00:00:00,Crisis,Canada,-1.0
+2025-07-02 00:00:00,Crisis,Canada,0.0
+2025-07-03 00:00:00,Crisis,Canada,0.0
+2025-07-04 00:00:00,Crisis,Canada,0.0
 2025-07-07 00:00:00,Crisis,Canada,-1.0
 2025-07-08 00:00:00,Crisis,Canada,-1.0
 2025-07-09 00:00:00,Crisis,Canada,-1.0
-2025-07-10 00:00:00,Crisis,Canada,0.0
-2025-07-11 00:00:00,Crisis,Canada,0.0
-2025-07-14 00:00:00,Crisis,Canada,0.0
-2025-07-15 00:00:00,Crisis,Canada,0.0
-2025-07-16 00:00:00,Crisis,Canada,0.0
-2025-07-17 00:00:00,Crisis,Canada,0.0
-2025-07-18 00:00:00,Crisis,Canada,0.0
+2025-07-10 00:00:00,Crisis,Canada,-1.0
+2025-07-11 00:00:00,Crisis,Canada,-1.0
+2025-07-14 00:00:00,Crisis,Canada,-1.0
+2025-07-15 00:00:00,Crisis,Canada,-1.0
+2025-07-16 00:00:00,Crisis,Canada,-1.0
+2025-07-17 00:00:00,Crisis,Canada,-1.0
+2025-07-18 00:00:00,Crisis,Canada,-1.0
 2025-07-21 00:00:00,Crisis,Canada,0.0
 2025-07-22 00:00:00,Crisis,Canada,0.0
 2025-07-23 00:00:00,Crisis,Canada,0.0
@@ -191015,13 +191015,13 @@ date,theme,country,position
 2025-08-27 00:00:00,Crisis,Canada,-1.0
 2025-08-28 00:00:00,Crisis,Canada,-1.0
 2025-08-29 00:00:00,Crisis,Canada,-1.0
-2025-09-01 00:00:00,Crisis,Canada,-1.0
-2025-09-02 00:00:00,Crisis,Canada,-1.0
-2025-09-03 00:00:00,Crisis,Canada,-1.0
-2025-09-04 00:00:00,Crisis,Canada,-1.0
-2025-09-05 00:00:00,Crisis,Canada,-1.0
-2025-09-08 00:00:00,Crisis,Canada,-1.0
-2025-09-09 00:00:00,Crisis,Canada,-1.0
+2025-09-01 00:00:00,Crisis,Canada,0.0
+2025-09-02 00:00:00,Crisis,Canada,0.0
+2025-09-03 00:00:00,Crisis,Canada,0.0
+2025-09-04 00:00:00,Crisis,Canada,0.0
+2025-09-05 00:00:00,Crisis,Canada,0.0
+2025-09-08 00:00:00,Crisis,Canada,0.0
+2025-09-09 00:00:00,Crisis,Canada,0.0
 2025-09-10 00:00:00,Crisis,Canada,0.0
 2025-09-11 00:00:00,Crisis,Canada,0.0
 2025-09-12 00:00:00,Crisis,Canada,0.0
@@ -191064,14 +191064,14 @@ date,theme,country,position
 2025-11-04 00:00:00,Crisis,Canada,-1.0
 2025-11-05 00:00:00,Crisis,Canada,-1.0
 2025-11-06 00:00:00,Crisis,Canada,-1.0
-2025-11-07 00:00:00,Crisis,Canada,-1.0
-2025-11-10 00:00:00,Crisis,Canada,-1.0
-2025-11-11 00:00:00,Crisis,Canada,-1.0
-2025-11-12 00:00:00,Crisis,Canada,-1.0
-2025-11-13 00:00:00,Crisis,Canada,-1.0
-2025-11-14 00:00:00,Crisis,Canada,-1.0
-2025-11-17 00:00:00,Crisis,Canada,-1.0
-2025-11-18 00:00:00,Crisis,Canada,-1.0
+2025-11-07 00:00:00,Crisis,Canada,0.0
+2025-11-10 00:00:00,Crisis,Canada,0.0
+2025-11-11 00:00:00,Crisis,Canada,0.0
+2025-11-12 00:00:00,Crisis,Canada,0.0
+2025-11-13 00:00:00,Crisis,Canada,0.0
+2025-11-14 00:00:00,Crisis,Canada,0.0
+2025-11-17 00:00:00,Crisis,Canada,0.0
+2025-11-18 00:00:00,Crisis,Canada,0.0
 2025-11-19 00:00:00,Crisis,Canada,0.0
 2025-11-20 00:00:00,Crisis,Canada,0.0
 2025-11-21 00:00:00,Crisis,Canada,0.0
@@ -193101,11 +193101,11 @@ date,theme,country,position
 2025-05-29 00:00:00,Crisis,Germany,-1.0
 2025-05-30 00:00:00,Crisis,Germany,-1.0
 2025-06-02 00:00:00,Crisis,Germany,-1.0
-2025-06-03 00:00:00,Crisis,Germany,-1.0
-2025-06-04 00:00:00,Crisis,Germany,-1.0
-2025-06-05 00:00:00,Crisis,Germany,-1.0
-2025-06-06 00:00:00,Crisis,Germany,-1.0
-2025-06-09 00:00:00,Crisis,Germany,-1.0
+2025-06-03 00:00:00,Crisis,Germany,0.0
+2025-06-04 00:00:00,Crisis,Germany,0.0
+2025-06-05 00:00:00,Crisis,Germany,0.0
+2025-06-06 00:00:00,Crisis,Germany,0.0
+2025-06-09 00:00:00,Crisis,Germany,0.0
 2025-06-10 00:00:00,Crisis,Germany,0.0
 2025-06-11 00:00:00,Crisis,Germany,0.0
 2025-06-12 00:00:00,Crisis,Germany,0.0
@@ -193142,11 +193142,11 @@ date,theme,country,position
 2025-08-12 00:00:00,Crisis,Germany,-1.0
 2025-08-13 00:00:00,Crisis,Germany,-1.0
 2025-08-14 00:00:00,Crisis,Germany,-1.0
-2025-08-15 00:00:00,Crisis,Germany,-1.0
-2025-08-18 00:00:00,Crisis,Germany,-1.0
-2025-08-19 00:00:00,Crisis,Germany,-1.0
-2025-08-20 00:00:00,Crisis,Germany,-1.0
-2025-08-21 00:00:00,Crisis,Germany,-1.0
+2025-08-15 00:00:00,Crisis,Germany,0.0
+2025-08-18 00:00:00,Crisis,Germany,0.0
+2025-08-19 00:00:00,Crisis,Germany,0.0
+2025-08-20 00:00:00,Crisis,Germany,0.0
+2025-08-21 00:00:00,Crisis,Germany,0.0
 2025-08-22 00:00:00,Crisis,Germany,0.0
 2025-08-25 00:00:00,Crisis,Germany,0.0
 2025-08-26 00:00:00,Crisis,Germany,0.0
@@ -193200,11 +193200,11 @@ date,theme,country,position
 2025-10-31 00:00:00,Crisis,Germany,-1.0
 2025-11-03 00:00:00,Crisis,Germany,-1.0
 2025-11-04 00:00:00,Crisis,Germany,-1.0
-2025-11-05 00:00:00,Crisis,Germany,-1.0
-2025-11-06 00:00:00,Crisis,Germany,-1.0
-2025-11-07 00:00:00,Crisis,Germany,-1.0
-2025-11-10 00:00:00,Crisis,Germany,-1.0
-2025-11-11 00:00:00,Crisis,Germany,-1.0
+2025-11-05 00:00:00,Crisis,Germany,0.0
+2025-11-06 00:00:00,Crisis,Germany,0.0
+2025-11-07 00:00:00,Crisis,Germany,0.0
+2025-11-10 00:00:00,Crisis,Germany,0.0
+2025-11-11 00:00:00,Crisis,Germany,0.0
 2025-11-12 00:00:00,Crisis,Germany,0.0
 2025-11-13 00:00:00,Crisis,Germany,0.0
 2025-11-14 00:00:00,Crisis,Germany,0.0
@@ -194979,22 +194979,22 @@ date,theme,country,position
 2024-05-29 00:00:00,Crisis,France,0.0
 2024-05-30 00:00:00,Crisis,France,0.0
 2024-05-31 00:00:00,Crisis,France,0.0
-2024-06-03 00:00:00,Crisis,France,0.0
-2024-06-04 00:00:00,Crisis,France,0.0
-2024-06-05 00:00:00,Crisis,France,0.0
-2024-06-06 00:00:00,Crisis,France,0.0
-2024-06-07 00:00:00,Crisis,France,0.0
-2024-06-10 00:00:00,Crisis,France,0.0
-2024-06-11 00:00:00,Crisis,France,0.0
-2024-06-12 00:00:00,Crisis,France,0.0
-2024-06-13 00:00:00,Crisis,France,0.0
-2024-06-14 00:00:00,Crisis,France,0.0
-2024-06-17 00:00:00,Crisis,France,0.0
-2024-06-18 00:00:00,Crisis,France,0.0
-2024-06-19 00:00:00,Crisis,France,0.0
-2024-06-20 00:00:00,Crisis,France,0.0
-2024-06-21 00:00:00,Crisis,France,0.0
-2024-06-24 00:00:00,Crisis,France,0.0
+2024-06-03 00:00:00,Crisis,France,-1.0
+2024-06-04 00:00:00,Crisis,France,-1.0
+2024-06-05 00:00:00,Crisis,France,-1.0
+2024-06-06 00:00:00,Crisis,France,-1.0
+2024-06-07 00:00:00,Crisis,France,-1.0
+2024-06-10 00:00:00,Crisis,France,-1.0
+2024-06-11 00:00:00,Crisis,France,-1.0
+2024-06-12 00:00:00,Crisis,France,-1.0
+2024-06-13 00:00:00,Crisis,France,-1.0
+2024-06-14 00:00:00,Crisis,France,-1.0
+2024-06-17 00:00:00,Crisis,France,-1.0
+2024-06-18 00:00:00,Crisis,France,-1.0
+2024-06-19 00:00:00,Crisis,France,-1.0
+2024-06-20 00:00:00,Crisis,France,-1.0
+2024-06-21 00:00:00,Crisis,France,-1.0
+2024-06-24 00:00:00,Crisis,France,-1.0
 2024-06-25 00:00:00,Crisis,France,-1.0
 2024-06-26 00:00:00,Crisis,France,-1.0
 2024-06-27 00:00:00,Crisis,France,-1.0
@@ -195249,11 +195249,11 @@ date,theme,country,position
 2025-06-12 00:00:00,Crisis,France,-1.0
 2025-06-13 00:00:00,Crisis,France,-1.0
 2025-07-02 00:00:00,Crisis,France,-1.0
-2025-07-03 00:00:00,Crisis,France,-1.0
-2025-07-04 00:00:00,Crisis,France,-1.0
-2025-07-07 00:00:00,Crisis,France,-1.0
-2025-07-08 00:00:00,Crisis,France,-1.0
-2025-07-09 00:00:00,Crisis,France,-1.0
+2025-07-03 00:00:00,Crisis,France,0.0
+2025-07-04 00:00:00,Crisis,France,0.0
+2025-07-07 00:00:00,Crisis,France,0.0
+2025-07-08 00:00:00,Crisis,France,0.0
+2025-07-09 00:00:00,Crisis,France,0.0
 2025-07-10 00:00:00,Crisis,France,0.0
 2025-07-11 00:00:00,Crisis,France,0.0
 2025-07-14 00:00:00,Crisis,France,0.0
@@ -195272,11 +195272,11 @@ date,theme,country,position
 2025-07-31 00:00:00,Crisis,France,-1.0
 2025-08-01 00:00:00,Crisis,France,-1.0
 2025-08-04 00:00:00,Crisis,France,-1.0
-2025-08-05 00:00:00,Crisis,France,-1.0
-2025-08-06 00:00:00,Crisis,France,-1.0
-2025-08-07 00:00:00,Crisis,France,-1.0
-2025-08-08 00:00:00,Crisis,France,-1.0
-2025-08-11 00:00:00,Crisis,France,-1.0
+2025-08-05 00:00:00,Crisis,France,0.0
+2025-08-06 00:00:00,Crisis,France,0.0
+2025-08-07 00:00:00,Crisis,France,0.0
+2025-08-08 00:00:00,Crisis,France,0.0
+2025-08-11 00:00:00,Crisis,France,0.0
 2025-08-12 00:00:00,Crisis,France,0.0
 2025-08-13 00:00:00,Crisis,France,0.0
 2025-08-14 00:00:00,Crisis,France,0.0
@@ -195326,11 +195326,11 @@ date,theme,country,position
 2025-10-15 00:00:00,Crisis,France,-1.0
 2025-10-16 00:00:00,Crisis,France,-1.0
 2025-10-17 00:00:00,Crisis,France,-1.0
-2025-10-20 00:00:00,Crisis,France,-1.0
-2025-10-21 00:00:00,Crisis,France,-1.0
-2025-10-22 00:00:00,Crisis,France,-1.0
-2025-10-23 00:00:00,Crisis,France,-1.0
-2025-10-24 00:00:00,Crisis,France,-1.0
+2025-10-20 00:00:00,Crisis,France,0.0
+2025-10-21 00:00:00,Crisis,France,0.0
+2025-10-22 00:00:00,Crisis,France,0.0
+2025-10-23 00:00:00,Crisis,France,0.0
+2025-10-24 00:00:00,Crisis,France,0.0
 2025-10-27 00:00:00,Crisis,France,-1.0
 2025-10-28 00:00:00,Crisis,France,-1.0
 2025-10-29 00:00:00,Crisis,France,-1.0
@@ -195341,11 +195341,11 @@ date,theme,country,position
 2025-11-05 00:00:00,Crisis,France,-1.0
 2025-11-06 00:00:00,Crisis,France,-1.0
 2025-11-07 00:00:00,Crisis,France,-1.0
-2025-11-10 00:00:00,Crisis,France,-1.0
-2025-11-11 00:00:00,Crisis,France,-1.0
-2025-11-12 00:00:00,Crisis,France,-1.0
-2025-11-13 00:00:00,Crisis,France,-1.0
-2025-11-14 00:00:00,Crisis,France,-1.0
+2025-11-10 00:00:00,Crisis,France,0.0
+2025-11-11 00:00:00,Crisis,France,0.0
+2025-11-12 00:00:00,Crisis,France,0.0
+2025-11-13 00:00:00,Crisis,France,0.0
+2025-11-14 00:00:00,Crisis,France,0.0
 2025-11-17 00:00:00,Crisis,France,0.0
 2025-11-18 00:00:00,Crisis,France,0.0
 2025-11-19 00:00:00,Crisis,France,0.0
@@ -197382,11 +197382,11 @@ date,theme,country,position
 2025-06-05 00:00:00,Crisis,Italy,-1.0
 2025-06-06 00:00:00,Crisis,Italy,-1.0
 2025-06-09 00:00:00,Crisis,Italy,-1.0
-2025-06-10 00:00:00,Crisis,Italy,0.0
-2025-06-11 00:00:00,Crisis,Italy,0.0
-2025-06-12 00:00:00,Crisis,Italy,0.0
-2025-06-13 00:00:00,Crisis,Italy,0.0
-2025-07-02 00:00:00,Crisis,Italy,0.0
+2025-06-10 00:00:00,Crisis,Italy,-1.0
+2025-06-11 00:00:00,Crisis,Italy,-1.0
+2025-06-12 00:00:00,Crisis,Italy,-1.0
+2025-06-13 00:00:00,Crisis,Italy,-1.0
+2025-07-02 00:00:00,Crisis,Italy,-1.0
 2025-07-03 00:00:00,Crisis,Italy,0.0
 2025-07-04 00:00:00,Crisis,Italy,0.0
 2025-07-07 00:00:00,Crisis,Italy,0.0
@@ -197471,11 +197471,11 @@ date,theme,country,position
 2025-10-24 00:00:00,Crisis,Italy,-1.0
 2025-10-27 00:00:00,Crisis,Italy,-1.0
 2025-10-28 00:00:00,Crisis,Italy,-1.0
-2025-10-29 00:00:00,Crisis,Italy,-1.0
-2025-10-30 00:00:00,Crisis,Italy,-1.0
-2025-10-31 00:00:00,Crisis,Italy,-1.0
-2025-11-03 00:00:00,Crisis,Italy,-1.0
-2025-11-04 00:00:00,Crisis,Italy,-1.0
+2025-10-29 00:00:00,Crisis,Italy,0.0
+2025-10-30 00:00:00,Crisis,Italy,0.0
+2025-10-31 00:00:00,Crisis,Italy,0.0
+2025-11-03 00:00:00,Crisis,Italy,0.0
+2025-11-04 00:00:00,Crisis,Italy,0.0
 2025-11-05 00:00:00,Crisis,Italy,0.0
 2025-11-06 00:00:00,Crisis,Italy,0.0
 2025-11-07 00:00:00,Crisis,Italy,0.0
@@ -199616,11 +199616,11 @@ date,theme,country,position
 2025-11-04 00:00:00,Crisis,Australia,-1.0
 2025-11-05 00:00:00,Crisis,Australia,-1.0
 2025-11-06 00:00:00,Crisis,Australia,-1.0
-2025-11-07 00:00:00,Crisis,Australia,-1.0
-2025-11-10 00:00:00,Crisis,Australia,-1.0
-2025-11-11 00:00:00,Crisis,Australia,-1.0
-2025-11-12 00:00:00,Crisis,Australia,-1.0
-2025-11-13 00:00:00,Crisis,Australia,-1.0
+2025-11-07 00:00:00,Crisis,Australia,0.0
+2025-11-10 00:00:00,Crisis,Australia,0.0
+2025-11-11 00:00:00,Crisis,Australia,0.0
+2025-11-12 00:00:00,Crisis,Australia,0.0
+2025-11-13 00:00:00,Crisis,Australia,0.0
 2025-11-14 00:00:00,Crisis,Australia,0.0
 2025-11-17 00:00:00,Crisis,Australia,0.0
 2025-11-18 00:00:00,Crisis,Australia,0.0
@@ -201753,11 +201753,11 @@ date,theme,country,position
 2025-11-03 00:00:00,Crisis,Japan,-1.0
 2025-11-04 00:00:00,Crisis,Japan,-1.0
 2025-11-05 00:00:00,Crisis,Japan,-1.0
-2025-11-06 00:00:00,Crisis,Japan,-1.0
-2025-11-07 00:00:00,Crisis,Japan,-1.0
-2025-11-10 00:00:00,Crisis,Japan,-1.0
-2025-11-11 00:00:00,Crisis,Japan,-1.0
-2025-11-12 00:00:00,Crisis,Japan,-1.0
+2025-11-06 00:00:00,Crisis,Japan,0.0
+2025-11-07 00:00:00,Crisis,Japan,0.0
+2025-11-10 00:00:00,Crisis,Japan,0.0
+2025-11-11 00:00:00,Crisis,Japan,0.0
+2025-11-12 00:00:00,Crisis,Japan,0.0
 2025-11-13 00:00:00,Crisis,Japan,0.0
 2025-11-14 00:00:00,Crisis,Japan,0.0
 2025-11-17 00:00:00,Crisis,Japan,0.0
@@ -203691,7 +203691,7 @@ date,theme,country,position
 2025-01-09 00:00:00,Tensions,United States,-1.0
 2025-01-10 00:00:00,Tensions,United States,-1.0
 2025-01-13 00:00:00,Tensions,United States,-1.0
-2025-01-14 00:00:00,Tensions,United States,0.0
+2025-01-14 00:00:00,Tensions,United States,-1.0
 2025-01-15 00:00:00,Tensions,United States,0.0
 2025-01-16 00:00:00,Tensions,United States,0.0
 2025-01-17 00:00:00,Tensions,United States,0.0
@@ -203706,7 +203706,7 @@ date,theme,country,position
 2025-01-30 00:00:00,Tensions,United States,-1.0
 2025-01-31 00:00:00,Tensions,United States,-1.0
 2025-02-03 00:00:00,Tensions,United States,-1.0
-2025-02-04 00:00:00,Tensions,United States,0.0
+2025-02-04 00:00:00,Tensions,United States,-1.0
 2025-02-05 00:00:00,Tensions,United States,0.0
 2025-02-06 00:00:00,Tensions,United States,0.0
 2025-02-07 00:00:00,Tensions,United States,0.0
@@ -203741,7 +203741,7 @@ date,theme,country,position
 2025-03-20 00:00:00,Tensions,United States,-1.0
 2025-03-21 00:00:00,Tensions,United States,-1.0
 2025-03-24 00:00:00,Tensions,United States,-1.0
-2025-03-25 00:00:00,Tensions,United States,0.0
+2025-03-25 00:00:00,Tensions,United States,-1.0
 2025-03-26 00:00:00,Tensions,United States,0.0
 2025-03-27 00:00:00,Tensions,United States,0.0
 2025-03-28 00:00:00,Tensions,United States,0.0
@@ -203756,7 +203756,7 @@ date,theme,country,position
 2025-04-10 00:00:00,Tensions,United States,-1.0
 2025-04-11 00:00:00,Tensions,United States,-1.0
 2025-04-14 00:00:00,Tensions,United States,-1.0
-2025-04-15 00:00:00,Tensions,United States,0.0
+2025-04-15 00:00:00,Tensions,United States,-1.0
 2025-04-16 00:00:00,Tensions,United States,0.0
 2025-04-17 00:00:00,Tensions,United States,0.0
 2025-04-18 00:00:00,Tensions,United States,0.0
@@ -205824,7 +205824,7 @@ date,theme,country,position
 2025-01-02 00:00:00,Tensions,Canada,-1.0
 2025-01-03 00:00:00,Tensions,Canada,-1.0
 2025-01-06 00:00:00,Tensions,Canada,-1.0
-2025-01-07 00:00:00,Tensions,Canada,0.0
+2025-01-07 00:00:00,Tensions,Canada,-1.0
 2025-01-08 00:00:00,Tensions,Canada,0.0
 2025-01-09 00:00:00,Tensions,Canada,0.0
 2025-01-10 00:00:00,Tensions,Canada,0.0
@@ -205834,7 +205834,7 @@ date,theme,country,position
 2025-01-16 00:00:00,Tensions,Canada,-1.0
 2025-01-17 00:00:00,Tensions,Canada,-1.0
 2025-01-20 00:00:00,Tensions,Canada,-1.0
-2025-01-21 00:00:00,Tensions,Canada,0.0
+2025-01-21 00:00:00,Tensions,Canada,-1.0
 2025-01-22 00:00:00,Tensions,Canada,0.0
 2025-01-23 00:00:00,Tensions,Canada,0.0
 2025-01-24 00:00:00,Tensions,Canada,0.0
@@ -205879,7 +205879,7 @@ date,theme,country,position
 2025-03-20 00:00:00,Tensions,Canada,-1.0
 2025-03-21 00:00:00,Tensions,Canada,-1.0
 2025-03-24 00:00:00,Tensions,Canada,-1.0
-2025-03-25 00:00:00,Tensions,Canada,0.0
+2025-03-25 00:00:00,Tensions,Canada,-1.0
 2025-03-26 00:00:00,Tensions,Canada,0.0
 2025-03-27 00:00:00,Tensions,Canada,0.0
 2025-03-28 00:00:00,Tensions,Canada,0.0
@@ -207968,7 +207968,7 @@ date,theme,country,position
 2025-01-10 00:00:00,Tensions,Germany,-1.0
 2025-01-13 00:00:00,Tensions,Germany,-1.0
 2025-01-14 00:00:00,Tensions,Germany,-1.0
-2025-01-15 00:00:00,Tensions,Germany,0.0
+2025-01-15 00:00:00,Tensions,Germany,-1.0
 2025-01-16 00:00:00,Tensions,Germany,0.0
 2025-01-17 00:00:00,Tensions,Germany,0.0
 2025-01-20 00:00:00,Tensions,Germany,0.0
@@ -207993,7 +207993,7 @@ date,theme,country,position
 2025-02-14 00:00:00,Tensions,Germany,-1.0
 2025-02-17 00:00:00,Tensions,Germany,-1.0
 2025-02-18 00:00:00,Tensions,Germany,-1.0
-2025-02-19 00:00:00,Tensions,Germany,0.0
+2025-02-19 00:00:00,Tensions,Germany,-1.0
 2025-02-20 00:00:00,Tensions,Germany,0.0
 2025-02-21 00:00:00,Tensions,Germany,0.0
 2025-02-24 00:00:00,Tensions,Germany,0.0
@@ -208042,14 +208042,14 @@ date,theme,country,position
 2025-04-24 00:00:00,Tensions,Germany,0.0
 2025-04-25 00:00:00,Tensions,Germany,0.0
 2025-04-28 00:00:00,Tensions,Germany,0.0
-2025-04-29 00:00:00,Tensions,Germany,-1.0
-2025-04-30 00:00:00,Tensions,Germany,-1.0
-2025-05-01 00:00:00,Tensions,Germany,-1.0
-2025-05-02 00:00:00,Tensions,Germany,-1.0
-2025-05-05 00:00:00,Tensions,Germany,-1.0
-2025-05-06 00:00:00,Tensions,Germany,-1.0
-2025-05-07 00:00:00,Tensions,Germany,-1.0
-2025-05-08 00:00:00,Tensions,Germany,-1.0
+2025-04-29 00:00:00,Tensions,Germany,0.0
+2025-04-30 00:00:00,Tensions,Germany,0.0
+2025-05-01 00:00:00,Tensions,Germany,0.0
+2025-05-02 00:00:00,Tensions,Germany,0.0
+2025-05-05 00:00:00,Tensions,Germany,0.0
+2025-05-06 00:00:00,Tensions,Germany,0.0
+2025-05-07 00:00:00,Tensions,Germany,0.0
+2025-05-08 00:00:00,Tensions,Germany,0.0
 2025-05-09 00:00:00,Tensions,Germany,0.0
 2025-05-12 00:00:00,Tensions,Germany,0.0
 2025-05-13 00:00:00,Tensions,Germany,0.0
@@ -209940,12 +209940,12 @@ date,theme,country,position
 2024-05-22 00:00:00,Tensions,France,0.0
 2024-05-23 00:00:00,Tensions,France,0.0
 2024-05-24 00:00:00,Tensions,France,0.0
-2024-05-27 00:00:00,Tensions,France,-1.0
-2024-05-28 00:00:00,Tensions,France,-1.0
-2024-05-29 00:00:00,Tensions,France,-1.0
-2024-05-30 00:00:00,Tensions,France,-1.0
-2024-05-31 00:00:00,Tensions,France,-1.0
-2024-06-03 00:00:00,Tensions,France,-1.0
+2024-05-27 00:00:00,Tensions,France,0.0
+2024-05-28 00:00:00,Tensions,France,0.0
+2024-05-29 00:00:00,Tensions,France,0.0
+2024-05-30 00:00:00,Tensions,France,0.0
+2024-05-31 00:00:00,Tensions,France,0.0
+2024-06-03 00:00:00,Tensions,France,0.0
 2024-06-04 00:00:00,Tensions,France,0.0
 2024-06-05 00:00:00,Tensions,France,0.0
 2024-06-06 00:00:00,Tensions,France,0.0
@@ -210066,7 +210066,7 @@ date,theme,country,position
 2024-11-14 00:00:00,Tensions,France,-1.0
 2024-11-15 00:00:00,Tensions,France,-1.0
 2024-11-18 00:00:00,Tensions,France,-1.0
-2024-11-19 00:00:00,Tensions,France,0.0
+2024-11-19 00:00:00,Tensions,France,-1.0
 2024-11-20 00:00:00,Tensions,France,0.0
 2024-11-21 00:00:00,Tensions,France,0.0
 2024-11-22 00:00:00,Tensions,France,0.0
@@ -210110,7 +210110,7 @@ date,theme,country,position
 2025-01-16 00:00:00,Tensions,France,-1.0
 2025-01-17 00:00:00,Tensions,France,-1.0
 2025-01-20 00:00:00,Tensions,France,-1.0
-2025-01-21 00:00:00,Tensions,France,0.0
+2025-01-21 00:00:00,Tensions,France,-1.0
 2025-01-22 00:00:00,Tensions,France,0.0
 2025-01-23 00:00:00,Tensions,France,0.0
 2025-01-24 00:00:00,Tensions,France,0.0
@@ -210130,7 +210130,7 @@ date,theme,country,position
 2025-02-13 00:00:00,Tensions,France,-1.0
 2025-02-14 00:00:00,Tensions,France,-1.0
 2025-02-17 00:00:00,Tensions,France,-1.0
-2025-02-18 00:00:00,Tensions,France,0.0
+2025-02-18 00:00:00,Tensions,France,-1.0
 2025-02-19 00:00:00,Tensions,France,0.0
 2025-02-20 00:00:00,Tensions,France,0.0
 2025-02-21 00:00:00,Tensions,France,0.0
@@ -212326,7 +212326,7 @@ date,theme,country,position
 2025-05-06 00:00:00,Tensions,Italy,-1.0
 2025-05-07 00:00:00,Tensions,Italy,-1.0
 2025-05-08 00:00:00,Tensions,Italy,-1.0
-2025-05-09 00:00:00,Tensions,Italy,0.0
+2025-05-09 00:00:00,Tensions,Italy,-1.0
 2025-05-12 00:00:00,Tensions,Italy,0.0
 2025-05-13 00:00:00,Tensions,Italy,0.0
 2025-05-14 00:00:00,Tensions,Italy,0.0
@@ -214627,13 +214627,13 @@ date,theme,country,position
 2026-01-07 00:00:00,Tensions,Australia,0.0
 2026-01-08 00:00:00,Tensions,Australia,0.0
 2026-01-09 00:00:00,Tensions,Australia,0.0
-2026-01-12 00:00:00,Tensions,Australia,-1.0
-2026-01-13 00:00:00,Tensions,Australia,-1.0
-2026-01-14 00:00:00,Tensions,Australia,-1.0
-2026-01-15 00:00:00,Tensions,Australia,-1.0
-2026-01-16 00:00:00,Tensions,Australia,-1.0
-2026-01-19 00:00:00,Tensions,Australia,-1.0
-2026-01-20 00:00:00,Tensions,Australia,-1.0
+2026-01-12 00:00:00,Tensions,Australia,0.0
+2026-01-13 00:00:00,Tensions,Australia,0.0
+2026-01-14 00:00:00,Tensions,Australia,0.0
+2026-01-15 00:00:00,Tensions,Australia,0.0
+2026-01-16 00:00:00,Tensions,Australia,0.0
+2026-01-19 00:00:00,Tensions,Australia,0.0
+2026-01-20 00:00:00,Tensions,Australia,0.0
 2026-01-21 00:00:00,Tensions,Australia,0.0
 2026-01-22 00:00:00,Tensions,Australia,0.0
 2026-01-23 00:00:00,Tensions,Australia,0.0
@@ -216495,7 +216495,7 @@ date,theme,country,position
 2024-12-05 00:00:00,Tensions,Japan,-1.0
 2024-12-06 00:00:00,Tensions,Japan,-1.0
 2024-12-09 00:00:00,Tensions,Japan,-1.0
-2024-12-10 00:00:00,Tensions,Japan,0.0
+2024-12-10 00:00:00,Tensions,Japan,-1.0
 2024-12-11 00:00:00,Tensions,Japan,0.0
 2024-12-12 00:00:00,Tensions,Japan,0.0
 2024-12-13 00:00:00,Tensions,Japan,0.0
@@ -216515,7 +216515,7 @@ date,theme,country,position
 2025-01-03 00:00:00,Tensions,Japan,-1.0
 2025-01-06 00:00:00,Tensions,Japan,-1.0
 2025-01-07 00:00:00,Tensions,Japan,-1.0
-2025-01-08 00:00:00,Tensions,Japan,0.0
+2025-01-08 00:00:00,Tensions,Japan,-1.0
 2025-01-09 00:00:00,Tensions,Japan,0.0
 2025-01-10 00:00:00,Tensions,Japan,0.0
 2025-01-13 00:00:00,Tensions,Japan,0.0

@@ -30120,13 +30120,13 @@ date,theme,country,position
 2018-10-15 00:00:00,Fiscal_Policy,United States,-1.0
 2018-10-16 00:00:00,Fiscal_Policy,United States,-1.0
 2018-10-17 00:00:00,Fiscal_Policy,United States,-1.0
-2018-10-18 00:00:00,Fiscal_Policy,United States,0.0
-2018-10-19 00:00:00,Fiscal_Policy,United States,0.0
-2018-10-22 00:00:00,Fiscal_Policy,United States,0.0
-2018-10-23 00:00:00,Fiscal_Policy,United States,0.0
-2018-10-24 00:00:00,Fiscal_Policy,United States,0.0
-2018-10-25 00:00:00,Fiscal_Policy,United States,0.0
-2018-10-26 00:00:00,Fiscal_Policy,United States,0.0
+2018-10-18 00:00:00,Fiscal_Policy,United States,-1.0
+2018-10-19 00:00:00,Fiscal_Policy,United States,-1.0
+2018-10-22 00:00:00,Fiscal_Policy,United States,-1.0
+2018-10-23 00:00:00,Fiscal_Policy,United States,-1.0
+2018-10-24 00:00:00,Fiscal_Policy,United States,-1.0
+2018-10-25 00:00:00,Fiscal_Policy,United States,-1.0
+2018-10-26 00:00:00,Fiscal_Policy,United States,-1.0
 2018-10-29 00:00:00,Fiscal_Policy,United States,0.0
 2018-10-30 00:00:00,Fiscal_Policy,United States,0.0
 2018-10-31 00:00:00,Fiscal_Policy,United States,0.0
@@ -30269,7 +30269,7 @@ date,theme,country,position
 2019-05-13 00:00:00,Fiscal_Policy,United States,-1.0
 2019-05-14 00:00:00,Fiscal_Policy,United States,-1.0
 2019-05-15 00:00:00,Fiscal_Policy,United States,-1.0
-2019-05-16 00:00:00,Fiscal_Policy,United States,0.0
+2019-05-16 00:00:00,Fiscal_Policy,United States,-1.0
 2019-05-17 00:00:00,Fiscal_Policy,United States,0.0
 2019-05-20 00:00:00,Fiscal_Policy,United States,0.0
 2019-05-21 00:00:00,Fiscal_Policy,United States,0.0
@@ -30734,7 +30734,7 @@ date,theme,country,position
 2021-03-04 00:00:00,Fiscal_Policy,United States,-1.0
 2021-03-05 00:00:00,Fiscal_Policy,United States,-1.0
 2021-03-08 00:00:00,Fiscal_Policy,United States,-1.0
-2021-03-09 00:00:00,Fiscal_Policy,United States,0.0
+2021-03-09 00:00:00,Fiscal_Policy,United States,-1.0
 2021-03-10 00:00:00,Fiscal_Policy,United States,0.0
 2021-03-11 00:00:00,Fiscal_Policy,United States,0.0
 2021-03-12 00:00:00,Fiscal_Policy,United States,0.0
@@ -31858,7 +31858,7 @@ date,theme,country,position
 2025-07-16 00:00:00,Fiscal_Policy,United States,-1.0
 2025-07-17 00:00:00,Fiscal_Policy,United States,-1.0
 2025-07-18 00:00:00,Fiscal_Policy,United States,-1.0
-2025-07-21 00:00:00,Fiscal_Policy,United States,0.0
+2025-07-21 00:00:00,Fiscal_Policy,United States,-1.0
 2025-07-22 00:00:00,Fiscal_Policy,United States,0.0
 2025-07-23 00:00:00,Fiscal_Policy,United States,0.0
 2025-07-24 00:00:00,Fiscal_Policy,United States,0.0
@@ -32064,10 +32064,10 @@ date,theme,country,position
 2026-05-01 00:00:00,Fiscal_Policy,United States,0.0
 2018-01-26 00:00:00,Fiscal_Policy,Canada,0.0
 2018-01-29 00:00:00,Fiscal_Policy,Canada,0.0
-2018-01-30 00:00:00,Fiscal_Policy,Canada,-1.0
-2018-01-31 00:00:00,Fiscal_Policy,Canada,-1.0
-2018-02-01 00:00:00,Fiscal_Policy,Canada,-1.0
-2018-02-02 00:00:00,Fiscal_Policy,Canada,-1.0
+2018-01-30 00:00:00,Fiscal_Policy,Canada,0.0
+2018-01-31 00:00:00,Fiscal_Policy,Canada,0.0
+2018-02-01 00:00:00,Fiscal_Policy,Canada,0.0
+2018-02-02 00:00:00,Fiscal_Policy,Canada,0.0
 2018-02-05 00:00:00,Fiscal_Policy,Canada,0.0
 2018-02-06 00:00:00,Fiscal_Policy,Canada,0.0
 2018-02-07 00:00:00,Fiscal_Policy,Canada,0.0
@@ -32848,7 +32848,7 @@ date,theme,country,position
 2021-02-09 00:00:00,Fiscal_Policy,Canada,-1.0
 2021-02-10 00:00:00,Fiscal_Policy,Canada,-1.0
 2021-02-11 00:00:00,Fiscal_Policy,Canada,-1.0
-2021-02-12 00:00:00,Fiscal_Policy,Canada,0.0
+2021-02-12 00:00:00,Fiscal_Policy,Canada,-1.0
 2021-02-15 00:00:00,Fiscal_Policy,Canada,0.0
 2021-02-16 00:00:00,Fiscal_Policy,Canada,0.0
 2021-02-17 00:00:00,Fiscal_Policy,Canada,0.0
@@ -43205,7 +43205,7 @@ date,theme,country,position
 2019-12-09 00:00:00,Fiscal_Policy,Japan,-1.0
 2019-12-10 00:00:00,Fiscal_Policy,Japan,-1.0
 2019-12-11 00:00:00,Fiscal_Policy,Japan,-1.0
-2019-12-12 00:00:00,Fiscal_Policy,Japan,0.0
+2019-12-12 00:00:00,Fiscal_Policy,Japan,-1.0
 2019-12-13 00:00:00,Fiscal_Policy,Japan,0.0
 2019-12-16 00:00:00,Fiscal_Policy,Japan,0.0
 2019-12-17 00:00:00,Fiscal_Policy,Japan,0.0
@@ -44668,7 +44668,7 @@ date,theme,country,position
 2025-08-19 00:00:00,Fiscal_Policy,Japan,-1.0
 2025-08-20 00:00:00,Fiscal_Policy,Japan,-1.0
 2025-08-21 00:00:00,Fiscal_Policy,Japan,-1.0
-2025-08-22 00:00:00,Fiscal_Policy,Japan,0.0
+2025-08-22 00:00:00,Fiscal_Policy,Japan,-1.0
 2025-08-25 00:00:00,Fiscal_Policy,Japan,0.0
 2025-08-26 00:00:00,Fiscal_Policy,Japan,0.0
 2025-08-27 00:00:00,Fiscal_Policy,Japan,0.0
@@ -113222,8 +113222,8 @@ date,theme,country,position
 2022-01-21 00:00:00,Central_Bank_Intervention,United States,0.0
 2022-01-24 00:00:00,Central_Bank_Intervention,United States,-1.0
 2022-01-25 00:00:00,Central_Bank_Intervention,United States,-1.0
-2022-01-26 00:00:00,Central_Bank_Intervention,United States,-1.0
-2022-01-27 00:00:00,Central_Bank_Intervention,United States,-1.0
+2022-01-26 00:00:00,Central_Bank_Intervention,United States,0.0
+2022-01-27 00:00:00,Central_Bank_Intervention,United States,0.0
 2022-01-28 00:00:00,Central_Bank_Intervention,United States,0.0
 2022-01-31 00:00:00,Central_Bank_Intervention,United States,0.0
 2022-02-01 00:00:00,Central_Bank_Intervention,United States,0.0
@@ -172146,11 +172146,11 @@ date,theme,country,position
 2018-10-10 00:00:00,Inflation,United States,0.0
 2018-10-11 00:00:00,Inflation,United States,0.0
 2018-10-12 00:00:00,Inflation,United States,0.0
-2018-10-15 00:00:00,Inflation,United States,-1.0
-2018-10-16 00:00:00,Inflation,United States,-1.0
-2018-10-17 00:00:00,Inflation,United States,-1.0
-2018-10-18 00:00:00,Inflation,United States,-1.0
-2018-10-19 00:00:00,Inflation,United States,-1.0
+2018-10-15 00:00:00,Inflation,United States,0.0
+2018-10-16 00:00:00,Inflation,United States,0.0
+2018-10-17 00:00:00,Inflation,United States,0.0
+2018-10-18 00:00:00,Inflation,United States,0.0
+2018-10-19 00:00:00,Inflation,United States,0.0
 2018-10-22 00:00:00,Inflation,United States,0.0
 2018-10-23 00:00:00,Inflation,United States,0.0
 2018-10-24 00:00:00,Inflation,United States,0.0
@@ -173072,7 +173072,7 @@ date,theme,country,position
 2022-05-11 00:00:00,Inflation,United States,-1.0
 2022-05-12 00:00:00,Inflation,United States,-1.0
 2022-05-13 00:00:00,Inflation,United States,-1.0
-2022-05-16 00:00:00,Inflation,United States,0.0
+2022-05-16 00:00:00,Inflation,United States,-1.0
 2022-05-17 00:00:00,Inflation,United States,0.0
 2022-05-18 00:00:00,Inflation,United States,0.0
 2022-05-19 00:00:00,Inflation,United States,0.0
@@ -195344,21 +195344,21 @@ date,theme,country,position
 2025-11-10 00:00:00,Crisis,France,0.0
 2025-11-11 00:00:00,Crisis,France,0.0
 2025-11-12 00:00:00,Crisis,France,0.0
-2025-11-13 00:00:00,Crisis,France,0.0
-2025-11-14 00:00:00,Crisis,France,0.0
-2025-11-17 00:00:00,Crisis,France,0.0
-2025-11-18 00:00:00,Crisis,France,0.0
-2025-11-19 00:00:00,Crisis,France,0.0
-2025-11-20 00:00:00,Crisis,France,0.0
-2025-11-21 00:00:00,Crisis,France,0.0
-2025-11-24 00:00:00,Crisis,France,0.0
-2025-11-25 00:00:00,Crisis,France,0.0
-2025-11-26 00:00:00,Crisis,France,0.0
-2025-11-27 00:00:00,Crisis,France,0.0
-2025-11-28 00:00:00,Crisis,France,0.0
-2025-12-01 00:00:00,Crisis,France,0.0
-2025-12-02 00:00:00,Crisis,France,0.0
-2025-12-03 00:00:00,Crisis,France,0.0
+2025-11-13 00:00:00,Crisis,France,-1.0
+2025-11-14 00:00:00,Crisis,France,-1.0
+2025-11-17 00:00:00,Crisis,France,-1.0
+2025-11-18 00:00:00,Crisis,France,-1.0
+2025-11-19 00:00:00,Crisis,France,-1.0
+2025-11-20 00:00:00,Crisis,France,-1.0
+2025-11-21 00:00:00,Crisis,France,-1.0
+2025-11-24 00:00:00,Crisis,France,-1.0
+2025-11-25 00:00:00,Crisis,France,-1.0
+2025-11-26 00:00:00,Crisis,France,-1.0
+2025-11-27 00:00:00,Crisis,France,-1.0
+2025-11-28 00:00:00,Crisis,France,-1.0
+2025-12-01 00:00:00,Crisis,France,-1.0
+2025-12-02 00:00:00,Crisis,France,-1.0
+2025-12-03 00:00:00,Crisis,France,-1.0
 2025-12-04 00:00:00,Crisis,France,0.0
 2025-12-05 00:00:00,Crisis,France,0.0
 2025-12-08 00:00:00,Crisis,France,0.0

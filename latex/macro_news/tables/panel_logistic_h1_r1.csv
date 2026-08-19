@@ -1,16 +1,16 @@
 Asset,Region,Features,Signal Combo,Panel Type,Method,Sharpe,DSR
 Equity,Americas,raw,momentum,mundlak,lasso,0.159,0.0
-Equity,Europe,vol scaled,momentum,mundlak,lasso,0.151,0.0
-Equity,Europe,vol scaled,momentum,mundlak,relaxed lasso,0.15,0.0
+Equity,Europe,vol scaled,momentum,mundlak,lasso,0.15,0.0
 Equity,Europe,vol scaled,momentum,mundlak,elastic net,0.147,0.0
-Equity,Europe,standardized,momentum,mundlak,lasso,0.147,0.0
-Equity,Europe,raw,momentum,mundlak,lasso,0.146,0.0
-Equity,Europe,standardized,momentum,mundlak,elastic net,0.144,0.0
-Equity,Europe,raw,momentum,mundlak,elastic net,0.141,0.0
+Equity,Europe,standardized,momentum,mundlak,lasso,0.146,0.0
+Equity,Europe,standardized,momentum,mundlak,elastic net,0.142,0.0
+Equity,Europe,raw,momentum,mundlak,lasso,0.141,0.0
+Equity,Europe,raw,momentum,mundlak,elastic net,0.137,0.0
 Equity,Americas,vol scaled,baseline,mundlak,lasso,0.133,0.0
-Equity,Europe,standardized,momentum,mundlak,relaxed lasso,0.113,0.0
-Equity,Europe,raw,all features,mundlak,lasso,0.112,0.0
-Equity,Europe,vol scaled,all features,mundlak,lasso,0.111,0.0
+Equity,Europe,vol scaled,all features,mundlak,lasso,0.123,0.0
+Equity,Europe,standardized,all features,mundlak,lasso,0.115,0.0
+Equity,Europe,raw,all features,mundlak,lasso,0.114,0.0
+Equity,Europe,vol scaled,momentum,mundlak,relaxed lasso,0.11,0.0
+Equity,Europe,standardized,momentum,mundlak,relaxed lasso,0.109,0.0
 Equity,Americas,vol scaled,baseline,mundlak,relaxed lasso,0.108,0.0
-Equity,Europe,standardized,all features,mundlak,lasso,0.105,0.0
-Equity,Americas,raw,momentum,mundlak,relaxed lasso,0.088,0.0
+Equity,Europe,vol scaled,all features,mundlak,elastic net,0.09,0.0

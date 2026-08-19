@@ -1,0 +1,25 @@
+\begin{tabular}{llllllrr}
+\toprule
+Asset & Region & Features & Signal Combo & Panel Type & Method & Sharpe & DSR \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$, Rebalance $=1$)}} \\
+Equity & Americas & raw & momentum & mundlak & lasso & 0.159 & 0.000 \\
+Equity & Europe & vol scaled & momentum & mundlak & lasso & 0.150 & 0.000 \\
+Equity & Europe & vol scaled & momentum & mundlak & elastic net & 0.147 & 0.000 \\
+Equity & Europe & standardized & momentum & mundlak & lasso & 0.146 & 0.000 \\
+Equity & Europe & standardized & momentum & mundlak & elastic net & 0.142 & 0.000 \\
+Equity & Europe & raw & momentum & mundlak & lasso & 0.141 & 0.000 \\
+Equity & Europe & raw & momentum & mundlak & elastic net & 0.137 & 0.000 \\
+Equity & Americas & vol scaled & baseline & mundlak & lasso & 0.133 & 0.000 \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$, Rebalance $=5$)}} \\
+Bond & APAC & standardized & cross sectional & mundlak & relaxed lasso & 0.264 & 0.110 \\
+Bond & APAC & standardized & cross sectional & mundlak & lasso & 0.264 & 0.110 \\
+Bond & Americas & vol scaled & cross sectional & mundlak & relaxed lasso & 0.220 & 0.086 \\
+Equity & Americas & standardized & baseline & mundlak & elastic net & 0.203 & 0.068 \\
+Equity & APAC & raw & momentum & mundlak & relaxed lasso & 0.199 & 0.067 \\
+Bond & Americas & vol scaled & cross sectional & mundlak & lasso & 0.194 & 0.064 \\
+Equity & Americas & vol scaled & baseline & mundlak & elastic net & 0.182 & 0.052 \\
+Bond & Americas & vol scaled & surprise & mundlak & relaxed lasso & 0.179 & 0.052 \\
+\bottomrule
+\end{tabular}

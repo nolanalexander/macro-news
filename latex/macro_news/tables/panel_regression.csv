@@ -2,6 +2,6 @@ Asset,Region,Features,Method,Sharpe
 equity,americas,standardized,elastic_net,0.33
 bond,americas,raw,lasso,0.27
 equity,europe,standardized,relaxed_lasso,0.26
-equity,apac,vol_scaled,relaxed_lasso,0.23
+equity,apac,raw,relaxed_lasso,0.22
 bond,apac,standardized,lasso,0.15
 bond,europe,raw,lasso,0.03
