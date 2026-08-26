@@ -364,8 +364,8 @@
     \endentry
     \entry{debondtDoesStockMarket1985}{article}{}
       \name{author}{2}{}{%
-        {{hash=3ad00e3163718bd0f22302fa0c9c1d8b}{%
-           family={De\bibnamedelima BONDT},
+        {{hash=8b9a4f35517f972f045b09e7fb1251eb}{%
+           family={De\bibnamedelima Bondt},
            familyi={D\bibinitperiod\bibinitdelim B\bibinitperiod},
            given={Werner\bibnamedelimb F.\bibnamedelimi M.},
            giveni={W\bibinitperiod\bibinitdelim F\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
@@ -375,12 +375,12 @@
            given={Richard},
            giveni={R\bibinitperiod}}}%
       }
-      \strng{namehash}{21683c5eb6d7f0701360fb1585d12169}
-      \strng{fullhash}{21683c5eb6d7f0701360fb1585d12169}
-      \strng{bibnamehash}{21683c5eb6d7f0701360fb1585d12169}
-      \strng{authorbibnamehash}{21683c5eb6d7f0701360fb1585d12169}
-      \strng{authornamehash}{21683c5eb6d7f0701360fb1585d12169}
-      \strng{authorfullhash}{21683c5eb6d7f0701360fb1585d12169}
+      \strng{namehash}{fbd4576e04a944101b88a8c5ea0117f1}
+      \strng{fullhash}{fbd4576e04a944101b88a8c5ea0117f1}
+      \strng{bibnamehash}{fbd4576e04a944101b88a8c5ea0117f1}
+      \strng{authorbibnamehash}{fbd4576e04a944101b88a8c5ea0117f1}
+      \strng{authornamehash}{fbd4576e04a944101b88a8c5ea0117f1}
+      \strng{authorfullhash}{fbd4576e04a944101b88a8c5ea0117f1}
       \field{sortinit}{D}
       \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
       \field{extradatescope}{labelyear}

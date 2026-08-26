@@ -18,61 +18,53 @@
 \usepackage{microtype}
 \usepackage{hyperref}
 \usepackage{dsfont}
-\usepackage{titlesec}
 
-\titleformat{\subsection}{\normalfont\normalsize\itshape}{\thesubsection.}{0.5em}{}
-\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
-
-\renewcommand{\thetable}{\Roman{table}}
+% Anonymization toggle. Set by build script via: pdflatex "\def\jobisanon{}\input{main.tex}"
+\newif\ifanon
+\ifdefined\jobisanon\anontrue\else\anonfalse\fi
 
 \begin{document}
 
 	\title{Can GDELT news sentiment predict macro equity and bond futures?}
 
-	\author[1]{Nolan Alexander}
-	\affil[1]{University of Virginia's School of Engineering and Applied Sciences, Charlottesville, VA. Contact: nka5we@virginia.edu}
+	\ifanon
+		\author{\normalfont\itshape[Author information removed for double-anonymous review]}
+	\else
+		\author[1]{Nolan Alexander}
+		\affil[1]{University of Virginia's School of Engineering and Applied Sciences, Charlottesville, VA. Contact: nka5we@virginia.edu}
+	\fi
 
 	\date{}
 	\maketitle
 
 	\begin{abstract}
-		\noindent\textbf{Purpose} -- This paper tests whether news sentiment and volume from the Global Database of Events, Language, and Tone (GDELT) generate tradable signals for macro equity and bond futures.
-
-		\noindent\textbf{Design/methodology/approach} -- GDELT tone and volume are aggregated to the country-subnarrative-day grain across 14 themes. Three trading frameworks are applied to the same features: a per-country event study on extreme rolling z-scores, a cross-sectional panel regression on standardized sentiment, and a cross-sectional panel logistic classifier on the sign of forward returns. Panels are run in daily-aligned and weekly-aligned regimes. The sample covers 24 equity and 9 bond futures across the Americas, Europe, and Asia-Pacific from 2015 to 2026. The Deflated Sharpe Ratio (DSR) is computed for every configuration to correct for the size of the search.
-
-		\noindent\textbf{Findings} -- Only 4 of 974 per-region configurations exceed a Sharpe of 1.0. Peaks reach 2.10 for equity and 1.81 for bond futures. The pooled global sweep tops out at 0.81. Neither panel model reaches 0.5. The highest DSR is 0.798, and no configuration clears the conventional 0.95 threshold. The apparent winners are consistent with what search-space chance would produce.
-
-		\noindent\textbf{Research limitations/implications} -- GDELT coverage varies by country and theme. The linear-in-features panels may shrink tail-only signals toward zero. The out-of-sample window mixes pre-pandemic, pandemic, and post-pandemic regimes.
-
-		\noindent\textbf{Originality/value} -- The paper reports the full distribution of Sharpe ratios and DSRs across roughly 3,000 configurations for macro futures rather than a single headline number, and cross-checks the event study against two cross-sectional panel models.
+		\noindent This paper tests whether news sentiment and volume from the Global Database of Events, Language, and Tone (GDELT) generate tradable signals for macro equity and bond futures across countries. To our knowledge, this is the first GDELT application to macro futures. GDELT tone and volume are aggregated to the country-subnarrative-day levels across 14 themes. Three trading frameworks are applied to the same features: a per-country event study on extreme rolling z-scores, a cross-sectional panel regression on standardized sentiment, and a cross-sectional panel logistic classifier on the sign of forward returns. Panels are run in daily-aligned and weekly-aligned regimes. The sample covers 24 equity and 9 bond futures across the Americas, Europe, and Asia-Pacific from 2015 to 2026. Only 4 of 974 per-region configurations exceed a Sharpe of 1.0, with the highest values being 2.10 for equity and 1.81 for bond futures. The pooled global sweep tops out at 0.81. Neither panel model reaches 0.5. The highest Deflated Sharpe Ratio (DSR), a metric used to correct for the search size, is 0.798, and no configuration clears the 0.95 threshold. The apparent winners are consistent with what search-space chance would produce. The paper reports the full distribution of Sharpe ratios and DSRs across roughly 3,000 configurations for macro futures rather than a single headline number, and cross-checks the event study against two cross-sectional panel models.
 	\end{abstract}
 
 	\vspace{0.5em}
 	\noindent\textbf{Keywords:} News sentiment, Event study, GDELT, Systematic trading, Macro trading, Alternative data
 
-	\noindent\textbf{Paper type:} Research paper
-
-	\noindent\textbf{JEL classification:} G11, G12, G14, G17, C58
+	\noindent\textbf{JEL classification:} G12, G14, G15, G17, C58
 
 	\section{Introduction}
 
-	News sentiment has long been studied as a predictor of asset returns. Most of that work focuses on individual equities. Less is known about whether sentiment can move macro futures. This paper tests whether the Global Database of Events, Language, and Tone (GDELT) can generate tradable signals for equity and bond futures across three regions. GDELT is one of the largest publicly available news datasets. It monitors global media in near real time and provides article-level sentiment scores and thematic tags.
+	News sentiment has long been studied as a predictor of asset returns, but most of that work focuses on individual equities and, to our knowledge, no prior study has applied the Global Database of Events, Language, and Tone (GDELT) to macro equity and bond futures across countries. This paper tests whether GDELT can generate such signals across three regions. GDELT is one of the largest publicly available news datasets, monitoring global media in near real time and providing article-level sentiment scores and thematic tags.
 
-	The design fixes the input to a common feature set. GDELT tone and volume are aggregated to the country-subnarrative-day grain across 14 themes. Three trading frameworks are then evaluated on those features. The first is a country-by-country event study that triggers on extreme rolling z-scores. The second is a regularized OLS panel on standardized sentiment. The third is a regularized logistic classifier on the sign of the forward return. The event study is run per region and pooled globally. The panels are run in daily-aligned and weekly-aligned regimes. The sample spans 2015 to 2026.
+	The design fixes the input to a common feature set of GDELT tone and volume aggregated to the country-subnarrative-day level across 14 themes. Three trading frameworks are then evaluated on those features. The first is a country-by-country event study that triggers on extreme rolling z-scores of polarity or volume change. The second is a regularized OLS panel on standardized sentiment, and the third is a regularized logistic classifier on the sign of the forward return. The event study is run per region and pooled globally, while the panels are run in daily-aligned and weekly-aligned regimes over a sample that spans 2015 to 2026.
 
-	The picture is mixed at raw Sharpe values and uniformly weak after correction for the size of the search. Only 4 of 974 per-region configurations exceed 1.0 and 47 exceed 0.5. The best per-region Sharpes reach 2.10 for equity and 1.81 for bond futures. The pooled global sweep tops out at 0.81. Neither panel model reaches a Sharpe of 0.5 in any regime. Applying the Deflated Sharpe Ratio of \citet{baileyDeflatedSharpeRatio2014} to every configuration, the highest DSR is 0.798, at the Sharpe = 2.10 leader. Zero configurations clear the conventional DSR $\geq 0.95$ threshold. All findings are treated as exploratory.
+	The picture is mixed at raw Sharpe values and uniformly weak after correction for the size of the search. Only 4 of 974 per-region configurations exceed 1.0, with 47 above 0.5 and per-region peaks of 2.10 for equity and 1.81 for bond futures. The pooled global sweep tops out at 0.81, and neither panel model reaches a Sharpe of 0.5 in any regime. When the Deflated Sharpe Ratio of \citet{baileyDeflatedSharpeRatio2014} is applied to every configuration, the highest DSR anywhere is 0.798 (at the Sharpe = 2.10 leader) and zero configurations clear the conventional DSR $\geq 0.95$ threshold.
 
-	The paper aims to contribute in three ways. First, it provides a systematic comparison across 14 subnarratives, three signal types, three regions, and two asset classes. Second, it compares per-region and pooled global optimization on the same pipeline. Third, it reports the full distribution of Sharpe ratios and the DSR of each configuration, so the multiple-testing-corrected result is the primary contribution rather than any single top-of-table Sharpe.
+	The paper makes two contributions. First, to our knowledge, this is the first application of GDELT sentiment to macro equity and bond futures across countries. Second, it introduces to GDELT a methodology combining volume-weighted subnarrative aggregation with a rolling out-of-sample walk-forward across three trading frameworks: event study, panel regression, and panel logistic regression. The paper reports the full distribution of Sharpe ratios and DSRs so the multiple-testing-corrected result is the primary contribution rather than any single top-of-table Sharpe.
 
 	The remainder proceeds as follows. Section~\ref{sec:lit_review} reviews related work. Section~\ref{sec:data} describes the data. Section~\ref{sec:methodology} presents the methodology. Section~\ref{sec:results} reports the results. Section~\ref{sec:discussion} discusses them, and Section~\ref{sec:conclusion} concludes.
 
 	\section{Literature Review} \label{sec:lit_review}
 
-	Foundational work by \citet{tetlockGivingContentInvestor2007} showed that media pessimism predicts downward pressure on stock prices and higher trading volume. Pessimistic language reflects negative investor sentiment \citep{bakerInvestorSentimentCrossSection2006}, which temporarily depresses prices before fundamentals reassert themselves. Subsequent studies extended this finding to individual stocks \citep{tetlockMoreWordsQuantifying2008} and international markets \citep{engelbergCausalImpactMedia2011}. \citet{hestonNewsVsSentiment2017} found that weekly news predicts stock returns for one quarter, with positive news absorbed quickly but negative news receiving a delayed reaction. Predictive power tends to be strongest at short horizons and for extreme values. Most prior work covers equities and single securities. Our work extends the literature to sovereign bond futures at the country level.
+	Foundational work by \citet{tetlockGivingContentInvestor2007} showed that media pessimism predicts downward pressure on stock prices and higher trading volume. Pessimistic language reflects negative investor sentiment \citep{bakerInvestorSentimentCrossSection2006}, which temporarily depresses prices before fundamentals reassert themselves. Subsequent studies extended this finding to individual stocks \citep{tetlockMoreWordsQuantifying2008} and international markets \citep{engelbergCausalImpactMedia2011}. \citet{hestonNewsVsSentiment2017} found that weekly news predicts stock returns for one quarter, with positive news absorbed quickly but negative news receiving a delayed reaction. Predictive power tends to be strongest at short horizons and for extreme values. Most prior work covers equities and single securities. Our work extends the literature to equity and sovereign bond futures at the country level.
 
-	Behavioural finance provides theoretical foundations for why sentiment may predict returns. \citet{debondtDoesStockMarket1985} documented that markets overreact to dramatic news. \citet{barberisModelInvestorSentiment11998} developed a model of investor sentiment that captures both underreaction and overreaction. \citet{jegadeeshReturnsBuyingWinners1993} documented return continuation. These patterns suggest that extreme sentiment events may create temporary mispricings that a systematic strategy can exploit.
+	Behavioral finance provides theoretical foundations for why sentiment may predict returns. \citet{debondtDoesStockMarket1985} documented that markets overreact to dramatic news. \citet{barberisModelInvestorSentiment11998} developed a model of investor sentiment that captures both underreaction and overreaction. \citet{jegadeeshReturnsBuyingWinners1993} documented return continuation. These patterns suggest that extreme sentiment events may create temporary mispricings that a systematic strategy can exploit.
 
-	GDELT has attracted attention as a source of high-frequency geopolitical and sentiment data. \citet{leetaruGDELTGlobalData} introduced the dataset. Applications to finance include \citet{shenMeasuringNewsMedia2022} for Chinese stocks, \citet{tillyMacroeconomicForecastingNews2021} for macroeconomic forecasting, and \citet{blanqueBenefitNarrativesPrediction2022} for S\&P 500 prediction. Deep-learning approaches to event-driven stock prediction include \citet{dingDeepLearningEventdriven2015}. Our work differs in three respects. It focuses on macro futures rather than individual stocks, which requires country-level aggregation. It uses a rolling out-of-sample framework with periodic retraining to avoid lookahead bias. It compares per-region and pooled cross-region optimization on the same pipeline.
+	GDELT has attracted attention as a source of high-frequency geopolitical and sentiment data. \citet{leetaruGDELTGlobalData} introduced the dataset. Applications to finance include \citet{shenMeasuringNewsMedia2022} for Chinese stocks, \citet{tillyMacroeconomicForecastingNews2021} for macroeconomic forecasting, and \citet{blanqueBenefitNarrativesPrediction2022} for S\&P 500 prediction. Deep-learning approaches to event-driven stock prediction include \citet{dingDeepLearningEventdriven2015}. Prior GDELT-finance work has been confined to individual equities or to forecasting macroeconomic variables, not to trading signals for macro equity and bond futures. Our work fills this gap. It uses a rolling out-of-sample walk-forward with periodic retraining to avoid lookahead bias and compares per-region and pooled cross-region optimization on the same pipeline.
 
 	Event study methodologies have a long history in finance, originating with \citet{famaAdjustmentStockPrices1969}. The approach has been extended to macroeconomic news \citep{andersenMicroEffectsMacro2003}, central bank communications \citep{gurkaynakActionsSpeakLouder, petropoulosCanCentralBank2021}, and geopolitical risk \citep{caldaraMeasuringGeopoliticalRisk2022}. These studies typically examine calendar-based events. Our application uses continuously monitored sentiment to identify extreme events, which is more realistic for implementation but also noisier.
 
@@ -82,7 +74,7 @@
 
 	The Global Database of Events, Language, and Tone (GDELT) monitors news media worldwide and extracts structured information about events, actors, and sentiment. We use the Global Knowledge Graph (GKG 2.1) files published every 15 minutes to the GDELT 2.0 masterfile at \texttt{data.gdeltproject.org/gdeltv2/}. The archive begins on 18 February 2015. Our sample runs from that start through April 2026.
 
-	We use two sentiment fields per article, both reported on a $\pm 100$ scale: a positive-tone score (average tone among positively-toned mentions) and a negative-tone score (average tone among negatively-toned mentions). We also extract the volume of positive and negative mentions. Articles are tagged with themes covering economic, political, and social categories. Following \citet{blanqueBenefitNarrativesPrediction2022}, we aggregate GDELT's granular theme codes into 14 broader market-relevant subnarratives covering economic, monetary, fiscal, labor-market, and geopolitical topics. Table~\ref{tab:gdelt_summary} reports the subnarratives, the number of underlying themes in each, the number of country-day observations, and the median daily positive- and negative-mention volume. Themes with wider news coverage, such as Tensions and Crisis, generate higher daily volumes than narrower themes such as Central Bank Intervention or Interest Rates.
+	We use two sentiment fields per article, both reported on a $\pm 100$ scale: a positive-tone score (average tone among positively-toned mentions) and a negative-tone score (average tone among negatively-toned mentions). We also extract the volume of positive and negative mentions. Articles are tagged with themes covering economic, political, and social categories. We adopt the subnarrative taxonomy of \citet{blanqueBenefitNarrativesPrediction2022} and select the 14 subnarratives most directly related to the economy and most plausibly predictive of macro asset returns, spanning economic, monetary, fiscal, labor-market, and geopolitical topics. Table~\ref{tab:gdelt_summary} reports the subnarratives, the number of underlying themes in each, the number of country-day observations, and the median daily positive- and negative-mention volume. Themes with wider news coverage, such as Tensions and Crisis, generate higher daily volumes than narrower themes such as Central Bank Intervention or Interest Rates.
 
 	% Data source: latex/macro_news/tables/gdelt_summary.csv (snippet auto-generated by pysrc/generate_latex_snippets.py)
 	\begin{table}[H]
@@ -112,7 +104,25 @@
 
 	\subsection{Futures Data}
 
-	We use daily returns for 24 equity index futures and 9 government bond futures across three regions: Americas, Europe, and Asia-Pacific. All futures data are collected from Bloomberg. Contracts are rolled 5 days before first notice date and are ratio adjusted to ensure continuous price series. Returns are computed as daily returns from the continuous close-price series. The full contract list, tickers, and underlying-market trading hours are reported in Appendix~\ref{app:futures}.
+	We use daily returns for 24 equity index futures and 9 government bond futures across three regions: Americas, Europe, and Asia-Pacific. All futures data are collected from Bloomberg. Contracts are rolled 5 days before first notice date and are ratio adjusted to ensure continuous price series. Returns are computed as daily returns from the continuous close-price series. Tables~\ref{tab:equity_futures} and~\ref{tab:bond_futures} list the contracts used, with open and close times of the underlying markets reported in Coordinated Universal Time (UTC).
+
+	% Data source: latex/macro_news/tables/futures_equity.csv (snippet auto-generated by pysrc/generate_latex_snippets.py)
+	\begin{table}[H]
+		\centering
+		\caption{Equity Index Futures}
+		\label{tab:equity_futures}
+		\small
+		\input{tables/tex_snippets/futures_equity.tex}
+	\end{table}
+
+	% Data source: latex/macro_news/tables/futures_bond.csv (snippet auto-generated by pysrc/generate_latex_snippets.py)
+	\begin{table}[H]
+		\centering
+		\caption{Government Bond Futures}
+		\label{tab:bond_futures}
+		\small
+		\input{tables/tex_snippets/futures_bond.tex}
+	\end{table}
 
 	\subsection{Feature Construction}
 
@@ -136,9 +146,9 @@
 
 	\section{Methodology} \label{sec:methodology}
 
-	The event study framework treats extreme sentiment as a discrete trading signal. An event is triggered when the z-score of a sentiment feature exceeds a threshold. We use a threshold of $\theta = 2.0$ standard deviations.
+	The event study framework treats extreme sentiment as a discrete trading signal: an event is triggered when the z-score of a sentiment feature exceeds a threshold of $\theta = 2.0$ standard deviations.
 
-	The full backtest is walk-forward. We use a 756-day (approximately three-year) burn-in period to seed the first training window. We then refit the holding-period hyperparameter and re-evaluate every 63 trading days on an expanding training window. Returns are realized one day after the signal is observed. Positions formed at $t$ are applied to $r_{t+1}$. All in-sample statistics therefore use information that would have been available in real time. Transaction costs of 3 basis points per dollar of position change are charged whenever the dollar position in any country changes between consecutive days. Holiday data is loaded from each market's exchange calendar. On a country's holiday we hold the prior position constant, with no rebalance and no transaction cost charged. The holding-period cooldown is therefore measured in trading days, not calendar days.
+	The full backtest is walk-forward. We use a 756-day (approximately three-year) burn-in period to seed the first training window, then refit the holding-period hyperparameter and re-evaluate every 63 trading days on an expanding training window. Returns are realized one day after the signal is observed, so positions formed at $t$ are applied to $r_{t+1}$, and all in-sample statistics therefore use information that would have been available in real time. Transaction costs of 3 basis points per dollar of position change are charged whenever the dollar position in any country changes between consecutive days. Holiday data is loaded from each market's exchange calendar, and on a country's holiday we hold the prior position constant with no rebalance and no transaction cost charged. The holding-period cooldown is therefore measured in trading days rather than calendar days.
 
 	\subsection{Event Triggering and Strategies}
 
@@ -166,7 +176,7 @@
 
 	\subsection{Holding Period and Cooldown}
 
-	Positions are held for a fixed number of trading days $h$, then exited. The optimal holding period $h^\star \in \{1, 2, \dots, 15\}$ is re-selected at each retraining boundary. For each candidate $h$ we compute the in-sample Sharpe ratio over the full expanding training window and pick the maximizer. After an event triggers in country $c$, a cooldown of $h^\star$ trading days prevents the same country from re-triggering. Holiday days for a country do not consume that country's holding-period or cooldown counters. Cooldowns and holding counters decrement only on non-holiday trading days.
+	Positions are held for a fixed number of trading days $h$, then exited. The optimal holding period $h^\star \in \{1, 2, \dots, 15\}$ is re-selected at each retraining boundary: for each candidate $h$ we compute the in-sample Sharpe ratio over the full expanding training window and pick the maximizer. After an event triggers in country $c$, a cooldown of $h^\star$ trading days prevents the same country from re-triggering. Holiday days for a country do not consume that country's holding-period or cooldown counters, so cooldowns and holding counters decrement only on non-holiday trading days.
 
 	An event already in flight does not have its holding period overwritten when $h^\star$ changes at the next retrain boundary. The holding counter set at trigger time is held to completion. Only fresh triggers see the newly-estimated $h^\star$. The same per-day state machine is used both inside the optimizer (when scoring candidate $h$ values) and during the live backtest. The in-sample Sharpe used to select $h^\star$ therefore corresponds to what would have been realized had that $h$ been deployed.
 
@@ -210,17 +220,17 @@
 
 	\subsection{Panel Regression Model}
 
-	The event study treats each triggered country in isolation. As a complementary check we fit two panel models that use the same aggregated GDELT features. Regularised cross-sectional models are widely used in asset pricing to test the joint predictive content of a large feature set \citep{kozakShrinkingCrossSection2020}. Both panel models predict outcomes at the (country, day) level and use the predictions to size a cross-sectional long-short book. This subsection describes the regression variant. The logistic variant is described in Section~\ref{sec:panel_logistic}.
+	The event study treats each triggered country in isolation. As a complementary check we fit two panel models that use the same aggregated GDELT features. Regularized cross-sectional models are widely used in asset pricing to test the joint predictive content of a large feature set \citep{kozakShrinkingCrossSection2020}. Both panel models predict outcomes at the (country, day) level and use the predictions to size a cross-sectional long-short book. This subsection describes the regression variant. The logistic variant is described in Section~\ref{sec:panel_logistic}.
 
 	Let $x_{c,t} \in \mathbb{R}^{p}$ be the feature vector for country $c$ on day $t$. The base features are polarity levels for each of the 14 subnarratives. We sweep three feature-scaling variants: raw polarity, standardized (rolling 63-day z-score matching the event study), and vol-scaled (divided by the country's 63-day rolling return volatility). We also sweep five feature-augmentation groups (``signal combos''): \emph{baseline} (polarity only), \emph{momentum} (short-horizon changes), \emph{surprise} (residual after a 20-day rolling mean), \emph{cross-sectional} (cross-sectional z-score across countries on day $t$), and \emph{all-features} (all three additions). All augmentations use data through $t-1$ only, so none introduce same-day lookahead.
 
-	The target is the forward return $y_{c,t+1:t+H} = \sum_{s=1}^{H} r_{c,t+s}$. We report two aligned regimes: daily ($H=1$, rebalance every day) and weekly ($H=5$, rebalance every 5 days). Aligning $H$ with rebalance cadence avoids trading at a frequency the target horizon does not support. We fit rolling 5-year (1{,}260-day) training windows and refit every 63 trading days, excluding the last $H$ training dates at each fit so their forward target does not overlap the test period. Three regularization variants are swept: lasso \citep{tibshiraniRegressionShrinkageSelection1996a}, elastic net \citep{zouRegularizationVariableSelection2005a}, and relaxed lasso. Fixed-effects and random-effects panel specifications are both used. Regularisation strength and, for elastic net, the L1/L2 mixing ratio are selected by 5-fold date-grouped time-series cross-validation, with panel effects recomputed on each CV fold to avoid leakage.
+	The target is the forward return $y_{c,t+1:t+H} = \sum_{s=1}^{H} r_{c,t+s}$. We report two aligned regimes: daily ($H=1$, rebalance every day) and weekly ($H=5$, rebalance every 5 days). Aligning $H$ with rebalance cadence avoids trading at a frequency the target horizon does not support. We fit rolling 5-year (1{,}260-day) training windows and refit every 63 trading days, excluding the last $H$ training dates at each fit so their forward target does not overlap the test period. Three regularization variants are swept: lasso \citep{tibshiraniRegressionShrinkageSelection1996a}, elastic net \citep{zouRegularizationVariableSelection2005a}, and relaxed lasso. Fixed-effects and random-effects panel specifications are both used. Regularization strength and, for elastic net, the L1/L2 mixing ratio are selected by 5-fold date-grouped time-series cross-validation, with panel effects recomputed on each CV fold to avoid leakage.
 
 	At each rebalance date, countries are sorted by predicted return and split into quartiles. Top-quartile countries take long positions and bottom-quartile countries take short positions. Within each side, weights are proportional to the deviation of predictions from the cross-sectional median. Each side is normalized independently to sum to $\pm 1$. Gross exposure is 2 and net exposure is 0. Positions are held constant between rebalance dates. Holiday-pinned positions are debited from their side's budget so gross exposure is not over-booked. Transaction costs of 3 basis points are applied to day-over-day position changes.
 
 	\subsection{Panel Logistic Regression Model} \label{sec:panel_logistic}
 
-	The panel logistic model uses the same features and training regime as the panel regression. Its target is the sign of the forward return, $\mathds{1}[y_{c,t+1:t+H} > 0]$. The classifier is a regularized logistic regression fit with the SAGA solver, with the same three regularization variants. We use the Mundlak device \citep{mundlakPoolingTimeSeries1978} to allow country-mean covariates to enter the linear predictor, which recovers within-country coefficients while preserving the nonlinearity of the logistic link. Regularisation strength and, where applicable, the L1/L2 mixing ratio are selected by the same date-grouped 5-fold cross-validation. Predictions are the model's probability that the forward return is positive.
+	The panel logistic model uses the same features and training regime as the panel regression. Its target is the sign of the forward return, $\mathds{1}[y_{c,t+1:t+H} > 0]$. The classifier is a regularized logistic regression fit with the SAGA solver, with the same three regularization variants. We use the Mundlak device \citep{mundlakPoolingTimeSeries1978} to allow country-mean covariates to enter the linear predictor, which recovers within-country coefficients while preserving the nonlinearity of the logistic link. Regularization strength and, where applicable, the L1/L2 mixing ratio are selected by the same date-grouped 5-fold cross-validation. Predictions are the model's probability that the forward return is positive.
 
 	Positions come from the demeaned probability $\hat{p}_{c,t} - \bar{p}_t$. Each country's position is inverse-volatility scaled and split by sign of the demeaned probability. Sides are normalized independently so each sums to $\pm 1$. Gross exposure is 2 and net exposure is 0. Holiday, transaction-cost, and evaluation conventions match the panel regression.
 
@@ -243,9 +253,9 @@
 
 	\subsection{Strategy Coverage Analysis} \label{sec:strategy_coverage}
 
-	The 974 per-region configurations vary along six dimensions: subnarrative, signal type, lookback window, strategy variant, region, and asset class.\footnote{The nominal grid is $14 \text{ subnarratives} \times 8 \text{ strategies} \times 2 \text{ lookbacks} \times 3 \text{ regions} \times 2 \text{ asset classes} = 1{,}344$ per-region cells and $448$ global cells. We drop cells with insufficient GDELT coverage for the rolling z-score plus 756-day burn-in. That leaves 974 per-region and 372 global configurations.} Performance concentrates in a small minority. Only 4 configurations achieve a Sharpe above 1.0 and 47 exceed 0.5. The median Sharpe is slightly negative, near $-0.20$. Naive application of any single sentiment signal is therefore unlikely to produce attractive risk-adjusted returns. The Deflated Sharpe Ratio (Equation~\ref{eq:dsr}) tests whether the top entries survive search-size correction. The highest DSR in the 974-configuration family is 0.798, attained by the Sharpe = 2.10 leader (Labor Productivity polarity 63 short-long Europe equity). The bond leader (Labor Productivity polarity 252 short Europe) reaches a DSR of 0.599. No configuration clears the 0.95 threshold, and the DSR for every other top-10 entry lies well below 0.5. This is consistent with the top event-study Sharpes being search-space artifacts.
+	The 974 per-region configurations vary along six dimensions: subnarrative, signal type, lookback window, strategy variant, region, and asset class.\footnote{The nominal grid is $14 \text{ subnarratives} \times 8 \text{ strategies} \times 2 \text{ lookbacks} \times 3 \text{ regions} \times 2 \text{ asset classes} = 1{,}344$ per-region cells and $448$ global cells. We drop cells with insufficient GDELT coverage for the rolling z-score plus 756-day burn-in. That leaves 974 per-region and 372 global configurations.} Performance concentrates in a small minority. Only 4 configurations achieve a Sharpe above 1.0 and 47 exceed 0.5. The median Sharpe is slightly negative, near $-0.20$. Naive application of any single sentiment signal is therefore unlikely to produce attractive risk-adjusted returns. The Deflated Sharpe Ratio (Equation~\ref{eq:dsr}) tests whether the top entries survive search-size correction. The highest DSR in the 974-configuration family is 0.798, attained by the Sharpe = 2.10 leader (Labor Productivity polarity 63 short-long Europe equity). The bond leader (Labor Productivity polarity 252 short Europe) reaches a DSR of 0.599. No configuration clears the 0.95 threshold. The second-best entries in the equity and bond tables reach DSRs near 0.46, and DSRs for the remaining top-10 entries drop off well below 0.5. This is consistent with the top event-study Sharpes being search-space artifacts.
 
-	Figure~\ref{fig:sharpe_distribution} plots the distribution of out-of-sample Sharpe ratios across all configurations. Both distributions cluster around zero with slightly negative medians. Only a thin right tail crosses the 0.5 mark, and the far right sits above 1.0 for only 3 per-region configurations.
+	Figure~\ref{fig:sharpe_distribution} plots the distribution of out-of-sample Sharpe ratios across all configurations. Both distributions cluster around zero with slightly negative medians. Only a thin right tail crosses the 0.5 mark, and the far right sits above 1.0 for only 4 per-region configurations.
 
 	% Data source: latex/macro_news/plots/sharpe_distribution.png
 	\begin{figure}[H]
@@ -255,11 +265,11 @@
 		\label{fig:sharpe_distribution}
 	\end{figure}
 
-	The \% Days column shows wide dispersion in deployment frequency across the top-ranked configurations. Position rates span roughly two orders of magnitude, from below 1\% to nearly always on. Signal type appears to be the dominant driver. Polarity strategies typically deploy on 20--50\% of trading days. Volume-change strategies deploy on 2--15\% and require an extreme spike in mention volume by construction. Bidirectional strategies fire roughly twice as often as unidirectional variants. There is no monotonic link between deployment frequency and Sharpe within the top entries. Both very selective and near-always-on configurations can produce top-of-table raw Sharpes.
+	The \% Days column shows wide dispersion in deployment frequency across the top-ranked configurations, with position rates spanning roughly two orders of magnitude from below 1\% to nearly always on. Signal type appears to be the dominant driver: polarity strategies typically deploy on 20--50\% of trading days, while volume-change strategies deploy on only 2--15\% and require an extreme spike in mention volume by construction. Bidirectional strategies fire roughly twice as often as unidirectional variants. There is no monotonic link between deployment frequency and Sharpe within the top entries, since both very selective and near-always-on configurations can produce top-of-table raw Sharpes.
 
 	\subsection{Global Cross-Region Results}
 
-	The global configuration runs one backtest per asset class. It combines all countries from all regions within that asset class. A single holding-period hyperparameter is shared across those countries. Table~\ref{tab:event_study_global} reports the top-15 global subnarrative-level configurations by out-of-sample Sharpe, all of which reach the 0.5 threshold. Sixteen configurations in total meet or exceed 0.5.
+	The global configuration runs one backtest per asset class, combining all countries from all regions within that asset class and sharing a single holding-period hyperparameter across them. Table~\ref{tab:event_study_global} reports every global subnarrative-level configuration that reaches the 0.5 Sharpe threshold, thirteen in total.
 
 	% Data source: latex/macro_news/tables/event_study_global.csv (snippet auto-generated by pysrc/generate_latex_snippets.py)
 	\begin{table}[H]
@@ -270,7 +280,7 @@
 		\resizebox{\textwidth}{!}{\input{tables/tex_snippets/event_study_global.tex}}
 	\end{table}
 
-	The global configuration tested 372 configurations. None reach a Sharpe above 1.0 and 13 exceed 0.5. The median is approximately $-0.26$. The best global configuration is equity Tensions positive-volume-change long at the 63-day lookback (Sharpe 0.81). The strongest global DSR is 0.070, and no configuration in the global sweep clears the 0.95 threshold.
+	The global configuration tested 372 configurations, of which none reach a Sharpe above 1.0 and 13 exceed 0.5. The median is approximately $-0.26$, and the best global configuration is equity Tensions positive-volume-change long at the 63-day lookback (Sharpe 0.81). The strongest global DSR is 0.070, and no configuration in the global sweep clears the 0.95 threshold.
 
 	The global configuration is weaker than the per-region configuration at the top of the distribution. The best global Labor Productivity polarity long Sharpe is 0.74 in equity, versus 1.36 for the same signal in per-region Europe. On the bond side the best global Labor Productivity entry is a long-short at Sharpe 0.63, versus 1.81 for a per-region short-only entry in Europe. One reading is that the optimal holding period for Labor Productivity may differ across regions, so a shared hyperparameter blunts the signal. Deployment frequencies in the global table generally exceed their per-region counterparts, which is a mechanical consequence of pooling triggers across countries.
 
@@ -281,13 +291,13 @@
 	% Data source: latex/macro_news/tables/panel_regression_h1_r1.csv + panel_regression_h5_r5.csv (snippet auto-generated by pysrc/generate_latex_snippets.py)
 	\begin{table}[H]
 		\centering
-		\caption{Panel Regression: Top Configurations by Aligned Regime. Sharpe is annualised and computed out-of-sample. DSR is the Deflated Sharpe Ratio computed over the 540 configurations in each regime. Features labels the feature-scaling variant. Signal Combo labels the feature-augmentation group. Panel Type is the within-country handling (fixed or random effects). Method is the regularization variant.}
+		\caption{Panel Regression: Top Configurations by Aligned Regime. Sharpe is annualized and computed out-of-sample. DSR is the Deflated Sharpe Ratio computed over the 540 configurations in each regime. Features labels the feature-scaling variant. Signal Combo labels the feature-augmentation group. Panel Type is the within-country handling (fixed or random effects). Method is the regularization variant.}
 		\label{tab:panel_reg}
 		\footnotesize
 		\resizebox{\textwidth}{!}{\input{tables/tex_snippets/panel_regression.tex}}
 	\end{table}
 
-	The best Sharpe in the daily-aligned regime is 0.25 in Americas equity. The best in the weekly-aligned regime is 0.26 in European equity. Both figures sit well below what the event-study per-region tables produced for the same universe. No panel regression configuration in either regime reaches a Sharpe of 0.5. The daily-aligned top-8 is entirely in Americas equity. The weekly-aligned top-8 is dominated by Europe and APAC equity. Bonds do not appear in either top-8. This may partly reflect that bond returns are quieter than equity returns and therefore harder to rank consistently under a linear model with regularized coefficients. It may also reflect a smaller effective bond universe.
+	The best Sharpe is 0.25 in Americas equity in the daily-aligned regime and 0.26 in European equity in the weekly-aligned regime. Both figures sit well below what the event-study per-region tables produced for the same universe, and no panel regression configuration in either regime reaches a Sharpe of 0.5. The daily-aligned top-8 is entirely in Americas equity, while the weekly-aligned top-8 is dominated by Europe and APAC equity. Bonds do not appear in either top-8, which may partly reflect that bond returns are quieter than equity returns and therefore harder to rank consistently under a linear model with regularized coefficients. A smaller effective bond universe may also contribute.
 
 	\subsection{Panel Logistic Regression Results}
 
@@ -296,13 +306,13 @@
 	% Data source: latex/macro_news/tables/panel_logistic_h1_r1.csv + panel_logistic_h5_r5.csv (snippet auto-generated by pysrc/generate_latex_snippets.py)
 	\begin{table}[H]
 		\centering
-		\caption{Panel Logistic Regression: Top Configurations by Aligned Regime. Sharpe is annualised and computed out-of-sample. DSR is the Deflated Sharpe Ratio over the 270 configurations in each regime. Panel Type is fixed to the Mundlak specification for all logistic configurations.}
+		\caption{Panel Logistic Regression: Top Configurations by Aligned Regime. Sharpe is annualized and computed out-of-sample. DSR is the Deflated Sharpe Ratio over the 270 configurations in each regime. Panel Type is fixed to the Mundlak specification for all logistic configurations.}
 		\label{tab:panel_log}
 		\footnotesize
 		\resizebox{\textwidth}{!}{\input{tables/tex_snippets/panel_logistic.tex}}
 	\end{table}
 
-	The logistic model is somewhat more sensitive to the horizon choice than the panel regression. The daily-aligned regime tops out at Sharpe 0.16, entirely in equity and dominated by momentum signal combos. The weekly-aligned regime tops out at Sharpe 0.26, with bonds finally appearing in APAC and Americas. As with the panel regression, no logistic configuration in either regime reaches a Sharpe of 0.5.
+	The logistic model is more sensitive to horizon choice than the panel regression. The daily-aligned regime tops out at Sharpe 0.16 in equity, dominated by momentum signal combos, while the weekly-aligned regime tops out at Sharpe 0.26 with bonds finally appearing in APAC and Americas. No logistic configuration in either regime reaches a Sharpe of 0.5.
 
 	\subsection{Panel-Model Distribution and Overall Comparison}
 
@@ -317,7 +327,7 @@
 		\resizebox{\textwidth}{!}{\input{tables/tex_snippets/panel_summary.tex}}
 	\end{table}
 
-	Median performance is negative for both panel models in both regimes. Best performance sits between 0.16 and 0.26. No cell contains a configuration reaching a 0.5 threshold that would suggest tradable signal. Both models are somewhat stronger in the weekly regime than in the daily regime. Under the DSR the panels look even weaker. The highest DSR in the panel-regression daily regime is 0.000. The highest in the panel-logistic weekly regime is 0.110. Combining this with the event-study DSR result, no configuration in the entire sweep of $974 + 372 + 1{,}080 + 540 = 2{,}966$ configurations clears the DSR $\geq 0.95$ threshold.
+	Median performance is negative for both panel models in both regimes, and best performance sits between 0.16 and 0.26. No cell contains a configuration reaching a 0.5 threshold that would suggest tradable signal. Both models are somewhat stronger in the weekly regime than in the daily regime. Under the DSR the panels look even weaker, with the panel-regression daily regime peaking at 0.000 and the panel-logistic weekly regime peaking at 0.110. Combining this with the event-study DSR result, no configuration in the entire sweep of $974 + 372 + 1{,}080 + 540 = 2{,}966$ configurations clears the DSR $\geq 0.95$ threshold.
 
 	The panel models put the event-study top-of-table Sharpes in perspective. When the same GDELT features are aggregated cross-sectionally, no configuration clears a modest 0.5 threshold. The event study's top configurations are therefore isolated. They are not a symptom of broad predictive content that the panel models can also capture.
 
@@ -327,17 +337,17 @@
 
 	\section{Discussion} \label{sec:discussion}
 
-	The results are mixed on the raw Sharpe side and consistently weak once corrected for the size of the search. A small number of event-study configurations stand out at raw Sharpe values, with peaks of 2.10 for equities and 1.81 for bonds. Only 4 of 974 per-region configurations reach a Sharpe above 1.0. Pooling countries within an asset class blunts the strongest signals: the pooled global sweep tops out at 0.81. The cross-sectional panel models flatten the picture further, with no configuration reaching 0.5 in either aligned regime.
+	The results are mixed on the raw Sharpe side and consistently weak once corrected for the size of the search. Peaks of 2.10 for equities and 1.81 for bonds stand out among 974 per-region configurations, but pooling countries within an asset class blunts these signals, and the panel models flatten the picture further with no configuration reaching 0.5 in either aligned regime.
 
-	Under the Deflated Sharpe Ratio the picture is uniform. Zero of the roughly 3,000 configurations across the event study and both panel models clear the conventional DSR $\geq 0.95$ threshold. The strongest signal in the sweep is the Sharpe = 2.10 Labor Productivity 63 short-long Europe equity configuration, whose DSR is 0.798. The strongest bond signal (Labor Productivity polarity 252 short Europe) reaches Sharpe 1.81 with a DSR of 0.599. Every other top entry has a DSR well below 0.5. The paper's main empirical claim should therefore be read narrowly. The null of no cross-sectional predictive power from GDELT sentiment for these macro futures cannot be rejected under any of the linear frameworks tested here.
+	Under the Deflated Sharpe Ratio the picture is uniform. Zero of the roughly 3,000 configurations across the event study and both panel models clear the conventional DSR $\geq 0.95$ threshold. The Sharpe = 2.10 equity leader reaches a DSR of 0.798 and the Sharpe = 1.81 bond leader reaches 0.599, with every other top entry well below. The null of no cross-sectional predictive power from GDELT sentiment for these macro futures cannot be rejected under any of the linear frameworks tested here.
 
-	One caveat is that the panel models are linear-in-features. A signal informative only in the tail could be captured by the event study's $|z| > 2$ trigger but shrunk to zero by the panel regularizer. Under this reading the event-study winners could still be genuine, though the DSR test does not support that conclusion at conventional significance levels within our sample. GDELT data quality also varies across countries and time periods, and the concentration of top event-study results in specific themes and regions raises questions about generalizability.
+	One caveat is that the panel models are linear-in-features. A signal informative only in the tail could be captured by the event study's $|z| > 2$ trigger but shrunk to zero by the panel regularizer. Under this reading the event-study winners could still be genuine, though the DSR test does not support that conclusion at conventional levels. GDELT data quality also varies across countries and time periods, and the concentration of top event-study results in specific themes and regions raises questions about generalizability.
 
-	The results have practical implications for systematic traders. Naive application of any single GDELT sentiment signal is unlikely to survive a search-size correction for these instruments. Traders considering GDELT for macro futures may benefit from focusing on tail-specific event structures, from combining GDELT with other signals, or from using nonlinear models that can localise the signal to its informative range. The DSR framework of \citet{baileyDeflatedSharpeRatio2014} is a useful discipline for any sweep of this size, since raw Sharpes above 1.0 are attainable by chance alone under a search of a few hundred configurations.
+	The results have practical implications for systematic traders. Naive application of any single GDELT sentiment signal is unlikely to survive a search-size correction for these instruments. Traders considering GDELT for macro futures may benefit from focusing on tail-specific event structures, from combining GDELT with other signals, or from using nonlinear models that can localise the signal to its informative range. The DSR framework of \citet{baileyDeflatedSharpeRatio2014} is useful for any sweep of this size, since raw Sharpes above 1.0 are attainable by chance alone under a search of a few hundred configurations.
 
 	\section{Conclusion} \label{sec:conclusion}
 
-	This paper evaluates whether GDELT news sentiment can predict returns on 24 equity and 9 government bond futures across the Americas, Europe, and Asia-Pacific from 2015 to 2026. Three trading frameworks are applied to a common feature set aggregated across 14 subnarratives. The event study yields peak Sharpes of 2.10 for equity and 1.81 for bond futures, but these are isolated top entries in a sweep of nearly 3,000 configurations. Both panel models are weak in both aligned regimes. No configuration in the sweep clears the DSR $\geq 0.95$ threshold. The apparent leaders are consistent with a chance-only search of comparable size.
+	This paper evaluates whether GDELT news sentiment can predict returns on 24 equity and 9 government bond futures across the Americas, Europe, and Asia-Pacific from 2015 to 2026. Three trading frameworks are applied to a common feature set aggregated across 14 subnarratives. The event study yields peak Sharpes of 2.10 for equity and 1.81 for bond futures, but these are isolated top entries in a sweep of nearly 3,000 configurations. Both panel models are weak in both aligned regimes. No configuration in the sweep clears the DSR $\geq 0.95$ threshold. The apparent leaders are consistent with a chance-only search of comparable size. The paper's contributions are, to our knowledge, the first application of GDELT to macro futures across countries and a volume-weighted subnarrative aggregation applied out-of-sample across three trading frameworks.
 
 	Future research could extend this work in several directions. Intraday GDELT data may improve signal timeliness and allow execution at the underlying market close where liquidity is highest, removing the conservative bias in our use of futures-close prices. Allowing the holding period to vary by country within a pooled event-study run may recover the per-region signal that the current pooled configuration loses. Richer panel features (theme-level, or higher-order interactions) may test whether the panels remain weak with more expressive inputs. Combining GDELT with other alternative data sources, testing on a broader universe of asset classes, and exploring deep-learning feature extraction from raw text are additional directions.
 
@@ -351,34 +361,14 @@
 
 	\section*{Data and Code Availability}
 
-	The full implementation, including the GDELT ingestion, feature construction, event-study backtest, and paper-table generation scripts, is available on GitHub at \url{https://github.com/nolanalexander/macro-news}. GDELT data is publicly available from \texttt{data.gdeltproject.org}. Futures price data was sourced from Bloomberg and is subject to that vendor's licensing terms.
+	\ifanon
+		The full implementation, including the GDELT ingestion, feature construction, event-study backtest, and paper-table generation scripts, will be made publicly available in a code repository upon acceptance. GDELT data is publicly available from \texttt{data.gdeltproject.org}. Futures price data was sourced from Bloomberg and is subject to that vendor's licensing terms.
+	\else
+		The full implementation, including the GDELT ingestion, feature construction, event-study backtest, and paper-table generation scripts, is available on GitHub at \url{https://github.com/nolanalexander/macro-news}. GDELT data is publicly available from \texttt{data.gdeltproject.org}. Futures price data was sourced from Bloomberg and is subject to that vendor's licensing terms.
+	\fi
 
 	\pagebreak
 
 	\printbibliography
-
-	\pagebreak
-	\appendix
-	\section{Futures Contract Reference} \label{app:futures}
-
-	Tables~\ref{tab:equity_futures} and~\ref{tab:bond_futures} list the equity and bond futures contracts used in the study. Open and close times refer to the underlying market trading hours and are reported in Coordinated Universal Time (UTC).
-
-	% Data source: latex/macro_news/tables/futures_equity.csv (snippet auto-generated by pysrc/generate_latex_snippets.py)
-	\begin{table}[H]
-		\centering
-		\caption{Equity Index Futures}
-		\label{tab:equity_futures}
-		\small
-		\input{tables/tex_snippets/futures_equity.tex}
-	\end{table}
-
-	% Data source: latex/macro_news/tables/futures_bond.csv (snippet auto-generated by pysrc/generate_latex_snippets.py)
-	\begin{table}[H]
-		\centering
-		\caption{Government Bond Futures}
-		\label{tab:bond_futures}
-		\small
-		\input{tables/tex_snippets/futures_bond.tex}
-	\end{table}
 
 \end{document}
