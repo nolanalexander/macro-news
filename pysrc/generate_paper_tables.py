@@ -744,12 +744,15 @@ def print_summary_statistics(event_df: pd.DataFrame, panel_df: pd.DataFrame,
     logging.info(f"  Mean Sharpe: {panel_df['sharpe'].mean():.2f}")
 
     logging.info(f"\nLogistic Regression:")
-    logging.info(f"  Total configs: {len(logistic_df)}")
-    logging.info(f"  Best Sharpe: {logistic_df['sharpe'].max():.2f}")
-    logging.info(f"  Worst Sharpe: {logistic_df['sharpe'].min():.2f}")
-    logging.info(f"  Mean Sharpe: {logistic_df['sharpe'].mean():.2f}")
-    logging.info(f"  Equity mean: {logistic_df[logistic_df['asset_class'] == 'equity']['sharpe'].mean():.2f}")
-    logging.info(f"  Bond mean: {logistic_df[logistic_df['asset_class'] == 'bond']['sharpe'].mean():.2f}")
+    if logistic_df is not None and not logistic_df.empty:
+        logging.info(f"  Total configs: {len(logistic_df)}")
+        logging.info(f"  Best Sharpe: {logistic_df['sharpe'].max():.2f}")
+        logging.info(f"  Worst Sharpe: {logistic_df['sharpe'].min():.2f}")
+        logging.info(f"  Mean Sharpe: {logistic_df['sharpe'].mean():.2f}")
+        logging.info(f"  Equity mean: {logistic_df[logistic_df['asset_class'] == 'equity']['sharpe'].mean():.2f}")
+        logging.info(f"  Bond mean: {logistic_df[logistic_df['asset_class'] == 'bond']['sharpe'].mean():.2f}")
+    else:
+        logging.info("  (logistic no longer part of the paper)")
 
 
 def main():
@@ -774,24 +777,33 @@ def main():
     # Load results
     event_df = load_event_study_results(valid_themes)
     panel_df = load_panel_regression_results()
-    logistic_df = load_logistic_regression_results()
+    try:
+        logistic_df = load_logistic_regression_results()
+    except Exception as e:
+        logging.warning(f"Skipping logistic results (no longer used by paper): {e}")
+        logistic_df = pd.DataFrame()
 
     # Attach n_obs (T) and Deflated Sharpe Ratio (DSR) to every configuration
     # before generating any display tables. DSR is computed within families
     # matching how the paper reports results: per-region and pooled global for
-    # the event study, and per (horizon, rebalance_freq) regime for the two
-    # panel models.
+    # the event study, and per (horizon, rebalance_freq) regime for the panel
+    # model. The logistic model is no longer part of the paper; its loader is
+    # tolerated here only so legacy data paths do not break this script.
     event_df = compute_event_study_n_obs(event_df)
     panel_df = compute_panel_n_obs(panel_df, 'panel_regression')
-    logistic_df = compute_panel_n_obs(logistic_df, 'panel_logistic_regression')
+    if not logistic_df.empty:
+        logistic_df = compute_panel_n_obs(logistic_df, 'panel_logistic_regression')
     for panel_var_df in [panel_df, logistic_df]:
+        if panel_var_df.empty:
+            continue
         if 'horizon' not in panel_var_df.columns:
             panel_var_df['horizon'] = 1
         if 'rebalance_freq' not in panel_var_df.columns:
             panel_var_df['rebalance_freq'] = 5
     panel_df = attach_dsr_within_family(panel_df,
                                          family_cols=['horizon', 'rebalance_freq'])
-    logistic_df = attach_dsr_within_family(logistic_df,
+    if not logistic_df.empty:
+        logistic_df = attach_dsr_within_family(logistic_df,
                                             family_cols=['horizon', 'rebalance_freq'])
 
     # Also attach DSR to the display-filtered event-study set (matching the
@@ -818,14 +830,11 @@ def main():
     # Generate tables
     generate_event_study_tables(event_df, output_dir)
     generate_panel_regression_table(panel_df, output_dir)
-    generate_logistic_regression_table(logistic_df, output_dir)
     # Aligned-regime top-15 tables for the paper's panel-model sections.
     # Only the two horizon/rebalance combinations that align prediction and
     # rebalance cadence are reported: daily (H=1, R=1) and weekly (H=5, R=5).
     for h, r in [(1, 1), (5, 5)]:
         generate_panel_regime_table(panel_df, 'regression', h, r, output_dir)
-        generate_panel_regime_table(logistic_df, 'logistic', h, r, output_dir)
-    generate_panel_distribution_summary(panel_df, logistic_df, output_dir)
     generate_futures_data_tables(output_dir)
 
     # Copy to latex folder
@@ -833,18 +842,21 @@ def main():
     copy_tables_to_latex(output_dir, latex_dir)
 
     # Regenerate LaTeX tabular snippets so main.tex \input targets stay in sync.
+    # The forecasting-model snippets (pooled_top, individual_top, forecasting_summary)
+    # read directly from data/processed/{pooled,individual}_models and do not
+    # need the paper_tables intermediate CSVs.
     import generate_latex_snippets
     generate_latex_snippets.gen_gdelt_summary()
     generate_latex_snippets.gen_event_study_per_region()
     generate_latex_snippets.gen_event_study_global()
-    generate_latex_snippets.gen_panel_regression()
-    generate_latex_snippets.gen_panel_logistic()
-    generate_latex_snippets.gen_panel_summary()
+    generate_latex_snippets.gen_pooled_top()
+    generate_latex_snippets.gen_individual_top()
+    generate_latex_snippets.gen_forecasting_summary()
     generate_latex_snippets.gen_futures_equity()
     generate_latex_snippets.gen_futures_bond()
 
-    # Print summary
-    print_summary_statistics(event_df, panel_df, logistic_df)
+    # Print summary (panel + logistic kept legacy; logistic no longer used by paper).
+    print_summary_statistics(event_df, panel_df, None)
 
     hlp.print_completed_time(start_time)
 

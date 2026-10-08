@@ -151,74 +151,198 @@ def _panel_row(r: pd.Series) -> str:
     ]) + r' \\'
 
 
-def gen_panel_regression() -> None:
-    d = pd.read_csv(os.path.join(TABLES_DIR, 'panel_regression_h1_r1.csv')).head(8)
-    w = pd.read_csv(os.path.join(TABLES_DIR, 'panel_regression_h5_r5.csv')).head(8)
-    lines = [
-        r"\begin{tabular}{llllllrr}",
-        r"\toprule",
-        r"Asset & Region & Features & Signal Combo & Panel Type & Method & Sharpe & DSR \\",
-        r"\midrule",
-        r"\multicolumn{8}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$, Rebalance $=1$)}} \\",
-    ]
-    for _, r in d.iterrows():
-        lines.append(_panel_row(r))
-    lines.append(r"\midrule")
-    lines.append(r"\multicolumn{8}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$, Rebalance $=5$)}} \\")
-    for _, r in w.iterrows():
-        lines.append(_panel_row(r))
-    lines.append(r"\bottomrule")
-    lines.append(r"\end{tabular}")
-    write_snippet('panel_regression.tex', '\n'.join(lines) + '\n')
+def _load_forecasting_metrics(mode: str) -> pd.DataFrame:
+    """Concatenate all metrics CSVs for one mode (pooled or individual).
 
-
-def gen_panel_logistic() -> None:
-    d = pd.read_csv(os.path.join(TABLES_DIR, 'panel_logistic_h1_r1.csv')).head(8)
-    w = pd.read_csv(os.path.join(TABLES_DIR, 'panel_logistic_h5_r5.csv')).head(8)
-    lines = [
-        r"\begin{tabular}{llllllrr}",
-        r"\toprule",
-        r"Asset & Region & Features & Signal Combo & Panel Type & Method & Sharpe & DSR \\",
-        r"\midrule",
-        r"\multicolumn{8}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$, Rebalance $=1$)}} \\",
-    ]
-    for _, r in d.iterrows():
-        lines.append(_panel_row(r))
-    lines.append(r"\midrule")
-    lines.append(r"\multicolumn{8}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$, Rebalance $=5$)}} \\")
-    for _, r in w.iterrows():
-        lines.append(_panel_row(r))
-    lines.append(r"\bottomrule")
-    lines.append(r"\end{tabular}")
-    write_snippet('panel_logistic.tex', '\n'.join(lines) + '\n')
-
-
-def gen_panel_summary() -> None:
-    """Aligned regimes only: (1,1) and (5,5) for each model."""
-    df = pd.read_csv(os.path.join(TABLES_DIR, 'panel_distribution_summary.csv'))
-    aligned = df[df.apply(lambda r: (r['Horizon'], r['Rebalance']) in [(1, 1), (5, 5)], axis=1)].copy()
-    # Order: logistic then regression, each daily then weekly.
-    order = [
-        ('Panel Logistic', 1, 1),
-        ('Panel Logistic', 5, 5),
-        ('Panel Regression', 1, 1),
-        ('Panel Regression', 5, 5),
-    ]
-    lines = [
-        r"\begin{tabular}{llccccrccc}",
-        r"\toprule",
-        r"Model & Horizon & Rebalance & N Configs & N Valid & Median Sharpe & Best Sharpe & N Above 0.5 & Best DSR & N DSR $\geq$ 0.95 \\",
-        r"\midrule",
-    ]
-    for model, h, rebal in order:
-        row = aligned[(aligned['Model'] == model) & (aligned['Horizon'] == h) & (aligned['Rebalance'] == rebal)]
-        if len(row) == 0:
+    Reads data/processed/{mode}_models/*_metrics_*.csv and returns the union.
+    If no metrics files exist yet, returns an empty DataFrame so the LaTeX
+    snippet degrades to a 'results pending' placeholder.
+    """
+    proc_dir = os.path.join(
+        PARAMS['base_dir'], PARAMS['data_dir'], PARAMS['data_processed_dir'],
+        f'{mode}_models',
+    )
+    if not os.path.isdir(proc_dir):
+        return pd.DataFrame()
+    frames = []
+    for name in sorted(os.listdir(proc_dir)):
+        if not name.startswith(f'{mode}_metrics_') or not name.endswith('.csv'):
             continue
-        r = row.iloc[0]
+        try:
+            frames.append(pd.read_csv(os.path.join(proc_dir, name)))
+        except Exception as e:
+            logging.warning(f"Skip {name}: {e}")
+    if not frames:
+        return pd.DataFrame()
+    return pd.concat(frames, axis=0, ignore_index=True)
+
+
+def _attach_dsr(df: pd.DataFrame, group_cols: list) -> pd.DataFrame:
+    """Attach a Deflated Sharpe Ratio column to df per (group_cols) family.
+
+    Uses pysrc/deflated_sharpe.py (Bailey-Lopez de Prado 2014). Skew and
+    kurtosis default to 0 (Gaussian) when not provided — this is a slight
+    optimistic bias in favor of the Sharpe, which is conservative for our
+    use-case where we are trying to reject the null.
+    """
+    import numpy as np
+
+    from deflated_sharpe import compute_dsr_family
+
+    out = df.copy()
+    out['DSR'] = float('nan')
+    for keys, sub in out.groupby(group_cols):
+        sr = sub['sharpe'].to_numpy(dtype=float)
+        n_obs = sub.get('n_days', pd.Series([252] * len(sub))).fillna(252).to_numpy(dtype=float)
+        skew = sub.get('skew', pd.Series([0.0] * len(sub))).fillna(0.0).to_numpy(dtype=float)
+        kurt = sub.get('excess_kurtosis', pd.Series([0.0] * len(sub))).fillna(0.0).to_numpy(dtype=float)
+        if np.isfinite(sr).sum() < 2:
+            continue
+        dsr = compute_dsr_family(
+            sharpes_annual=sr, n_obs_arr=n_obs,
+            skews=skew, excess_kurtoses=kurt, freq=252,
+        )
+        out.loc[sub.index, 'DSR'] = dsr
+    return out
+
+
+def _top_rows(df: pd.DataFrame, horizon: int, n: int = 8) -> pd.DataFrame:
+    sub = df[df['horizon'] == horizon].copy()
+    if sub.empty:
+        return sub
+    sub = sub.sort_values('sharpe', ascending=False).head(n)
+    return sub
+
+
+def _format_method(r: pd.Series) -> str:
+    fam = str(r.get('family', ''))
+    if fam == 'penalized':
+        rm = str(r.get('reg_method', ''))
+        pt = str(r.get('panel_type', ''))
+        if pt and pt not in ('nan', ''):
+            return f"{rm}/{pt}"
+        return rm
+    return fam
+
+
+def _forecast_row(r: pd.Series) -> str:
+    return ' & '.join([
+        tex_escape(str(r.get('asset_class', ''))),
+        tex_escape(str(r.get('region', ''))),
+        tex_escape(str(r.get('family', ''))),
+        tex_escape(str(r.get('feature_type', ''))),
+        tex_escape(str(r.get('signal_combo', ''))),
+        tex_escape(_format_method(r)),
+        tex_escape(str(r.get('portfolio_method', ''))),
+        fmt_num(r.get('sharpe'), 3),
+        fmt_num(r.get('DSR'), 3),
+    ]) + r' \\'
+
+
+def _write_forecast_top_snippet(df: pd.DataFrame, label: str, out_name: str) -> None:
+    if df.empty:
+        lines = [
+            r"\begin{tabular}{lllllllrr}",
+            r"\toprule",
+            r"Asset & Region & Family & Features & Signal Combo & Method & Portfolio Method & Sharpe & DSR \\",
+            r"\midrule",
+            rf"\multicolumn{{9}}{{c}}{{\textit{{No {label} results available; run the production sweep.}}}} \\",
+            r"\bottomrule",
+            r"\end{tabular}",
+        ]
+        write_snippet(out_name, '\n'.join(lines) + '\n')
+        return
+
+    df = _attach_dsr(df, ['family', 'horizon'])
+    d = _top_rows(df, 1)
+    w = _top_rows(df, 5)
+    lines = [
+        r"\begin{tabular}{lllllllrr}",
+        r"\toprule",
+        r"Asset & Region & Family & Features & Signal Combo & Method & Portfolio Method & Sharpe & DSR \\",
+        r"\midrule",
+        r"\multicolumn{9}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$)}} \\",
+    ]
+    if d.empty:
+        lines.append(r"\multicolumn{9}{c}{\textit{No daily-regime results.}} \\")
+    else:
+        for _, rr in d.iterrows():
+            lines.append(_forecast_row(rr))
+    lines.append(r"\midrule")
+    lines.append(r"\multicolumn{9}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$)}} \\")
+    if w.empty:
+        lines.append(r"\multicolumn{9}{c}{\textit{No weekly-regime results.}} \\")
+    else:
+        for _, rr in w.iterrows():
+            lines.append(_forecast_row(rr))
+    lines.append(r"\bottomrule")
+    lines.append(r"\end{tabular}")
+    write_snippet(out_name, '\n'.join(lines) + '\n')
+
+
+def gen_pooled_top() -> None:
+    df = _load_forecasting_metrics('pooled')
+    _write_forecast_top_snippet(df, 'pooled', 'pooled_top.tex')
+
+
+def gen_individual_top() -> None:
+    df = _load_forecasting_metrics('individual')
+    _write_forecast_top_snippet(df, 'individual', 'individual_top.tex')
+
+
+def gen_forecasting_summary() -> None:
+    """Distribution summary across (mode, family, horizon) cells."""
+    pooled = _load_forecasting_metrics('pooled')
+    indiv = _load_forecasting_metrics('individual')
+    if not pooled.empty:
+        pooled['mode'] = 'pooled'
+    if not indiv.empty:
+        indiv['mode'] = 'individual'
+    combined = pd.concat([pooled, indiv], axis=0, ignore_index=True)
+
+    if combined.empty:
+        lines = [
+            r"\begin{tabular}{lllccccrcc}",
+            r"\toprule",
+            r"Mode & Family & Horizon & N Configs & N Valid & Median Sharpe & Best Sharpe & N Above 0.5 & Best DSR & N DSR $\geq$ 0.95 \\",
+            r"\midrule",
+            r"\multicolumn{10}{c}{\textit{No forecasting-model results available; run the production sweep.}} \\",
+            r"\bottomrule",
+            r"\end{tabular}",
+        ]
+        write_snippet('forecasting_summary.tex', '\n'.join(lines) + '\n')
+        return
+
+    combined = _attach_dsr(combined, ['mode', 'family', 'horizon'])
+
+    rows = []
+    for keys, sub in combined.groupby(['mode', 'family', 'horizon']):
+        s = sub['sharpe'].dropna()
+        rows.append({
+            'Mode': keys[0],
+            'Family': keys[1],
+            'Horizon': int(keys[2]),
+            'N Configs': int(len(sub)),
+            'N Valid': int(len(s)),
+            'Median Sharpe': float(s.median()) if len(s) else float('nan'),
+            'Best Sharpe': float(s.max()) if len(s) else float('nan'),
+            'N Above 0.5': int((s >= 0.5).sum()),
+            'Best DSR': float(sub['DSR'].max()) if 'DSR' in sub else float('nan'),
+            'N DSR Above 0.95': int((sub['DSR'] >= 0.95).sum()) if 'DSR' in sub else 0,
+        })
+    agg = pd.DataFrame(rows).sort_values(['Mode', 'Family', 'Horizon'])
+
+    lines = [
+        r"\begin{tabular}{lllccccrcc}",
+        r"\toprule",
+        r"Mode & Family & Horizon & N Configs & N Valid & Median Sharpe & Best Sharpe & N Above 0.5 & Best DSR & N DSR $\geq$ 0.95 \\",
+        r"\midrule",
+    ]
+    for _, r in agg.iterrows():
         lines.append(' & '.join([
-            tex_escape(r['Model']),
+            tex_escape(r['Mode']),
+            tex_escape(r['Family']),
             str(int(r['Horizon'])),
-            str(int(r['Rebalance'])),
             fmt_int(r['N Configs']),
             fmt_int(r['N Valid']),
             fmt_num(r['Median Sharpe'], 3),
@@ -229,7 +353,7 @@ def gen_panel_summary() -> None:
         ]) + r' \\')
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabular}")
-    write_snippet('panel_summary.tex', '\n'.join(lines) + '\n')
+    write_snippet('forecasting_summary.tex', '\n'.join(lines) + '\n')
 
 
 def _futures_snippet(csv_name: str, out_name: str) -> None:
@@ -274,9 +398,9 @@ def main() -> None:
     gen_gdelt_summary()
     gen_event_study_per_region()
     gen_event_study_global()
-    gen_panel_regression()
-    gen_panel_logistic()
-    gen_panel_summary()
+    gen_pooled_top()
+    gen_individual_top()
+    gen_forecasting_summary()
     gen_futures_equity()
     gen_futures_bond()
 

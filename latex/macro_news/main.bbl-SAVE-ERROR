@@ -1,0 +1,1884 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global}
+    \entry{andersenMicroEffectsMacro2003}{article}{}
+      \name{author}{4}{}{%
+        {{hash=09c85c9c10e1f8f0e62363a927495479}{%
+           family={Andersen},
+           familyi={A\bibinitperiod},
+           given={Torben\bibnamedelima G.},
+           giveni={T\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=39f8f5a428abd62057a0152546172106}{%
+           family={Bollerslev},
+           familyi={B\bibinitperiod},
+           given={Tim},
+           giveni={T\bibinitperiod}}}%
+        {{hash=15cc2e3b52b5ea2d3045be532376a348}{%
+           family={Diebold},
+           familyi={D\bibinitperiod},
+           given={Francis\bibnamedelima X.},
+           giveni={F\bibinitperiod\bibinitdelim X\bibinitperiod}}}%
+        {{hash=92cc79f101a8a922f725cb4238c5cce2}{%
+           family={Vega},
+           familyi={V\bibinitperiod},
+           given={Clara},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{9272a1c6d168447aacb6c6349cd85cab}
+      \strng{fullhash}{e2af802e6dee1b959d7fa35a14da61b4}
+      \strng{bibnamehash}{e2af802e6dee1b959d7fa35a14da61b4}
+      \strng{authorbibnamehash}{e2af802e6dee1b959d7fa35a14da61b4}
+      \strng{authornamehash}{9272a1c6d168447aacb6c6349cd85cab}
+      \strng{authorfullhash}{e2af802e6dee1b959d7fa35a14da61b4}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Using a new data set consisting of six years of real-time exchange-rate quotations, macroeconomic expectations, and macroeconomic realizations, we characterize the conditional means of U.S. dollar spot exchange rates. In particular, we find that announcement surprises produce conditional mean jumps; hence high-frequency exchange-rate dynamics are linked to fundamentals. The details of the linkage are intriguing and include announcement timing and sign effects. The sign effect refers to the fact that the market reacts to news in an asymmetric fashion: bad news has greater impact than good news, which we relate to recent theoretical work on information processing and price discovery.}
+      \field{issn}{0002-8282}
+      \field{journaltitle}{American Economic Review}
+      \field{langid}{english}
+      \field{month}{3}
+      \field{number}{1}
+      \field{shortjournal}{Am. Econ. Rev.}
+      \field{shorttitle}{Micro {{Effects}} of {{Macro Announcements}}}
+      \field{title}{Micro {{Effects}} of {{Macro Announcements}}: {{Real-Time Price Discovery}} in {{Foreign Exchange}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{93}
+      \field{year}{2003}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{38\bibrangedash 62}
+      \range{pages}{25}
+      \verb{doi}
+      \verb 10.1257/000282803321455151
+      \endverb
+      \verb{urlraw}
+      \verb https://www.aeaweb.org/articles?id=10.1257/000282803321455151
+      \endverb
+      \verb{url}
+      \verb https://www.aeaweb.org/articles?id=10.1257/000282803321455151
+      \endverb
+      \keyw{Event Studies,Foreign Exchange,Foreign Exchange International Financial Markets Information and Market Efficiency,Information and Market Efficiency; Event Studies; Insider Trading,Insider Trading,International Financial Markets}
+    \endentry
+    \entry{andrewsReplicationStudyZhang2026}{online}{}
+      \name{author}{1}{}{%
+        {{hash=c1343bda534db1425c05391593ed595a}{%
+           family={Andrews},
+           familyi={A\bibinitperiod},
+           given={John-Paul},
+           giveni={J\bibinithyphendelim P\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Rochester, NY}%
+      }
+      \strng{namehash}{c1343bda534db1425c05391593ed595a}
+      \strng{fullhash}{c1343bda534db1425c05391593ed595a}
+      \strng{bibnamehash}{c1343bda534db1425c05391593ed595a}
+      \strng{authorbibnamehash}{c1343bda534db1425c05391593ed595a}
+      \strng{authornamehash}{c1343bda534db1425c05391593ed595a}
+      \strng{authorfullhash}{c1343bda534db1425c05391593ed595a}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{We rigorously replicate Zhang (2025)'s sentiment-based trading strategy, which reported a Sharpe ratio of 5.87 for EUR/USD using GDELT news events. Processing 303,625 GDELT files (2015-2023) and scoring over 140 million headlines with FinBERT, we test predictive power across five asset classes: EUR/USD, SPY, oil (USO), gold (GLD), and silver (SLV). We find zero predictive power in any market: mean accuracy 51.2\% (95\% CI: 49.5-52.9\%), mean AUC 0.500 (95\% CI: 0.485-0.515). Even commodities expected to be highly news-sensitive (oil, gold) show zero signal. Diagnostic analysis reveals why: markets respond to structured event information (OPEC cuts 2M barrels, Iran attacks), not to aggregated daily sentiment scores. On major oil events (oil price war, WTI negative), sentiment scores were indistinguishable from baseline despite 25\% price moves. Taken together with an exact specification-matched replication that also fails, the evidence strongly suggests that the performance reported by Zhang (2025) is not robust to independent reproduction. Our complete implementation is available at https: //github.com/jandrews65/zhang2025.}
+      \field{day}{16}
+      \field{eprinttype}{Social Science Research Network}
+      \field{langid}{english}
+      \field{month}{3}
+      \field{number}{6426038}
+      \field{pubstate}{prepublished}
+      \field{shorttitle}{A {{Replication Study}} of {{Zhang}} (2025)}
+      \field{title}{A {{Replication Study}} of {{Zhang}} (2025): {{Why News Sentiment Fails}} to {{Predict Asset Returns}}}
+      \field{type}{SSRN Scholarly Paper}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.2139/ssrn.6426038
+      \endverb
+      \verb{eprint}
+      \verb 6426038
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/NIGCKCVP/Andrews - 2026 - A Replication Study of Zhang (2025) Why News Sentiment Fails to Predict Asset Returns.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://papers.ssrn.com/abstract=6426038
+      \endverb
+      \verb{url}
+      \verb https://papers.ssrn.com/abstract=6426038
+      \endverb
+      \keyw{event-driven trading,GDELT,machine learning,Replication study,sentiment analysis}
+    \endentry
+    \entry{audrinoImpactMacroeconomicNews2024}{article}{}
+      \name{author}{2}{}{%
+        {{hash=c0ad7385ca1017167282c38c2eff94bc}{%
+           family={Audrino},
+           familyi={A\bibinitperiod},
+           given={Francesco},
+           giveni={F\bibinitperiod}}}%
+        {{hash=a645a89dedbaec32c211ea2856597868}{%
+           family={Offner},
+           familyi={O\bibinitperiod},
+           given={Eric\bibnamedelima A.},
+           giveni={E\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{6195ab60d026f9ff24c47d7844158bc1}
+      \strng{fullhash}{6195ab60d026f9ff24c47d7844158bc1}
+      \strng{bibnamehash}{6195ab60d026f9ff24c47d7844158bc1}
+      \strng{authorbibnamehash}{6195ab60d026f9ff24c47d7844158bc1}
+      \strng{authornamehash}{6195ab60d026f9ff24c47d7844158bc1}
+      \strng{authorfullhash}{6195ab60d026f9ff24c47d7844158bc1}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We provide evidence that sentiment extracted from articles related to interest rates, inflation, and the labor market has the ability to explain short-term interest rate movements that cannot be accounted for by professionals’ and consumers’ expectations. Additionally, sentiment can pin down two short rate regimes that are correlated with the business cycle. By combining these results with a yield curve model, we find that market sentiment has a statistically significant negative effect on the short end of the yield curve and a positive effect on the slope. We also show that sentiment improves the out-of-sample forecast accuracy of short-term yields.}
+      \field{day}{1}
+      \field{issn}{1057-5219}
+      \field{journaltitle}{International Review of Financial Analysis}
+      \field{month}{7}
+      \field{shortjournal}{Int. Rev. Financ. Anal.}
+      \field{title}{The Impact of Macroeconomic News Sentiment on Interest Rates}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{volume}{94}
+      \field{year}{2024}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{103293}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.irfa.2024.103293
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/6GSCACMS/Audrino and Offner - 2024 - The impact of macroeconomic news sentiment on interest rates.pdf;/Users/nolanalexander/Zotero/storage/57PVI7XU/S1057521924002254.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S1057521924002254
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S1057521924002254
+      \endverb
+      \keyw{Macroeconomic variables,News sentiment,Regime-Switching Models,Yield Curve}
+    \endentry
+    \entry{baileyDeflatedSharpeRatio2014}{article}{}
+      \name{author}{2}{}{%
+        {{hash=dfd392c230fed420a844e8b2f567a39c}{%
+           family={Bailey},
+           familyi={B\bibinitperiod},
+           given={David\bibnamedelima H.},
+           giveni={D\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{useprefix=false,hash=f592fd7a2dd505aa048b4c0e3277ab29}{%
+           family={Prado},
+           familyi={P\bibinitperiod},
+           given={Marcos\bibnamedelima López},
+           giveni={M\bibinitperiod\bibinitdelim L\bibinitperiod},
+           prefix={de},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Portfolio Management Research}%
+      }
+      \strng{namehash}{a466b731c85176116f1b44e327af51ac}
+      \strng{fullhash}{a466b731c85176116f1b44e327af51ac}
+      \strng{bibnamehash}{a466b731c85176116f1b44e327af51ac}
+      \strng{authorbibnamehash}{a466b731c85176116f1b44e327af51ac}
+      \strng{authornamehash}{a466b731c85176116f1b44e327af51ac}
+      \strng{authorfullhash}{a466b731c85176116f1b44e327af51ac}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{{$<$}p{$>$}With the advent in recent years of large financial data sets, machine learning, and high-performance computing, analysts can back test millions (if not billions) of alternative investment strategies. Backtest optimizers search for combinations of parameters that maximize the simulated historical performance of a strategy, leading to back test overfitting. The problem of performance inflation extends beyond back testing. More generally, researchers and investment managers tend to report only positive outcomes, a phenomenon known as selection bias. Not controlling for the number of trials involved in a particular discovery leads to overly optimistic performance expectations. The deflated Sharpe ratio (DSR) corrects for two leading sources of performance inflation: Selection bias under multiple testing and non-normally distributed returns. In doing so, DSR helps separate legitimate empirical findings from statistical flukes.{$<$}/p{$><$}p{$><$}bold{$>$}TOPICS:{$<$}/bold{$>$} {$<$}ext-link{$>$}Big data/machine learning{$<$}/ext-link{$>$}, {$<$}ext-link{$>$}factor-based models{$<$}/ext-link{$>$}, {$<$}ext-link{$>$}statistical methods{$<$}/ext-link{$>$} {$<$}/p{$>$}}
+      \field{day}{30}
+      \field{issn}{0095-4918, 2168-8656}
+      \field{journaltitle}{The Journal of Portfolio Management}
+      \field{langid}{english}
+      \field{month}{9}
+      \field{number}{5}
+      \field{shortjournal}{J. Portf. Manag.}
+      \field{shorttitle}{The {{Deflated Sharpe Ratio}}}
+      \field{title}{The {{Deflated Sharpe Ratio}}: {{Correcting}} for {{Selection Bias}}, {{Backtest Overfitting}}, and {{Non-Normality}}}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{volume}{40}
+      \field{year}{2014}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{94\bibrangedash 107}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.3905/jpm.2014.40.5.094
+      \endverb
+      \verb{urlraw}
+      \verb https://www.pm-research.com/content/iijpormgmt/40/5/94
+      \endverb
+      \verb{url}
+      \verb https://www.pm-research.com/content/iijpormgmt/40/5/94
+      \endverb
+    \endentry
+    \entry{bakerInvestorSentimentCrossSection2006}{article}{}
+      \name{author}{2}{}{%
+        {{hash=ea81fcdd9f9956f47bcacdcc401eab2d}{%
+           family={Baker},
+           familyi={B\bibinitperiod},
+           given={Malcolm},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b7e0411fd16ab16a3f6e3e2677fbed4e}{%
+           family={Wurgler},
+           familyi={W\bibinitperiod},
+           given={Jeffrey},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{295d1825bb391d34cb03d80cd64a4b92}
+      \strng{fullhash}{295d1825bb391d34cb03d80cd64a4b92}
+      \strng{bibnamehash}{295d1825bb391d34cb03d80cd64a4b92}
+      \strng{authorbibnamehash}{295d1825bb391d34cb03d80cd64a4b92}
+      \strng{authornamehash}{295d1825bb391d34cb03d80cd64a4b92}
+      \strng{authorfullhash}{295d1825bb391d34cb03d80cd64a4b92}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We study how investor sentiment affects the cross-section of stock returns. We predict that a wave of investor sentiment has larger effects on securities whose valuations are highly subjective and difficult to arbitrage. Consistent with this prediction, we find that when beginning-of-period proxies for sentiment are low, subsequent returns are relatively high for small stocks, young stocks, high volatility stocks, unprofitable stocks, non-dividend-paying stocks, extreme growth stocks, and distressed stocks. When sentiment is high, on the other hand, these categories of stock earn relatively low subsequent returns.}
+      \field{issn}{1540-6261}
+      \field{journaltitle}{The Journal of Finance}
+      \field{langid}{english}
+      \field{number}{4}
+      \field{shortjournal}{J. Finance}
+      \field{title}{Investor {{Sentiment}} and the {{Cross-Section}} of {{Stock Returns}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{61}
+      \field{year}{2006}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{1645\bibrangedash 1680}
+      \range{pages}{36}
+      \verb{doi}
+      \verb 10.1111/j.1540-6261.2006.00885.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/25IB6J2H/Baker and Wurgler - 2006 - Investor Sentiment and the Cross-Section of Stock Returns.pdf;/Users/nolanalexander/Zotero/storage/ZVMMBAX2/j.1540-6261.2006.00885.html
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2006.00885.x
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2006.00885.x
+      \endverb
+    \endentry
+    \entry{barberisModelInvestorSentiment1998}{article}{}
+      \name{author}{3}{}{%
+        {{hash=fa08e0e081b644c1db857cf040be9d3a}{%
+           family={Barberis},
+           familyi={B\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod}}}%
+        {{hash=73d7bf2d3105674f373111fc7356eec3}{%
+           family={Shleifer},
+           familyi={S\bibinitperiod},
+           given={Andrei},
+           giveni={A\bibinitperiod}}}%
+        {{hash=4832849ac24a15ccc4fff8a339728293}{%
+           family={Vishny},
+           familyi={V\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{80d162698e31649aba658a0ec8900130}
+      \strng{fullhash}{31a8c9897a55f78dc9567df5b1b404d5}
+      \strng{bibnamehash}{31a8c9897a55f78dc9567df5b1b404d5}
+      \strng{authorbibnamehash}{31a8c9897a55f78dc9567df5b1b404d5}
+      \strng{authornamehash}{80d162698e31649aba658a0ec8900130}
+      \strng{authorfullhash}{31a8c9897a55f78dc9567df5b1b404d5}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Recent empirical research in finance has uncovered two families of pervasive regularities: underreaction of stock prices to news such as earnings announcements, and overreaction of stock prices to a series of good or bad news. In this paper, we present a parsimonious model of investor sentiment, or of how investors form beliefs, which is consistent with the empirical findings. The model is based on psychological evidence and produces both underreaction and overreaction for a wide range of parameter values.}
+      \field{day}{1}
+      \field{issn}{0304-405X}
+      \field{journaltitle}{Journal of Financial Economics}
+      \field{month}{9}
+      \field{number}{3}
+      \field{shortjournal}{J. Financ. Econ.}
+      \field{title}{A Model of Investor Sentiment}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{49}
+      \field{year}{1998}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{307\bibrangedash 343}
+      \range{pages}{37}
+      \verb{doi}
+      \verb 10.1016/S0304-405X(98)00027-0
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/74WVIVX3/S0304405X98000270.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0304405X98000270
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0304405X98000270
+      \endverb
+      \keyw{Investor sentiment,Overreaction,Underreaction}
+    \endentry
+    \entry{blanqueBenefitNarrativesPrediction2022}{article}{}
+      \name{author}{6}{}{%
+        {{hash=dd15afbdc685a2238192b4068eec91b2}{%
+           family={Blanqué},
+           familyi={B\bibinitperiod},
+           given={Pascal},
+           giveni={P\bibinitperiod}}}%
+        {{hash=b7e96e044d9000a29883ef294bcfaf98}{%
+           family={Slimane},
+           familyi={S\bibinitperiod},
+           given={Mohamed\bibnamedelima Ben},
+           giveni={M\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=2fef8f1b4683d7473567e093416ae7b8}{%
+           family={Cherief},
+           familyi={C\bibinitperiod},
+           given={Amina},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b2052ac2fe31789cc165223b35c76063}{%
+           family={Le\bibnamedelima Guenedal},
+           familyi={L\bibinitperiod\bibinitdelim G\bibinitperiod},
+           given={Théo},
+           giveni={T\bibinitperiod}}}%
+        {{hash=df230ce8394bcb2384a9763c3b384319}{%
+           family={Sekine},
+           familyi={S\bibinitperiod},
+           given={Takaya},
+           giveni={T\bibinitperiod}}}%
+        {{hash=d4ba413ac70c77eaa486d3e898019553}{%
+           family={Stagnol},
+           familyi={S\bibinitperiod},
+           given={Lauren},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{bc82e8a43b27f0384af96fbc9c585869}
+      \strng{fullhash}{8eb3d9226ba22aa6f34f49d9ecd2f06a}
+      \strng{bibnamehash}{8eb3d9226ba22aa6f34f49d9ecd2f06a}
+      \strng{authorbibnamehash}{8eb3d9226ba22aa6f34f49d9ecd2f06a}
+      \strng{authornamehash}{bc82e8a43b27f0384af96fbc9c585869}
+      \strng{authorfullhash}{8eb3d9226ba22aa6f34f49d9ecd2f06a}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{In this article, the authors show that variables from the Global Database of Events, Language, and Tone convey significant information that can improve on a purely macroeconomic approach when modeling the US equity market. Based on these metrics, the authors construct time series that represent and measure how some narratives that appear to be battling each other are changing in the current market environment. Specifically, the authors appraise the strength of the roaring 20s, back to the 70s, secular stagnation, and monetary economic narratives, but they also add topical societal narratives related to environmental or social aspects and a geopolitical risk narrative. The authors formalize an information content framework and show that including quantitative signals that translate into qualitative stories brings added value when determining the stock market’s movement. Indeed, in addition to having higher explanatory power from their underlying variables, narratives can improve the diversification of standard macroeconomic models. As such, the authors’ results advocate a close monitoring of narratives in financial markets.}
+      \field{day}{31}
+      \field{issn}{2640-3943}
+      \field{journaltitle}{The Journal of Financial Data Science}
+      \field{langid}{english}
+      \field{month}{10}
+      \field{number}{4}
+      \field{shortjournal}{J. Financ. Data Sci.}
+      \field{title}{The {{Benefit}} of {{Narratives}} for {{Prediction}} of the {{S}}\&{{P}} 500 {{Index}}}
+      \field{urlday}{27}
+      \field{urlmonth}{4}
+      \field{urlyear}{2024}
+      \field{volume}{4}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{72\bibrangedash 94}
+      \range{pages}{23}
+      \verb{doi}
+      \verb 10.3905/jfds.2022.1.107
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/DKABDWKT/Blanqué et al. - 2022 - The Benefit of Narratives for Prediction of the S&.pdf
+      \endverb
+      \verb{urlraw}
+      \verb http://pm-research.com/lookup/doi/10.3905/jfds.2022.1.107
+      \endverb
+      \verb{url}
+      \verb http://pm-research.com/lookup/doi/10.3905/jfds.2022.1.107
+      \endverb
+    \endentry
+    \entry{bybeeBusinessNewsBusiness2021}{online}{}
+      \name{author}{4}{}{%
+        {{hash=3488afa9300fadc3697680d12d3b03a1}{%
+           family={Bybee},
+           familyi={B\bibinitperiod},
+           given={Leland},
+           giveni={L\bibinitperiod}}}%
+        {{hash=72eb4034e228252ba570afc3379a23f6}{%
+           family={Kelly},
+           familyi={K\bibinitperiod},
+           given={Bryan\bibnamedelima T.},
+           giveni={B\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=367a3a1f29eee6ebc40111f79886d2b6}{%
+           family={Manela},
+           familyi={M\bibinitperiod},
+           given={Asaf},
+           giveni={A\bibinitperiod}}}%
+        {{hash=c07af227d21eedc8d6d13f10a6243d02}{%
+           family={Xiu},
+           familyi={X\bibinitperiod},
+           given={Dacheng},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{e61bfcda3a3078663a039fcf9e5a59c0}
+      \strng{fullhash}{af0fb4dcfd275d74ff606f551ea78fa9}
+      \strng{bibnamehash}{af0fb4dcfd275d74ff606f551ea78fa9}
+      \strng{authorbibnamehash}{af0fb4dcfd275d74ff606f551ea78fa9}
+      \strng{authornamehash}{e61bfcda3a3078663a039fcf9e5a59c0}
+      \strng{authorfullhash}{af0fb4dcfd275d74ff606f551ea78fa9}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We propose an approach to measuring the state of the economy via textual analysis of business news. From the full text of 800,000 Wall Street Journal articles for 1984–2017, we estimate a topic model that summarizes business news into interpretable topical themes and quantifies the proportion of news attention allocated to each theme over time. News attention closely tracks a wide range of economic activities and explains 25\% of aggregate stock market returns. A text-augmented VAR demonstrates the large incremental role of news text in modeling macroeconomic dynamics. We use this model to retrieve the narratives that underlie business cycle fluctuations.}
+      \field{eprinttype}{National Bureau of Economic Research}
+      \field{month}{10}
+      \field{number}{29344}
+      \field{pubstate}{prepublished}
+      \field{series}{Working {{Paper Series}}}
+      \field{title}{Business {{News}} and {{Business Cycles}}}
+      \field{type}{Working Paper}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.3386/w29344
+      \endverb
+      \verb{eprint}
+      \verb 29344
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/IFBG2V57/Bybee et al. - 2021 - Business News and Business Cycles.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.nber.org/papers/w29344
+      \endverb
+      \verb{url}
+      \verb https://www.nber.org/papers/w29344
+      \endverb
+    \endentry
+    \entry{caldaraMeasuringGeopoliticalRisk2022}{article}{}
+      \name{author}{2}{}{%
+        {{hash=5f270f9711a1f97bafde54495f318697}{%
+           family={Caldara},
+           familyi={C\bibinitperiod},
+           given={Dario},
+           giveni={D\bibinitperiod}}}%
+        {{hash=acea90ed4b11d5b6a53225c00869ef09}{%
+           family={Iacoviello},
+           familyi={I\bibinitperiod},
+           given={Matteo},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{45eddbbff9bd83730679491044b7c6ed}
+      \strng{fullhash}{45eddbbff9bd83730679491044b7c6ed}
+      \strng{bibnamehash}{45eddbbff9bd83730679491044b7c6ed}
+      \strng{authorbibnamehash}{45eddbbff9bd83730679491044b7c6ed}
+      \strng{authornamehash}{45eddbbff9bd83730679491044b7c6ed}
+      \strng{authorfullhash}{45eddbbff9bd83730679491044b7c6ed}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We present a news-based measure of adverse geopolitical events and associated risks. The geopolitical risk (GPR) index spikes around the two world wars, at the beginning of the Korean War, during the Cuban Missile Crisis, and after 9/11. Higher geopolitical risk foreshadows lower investment and employment and is associated with higher disaster probability and larger downside risks. The adverse consequences of the GPR index are driven by both the threat and the realization of adverse geopolitical events. We complement our aggregate measures with industry- and firm-level indicators of geopolitical risk. Investment drops more in industries that are exposed to aggregate geopolitical risk. Higher firm-level geopolitical risk is associated with lower firm-level investment.}
+      \field{issn}{0002-8282}
+      \field{journaltitle}{American Economic Review}
+      \field{langid}{english}
+      \field{month}{4}
+      \field{number}{4}
+      \field{shortjournal}{Am. Econ. Rev.}
+      \field{title}{Measuring {{Geopolitical Risk}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{112}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{1194\bibrangedash 1225}
+      \range{pages}{32}
+      \verb{doi}
+      \verb 10.1257/aer.20191823
+      \endverb
+      \verb{urlraw}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.20191823
+      \endverb
+      \verb{url}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.20191823
+      \endverb
+      \keyw{Business Fluctuations; Cycles,Capacity National Security and War Economic History: Government War Law International Relations and Regulation: General International or Comparative,Capital Budgeting; Fixed Investment and Inventory Studies; Capacity,Cycles International Conflicts,Economic History: Government War Law International Relations and Regulation: General International or Comparative,Economic Nationalism Capital Budgeting,Fixed Investment and Inventory Studies,Index Numbers and Aggregation,Index Numbers and Aggregation; leading indicators,International Conflicts; Negotiations; Sanctions,leading indicators Business Fluctuations,National Security and War,National Security; Economic Nationalism,Negotiations,Sanctions National Security}
+    \endentry
+    \entry{consoliEmotionsMacroeconomicNews2021}{article}{}
+      \name{author}{3}{}{%
+        {{hash=bd91a87a497c2d7e14293ebb1dc5eba6}{%
+           family={Consoli},
+           familyi={C\bibinitperiod},
+           given={Sergio},
+           giveni={S\bibinitperiod}}}%
+        {{hash=d889ce6b965d969c28d8d3f5cd92eae2}{%
+           family={Pezzoli},
+           familyi={P\bibinitperiod},
+           given={Luca\bibnamedelima Tiozzo},
+           giveni={L\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=b6bf2cc63414d1f5f6d4a7e20bfb0375}{%
+           family={Tosetti},
+           familyi={T\bibinitperiod},
+           given={Elisa},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{699b79a5783b5148aac391c586cb5c5b}
+      \strng{fullhash}{9c9547e9115ff5813c8bcab5f0a8c11e}
+      \strng{bibnamehash}{9c9547e9115ff5813c8bcab5f0a8c11e}
+      \strng{authorbibnamehash}{9c9547e9115ff5813c8bcab5f0a8c11e}
+      \strng{authornamehash}{699b79a5783b5148aac391c586cb5c5b}
+      \strng{authorfullhash}{9c9547e9115ff5813c8bcab5f0a8c11e}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We show how emotions extracted from macroeconomic news can be used to explain and forecast future behaviour of sovereign bond yield spreads in Italy and Spain. We use a big, open-source, database known as Global Database of Events, Language and Tone to construct emotion indicators of bond market affective states. We find that negative emotions extracted from news improve the forecasting power of government yield spread models during distressed periods even after controlling for the number of negative words present in the text. In addition, stronger negative emotions, such as panic, reveal useful information for predicting changes in spread at the short-term horizon, while milder emotions, such as distress, are useful at longer time horizons. Emotions generated by the Italian political turmoil propagate to the Spanish news affecting this neighbourhood market.}
+      \field{day}{1}
+      \field{issn}{0261-5606}
+      \field{journaltitle}{Journal of International Money and Finance}
+      \field{month}{11}
+      \field{shortjournal}{J. Int. Money Finance}
+      \field{title}{Emotions in Macroeconomic News and Their Impact on the {{European}} Bond Market}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{volume}{118}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{102472}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.jimonfin.2021.102472
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/4EQGJZRL/Consoli et al. - 2021 - Emotions in macroeconomic news and their impact on the European bond market.pdf;/Users/nolanalexander/Zotero/storage/F6PCJ29M/S0261560621001236.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0261560621001236
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0261560621001236
+      \endverb
+      \keyw{Emotions extraction,GDELT,News,Sovereign bond yield spreads,Text analysis}
+    \endentry
+    \entry{debondtDoesStockMarket1985}{article}{}
+      \name{author}{2}{}{%
+        {{hash=8b9a4f35517f972f045b09e7fb1251eb}{%
+           family={De\bibnamedelima Bondt},
+           familyi={D\bibinitperiod\bibinitdelim B\bibinitperiod},
+           given={Werner\bibnamedelimb F.\bibnamedelimi M.},
+           giveni={W\bibinitperiod\bibinitdelim F\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=9ea4d2b6f99a522a66b1b929473633d0}{%
+           family={Thaler},
+           familyi={T\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{fbd4576e04a944101b88a8c5ea0117f1}
+      \strng{fullhash}{fbd4576e04a944101b88a8c5ea0117f1}
+      \strng{bibnamehash}{fbd4576e04a944101b88a8c5ea0117f1}
+      \strng{authorbibnamehash}{fbd4576e04a944101b88a8c5ea0117f1}
+      \strng{authornamehash}{fbd4576e04a944101b88a8c5ea0117f1}
+      \strng{authorfullhash}{fbd4576e04a944101b88a8c5ea0117f1}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Research in experimental psychology suggests that, in violation of Bayes' rule, most people tend to “overreact” to unexpected and dramatic news events. This study of market efficiency investigates whether such behavior affects stock prices. The empirical evidence, based on CRSP monthly return data, is consistent with the overreaction hypothesis. Substantial weak form market inefficiencies are discovered. The results also shed new light on the January returns earned by prior “winners” and “losers.” Portfolios of losers experience exceptionally large January returns as late as five years after portfolio formation.}
+      \field{issn}{1540-6261}
+      \field{journaltitle}{The Journal of Finance}
+      \field{langid}{english}
+      \field{number}{3}
+      \field{shortjournal}{J. Finance}
+      \field{title}{Does the {{Stock Market Overreact}}?}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{40}
+      \field{year}{1985}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{793\bibrangedash 805}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1111/j.1540-6261.1985.tb05004.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/IADVR24L/De BONDT and Thaler - 1985 - Does the Stock Market Overreact.pdf;/Users/nolanalexander/Zotero/storage/LLL28P8E/j.1540-6261.1985.tb05004.html
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1985.tb05004.x
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1985.tb05004.x
+      \endverb
+    \endentry
+    \entry{dingDeepLearningEventdriven2015}{inproceedings}{}
+      \name{author}{4}{}{%
+        {{hash=9047a3e5122bfc45d136f72b46526015}{%
+           family={Ding},
+           familyi={D\bibinitperiod},
+           given={Xiao},
+           giveni={X\bibinitperiod}}}%
+        {{hash=b8238061b3c805be2a30dd55bb11fb21}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yue},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=df4100f4c9320162410d3ddcc9257d55}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Ting},
+           giveni={T\bibinitperiod}}}%
+        {{hash=4c93604c8704426fa4780a8e4845c645}{%
+           family={Duan},
+           familyi={D\bibinitperiod},
+           given={Junwen},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Buenos Aires, Argentina}%
+      }
+      \list{publisher}{1}{%
+        {AAAI Press}%
+      }
+      \strng{namehash}{86845c532bc92257e3e9681f36682703}
+      \strng{fullhash}{db6ea89716bd23475790b18c43ff7dfc}
+      \strng{bibnamehash}{db6ea89716bd23475790b18c43ff7dfc}
+      \strng{authorbibnamehash}{db6ea89716bd23475790b18c43ff7dfc}
+      \strng{authornamehash}{86845c532bc92257e3e9681f36682703}
+      \strng{authorfullhash}{db6ea89716bd23475790b18c43ff7dfc}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We propose a deep learning method for event-driven stock market prediction. First, events are extracted from news text, and represented as dense vectors, trained using a novel neural tensor network. Second, a deep convolutional neural network is used to model both short-term and long-term influences of events on stock price movements. Experimental results show that our model can achieve nearly 6\% improvements on S\&amp;P 500 index prediction and individual stock prediction, respectively, compared to state-of-the-art baseline methods. In addition, market simulation results show that our system is more capable of making profits than previously reported systems trained on S\&amp;P 500 stock historical data.}
+      \field{booktitle}{Proceedings of the 24th {{International Conference}} on {{Artificial Intelligence}}}
+      \field{day}{25}
+      \field{isbn}{978-1-57735-738-4}
+      \field{month}{7}
+      \field{series}{{{IJCAI}}'15}
+      \field{title}{Deep Learning for Event-Driven Stock Prediction}
+      \field{year}{2015}
+      \field{dateera}{ce}
+      \field{pages}{2327\bibrangedash 2333}
+      \range{pages}{7}
+    \endentry
+    \entry{engelbergCausalImpactMedia2011}{article}{}
+      \name{author}{2}{}{%
+        {{hash=501d01b3a2b9caeacd1c6af9c98f2519}{%
+           family={Engelberg},
+           familyi={E\bibinitperiod},
+           given={Joseph\bibnamedelima E.},
+           giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=fbbda55e42a45b1d75f754f430b32e2b}{%
+           family={Parsons},
+           familyi={P\bibinitperiod},
+           given={Christopher\bibnamedelima A.},
+           giveni={C\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{dcf992976dc0e2eb0606d9bf8bda58eb}
+      \strng{fullhash}{dcf992976dc0e2eb0606d9bf8bda58eb}
+      \strng{bibnamehash}{dcf992976dc0e2eb0606d9bf8bda58eb}
+      \strng{authorbibnamehash}{dcf992976dc0e2eb0606d9bf8bda58eb}
+      \strng{authornamehash}{dcf992976dc0e2eb0606d9bf8bda58eb}
+      \strng{authorfullhash}{dcf992976dc0e2eb0606d9bf8bda58eb}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Disentangling the causal impact of media reporting from the impact of the events being reported is challenging. We solve this problem by comparing the behaviors of investors with access to different media coverage of the same information event. We use zip codes to identify 19 mutually exclusive trading regions corresponding with large U.S. cities. For all earnings announcements of S\&P 500 Index firms, we find that local media coverage strongly predicts local trading, after controlling for earnings, investor, and newspaper characteristics. Moreover, local trading is strongly related to the timing of local reporting, a particular challenge to nonmedia explanations.}
+      \field{issn}{1540-6261}
+      \field{journaltitle}{The Journal of Finance}
+      \field{langid}{english}
+      \field{number}{1}
+      \field{shortjournal}{J. Finance}
+      \field{title}{The {{Causal Impact}} of {{Media}} in {{Financial Markets}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{66}
+      \field{year}{2011}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{67\bibrangedash 97}
+      \range{pages}{31}
+      \verb{doi}
+      \verb 10.1111/j.1540-6261.2010.01626.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/46V3F2Y8/j.1540-6261.2010.01626.html
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2010.01626.x
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2010.01626.x
+      \endverb
+    \endentry
+    \entry{famaAdjustmentStockPrices1969}{article}{}
+      \name{author}{4}{}{%
+        {{hash=cf1dad75742cba1f00261a0ee70e7ba2}{%
+           family={Fama},
+           familyi={F\bibinitperiod},
+           given={Eugene\bibnamedelima F.},
+           giveni={E\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=b8d04231994de75465e4c3b27f2d133c}{%
+           family={Fisher},
+           familyi={F\bibinitperiod},
+           given={Lawrence},
+           giveni={L\bibinitperiod}}}%
+        {{hash=db9155adcca41b20795e0ca0bbbc007c}{%
+           family={Jensen},
+           familyi={J\bibinitperiod},
+           given={Michael\bibnamedelima C.},
+           giveni={M\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=751bfa7d3d8bacf865d8d98f5afe222b}{%
+           family={Roll},
+           familyi={R\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {[Economics Department of the University of Pennsylvania, Wiley, Institute of Social and Economic Research, Osaka University]}%
+      }
+      \strng{namehash}{3eca9c879377ebb3b1c2ad6ba484702a}
+      \strng{fullhash}{ecb4f1bcac154477480f1d100db56e93}
+      \strng{bibnamehash}{ecb4f1bcac154477480f1d100db56e93}
+      \strng{authorbibnamehash}{ecb4f1bcac154477480f1d100db56e93}
+      \strng{authornamehash}{3eca9c879377ebb3b1c2ad6ba484702a}
+      \strng{authorfullhash}{ecb4f1bcac154477480f1d100db56e93}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{jstor}
+      \field{issn}{0020-6598}
+      \field{journaltitle}{International Economic Review}
+      \field{number}{1}
+      \field{shortjournal}{Int. Econ. Rev.}
+      \field{title}{The {{Adjustment}} of {{Stock Prices}} to {{New Information}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{10}
+      \field{year}{1969}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{1\bibrangedash 21}
+      \range{pages}{21}
+      \verb{doi}
+      \verb 10.2307/2525569
+      \endverb
+      \verb{eprint}
+      \verb 2525569
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/JKPSQQZ6/Fama et al. - 1969 - The Adjustment of Stock Prices to New Information.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.jstor.org/stable/2525569
+      \endverb
+      \verb{url}
+      \verb https://www.jstor.org/stable/2525569
+      \endverb
+    \endentry
+    \entry{freireGlobalNewsNetworks2025}{online}{}
+      \name{author}{4}{}{%
+        {{hash=6c4090025d2b8992c0a663df4a891a3c}{%
+           family={Freire},
+           familyi={F\bibinitperiod},
+           given={Gustavo},
+           giveni={G\bibinitperiod}}}%
+        {{hash=31b1b889a2d66649c19da9a49c9a1a13}{%
+           family={Moin},
+           familyi={M\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+        {{hash=1ac34ded0b67dd2d580b9b770f5f7afa}{%
+           family={Quaini},
+           familyi={Q\bibinitperiod},
+           given={Alberto},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e15b55df18f88b36eb85f5aabb99ed0a}{%
+           family={Soebhag},
+           familyi={S\bibinitperiod},
+           given={Amar},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Rochester, NY}%
+      }
+      \strng{namehash}{3f60eef41642ad39377b07a406ac4c71}
+      \strng{fullhash}{8cf74e32d572f38c6ddf8d78819062ba}
+      \strng{bibnamehash}{8cf74e32d572f38c6ddf8d78819062ba}
+      \strng{authorbibnamehash}{8cf74e32d572f38c6ddf8d78819062ba}
+      \strng{authornamehash}{3f60eef41642ad39377b07a406ac4c71}
+      \strng{authorfullhash}{8cf74e32d572f38c6ddf8d78819062ba}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{{$<$}div{$>$} We employ a novel, high-dimensional global news corpus (GDELT) to examine the effects of news-based sentiment on international equity market returns.\&nbs}
+      \field{day}{30}
+      \field{eprinttype}{Social Science Research Network}
+      \field{langid}{english}
+      \field{month}{8}
+      \field{number}{5421496}
+      \field{pubstate}{prepublished}
+      \field{title}{Global {{News Networks}} and {{Return Predictability}}}
+      \field{type}{SSRN Scholarly Paper}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.2139/ssrn.5421496
+      \endverb
+      \verb{eprint}
+      \verb 5421496
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/F633V4KA/Freire et al. - 2025 - Global News Networks and Return Predictability.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://papers.ssrn.com/abstract=5421496
+      \endverb
+      \verb{url}
+      \verb https://papers.ssrn.com/abstract=5421496
+      \endverb
+      \keyw{Big Data,Equity Markets,Machine Learning,News Sentiment,Return Predictability}
+    \endentry
+    \entry{garciaSentimentRecessions2013}{article}{}
+      \name{author}{1}{}{%
+        {{hash=ab25f777e4fe0389550c09879cd72eac}{%
+           family={García},
+           familyi={G\bibinitperiod},
+           given={Diego},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{ab25f777e4fe0389550c09879cd72eac}
+      \strng{fullhash}{ab25f777e4fe0389550c09879cd72eac}
+      \strng{bibnamehash}{ab25f777e4fe0389550c09879cd72eac}
+      \strng{authorbibnamehash}{ab25f777e4fe0389550c09879cd72eac}
+      \strng{authornamehash}{ab25f777e4fe0389550c09879cd72eac}
+      \strng{authorfullhash}{ab25f777e4fe0389550c09879cd72eac}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This paper studies the effect of sentiment on asset prices during the 20th century (1905 to 2005). As a proxy for sentiment, we use the fraction of positive and negative words in two columns of financial news from the New York Times. The main contribution of the paper is to show that, controlling for other well-known time-series patterns, the predictability of stock returns using news' content is concentrated in recessions. A one standard deviation shock to our news measure during recessions predicts a change in the conditional average return on the DJIA of 12 basis points over one day.}
+      \field{issn}{1540-6261}
+      \field{journaltitle}{The Journal of Finance}
+      \field{langid}{english}
+      \field{number}{3}
+      \field{shortjournal}{J. Finance}
+      \field{title}{Sentiment during {{Recessions}}}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{volume}{68}
+      \field{year}{2013}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{1267\bibrangedash 1300}
+      \range{pages}{34}
+      \verb{doi}
+      \verb 10.1111/jofi.12027
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/HBHMZBV5/García - 2013 - Sentiment during Recessions.pdf;/Users/nolanalexander/Zotero/storage/QRCVK2QD/jofi.html
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.12027
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.12027
+      \endverb
+    \endentry
+    \entry{gurkaynakActionsSpeakLouder2004}{article}{}
+      \name{author}{3}{}{%
+        {{hash=674aca816697a7e85170f1206ced175d}{%
+           family={Gurkaynak},
+           familyi={G\bibinitperiod},
+           given={Refet},
+           giveni={R\bibinitperiod}}}%
+        {{hash=64124771701456c561859eb4c2d71826}{%
+           family={Sack},
+           familyi={S\bibinitperiod},
+           given={Brian},
+           giveni={B\bibinitperiod}}}%
+        {{hash=a349f64f53ab7f6d628bdb5d82bd44dc}{%
+           family={Swanson},
+           familyi={S\bibinitperiod},
+           given={Eric},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{6e67b1f0cba999f15ec1b649545eed0e}
+      \strng{fullhash}{bbc70de3070495eaa9d732df86b7e68d}
+      \strng{bibnamehash}{bbc70de3070495eaa9d732df86b7e68d}
+      \strng{authorbibnamehash}{bbc70de3070495eaa9d732df86b7e68d}
+      \strng{authornamehash}{6e67b1f0cba999f15ec1b649545eed0e}
+      \strng{authorfullhash}{bbc70de3070495eaa9d732df86b7e68d}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We investigate the effects of U.S. monetary policy on asset prices using a highfrequency event-study analysis. We test whether these effects are adequately captured by a single factor—changes in the federal funds rate target—and find that they are not. Instead, we find that two factors are required. These factors have a structural interpretation as a “current federal funds rate target” factor and a “future path of policy” factor, with the latter closely associated with FOMC statements. We measure the effects of these two factors on bond yields and stock prices using a new intraday dataset going back to 1990. According to our estimates, both monetary policy actions and statements have important but differing effects on asset prices, with statements having a much greater impact on longer-term Treasury yields.}
+      \field{langid}{english}
+      \field{title}{Do {{Actions Speak Louder}} than {{Words}}? {{The Response}} of {{Asset Prices}} to {{Monetary Policy Actions}} and {{Statements}}}
+      \field{year}{2004}
+      \field{dateera}{ce}
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/9G4YSH7P/Gurkaynak et al. - Do Actions Speak Louder than Words The Response of Asset Prices to Monetary Policy Actions and Stat.pdf
+      \endverb
+    \endentry
+    \entry{hestonNewsVsSentiment2017}{article}{}
+      \name{author}{2}{}{%
+        {{hash=da886e16f39671df2e1cc9208589b67d}{%
+           family={Heston},
+           familyi={H\bibinitperiod},
+           given={Steven\bibnamedelima L.},
+           giveni={S\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=26eb383570fed3f91fe31877c0406c11}{%
+           family={Sinha},
+           familyi={S\bibinitperiod},
+           given={Nitish\bibnamedelima Ranjan},
+           giveni={N\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Routledge}%
+      }
+      \strng{namehash}{e172dcc5235a999d812897e93d59033c}
+      \strng{fullhash}{e172dcc5235a999d812897e93d59033c}
+      \strng{bibnamehash}{e172dcc5235a999d812897e93d59033c}
+      \strng{authorbibnamehash}{e172dcc5235a999d812897e93d59033c}
+      \strng{authornamehash}{e172dcc5235a999d812897e93d59033c}
+      \strng{authorfullhash}{e172dcc5235a999d812897e93d59033c}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{The authors used a dataset of more than 900,000 news stories to test whether news can predict stock returns. They measured sentiment with a proprietary Thomson Reuters neural network and found that daily news predicts stock returns for only one to two days, confirming previous research. Weekly news, however, predicts stock returns for one quarter. Positive news stories increase stock returns quickly, but negative stories receive a long-delayed reaction. Much of the delayed response to news occurs around the subsequent earnings announcement. Disclosure: The authors report no conflicts of interest. Editor’s Note Submitted 10 November 2015 Accepted 28 December 2016 by Stephen J. Brown}
+      \field{day}{1}
+      \field{issn}{0015-198X}
+      \field{journaltitle}{Financial Analysts Journal}
+      \field{month}{7}
+      \field{number}{3}
+      \field{shortjournal}{Financ. Anal. J.}
+      \field{shorttitle}{News vs. {{Sentiment}}}
+      \field{title}{News vs. {{Sentiment}}: {{Predicting Stock Returns}} from {{News Stories}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{73}
+      \field{year}{2017}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{67\bibrangedash 83}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.2469/faj.v73.n3.3
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.2469/faj.v73.n3.3
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.2469/faj.v73.n3.3
+      \endverb
+    \endentry
+    \entry{jegadeeshReturnsBuyingWinners1993}{article}{}
+      \name{author}{2}{}{%
+        {{hash=425b7ee57b586395fc3a1bec6511c1c8}{%
+           family={Jegadeesh},
+           familyi={J\bibinitperiod},
+           given={Narasimhan},
+           giveni={N\bibinitperiod}}}%
+        {{hash=b04b73173bde12f6affb3df7b9d475c1}{%
+           family={Titman},
+           familyi={T\bibinitperiod},
+           given={Sheridan},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{68b842eefb0fe3530a0311863c2ed17f}
+      \strng{fullhash}{68b842eefb0fe3530a0311863c2ed17f}
+      \strng{bibnamehash}{68b842eefb0fe3530a0311863c2ed17f}
+      \strng{authorbibnamehash}{68b842eefb0fe3530a0311863c2ed17f}
+      \strng{authornamehash}{68b842eefb0fe3530a0311863c2ed17f}
+      \strng{authorfullhash}{68b842eefb0fe3530a0311863c2ed17f}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{This paper documents that strategies which buy stocks that have performed well in the past and sell stocks that have performed poorly in the past generate significant positive returns over 3-to 12-month holding periods. We find that the profitability of these strategies are not due to their systematic risk or to delayed stock price reactions to common factors. However, part of the abnormal returns generated in the first year after portfolio formation dissipates in the following two years. A similar pattern of returns around the earnings announcements of past winners and losers is also documented.}
+      \field{issn}{1540-6261}
+      \field{journaltitle}{The Journal of Finance}
+      \field{langid}{english}
+      \field{number}{1}
+      \field{shortjournal}{J. Finance}
+      \field{shorttitle}{Returns to {{Buying Winners}} and {{Selling Losers}}}
+      \field{title}{Returns to {{Buying Winners}} and {{Selling Losers}}: {{Implications}} for {{Stock Market Efficiency}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{48}
+      \field{year}{1993}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{65\bibrangedash 91}
+      \range{pages}{27}
+      \verb{doi}
+      \verb 10.1111/j.1540-6261.1993.tb04702.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/Q78ZSKYD/j.1540-6261.1993.tb04702.html
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1993.tb04702.x
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.1993.tb04702.x
+      \endverb
+    \endentry
+    \entry{kePredictingReturnsText2019}{online}{}
+      \name{author}{3}{}{%
+        {{hash=b9975c4422f2cc63d7e079854cfa561f}{%
+           family={Ke},
+           familyi={K\bibinitperiod},
+           given={Zheng\bibnamedelima Tracy},
+           giveni={Z\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=72eb4034e228252ba570afc3379a23f6}{%
+           family={Kelly},
+           familyi={K\bibinitperiod},
+           given={Bryan\bibnamedelima T.},
+           giveni={B\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=c07af227d21eedc8d6d13f10a6243d02}{%
+           family={Xiu},
+           familyi={X\bibinitperiod},
+           given={Dacheng},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{ab2ecbb9565f6a4fec5a9746a3c071e1}
+      \strng{fullhash}{c9c98525c2c2fd273e625daa5dbff276}
+      \strng{bibnamehash}{c9c98525c2c2fd273e625daa5dbff276}
+      \strng{authorbibnamehash}{c9c98525c2c2fd273e625daa5dbff276}
+      \strng{authornamehash}{ab2ecbb9565f6a4fec5a9746a3c071e1}
+      \strng{authorfullhash}{c9c98525c2c2fd273e625daa5dbff276}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We introduce a new text-mining methodology that extracts sentiment information from news articles to predict asset returns. Unlike more common sentiment scores used for stock return prediction (e.g., those sold by commercial vendors or built with dictionary-based methods), our supervised learning framework constructs a sentiment score that is specifically adapted to the problem of return prediction. Our method proceeds in three steps: 1) isolating a list of sentiment terms via predictive screening, 2) assigning sentiment weights to these words via topic modeling, and 3) aggregating terms into an article-level sentiment score via penalized likelihood. We derive theoretical guarantees on the accuracy of estimates from our model with minimal assumptions. In our empirical analysis, we text-mine one of the most actively monitored streams of news articles in the financial system|the Dow Jones Newswires|and show that our supervised sentiment model excels at extracting return-predictive signals in this context.}
+      \field{eprinttype}{National Bureau of Economic Research}
+      \field{month}{8}
+      \field{number}{26186}
+      \field{pubstate}{prepublished}
+      \field{series}{Working {{Paper Series}}}
+      \field{title}{Predicting {{Returns With Text Data}}}
+      \field{type}{Working Paper}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{year}{2019}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.3386/w26186
+      \endverb
+      \verb{eprint}
+      \verb 26186
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/ITECAPAV/Ke et al. - 2019 - Predicting Returns With Text Data.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.nber.org/papers/w26186
+      \endverb
+      \verb{url}
+      \verb https://www.nber.org/papers/w26186
+      \endverb
+    \endentry
+    \entry{kozakShrinkingCrosssection2020}{article}{}
+      \name{author}{3}{}{%
+        {{hash=c2d9ba386c8db2695ff9e82934e0c1ab}{%
+           family={Kozak},
+           familyi={K\bibinitperiod},
+           given={Serhiy},
+           giveni={S\bibinitperiod}}}%
+        {{hash=3e3b96d363a3296b8845dc3004816b5a}{%
+           family={Nagel},
+           familyi={N\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod}}}%
+        {{hash=dff5dc2d02ef9a85e3eb3de38c4bb868}{%
+           family={Santosh},
+           familyi={S\bibinitperiod},
+           given={Shrihari},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{9f893500baaddefc9b220fdff04a109d}
+      \strng{fullhash}{aea9858ea215756fc728e5fac263217c}
+      \strng{bibnamehash}{aea9858ea215756fc728e5fac263217c}
+      \strng{authorbibnamehash}{aea9858ea215756fc728e5fac263217c}
+      \strng{authornamehash}{9f893500baaddefc9b220fdff04a109d}
+      \strng{authorfullhash}{aea9858ea215756fc728e5fac263217c}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We construct a robust stochastic discount factor (SDF) summarizing the joint explanatory power of a large number of cross-sectional stock return predictors. Our method achieves robust out-of-sample performance in this high-dimensional setting by imposing an economically motivated prior on SDF coefficients that shrinks contributions of low-variance principal components of the candidate characteristics-based factors. We find that characteristics-sparse SDFs formed from a few such factors—e.g., the four- or five-factor models in the recent literature—cannot adequately summarize the cross-section of expected stock returns. However, an SDF formed from a small number of principal components performs well.}
+      \field{day}{1}
+      \field{issn}{0304-405X}
+      \field{journaltitle}{Journal of Financial Economics}
+      \field{month}{2}
+      \field{number}{2}
+      \field{shortjournal}{J. Financ. Econ.}
+      \field{title}{Shrinking the Cross-Section}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{volume}{135}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{271\bibrangedash 292}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1016/j.jfineco.2019.06.008
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/QAIV4SGP/S0304405X19301655.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0304405X19301655
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0304405X19301655
+      \endverb
+      \keyw{Cross section,Factor models,Machine learning,SDF,Shrinkage}
+    \endentry
+    \entry{leetaruGDELTGlobalData}{article}{}
+      \name{author}{2}{}{%
+        {{hash=8ffcde8e4087e7c21e0e913f26bcc015}{%
+           family={Leetaru},
+           familyi={L\bibinitperiod},
+           given={Kalev},
+           giveni={K\bibinitperiod}}}%
+        {{hash=8722f5205f1161d5e5d06e4de474dc2f}{%
+           family={Schrodt},
+           familyi={S\bibinitperiod},
+           given={Philip\bibnamedelima A},
+           giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{f0cd661c05aa90e742ca2907f4840ff7}
+      \strng{fullhash}{f0cd661c05aa90e742ca2907f4840ff7}
+      \strng{bibnamehash}{f0cd661c05aa90e742ca2907f4840ff7}
+      \strng{authorbibnamehash}{f0cd661c05aa90e742ca2907f4840ff7}
+      \strng{authornamehash}{f0cd661c05aa90e742ca2907f4840ff7}
+      \strng{authorfullhash}{f0cd661c05aa90e742ca2907f4840ff7}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labeldatesource}{nodate}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{{{GDELT}}: {{Global Data}} on {{Events}}, {{Location}} and {{Tone}},}
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/GDVPVNDQ/Leetaru and Schrodt - GDELT Global Data on Events, Location and Tone,.pdf
+      \endverb
+    \endentry
+    \entry{manelaNewsImpliedVolatility2017}{article}{}
+      \name{author}{2}{}{%
+        {{hash=367a3a1f29eee6ebc40111f79886d2b6}{%
+           family={Manela},
+           familyi={M\bibinitperiod},
+           given={Asaf},
+           giveni={A\bibinitperiod}}}%
+        {{hash=0a30bee6a24c774bcf923f35b26365e8}{%
+           family={Moreira},
+           familyi={M\bibinitperiod},
+           given={Alan},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{9b5f4f82325282fc2f689626b2ed7de1}
+      \strng{fullhash}{9b5f4f82325282fc2f689626b2ed7de1}
+      \strng{bibnamehash}{9b5f4f82325282fc2f689626b2ed7de1}
+      \strng{authorbibnamehash}{9b5f4f82325282fc2f689626b2ed7de1}
+      \strng{authornamehash}{9b5f4f82325282fc2f689626b2ed7de1}
+      \strng{authorfullhash}{9b5f4f82325282fc2f689626b2ed7de1}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We construct a text-based measure of uncertainty starting in 1890 using front-page articles of the Wall Street Journal. News implied volatility (NVIX) peaks during stock market crashes, times of policy-related uncertainty, world wars, and financial crises. In US postwar data, periods when NVIX is high are followed by periods of above average stock returns, even after controlling for contemporaneous and forward-looking measures of stock market volatility. News coverage related to wars and government policy explains most of the time variation in risk premia our measure identifies. Over the longer 1890–2009 sample that includes the Great Depression and two world wars, high NVIX predicts high future returns in normal times and rises just before transitions into economic disasters. The evidence is consistent with recent theories emphasizing time variation in rare disaster risk as a source of aggregate asset prices fluctuations.}
+      \field{day}{1}
+      \field{issn}{0304-405X}
+      \field{journaltitle}{Journal of Financial Economics}
+      \field{month}{1}
+      \field{number}{1}
+      \field{shortjournal}{J. Financ. Econ.}
+      \field{title}{News Implied Volatility and Disaster Concerns}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{volume}{123}
+      \field{year}{2017}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{137\bibrangedash 162}
+      \range{pages}{26}
+      \verb{doi}
+      \verb 10.1016/j.jfineco.2016.01.032
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/5WXKKETP/Manela and Moreira - 2017 - News implied volatility and disaster concerns.pdf;/Users/nolanalexander/Zotero/storage/R3ITBGNF/S0304405X16301751.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0304405X16301751
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0304405X16301751
+      \endverb
+      \keyw{Equity premium,Implied volatility,Machine learning,Rare disasters,Return predictability,Text-based analysis}
+    \endentry
+    \entry{mundlakPoolingTimeSeries1978}{article}{}
+      \name{author}{1}{}{%
+        {{hash=d3ad9680b97dfd697a0d4f7d702bbf14}{%
+           family={Mundlak},
+           familyi={M\bibinitperiod},
+           given={Yair},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {[Wiley, Econometric Society]}%
+      }
+      \strng{namehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{fullhash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{bibnamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{authorbibnamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{authornamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \strng{authorfullhash}{d3ad9680b97dfd697a0d4f7d702bbf14}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{In empirical analysis of data consisting of repeated observations on economic units (time series on a cross section) it is often assumed that the coefficients of the quantitative variables (slopes) are the same, whereas the coefficients of the qualitative variables (intercepts or effects) vary over units or periods.This is the constant-slope variable-intercept framework. In such an analysis an explicit account should be taken of the statistical dependence that exists between the quantitative variables and the effects. It is shown that when this is done, the random effect approach and the fixed effect approach yield the same estimate for the slopes, the "within" estimate. Any matrix combination of the "within" and "between" estimates is generally biased. When the "within" estimate is subject to a relatively large error a minimum mean square error can be applied, as is generally done in regression analysis. Such an estimator is developed here from a somewhat different point of departure.}
+      \field{eprinttype}{jstor}
+      \field{issn}{0012-9682}
+      \field{journaltitle}{Econometrica}
+      \field{number}{1}
+      \field{title}{On the {{Pooling}} of {{Time Series}} and {{Cross Section Data}}}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{volume}{46}
+      \field{year}{1978}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{69\bibrangedash 85}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.2307/1913646
+      \endverb
+      \verb{eprint}
+      \verb 1913646
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/MQQDW3WW/Mundlak - 1978 - On the Pooling of Time Series and Cross Section Data.pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://www.jstor.org/stable/1913646
+      \endverb
+      \verb{url}
+      \verb https://www.jstor.org/stable/1913646
+      \endverb
+    \endentry
+    \entry{petropoulosCanCentralBank2021}{article}{}
+      \name{author}{2}{}{%
+        {{hash=fade65002664f818d0a3992a06cc23de}{%
+           family={Petropoulos},
+           familyi={P\bibinitperiod},
+           given={Anastasios},
+           giveni={A\bibinitperiod}}}%
+        {{hash=4db66098513344e28813eb195654a678}{%
+           family={Siakoulis},
+           familyi={S\bibinitperiod},
+           given={Vasilis},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{a03ffd8ff8a7186cf520b74ecc68552a}
+      \strng{fullhash}{a03ffd8ff8a7186cf520b74ecc68552a}
+      \strng{bibnamehash}{a03ffd8ff8a7186cf520b74ecc68552a}
+      \strng{authorbibnamehash}{a03ffd8ff8a7186cf520b74ecc68552a}
+      \strng{authornamehash}{a03ffd8ff8a7186cf520b74ecc68552a}
+      \strng{authorfullhash}{a03ffd8ff8a7186cf520b74ecc68552a}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Central Bank speeches usually function as aggregators of internal quantitative and qualitative analysis of the institutions regarding the macro economy, the monetary policy and the health of the financial systems. Speeches usually function as a summary of the current status of a countries economic health, the undergoing trends and some future perspectives of the global economy. In this study departing from classical econometrics we employ natural language processing technologies in combination with machine learning techniques in order to filter out the most important signals in the corpus of speeches and translate into a sentiment index for forecasting the future financial markets behaviour. In our analysis, it is evident that central banker's expectations on economy tend to exhibit a predictive ability for financial markets turmoil. Using a combination of dictionaries which are either predefined or build based on historical speeches of the corpus we train an Extreme Gradient Boosting model that generates a sentiment index which signals turmoil with acceptable accuracy when passing a specific threshold.}
+      \field{day}{1}
+      \field{issn}{1303-0701}
+      \field{journaltitle}{Central Bank Review}
+      \field{month}{12}
+      \field{number}{4}
+      \field{shortjournal}{Cent. Bank Rev.}
+      \field{shorttitle}{Can Central Bank Speeches Predict Financial Market Turbulence?}
+      \field{title}{Can Central Bank Speeches Predict Financial Market Turbulence? {{Evidence}} from an Adaptive {{NLP}} Sentiment Index Analysis Using {{XGBoost}} Machine Learning Technique}
+      \field{urlday}{27}
+      \field{urlmonth}{4}
+      \field{urlyear}{2024}
+      \field{volume}{21}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{141\bibrangedash 153}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1016/j.cbrev.2021.12.002
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/RZGLA9KY/S1303070121000329.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S1303070121000329
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S1303070121000329
+      \endverb
+      \keyw{Machine learning,Sentiment analysis,Text mining,XGboost}
+    \endentry
+    \entry{shenMeasuringNewsMedia2022}{article}{}
+      \name{author}{4}{}{%
+        {{hash=8aecfe10fc5c1c82de474a448acb8115}{%
+           family={Shen},
+           familyi={S\bibinitperiod},
+           given={Shulin},
+           giveni={S\bibinitperiod}}}%
+        {{hash=c74dcd19813b6979815e9b5b50f977ea}{%
+           family={Xia},
+           familyi={X\bibinitperiod},
+           given={Le},
+           giveni={L\bibinitperiod}}}%
+        {{hash=3e56da878d87a0c639b22369c3808718}{%
+           family={Shuai},
+           familyi={S\bibinitperiod},
+           given={Yulin},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=57e24843a95fbf2a38435a30b0a9bd00}{%
+           family={Gao},
+           familyi={G\bibinitperiod},
+           given={Da},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{baf94d7c56a2e9b9b5e07b6724400735}
+      \strng{fullhash}{ed88be080bd3eb613917baaa4caa32e4}
+      \strng{bibnamehash}{ed88be080bd3eb613917baaa4caa32e4}
+      \strng{authorbibnamehash}{ed88be080bd3eb613917baaa4caa32e4}
+      \strng{authornamehash}{baf94d7c56a2e9b9b5e07b6724400735}
+      \strng{authorfullhash}{ed88be080bd3eb613917baaa4caa32e4}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We construct and assess new time series measures of news media sentiment based on Global Data on Events, Location, and Tone (GDELT) using Data Science techniques. Five sentiment measures representing the news media Tone, Optimism, Attention, Tone Dispersion, and Emotional Polarity of Chinese stock markets are constructed based on article tone scores and media coverages from GDELT. All these news media sentiment measures are shown to have significant predictive power for Chinese stock market returns and volatilities. We also document substantial asymmetric sentiment effects on the Chinese stock market returns and volatilities. Sentiment extended EGARCH models are shown to improve market return and volatility forecasting accuracy significantly.}
+      \field{day}{1}
+      \field{issn}{0927-538X}
+      \field{journaltitle}{Pacific-Basin Finance Journal}
+      \field{month}{9}
+      \field{shortjournal}{Pac.-Basin Finance J.}
+      \field{title}{Measuring News Media Sentiment Using Big Data for {{Chinese}} Stock Markets}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{74}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{101810}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.pacfin.2022.101810
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/7FB38VX4/S0927538X22001056.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0927538X22001056
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0927538X22001056
+      \endverb
+      \keyw{Big data,China,GDELT,News sentiment,Stock market}
+    \endentry
+    \entry{shillerNarrativeEconomics2017}{article}{}
+      \name{author}{1}{}{%
+        {{hash=9d82a77d715bb25ddd61e8456f95a4f4}{%
+           family={Shiller},
+           familyi={S\bibinitperiod},
+           given={Robert\bibnamedelima J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{9d82a77d715bb25ddd61e8456f95a4f4}
+      \strng{fullhash}{9d82a77d715bb25ddd61e8456f95a4f4}
+      \strng{bibnamehash}{9d82a77d715bb25ddd61e8456f95a4f4}
+      \strng{authorbibnamehash}{9d82a77d715bb25ddd61e8456f95a4f4}
+      \strng{authornamehash}{9d82a77d715bb25ddd61e8456f95a4f4}
+      \strng{authorfullhash}{9d82a77d715bb25ddd61e8456f95a4f4}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This address considers the epidemiology of narratives relevant to economic fluctuations. The human brain has always been highly tuned toward narratives, whether factual or not, to justify ongoing actions, even such basic actions as spending and investing. Stories motivate and connect activities to deeply felt values and needs. Narratives "go viral" and spread far, even worldwide, with economic impact. The 1920-1921 Depression, the Great Depression of the 1930s, the so-called Great Recession of 2007-2009, and the contentious political-economic situation of today are considered as the results of the popular narratives of their respective times. Though these narratives are deeply human phenomena that are difficult to study in a scientific manner, quantitative analysis may help us gain a better understanding of these epidemics in the future.}
+      \field{issn}{0002-8282}
+      \field{journaltitle}{American Economic Review}
+      \field{langid}{english}
+      \field{month}{4}
+      \field{number}{4}
+      \field{shortjournal}{Am. Econ. Rev.}
+      \field{title}{Narrative {{Economics}}}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{volume}{107}
+      \field{year}{2017}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{967\bibrangedash 1004}
+      \range{pages}{38}
+      \verb{doi}
+      \verb 10.1257/aer.107.4.967
+      \endverb
+      \verb{urlraw}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.107.4.967
+      \endverb
+      \verb{url}
+      \verb https://www.aeaweb.org/articles?id=10.1257/aer.107.4.967
+      \endverb
+      \keyw{Business Fluctuations; Cycles,Cycles Financial Crises Economic History: Macroeconomics and Monetary Economics,Economic History: Macroeconomics and Monetary Economics; Industrial Structure; Growth; Fluctuations: General International or Comparative,Financial Crises,Fluctuations: General International or Comparative,Growth,Industrial Structure,Political Processes: Rent-Seeking Lobbying Elections Legislatures and Voting Behavior,Political Processes: Rent-Seeking Lobbying Elections Legislatures and Voting Behavior Business Fluctuations}
+    \endentry
+    \entry{tetlockGivingContentInvestor2007}{article}{}
+      \name{author}{1}{}{%
+        {{hash=0606b6df65162b9d9b57d31671825a8d}{%
+           family={Tetlock},
+           familyi={T\bibinitperiod},
+           given={Paul\bibnamedelima C.},
+           giveni={P\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \strng{namehash}{0606b6df65162b9d9b57d31671825a8d}
+      \strng{fullhash}{0606b6df65162b9d9b57d31671825a8d}
+      \strng{bibnamehash}{0606b6df65162b9d9b57d31671825a8d}
+      \strng{authorbibnamehash}{0606b6df65162b9d9b57d31671825a8d}
+      \strng{authornamehash}{0606b6df65162b9d9b57d31671825a8d}
+      \strng{authorfullhash}{0606b6df65162b9d9b57d31671825a8d}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{I quantitatively measure the interactions between the media and the stock market using daily content from a popular Wall Street Journal column. I find that high media pessimism predicts downward pressure on market prices followed by a reversion to fundamentals, and unusually high or low pessimism predicts high market trading volume. These and similar results are consistent with theoretical models of noise and liquidity traders, and are inconsistent with theories of media content as a proxy for new information about fundamental asset values, as a proxy for market volatility, or as a sideshow with no relationship to asset markets.}
+      \field{issn}{1540-6261}
+      \field{journaltitle}{The Journal of Finance}
+      \field{langid}{english}
+      \field{number}{3}
+      \field{shortjournal}{J. Finance}
+      \field{shorttitle}{Giving {{Content}} to {{Investor Sentiment}}}
+      \field{title}{Giving {{Content}} to {{Investor Sentiment}}: {{The Role}} of {{Media}} in the {{Stock Market}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{62}
+      \field{year}{2007}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{1139\bibrangedash 1168}
+      \range{pages}{30}
+      \verb{doi}
+      \verb 10.1111/j.1540-6261.2007.01232.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/JYMFT6SX/j.1540-6261.2007.01232.html
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2007.01232.x
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2007.01232.x
+      \endverb
+    \endentry
+    \entry{tetlockMoreWordsQuantifying2008}{article}{}
+      \name{author}{3}{}{%
+        {{hash=0606b6df65162b9d9b57d31671825a8d}{%
+           family={Tetlock},
+           familyi={T\bibinitperiod},
+           given={Paul\bibnamedelima C.},
+           giveni={P\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=c8d3795e2f790e26a58220f89db9371a}{%
+           family={Saar-Tsechansky},
+           familyi={S\bibinithyphendelim T\bibinitperiod},
+           given={Maytal},
+           giveni={M\bibinitperiod}}}%
+        {{hash=4be2ffd1242472b4b91610680460f71d}{%
+           family={Macskassy},
+           familyi={M\bibinitperiod},
+           given={Sofus},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{099df455c91e72c2c8d67cab08fea1d1}
+      \strng{fullhash}{d4b1dfc0f7adeba6d3f33029dbc99bd9}
+      \strng{bibnamehash}{d4b1dfc0f7adeba6d3f33029dbc99bd9}
+      \strng{authorbibnamehash}{d4b1dfc0f7adeba6d3f33029dbc99bd9}
+      \strng{authornamehash}{099df455c91e72c2c8d67cab08fea1d1}
+      \strng{authorfullhash}{d4b1dfc0f7adeba6d3f33029dbc99bd9}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{We examine whether a simple quantitative measure of language can be used to predict individual firms' accounting earnings and stock returns. Our three main findings are: (1) the fraction of negative words in firm-specific news stories forecasts low firm earnings; (2) firms' stock prices briefly underreact to the information embedded in negative words; and (3) the earnings and return predictability from negative words is largest for the stories that focus on fundamentals. Together these findings suggest that linguistic media content captures otherwise hard-to-quantify aspects of firms' fundamentals, which investors quickly incorporate into stock prices.}
+      \field{issn}{1540-6261}
+      \field{journaltitle}{The Journal of Finance}
+      \field{langid}{english}
+      \field{number}{3}
+      \field{shortjournal}{J. Finance}
+      \field{shorttitle}{More {{Than Words}}}
+      \field{title}{More {{Than Words}}: {{Quantifying Language}} to {{Measure Firms}}' {{Fundamentals}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{63}
+      \field{year}{2008}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{1437\bibrangedash 1467}
+      \range{pages}{31}
+      \verb{doi}
+      \verb 10.1111/j.1540-6261.2008.01362.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/KZWK386F/j.1540-6261.2008.01362.html
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2008.01362.x
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2008.01362.x
+      \endverb
+    \endentry
+    \entry{tibshiraniRegressionShrinkageSelection1996a}{article}{}
+      \name{author}{1}{}{%
+        {{hash=88eea600247d798f8b2ce0b2dc614492}{%
+           family={Tibshirani},
+           familyi={T\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{fullhash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{bibnamehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{authorbibnamehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{authornamehash}{88eea600247d798f8b2ce0b2dc614492}
+      \strng{authorfullhash}{88eea600247d798f8b2ce0b2dc614492}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We propose a new method for estimation in linear models. The ‘lasso’ minimizes the residual sum of squares subject to the sum of the absolute value of the coefficients being less than a constant. Because of the nature of this constraint it tends to produce some coefficients that are exactly 0 and hence gives interpretable models. Our simulation studies suggest that the lasso enjoys some of the favourable properties of both subset selection and ridge regression. It produces interpretable models like subset selection and exhibits the stability of ridge regression. There is also an interesting relationship with recent work in adaptive function estimation by Donoho and Johnstone. The lasso idea is quite general and can be applied in a variety of statistical models: extensions to generalized regression models and tree-based models are briefly described.}
+      \field{day}{1}
+      \field{issn}{0035-9246}
+      \field{journaltitle}{Journal of the Royal Statistical Society: Series B (Methodological)}
+      \field{month}{1}
+      \field{number}{1}
+      \field{shortjournal}{J. R. Stat. Soc. Ser. B Methodol.}
+      \field{title}{Regression {{Shrinkage}} and {{Selection Via}} the {{Lasso}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{58}
+      \field{year}{1996}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{267\bibrangedash 288}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1111/j.2517-6161.1996.tb02080.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/M93PF3HS/Tibshirani - 1996 - Regression Shrinkage and Selection Via the Lasso.pdf;/Users/nolanalexander/Zotero/storage/H9GHW9YI/j.2517-6161.1996.tb02080.html
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
+      \endverb
+    \endentry
+    \entry{tillyMacroeconomicForecastingNews2021}{article}{}
+      \name{author}{3}{}{%
+        {{hash=89a822e9443707edc2a79e71bfb21b7b}{%
+           family={Tilly},
+           familyi={T\bibinitperiod},
+           given={Sonja},
+           giveni={S\bibinitperiod}}}%
+        {{hash=9113630856b2b12ca93a4af22e24f6fd}{%
+           family={Ebner},
+           familyi={E\bibinitperiod},
+           given={Markus},
+           giveni={M\bibinitperiod}}}%
+        {{hash=277aef0d9604087e8cfe97b920fab2a0}{%
+           family={Livan},
+           familyi={L\bibinitperiod},
+           given={Giacomo},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{0c37aa4227a37cd9756fb6631ef6a922}
+      \strng{fullhash}{f8087a337f2eb2e47ae99df07447b412}
+      \strng{bibnamehash}{f8087a337f2eb2e47ae99df07447b412}
+      \strng{authorbibnamehash}{f8087a337f2eb2e47ae99df07447b412}
+      \strng{authornamehash}{0c37aa4227a37cd9756fb6631ef6a922}
+      \strng{authorfullhash}{f8087a337f2eb2e47ae99df07447b412}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This study proposes a new method of incorporating emotions from newspaper articles into macroeconomic forecasts, attempting to forecast industrial production and consumer prices leveraging narrative and sentiment from global newspapers. For the most part, existing research includes positive and negative tone only to improve macroeconomic forecasts, focusing predominantly on large economies such as the US. These works use mainly anglophone sources of narrative, thus not capturing the entire complexity of the multitude of emotions contained in global news articles. This study expands the existing body of research by incorporating a wide array of emotions from newspapers around the world – extracted from the Global Database of Events, Language and Tone (GDELT) – into macroeconomic forecasts. We present a thematic data filtering methodology based on a bi-directional long short term memory neural network (Bi-LSTM) for extracting emotion scores from GDELT and demonstrate its effectiveness by comparing results for filtered and unfiltered data. We model industrial production and consumer prices across a diverse range of economies using an autoregressive framework, and find that including emotions from global newspapers significantly improves forecasts compared to three autoregressive benchmark models. We complement our forecasts with an interpretability analysis on distinct groups of emotions and find that emotions associated with happiness and anger have the strongest predictive power for the variables we predict.}
+      \field{day}{1}
+      \field{issn}{0957-4174}
+      \field{journaltitle}{Expert Systems with Applications}
+      \field{month}{8}
+      \field{shortjournal}{Expert Syst. Appl.}
+      \field{title}{Macroeconomic Forecasting through News, Emotions and Narrative}
+      \field{urlday}{27}
+      \field{urlmonth}{4}
+      \field{urlyear}{2024}
+      \field{volume}{175}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{114760}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.eswa.2021.114760
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/CEIAHHSN/Tilly et al. - 2021 - Macroeconomic forecasting through news, emotions a.pdf;/Users/nolanalexander/Zotero/storage/K5S74ZD6/S0957417421002013.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0957417421002013
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0957417421002013
+      \endverb
+      \keyw{Big data,Natural language processing,News sentiment,Time series forecasting}
+    \endentry
+    \entry{zhangInterpretableMachineLearning2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=b0f65f0561e9ab743d9f8f412f54a899}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yuke},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{b0f65f0561e9ab743d9f8f412f54a899}
+      \strng{fullhash}{b0f65f0561e9ab743d9f8f412f54a899}
+      \strng{bibnamehash}{b0f65f0561e9ab743d9f8f412f54a899}
+      \strng{authorbibnamehash}{b0f65f0561e9ab743d9f8f412f54a899}
+      \strng{authornamehash}{b0f65f0561e9ab743d9f8f412f54a899}
+      \strng{authorfullhash}{b0f65f0561e9ab743d9f8f412f54a899}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{This study introduces an interpretable machine learning (ML) framework to extract macroeconomic alpha from global news sentiment. We process the Global Database of Events, Language, and Tone (GDELT) Project's worldwide news feed using FinBERT -- a Bidirectional Encoder Representations from Transformers (BERT) based model pretrained on finance-specific language -- to construct daily sentiment indices incorporating mean tone, dispersion, and event impact. These indices drive an XGBoost classifier, benchmarked against logistic regression, to predict next-day returns for EUR/USD, USD/JPY, and 10-year U.S. Treasury futures (ZN). Rigorous out-of-sample (OOS) backtesting (5-fold expanding-window cross-validation, OOS period: c. 2017-April 2025) demonstrates exceptional, cost-adjusted performance for the XGBoost strategy: Sharpe ratios achieve 5.87 (EUR/USD), 4.65 (USD/JPY), and 4.65 (Treasuries), with respective compound annual growth rates (CAGRs) exceeding 50\% in Foreign Exchange (FX) and 22\% in bonds. Shapley Additive Explanations (SHAP) affirm that sentiment dispersion and article impact are key predictive features. Our findings establish that integrating domain-specific Natural Language Processing (NLP) with interpretable ML offers a potent and explainable source of macro alpha.}
+      \field{day}{22}
+      \field{eprintclass}{q-fin.CP}
+      \field{eprinttype}{arXiv}
+      \field{month}{5}
+      \field{pubstate}{prepublished}
+      \field{shorttitle}{Interpretable {{Machine Learning}} for {{Macro Alpha}}}
+      \field{title}{Interpretable {{Machine Learning}} for {{Macro Alpha}}: {{A News Sentiment Case Study}}}
+      \field{urlday}{3}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.48550/arXiv.2505.16136
+      \endverb
+      \verb{eprint}
+      \verb 2505.16136
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/M8URBKJF/Zhang - 2025 - Interpretable Machine Learning for Macro Alpha A News Sentiment Case Study.pdf;/Users/nolanalexander/Zotero/storage/XP3FKTR5/2505.html
+      \endverb
+      \verb{urlraw}
+      \verb http://arxiv.org/abs/2505.16136
+      \endverb
+      \verb{url}
+      \verb http://arxiv.org/abs/2505.16136
+      \endverb
+      \keyw{Computer Science - Artificial Intelligence,Computer Science - Machine Learning,Quantitative Finance - Computational Finance,Quantitative Finance - Trading and Market Microstructure}
+    \endentry
+    \entry{zouRegularizationVariableSelection2005a}{article}{}
+      \name{author}{2}{}{%
+        {{hash=f15b129e88b4820c7ed982265e79986b}{%
+           family={Zou},
+           familyi={Z\bibinitperiod},
+           given={Hui},
+           giveni={H\bibinitperiod}}}%
+        {{hash=0cb8fe4210baa81c4b0e67913b4d2768}{%
+           family={Hastie},
+           familyi={H\bibinitperiod},
+           given={Trevor},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{c346171da05683239c65d0053413406e}
+      \strng{fullhash}{c346171da05683239c65d0053413406e}
+      \strng{bibnamehash}{c346171da05683239c65d0053413406e}
+      \strng{authorbibnamehash}{c346171da05683239c65d0053413406e}
+      \strng{authornamehash}{c346171da05683239c65d0053413406e}
+      \strng{authorfullhash}{c346171da05683239c65d0053413406e}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We propose the elastic net, a new regularization and variable selection method. Real world data and a simulation study show that the elastic net often outperforms the lasso, while enjoying a similar sparsity of representation. In addition, the elastic net encourages a grouping effect, where strongly correlated predictors tend to be in or out of the model together. The elastic net is particularly useful when the number of predictors (p) is much bigger than the number of observations (n). By contrast, the lasso is not a very satisfactory variable selection method in the p≫n case. An algorithm called LARS-EN is proposed for computing elastic net regularization paths efficiently, much like algorithm LARS does for the lasso.}
+      \field{day}{1}
+      \field{issn}{1369-7412}
+      \field{journaltitle}{Journal of the Royal Statistical Society Series B: Statistical Methodology}
+      \field{month}{4}
+      \field{number}{2}
+      \field{shortjournal}{J. R. Stat. Soc. Ser. B Stat. Methodol.}
+      \field{title}{Regularization and {{Variable Selection Via}} the {{Elastic Net}}}
+      \field{urlday}{12}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{67}
+      \field{year}{2005}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{301\bibrangedash 320}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1111/j.1467-9868.2005.00503.x
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/86SPNFQG/Zou and Hastie - 2005 - Regularization and Variable Selection Via the Elastic Net.pdf;/Users/nolanalexander/Zotero/storage/PZCIZ4C4/j.1467-9868.2005.00503.html
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1111/j.1467-9868.2005.00503.x
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1111/j.1467-9868.2005.00503.x
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

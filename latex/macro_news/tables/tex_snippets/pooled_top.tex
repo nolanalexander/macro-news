@@ -1,0 +1,18 @@
+\begin{tabular}{lllllllrr}
+\toprule
+Asset & Region & Family & Features & Signal Combo & Method & Portfolio Method & Sharpe & DSR \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$)}} \\
+equity & americas & penalized & raw & cross\_sectional & relaxed\_lasso/random & directional & 0.184 & 0.037 \\
+equity & americas & penalized & raw & cross\_sectional & lasso/none & directional & 0.184 & 0.037 \\
+equity & americas & penalized & raw & cross\_sectional & elastic\_net/random & directional & 0.184 & 0.037 \\
+equity & americas & penalized & raw & cross\_sectional & lasso/random & directional & 0.184 & 0.037 \\
+equity & americas & penalized & raw & cross\_sectional & elastic\_net/none & directional & 0.184 & 0.037 \\
+equity & americas & penalized & raw & cross\_sectional & relaxed\_lasso/none & directional & 0.184 & 0.037 \\
+equity & americas & penalized & raw & baseline & lasso/none & directional & 0.156 & 0.031 \\
+equity & americas & penalized & raw & baseline & elastic\_net/none & directional & 0.156 & 0.031 \\
+\midrule
+\multicolumn{9}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$)}} \\
+\multicolumn{9}{c}{\textit{No weekly-regime results.}} \\
+\bottomrule
+\end{tabular}

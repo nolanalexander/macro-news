@@ -74,7 +74,8 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
                         momentum_windows: List[int] = None,
                         surprise_window: int = 20,
                         add_direction: bool = False,
-                        forecast_horizon: int = 1) -> pd.DataFrame:
+                        forecast_horizon: int = 1,
+                        countries_to_region: Optional[Dict[str, str]] = None) -> pd.DataFrame:
     """
     Prepare panel data for regression with subnarratives as features.
 
@@ -172,16 +173,29 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
     if add_cross_sectional:
         logging.info("Adding cross-sectional features (relative to peers)")
         panel_df = panel_df.reset_index()
+        if countries_to_region is not None:
+            # Within-region cross-section: avoids the cross-regional snap-time
+            # lookahead that would otherwise contaminate `cs_zscore` and
+            # `cs_rank` (countries in different regions have snap times 10-15 h
+            # apart in wall-clock terms).
+            panel_df['_Region'] = panel_df['Country'].map(countries_to_region)
+            group_cols = ['Datetime', '_Region']
+        else:
+            # Legacy global cross-section (within-region snap means this is
+            # still leak-free when the panel contains only one region).
+            group_cols = ['Datetime']
         for col in polarity_cols:
             cs_zscore_col = f'{col}_cs_zscore'
             cs_rank_col = f'{col}_cs_rank'
-            date_mean = panel_df.groupby('Datetime')[col].transform('mean')
-            date_std = panel_df.groupby('Datetime')[col].transform('std')
+            date_mean = panel_df.groupby(group_cols)[col].transform('mean')
+            date_std = panel_df.groupby(group_cols)[col].transform('std')
             date_std = date_std.replace(0, np.nan)
             panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
-            panel_df[cs_rank_col] = panel_df.groupby('Datetime')[col].transform(
+            panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
                 lambda x: x.rank(pct=True)
             )
+        if '_Region' in panel_df.columns:
+            panel_df = panel_df.drop(columns='_Region')
         panel_df = panel_df.set_index(['Datetime', 'Country'])
 
     if feature_type == 'vol_scaled':

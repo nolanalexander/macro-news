@@ -4,6 +4,7 @@
   author = {Andersen, Torben G. and Bollerslev, Tim and Diebold, Francis X. and Vega, Clara},
   date = {2003-03},
   journaltitle = {American Economic Review},
+  shortjournal = {Am. Econ. Rev.},
   volume = {93},
   number = {1},
   pages = {38--62},
@@ -16,13 +17,33 @@
   keywords = {Event Studies,Foreign Exchange,Foreign Exchange International Financial Markets Information and Market Efficiency,Information and Market Efficiency; Event Studies; Insider Trading,Insider Trading,International Financial Markets}
 }
 
+@online{andrewsReplicationStudyZhang2026,
+  type = {SSRN Scholarly Paper},
+  title = {A {{Replication Study}} of {{Zhang}} (2025): {{Why News Sentiment Fails}} to {{Predict Asset Returns}}},
+  shorttitle = {A {{Replication Study}} of {{Zhang}} (2025)},
+  author = {Andrews, John-Paul},
+  date = {2026-03-16},
+  number = {6426038},
+  eprint = {6426038},
+  eprinttype = {Social Science Research Network},
+  location = {Rochester, NY},
+  doi = {10.2139/ssrn.6426038},
+  url = {https://papers.ssrn.com/abstract=6426038},
+  urldate = {2026-10-03},
+  abstract = {We rigorously replicate Zhang (2025)'s sentiment-based trading strategy, which reported a Sharpe ratio of 5.87 for EUR/USD using GDELT news events. Processing 303,625 GDELT files (2015-2023) and scoring over 140 million headlines with FinBERT, we test predictive power across five asset classes: EUR/USD, SPY, oil (USO), gold (GLD), and silver (SLV). We find zero predictive power in any market: mean accuracy 51.2\% (95\% CI: 49.5-52.9\%), mean AUC 0.500 (95\% CI: 0.485-0.515). Even commodities expected to be highly news-sensitive (oil, gold) show zero signal. Diagnostic analysis reveals why: markets respond to structured event information (OPEC cuts 2M barrels, Iran attacks), not to aggregated daily sentiment scores. On major oil events (oil price war, WTI negative), sentiment scores were indistinguishable from baseline despite 25\% price moves. Taken together with an exact specification-matched replication that also fails, the evidence strongly suggests that the performance reported by Zhang (2025) is not robust to independent reproduction. Our complete implementation is available at https: //github.com/jandrews65/zhang2025.},
+  langid = {english},
+  pubstate = {prepublished},
+  keywords = {event-driven trading,GDELT,machine learning,Replication study,sentiment analysis},
+  file = {/Users/nolanalexander/Zotero/storage/NIGCKCVP/Andrews - 2026 - A Replication Study of Zhang (2025) Why News Sentiment Fails to Predict Asset Returns.pdf}
+}
+
 @article{ardiaQuestioningNewsEconomic2019,
   title = {Questioning the News about Economic Growth: {{Sparse}} Forecasting Using Thousands of News-Based Sentiment Values},
   shorttitle = {Questioning the News about Economic Growth},
   author = {Ardia, David and Bluteau, Keven and Boudt, Kris},
   date = {2019-10-01},
   journaltitle = {International Journal of Forecasting},
-  shortjournal = {International Journal of Forecasting},
+  shortjournal = {Int. J. Forecast.},
   volume = {35},
   number = {4},
   pages = {1370--1386},
@@ -35,11 +56,48 @@
   file = {/Users/nolanalexander/Zotero/storage/3MJDURC9/Ardia et al. - 2019 - Questioning the news about economic growth Sparse forecasting using thousands of news-based sentime.pdf;/Users/nolanalexander/Zotero/storage/ZK897LMI/S0169207018302036.html}
 }
 
+@article{audrinoImpactMacroeconomicNews2024,
+  title = {The Impact of Macroeconomic News Sentiment on Interest Rates},
+  author = {Audrino, Francesco and Offner, Eric A.},
+  date = {2024-07-01},
+  journaltitle = {International Review of Financial Analysis},
+  shortjournal = {Int. Rev. Financ. Anal.},
+  volume = {94},
+  pages = {103293},
+  issn = {1057-5219},
+  doi = {10.1016/j.irfa.2024.103293},
+  url = {https://www.sciencedirect.com/science/article/pii/S1057521924002254},
+  urldate = {2026-10-03},
+  abstract = {We provide evidence that sentiment extracted from articles related to interest rates, inflation, and the labor market has the ability to explain short-term interest rate movements that cannot be accounted for by professionals’ and consumers’ expectations. Additionally, sentiment can pin down two short rate regimes that are correlated with the business cycle. By combining these results with a yield curve model, we find that market sentiment has a statistically significant negative effect on the short end of the yield curve and a positive effect on the slope. We also show that sentiment improves the out-of-sample forecast accuracy of short-term yields.},
+  keywords = {Macroeconomic variables,News sentiment,Regime-Switching Models,Yield Curve},
+  file = {/Users/nolanalexander/Zotero/storage/6GSCACMS/Audrino and Offner - 2024 - The impact of macroeconomic news sentiment on interest rates.pdf;/Users/nolanalexander/Zotero/storage/57PVI7XU/S1057521924002254.html}
+}
+
+@article{baileyDeflatedSharpeRatio2014,
+  title = {The {{Deflated Sharpe Ratio}}: {{Correcting}} for {{Selection Bias}}, {{Backtest Overfitting}}, and {{Non-Normality}}},
+  shorttitle = {The {{Deflated Sharpe Ratio}}},
+  author = {Bailey, David H. and family=Prado, given=Marcos López, prefix=de, useprefix=false},
+  date = {2014-09-30},
+  journaltitle = {The Journal of Portfolio Management},
+  shortjournal = {J. Portf. Manag.},
+  volume = {40},
+  number = {5},
+  pages = {94--107},
+  publisher = {Portfolio Management Research},
+  issn = {0095-4918, 2168-8656},
+  doi = {10.3905/jpm.2014.40.5.094},
+  url = {https://www.pm-research.com/content/iijpormgmt/40/5/94},
+  urldate = {2026-10-03},
+  abstract = {{$<$}p{$>$}With the advent in recent years of large financial data sets, machine learning, and high-performance computing, analysts can back test millions (if not billions) of alternative investment strategies. Backtest optimizers search for combinations of parameters that maximize the simulated historical performance of a strategy, leading to back test overfitting. The problem of performance inflation extends beyond back testing. More generally, researchers and investment managers tend to report only positive outcomes, a phenomenon known as selection bias. Not controlling for the number of trials involved in a particular discovery leads to overly optimistic performance expectations. The deflated Sharpe ratio (DSR) corrects for two leading sources of performance inflation: Selection bias under multiple testing and non-normally distributed returns. In doing so, DSR helps separate legitimate empirical findings from statistical flukes.{$<$}/p{$><$}p{$><$}bold{$>$}TOPICS:{$<$}/bold{$>$} {$<$}ext-link{$>$}Big data/machine learning{$<$}/ext-link{$>$}, {$<$}ext-link{$>$}factor-based models{$<$}/ext-link{$>$}, {$<$}ext-link{$>$}statistical methods{$<$}/ext-link{$>$} {$<$}/p{$>$}},
+  langid = {english}
+}
+
 @article{bakerInvestorSentimentCrossSection2006,
   title = {Investor {{Sentiment}} and the {{Cross-Section}} of {{Stock Returns}}},
   author = {Baker, Malcolm and Wurgler, Jeffrey},
   date = {2006},
   journaltitle = {The Journal of Finance},
+  shortjournal = {J. Finance},
   volume = {61},
   number = {4},
   pages = {1645--1680},
@@ -52,24 +110,12 @@
   file = {/Users/nolanalexander/Zotero/storage/25IB6J2H/Baker and Wurgler - 2006 - Investor Sentiment and the Cross-Section of Stock Returns.pdf;/Users/nolanalexander/Zotero/storage/ZVMMBAX2/j.1540-6261.2006.00885.html}
 }
 
-@article{baileyDeflatedSharpeRatio2014,
-  title = {The Deflated {{Sharpe}} Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality},
-  author = {Bailey, David H. and {L{\'o}pez de Prado}, Marcos},
-  date = {2014},
-  journaltitle = {The Journal of Portfolio Management},
-  volume = {40},
-  number = {5},
-  pages = {94--107},
-  doi = {10.3905/jpm.2014.40.5.094},
-  abstract = {With the aid of a proper backtest, one can measure the historical performance of an investment strategy. In the context of investment strategy selection, selection bias arises when the researcher runs many backtests and reports only the best strategy. The Deflated Sharpe Ratio (DSR) computes the probability that the Sharpe Ratio is statistically significant after controlling for the inflationary effect of multiple trials, data dredging, non-normal returns, and shorter sample lengths.}
-}
-
-@article{barberisModelInvestorSentiment11998,
+@article{barberisModelInvestorSentiment1998,
   title = {A Model of Investor Sentiment},
   author = {Barberis, Nicholas and Shleifer, Andrei and Vishny, Robert},
   date = {1998-09-01},
   journaltitle = {Journal of Financial Economics},
-  shortjournal = {Journal of Financial Economics},
+  shortjournal = {J. Financ. Econ.},
   volume = {49},
   number = {3},
   pages = {307--343},
@@ -87,7 +133,7 @@
   author = {Blanqué, Pascal and Slimane, Mohamed Ben and Cherief, Amina and Le Guenedal, Théo and Sekine, Takaya and Stagnol, Lauren},
   date = {2022-10-31},
   journaltitle = {The Journal of Financial Data Science},
-  shortjournal = {JFDS},
+  shortjournal = {J. Financ. Data Sci.},
   volume = {4},
   number = {4},
   pages = {72--94},
@@ -100,11 +146,29 @@
   file = {/Users/nolanalexander/Zotero/storage/DKABDWKT/Blanqué et al. - 2022 - The Benefit of Narratives for Prediction of the S&.pdf}
 }
 
+@online{bybeeBusinessNewsBusiness2021,
+  type = {Working Paper},
+  title = {Business {{News}} and {{Business Cycles}}},
+  author = {Bybee, Leland and Kelly, Bryan T. and Manela, Asaf and Xiu, Dacheng},
+  date = {2021-10},
+  series = {Working {{Paper Series}}},
+  number = {29344},
+  eprint = {29344},
+  eprinttype = {National Bureau of Economic Research},
+  doi = {10.3386/w29344},
+  url = {https://www.nber.org/papers/w29344},
+  urldate = {2026-10-03},
+  abstract = {We propose an approach to measuring the state of the economy via textual analysis of business news. From the full text of 800,000 Wall Street Journal articles for 1984–2017, we estimate a topic model that summarizes business news into interpretable topical themes and quantifies the proportion of news attention allocated to each theme over time. News attention closely tracks a wide range of economic activities and explains 25\% of aggregate stock market returns. A text-augmented VAR demonstrates the large incremental role of news text in modeling macroeconomic dynamics. We use this model to retrieve the narratives that underlie business cycle fluctuations.},
+  pubstate = {prepublished},
+  file = {/Users/nolanalexander/Zotero/storage/IFBG2V57/Bybee et al. - 2021 - Business News and Business Cycles.pdf}
+}
+
 @article{caldaraMeasuringGeopoliticalRisk2022,
   title = {Measuring {{Geopolitical Risk}}},
   author = {Caldara, Dario and Iacoviello, Matteo},
   date = {2022-04},
   journaltitle = {American Economic Review},
+  shortjournal = {Am. Econ. Rev.},
   volume = {112},
   number = {4},
   pages = {1194--1225},
@@ -117,11 +181,29 @@
   keywords = {Business Fluctuations; Cycles,Capacity National Security and War Economic History: Government War Law International Relations and Regulation: General International or Comparative,Capital Budgeting; Fixed Investment and Inventory Studies; Capacity,Cycles International Conflicts,Economic History: Government War Law International Relations and Regulation: General International or Comparative,Economic Nationalism Capital Budgeting,Fixed Investment and Inventory Studies,Index Numbers and Aggregation,Index Numbers and Aggregation; leading indicators,International Conflicts; Negotiations; Sanctions,leading indicators Business Fluctuations,National Security and War,National Security; Economic Nationalism,Negotiations,Sanctions National Security}
 }
 
+@article{consoliEmotionsMacroeconomicNews2021,
+  title = {Emotions in Macroeconomic News and Their Impact on the {{European}} Bond Market},
+  author = {Consoli, Sergio and Pezzoli, Luca Tiozzo and Tosetti, Elisa},
+  date = {2021-11-01},
+  journaltitle = {Journal of International Money and Finance},
+  shortjournal = {J. Int. Money Finance},
+  volume = {118},
+  pages = {102472},
+  issn = {0261-5606},
+  doi = {10.1016/j.jimonfin.2021.102472},
+  url = {https://www.sciencedirect.com/science/article/pii/S0261560621001236},
+  urldate = {2026-10-03},
+  abstract = {We show how emotions extracted from macroeconomic news can be used to explain and forecast future behaviour of sovereign bond yield spreads in Italy and Spain. We use a big, open-source, database known as Global Database of Events, Language and Tone to construct emotion indicators of bond market affective states. We find that negative emotions extracted from news improve the forecasting power of government yield spread models during distressed periods even after controlling for the number of negative words present in the text. In addition, stronger negative emotions, such as panic, reveal useful information for predicting changes in spread at the short-term horizon, while milder emotions, such as distress, are useful at longer time horizons. Emotions generated by the Italian political turmoil propagate to the Spanish news affecting this neighbourhood market.},
+  keywords = {Emotions extraction,GDELT,News,Sovereign bond yield spreads,Text analysis},
+  file = {/Users/nolanalexander/Zotero/storage/4EQGJZRL/Consoli et al. - 2021 - Emotions in macroeconomic news and their impact on the European bond market.pdf;/Users/nolanalexander/Zotero/storage/F6PCJ29M/S0261560621001236.html}
+}
+
 @article{debondtDoesStockMarket1985,
   title = {Does the {{Stock Market Overreact}}?},
   author = {De Bondt, Werner F. M. and Thaler, Richard},
   date = {1985},
   journaltitle = {The Journal of Finance},
+  shortjournal = {J. Finance},
   volume = {40},
   number = {3},
   pages = {793--805},
@@ -152,6 +234,7 @@
   author = {Engelberg, Joseph E. and Parsons, Christopher A.},
   date = {2011},
   journaltitle = {The Journal of Finance},
+  shortjournal = {J. Finance},
   volume = {66},
   number = {1},
   pages = {67--97},
@@ -169,6 +252,7 @@
   author = {Fama, Eugene F. and Fisher, Lawrence and Jensen, Michael C. and Roll, Richard},
   date = {1969},
   journaltitle = {International Economic Review},
+  shortjournal = {Int. Econ. Rev.},
   volume = {10},
   number = {1},
   eprint = {2525569},
@@ -182,7 +266,44 @@
   file = {/Users/nolanalexander/Zotero/storage/JKPSQQZ6/Fama et al. - 1969 - The Adjustment of Stock Prices to New Information.pdf}
 }
 
-@article{gurkaynakActionsSpeakLouder,
+@online{freireGlobalNewsNetworks2025,
+  type = {SSRN Scholarly Paper},
+  title = {Global {{News Networks}} and {{Return Predictability}}},
+  author = {Freire, Gustavo and Moin, Ali and Quaini, Alberto and Soebhag, Amar},
+  date = {2025-08-30},
+  number = {5421496},
+  eprint = {5421496},
+  eprinttype = {Social Science Research Network},
+  location = {Rochester, NY},
+  doi = {10.2139/ssrn.5421496},
+  url = {https://papers.ssrn.com/abstract=5421496},
+  urldate = {2026-10-03},
+  abstract = {{$<$}div{$>$} We employ a novel, high-dimensional global news corpus (GDELT) to examine the effects of news-based sentiment on international equity market returns.\&nbs},
+  langid = {english},
+  pubstate = {prepublished},
+  keywords = {Big Data,Equity Markets,Machine Learning,News Sentiment,Return Predictability},
+  file = {/Users/nolanalexander/Zotero/storage/F633V4KA/Freire et al. - 2025 - Global News Networks and Return Predictability.pdf}
+}
+
+@article{garciaSentimentRecessions2013,
+  title = {Sentiment during {{Recessions}}},
+  author = {García, Diego},
+  date = {2013},
+  journaltitle = {The Journal of Finance},
+  shortjournal = {J. Finance},
+  volume = {68},
+  number = {3},
+  pages = {1267--1300},
+  issn = {1540-6261},
+  doi = {10.1111/jofi.12027},
+  url = {https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.12027},
+  urldate = {2026-10-03},
+  abstract = {This paper studies the effect of sentiment on asset prices during the 20th century (1905 to 2005). As a proxy for sentiment, we use the fraction of positive and negative words in two columns of financial news from the New York Times. The main contribution of the paper is to show that, controlling for other well-known time-series patterns, the predictability of stock returns using news' content is concentrated in recessions. A one standard deviation shock to our news measure during recessions predicts a change in the conditional average return on the DJIA of 12 basis points over one day.},
+  langid = {english},
+  file = {/Users/nolanalexander/Zotero/storage/HBHMZBV5/García - 2013 - Sentiment during Recessions.pdf;/Users/nolanalexander/Zotero/storage/QRCVK2QD/jofi.html}
+}
+
+@article{gurkaynakActionsSpeakLouder2004,
   title = {Do {{Actions Speak Louder}} than {{Words}}? {{The Response}} of {{Asset Prices}} to {{Monetary Policy Actions}} and {{Statements}}},
   author = {Gurkaynak, Refet and Sack, Brian and Swanson, Eric},
   date = {2004},
@@ -197,6 +318,7 @@
   author = {Heston, Steven L. and Sinha, Nitish Ranjan},
   date = {2017-07-01},
   journaltitle = {Financial Analysts Journal},
+  shortjournal = {Financ. Anal. J.},
   volume = {73},
   number = {3},
   pages = {67--83},
@@ -214,6 +336,7 @@
   author = {Jegadeesh, Narasimhan and Titman, Sheridan},
   date = {1993},
   journaltitle = {The Journal of Finance},
+  shortjournal = {J. Finance},
   volume = {48},
   number = {1},
   pages = {65--91},
@@ -226,14 +349,83 @@
   file = {/Users/nolanalexander/Zotero/storage/Q78ZSKYD/j.1540-6261.1993.tb04702.html}
 }
 
-@inproceedings{leetaruGDELTGlobalData,
-  title = {{{GDELT}}: {{Global Data}} on {{Events}}, {{Location}}, and {{Tone}}, 1979--2012},
-  author = {Leetaru, Kalev and Schrodt, Philip A.},
-  date = {2013-04},
-  booktitle = {International Studies Association Annual Convention},
-  location = {San Francisco, CA},
+@online{kePredictingReturnsText2019,
+  type = {Working Paper},
+  title = {Predicting {{Returns With Text Data}}},
+  author = {Ke, Zheng Tracy and Kelly, Bryan T. and Xiu, Dacheng},
+  date = {2019-08},
+  series = {Working {{Paper Series}}},
+  number = {26186},
+  eprint = {26186},
+  eprinttype = {National Bureau of Economic Research},
+  doi = {10.3386/w26186},
+  url = {https://www.nber.org/papers/w26186},
+  urldate = {2026-10-03},
+  abstract = {We introduce a new text-mining methodology that extracts sentiment information from news articles to predict asset returns. Unlike more common sentiment scores used for stock return prediction (e.g., those sold by commercial vendors or built with dictionary-based methods), our supervised learning framework constructs a sentiment score that is specifically adapted to the problem of return prediction. Our method proceeds in three steps: 1) isolating a list of sentiment terms via predictive screening, 2) assigning sentiment weights to these words via topic modeling, and 3) aggregating terms into an article-level sentiment score via penalized likelihood. We derive theoretical guarantees on the accuracy of estimates from our model with minimal assumptions. In our empirical analysis, we text-mine one of the most actively monitored streams of news articles in the financial system|the Dow Jones Newswires|and show that our supervised sentiment model excels at extracting return-predictive signals in this context.},
+  pubstate = {prepublished},
+  file = {/Users/nolanalexander/Zotero/storage/ITECAPAV/Ke et al. - 2019 - Predicting Returns With Text Data.pdf}
+}
+
+@article{kozakShrinkingCrosssection2020,
+  title = {Shrinking the Cross-Section},
+  author = {Kozak, Serhiy and Nagel, Stefan and Santosh, Shrihari},
+  date = {2020-02-01},
+  journaltitle = {Journal of Financial Economics},
+  shortjournal = {J. Financ. Econ.},
+  volume = {135},
+  number = {2},
+  pages = {271--292},
+  issn = {0304-405X},
+  doi = {10.1016/j.jfineco.2019.06.008},
+  url = {https://www.sciencedirect.com/science/article/pii/S0304405X19301655},
+  urldate = {2026-10-03},
+  abstract = {We construct a robust stochastic discount factor (SDF) summarizing the joint explanatory power of a large number of cross-sectional stock return predictors. Our method achieves robust out-of-sample performance in this high-dimensional setting by imposing an economically motivated prior on SDF coefficients that shrinks contributions of low-variance principal components of the candidate characteristics-based factors. We find that characteristics-sparse SDFs formed from a few such factors—e.g., the four- or five-factor models in the recent literature—cannot adequately summarize the cross-section of expected stock returns. However, an SDF formed from a small number of principal components performs well.},
+  keywords = {Cross section,Factor models,Machine learning,SDF,Shrinkage},
+  file = {/Users/nolanalexander/Zotero/storage/QAIV4SGP/S0304405X19301655.html}
+}
+
+@article{leetaruGDELTGlobalData,
+  title = {{{GDELT}}: {{Global Data}} on {{Events}}, {{Location}} and {{Tone}},},
+  author = {Leetaru, Kalev and Schrodt, Philip A},
   langid = {english},
   file = {/Users/nolanalexander/Zotero/storage/GDVPVNDQ/Leetaru and Schrodt - GDELT Global Data on Events, Location and Tone,.pdf}
+}
+
+@article{manelaNewsImpliedVolatility2017,
+  title = {News Implied Volatility and Disaster Concerns},
+  author = {Manela, Asaf and Moreira, Alan},
+  date = {2017-01-01},
+  journaltitle = {Journal of Financial Economics},
+  shortjournal = {J. Financ. Econ.},
+  volume = {123},
+  number = {1},
+  pages = {137--162},
+  issn = {0304-405X},
+  doi = {10.1016/j.jfineco.2016.01.032},
+  url = {https://www.sciencedirect.com/science/article/pii/S0304405X16301751},
+  urldate = {2026-10-03},
+  abstract = {We construct a text-based measure of uncertainty starting in 1890 using front-page articles of the Wall Street Journal. News implied volatility (NVIX) peaks during stock market crashes, times of policy-related uncertainty, world wars, and financial crises. In US postwar data, periods when NVIX is high are followed by periods of above average stock returns, even after controlling for contemporaneous and forward-looking measures of stock market volatility. News coverage related to wars and government policy explains most of the time variation in risk premia our measure identifies. Over the longer 1890–2009 sample that includes the Great Depression and two world wars, high NVIX predicts high future returns in normal times and rises just before transitions into economic disasters. The evidence is consistent with recent theories emphasizing time variation in rare disaster risk as a source of aggregate asset prices fluctuations.},
+  keywords = {Equity premium,Implied volatility,Machine learning,Rare disasters,Return predictability,Text-based analysis},
+  file = {/Users/nolanalexander/Zotero/storage/5WXKKETP/Manela and Moreira - 2017 - News implied volatility and disaster concerns.pdf;/Users/nolanalexander/Zotero/storage/R3ITBGNF/S0304405X16301751.html}
+}
+
+@article{mundlakPoolingTimeSeries1978,
+  title = {On the {{Pooling}} of {{Time Series}} and {{Cross Section Data}}},
+  author = {Mundlak, Yair},
+  date = {1978},
+  journaltitle = {Econometrica},
+  volume = {46},
+  number = {1},
+  eprint = {1913646},
+  eprinttype = {jstor},
+  pages = {69--85},
+  publisher = {[Wiley, Econometric Society]},
+  issn = {0012-9682},
+  doi = {10.2307/1913646},
+  url = {https://www.jstor.org/stable/1913646},
+  urldate = {2026-10-03},
+  abstract = {In empirical analysis of data consisting of repeated observations on economic units (time series on a cross section) it is often assumed that the coefficients of the quantitative variables (slopes) are the same, whereas the coefficients of the qualitative variables (intercepts or effects) vary over units or periods.This is the constant-slope variable-intercept framework. In such an analysis an explicit account should be taken of the statistical dependence that exists between the quantitative variables and the effects. It is shown that when this is done, the random effect approach and the fixed effect approach yield the same estimate for the slopes, the "within" estimate. Any matrix combination of the "within" and "between" estimates is generally biased. When the "within" estimate is subject to a relatively large error a minimum mean square error can be applied, as is generally done in regression analysis. Such an estimator is developed here from a somewhat different point of departure.},
+  file = {/Users/nolanalexander/Zotero/storage/MQQDW3WW/Mundlak - 1978 - On the Pooling of Time Series and Cross Section Data.pdf}
 }
 
 @article{petropoulosCanCentralBank2021,
@@ -242,7 +434,7 @@
   author = {Petropoulos, Anastasios and Siakoulis, Vasilis},
   date = {2021-12-01},
   journaltitle = {Central Bank Review},
-  shortjournal = {Central Bank Review},
+  shortjournal = {Cent. Bank Rev.},
   volume = {21},
   number = {4},
   pages = {141--153},
@@ -260,7 +452,7 @@
   author = {Shen, Shulin and Xia, Le and Shuai, Yulin and Gao, Da},
   date = {2022-09-01},
   journaltitle = {Pacific-Basin Finance Journal},
-  shortjournal = {Pacific-Basin Finance Journal},
+  shortjournal = {Pac.-Basin Finance J.},
   volume = {74},
   pages = {101810},
   issn = {0927-538X},
@@ -272,12 +464,31 @@
   file = {/Users/nolanalexander/Zotero/storage/7FB38VX4/S0927538X22001056.html}
 }
 
+@article{shillerNarrativeEconomics2017,
+  title = {Narrative {{Economics}}},
+  author = {Shiller, Robert J.},
+  date = {2017-04},
+  journaltitle = {American Economic Review},
+  shortjournal = {Am. Econ. Rev.},
+  volume = {107},
+  number = {4},
+  pages = {967--1004},
+  issn = {0002-8282},
+  doi = {10.1257/aer.107.4.967},
+  url = {https://www.aeaweb.org/articles?id=10.1257/aer.107.4.967},
+  urldate = {2026-10-03},
+  abstract = {This address considers the epidemiology of narratives relevant to economic fluctuations. The human brain has always been highly tuned toward narratives, whether factual or not, to justify ongoing actions, even such basic actions as spending and investing. Stories motivate and connect activities to deeply felt values and needs. Narratives "go viral" and spread far, even worldwide, with economic impact. The 1920-1921 Depression, the Great Depression of the 1930s, the so-called Great Recession of 2007-2009, and the contentious political-economic situation of today are considered as the results of the popular narratives of their respective times. Though these narratives are deeply human phenomena that are difficult to study in a scientific manner, quantitative analysis may help us gain a better understanding of these epidemics in the future.},
+  langid = {english},
+  keywords = {Business Fluctuations; Cycles,Cycles Financial Crises Economic History: Macroeconomics and Monetary Economics,Economic History: Macroeconomics and Monetary Economics; Industrial Structure; Growth; Fluctuations: General International or Comparative,Financial Crises,Fluctuations: General International or Comparative,Growth,Industrial Structure,Political Processes: Rent-Seeking Lobbying Elections Legislatures and Voting Behavior,Political Processes: Rent-Seeking Lobbying Elections Legislatures and Voting Behavior Business Fluctuations}
+}
+
 @article{tetlockGivingContentInvestor2007,
   title = {Giving {{Content}} to {{Investor Sentiment}}: {{The Role}} of {{Media}} in the {{Stock Market}}},
   shorttitle = {Giving {{Content}} to {{Investor Sentiment}}},
   author = {Tetlock, Paul C.},
   date = {2007},
   journaltitle = {The Journal of Finance},
+  shortjournal = {J. Finance},
   volume = {62},
   number = {3},
   pages = {1139--1168},
@@ -296,6 +507,7 @@
   author = {Tetlock, Paul C. and Saar-Tsechansky, Maytal and Macskassy, Sofus},
   date = {2008},
   journaltitle = {The Journal of Finance},
+  shortjournal = {J. Finance},
   volume = {63},
   number = {3},
   pages = {1437--1467},
@@ -313,7 +525,7 @@
   author = {Tibshirani, Robert},
   date = {1996-01-01},
   journaltitle = {Journal of the Royal Statistical Society: Series B (Methodological)},
-  shortjournal = {Royal Statistical Society. Journal. Series B: Methodological},
+  shortjournal = {J. R. Stat. Soc. Ser. B Methodol.},
   volume = {58},
   number = {1},
   pages = {267--288},
@@ -330,7 +542,7 @@
   author = {Tilly, Sonja and Ebner, Markus and Livan, Giacomo},
   date = {2021-08-01},
   journaltitle = {Expert Systems with Applications},
-  shortjournal = {Expert Systems with Applications},
+  shortjournal = {Expert Syst. Appl.},
   volume = {175},
   pages = {114760},
   issn = {0957-4174},
@@ -347,7 +559,7 @@
   author = {Welch, Ivo and Goyal, Amit},
   date = {2008-07-01},
   journaltitle = {The Review of Financial Studies},
-  shortjournal = {Rev Financ Stud},
+  shortjournal = {Rev. Financ. Stud.},
   volume = {21},
   number = {4},
   pages = {1455--1508},
@@ -359,12 +571,29 @@
   file = {/Users/nolanalexander/Zotero/storage/64JYBJQR/hhm014.html}
 }
 
+@online{zhangInterpretableMachineLearning2025,
+  title = {Interpretable {{Machine Learning}} for {{Macro Alpha}}: {{A News Sentiment Case Study}}},
+  shorttitle = {Interpretable {{Machine Learning}} for {{Macro Alpha}}},
+  author = {Zhang, Yuke},
+  date = {2025-05-22},
+  eprint = {2505.16136},
+  eprinttype = {arXiv},
+  eprintclass = {q-fin.CP},
+  doi = {10.48550/arXiv.2505.16136},
+  url = {http://arxiv.org/abs/2505.16136},
+  urldate = {2026-10-03},
+  abstract = {This study introduces an interpretable machine learning (ML) framework to extract macroeconomic alpha from global news sentiment. We process the Global Database of Events, Language, and Tone (GDELT) Project's worldwide news feed using FinBERT -- a Bidirectional Encoder Representations from Transformers (BERT) based model pretrained on finance-specific language -- to construct daily sentiment indices incorporating mean tone, dispersion, and event impact. These indices drive an XGBoost classifier, benchmarked against logistic regression, to predict next-day returns for EUR/USD, USD/JPY, and 10-year U.S. Treasury futures (ZN). Rigorous out-of-sample (OOS) backtesting (5-fold expanding-window cross-validation, OOS period: c. 2017-April 2025) demonstrates exceptional, cost-adjusted performance for the XGBoost strategy: Sharpe ratios achieve 5.87 (EUR/USD), 4.65 (USD/JPY), and 4.65 (Treasuries), with respective compound annual growth rates (CAGRs) exceeding 50\% in Foreign Exchange (FX) and 22\% in bonds. Shapley Additive Explanations (SHAP) affirm that sentiment dispersion and article impact are key predictive features. Our findings establish that integrating domain-specific Natural Language Processing (NLP) with interpretable ML offers a potent and explainable source of macro alpha.},
+  pubstate = {prepublished},
+  keywords = {Computer Science - Artificial Intelligence,Computer Science - Machine Learning,Quantitative Finance - Computational Finance,Quantitative Finance - Trading and Market Microstructure},
+  file = {/Users/nolanalexander/Zotero/storage/M8URBKJF/Zhang - 2025 - Interpretable Machine Learning for Macro Alpha A News Sentiment Case Study.pdf;/Users/nolanalexander/Zotero/storage/XP3FKTR5/2505.html}
+}
+
 @article{zouRegularizationVariableSelection2005a,
   title = {Regularization and {{Variable Selection Via}} the {{Elastic Net}}},
   author = {Zou, Hui and Hastie, Trevor},
   date = {2005-04-01},
   journaltitle = {Journal of the Royal Statistical Society Series B: Statistical Methodology},
-  shortjournal = {J. R. Stat. Soc. Ser. B. Stat. Methodol.},
+  shortjournal = {J. R. Stat. Soc. Ser. B Stat. Methodol.},
   volume = {67},
   number = {2},
   pages = {301--320},
@@ -374,37 +603,4 @@
   urldate = {2026-04-12},
   abstract = {We propose the elastic net, a new regularization and variable selection method. Real world data and a simulation study show that the elastic net often outperforms the lasso, while enjoying a similar sparsity of representation. In addition, the elastic net encourages a grouping effect, where strongly correlated predictors tend to be in or out of the model together. The elastic net is particularly useful when the number of predictors (p) is much bigger than the number of observations (n). By contrast, the lasso is not a very satisfactory variable selection method in the p≫n case. An algorithm called LARS-EN is proposed for computing elastic net regularization paths efficiently, much like algorithm LARS does for the lasso.},
   file = {/Users/nolanalexander/Zotero/storage/86SPNFQG/Zou and Hastie - 2005 - Regularization and Variable Selection Via the Elastic Net.pdf;/Users/nolanalexander/Zotero/storage/PZCIZ4C4/j.1467-9868.2005.00503.html}
-}
-
-@article{mundlakPoolingTimeSeries1978,
-  title = {On the {{Pooling}} of {{Time Series}} and {{Cross Section Data}}},
-  author = {Mundlak, Yair},
-  date = {1978-01},
-  journaltitle = {Econometrica},
-  volume = {46},
-  number = {1},
-  pages = {69--85},
-  issn = {0012-9682},
-  doi = {10.2307/1913646}
-}
-
-@book{lopezdepradoAdvancesFinancialMachine2018,
-  title = {Advances in {{Financial Machine Learning}}},
-  author = {L{\'o}pez de Prado, Marcos},
-  date = {2018},
-  publisher = {John Wiley \& Sons},
-  location = {Hoboken, NJ},
-  isbn = {978-1-119-48208-6}
-}
-
-@article{kozakShrinkingCrossSection2020,
-  title = {Shrinking the Cross-Section},
-  author = {Kozak, Serhiy and Nagel, Stefan and Santosh, Shrihari},
-  date = {2020-05},
-  journaltitle = {Journal of Financial Economics},
-  volume = {135},
-  number = {2},
-  pages = {271--292},
-  issn = {0304-405X},
-  doi = {10.1016/j.jfineco.2019.06.008}
 }
