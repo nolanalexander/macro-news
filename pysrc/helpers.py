@@ -245,14 +245,22 @@ def transform_standardize_nan_aware(X: np.ndarray, col_means: np.ndarray,
 
 def load_gdelt_data(gdelt_path: str) -> pd.DataFrame:
     """
-    Load GDELT data from CSV file.
+    Load GDELT data from CSV file. Transparently prefers a .csv.xz companion
+    when the plain .csv is not present, so compressed files committed to git
+    (necessary to stay under GitHub's 100 MB per-file hard limit) work without
+    manual decompression.
 
     Args:
-        gdelt_path: Path to GDELT CSV file
+        gdelt_path: Path to GDELT CSV file (``.csv`` or ``.csv.xz``)
 
     Returns:
         DataFrame with GDELT data, Datetime column parsed
     """
+    if not os.path.exists(gdelt_path):
+        xz_path = gdelt_path + '.xz'
+        if os.path.exists(xz_path):
+            gdelt_path = xz_path
+    # pandas infers compression from the suffix (.xz, .gz, .bz2, .zst)
     gdelt_df = pd.read_csv(gdelt_path)
     gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime'])
     return gdelt_df

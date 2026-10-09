@@ -1,8 +1,39 @@
+log/
+
+# Keep most data out of git by default, then whitelist the specific files
+# the production SLURM runs need. The large GDELT CSVs are committed as
+# .csv.xz (~5-8x smaller) to stay under GitHub's 100 MB per-file hard limit.
 data/*
+!data/raw/
+data/raw/*
+!data/raw/holidays/
+!data/raw/holidays/**
+!data/raw/gdelt/
+data/raw/gdelt/*
+!data/raw/gdelt/theme_groupings.csv
+!data/raw/gdelt/themes_to_include.csv
+!data/raw/gdelt/fips_codes.csv
+!data/raw/trading/
+!data/raw/trading/**
+
+!data/preprocessed/
+data/preprocessed/*
+!data/preprocessed/trading/
+!data/preprocessed/trading/**
+!data/preprocessed/panels/
+!data/preprocessed/panels/**
+!data/preprocessed/gdelt/
+data/preprocessed/gdelt/*
+!data/preprocessed/gdelt/snapped/
+data/preprocessed/gdelt/snapped/*
+!data/preprocessed/gdelt/snapped/*.csv.xz
+!data/preprocessed/gdelt/snapped/gdelt_agg_theme_weighted_*.csv
+
 !data/processed/
 data/processed/*
 !data/processed/event_study/
-!data/raw/fips_codes.csv
-!data/raw/theme_groupings.csv
-log/
+!data/processed/event_study/**
+!data/processed/grid.csv
+
+# Legacy backup directories: still ignored
 data/processed/_backup_pre_sa_move_*/

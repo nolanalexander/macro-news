@@ -1,0 +1,28 @@
+Country,Region,Future,Index,TRADING_DAY_START_TIME_EOD,underlying_market_open_ny,underlying_market_open_utc,underlying_market_close_ny,underlying_market_close_utc
+United States,Americas,ES1 Index,SPX Index,6:00:00 PM,9:30:00 AM,2:30:00 PM,4:00:00 PM,9:00:00 PM
+Canada,Americas,PT1 Index,SPTSX60 Index,8:00:00 PM,9:30:00 AM,2:30:00 PM,4:00:00 PM,9:00:00 PM
+Brazil,Americas,BZ1 Index,IBOV Index,7:55:00 AM,9:00:00 AM,1:00:00 PM,3:00:00 PM,8:00:00 PM
+Mexico,Americas,IS1 Index,MEXBOL Index,9:00:00 AM,10:30:00 AM,2:30:00 PM,2:00:00 PM,8:00:00 PM
+United Kingdom,Europe,Z 1 Index,UKX Index,8:00:00 PM,3:00:00 AM,8:00:00 AM,11:30:00 AM,4:30:00 PM
+EU,Europe,VG1 Index,SX5E Index,8:00:00 PM,3:00:00 AM,8:00:00 AM,11:30:00 AM,4:30:00 PM
+France,Europe,CF1 Index,CAC Index,2:00:00 AM,3:00:00 AM,8:00:00 AM,11:30:00 AM,4:30:00 PM
+Germany,Europe,GX1 Index,DAX Index,8:00:00 PM,3:00:00 AM,8:00:00 AM,11:30:00 AM,4:30:00 PM
+Italy,Europe,ST1 Index,FTSEMIB Index,2:00:00 AM,3:00:00 AM,8:00:00 AM,11:30:00 AM,4:30:00 PM
+Spain,Europe,IB1 Index,IBEX Index,2:00:00 AM,3:00:00 AM,8:00:00 AM,11:30:00 AM,4:30:00 PM
+Sweden,Europe,QC1 Index,OMX Index,3:00:00 AM,3:00:00 AM,8:00:00 AM,11:30:00 AM,4:30:00 PM
+Norway,Europe,OI1 Index,OBX Index,2:30:00 AM,3:00:00 AM,8:00:00 AM,10:20:00 AM,3:20:00 PM
+Switzerland,Europe,SM1 Index,SMI Index,2:00:00 AM,3:00:00 AM,8:00:00 AM,11:30:00 AM,4:30:00 PM
+Netherlands,Europe,EO1 Index,AEX Index,2:00:00 AM,3:00:00 AM,8:00:00 AM,11:30:00 AM,4:30:00 PM
+Poland,Europe,KRS1 Index,WIG20 Index,2:30:00 AM,3:00:00 AM,8:00:00 AM,11:00:00 AM,4:00:00 PM
+Australia,APAC,XP1 Index,AS51 Index,3:00:00 AM,8:00:00 PM,12:00:00 AM,1:00:00 AM,6:00:00 AM
+Hong Kong,APAC,HI1 Index,HSI Index,5:15:00 AM,9:30:00 PM,1:30:00 AM,3:00:00 AM,8:00:00 AM
+Malaysia,APAC,IK1 Index,FBMKLCI Index,9:00:00 AM,9:00:00 PM,1:00:00 AM,4:00:00 AM,9:00:00 AM
+South Korea,APAC,KM1 Index,KOSPI2 Index,5:00:00 AM,8:00:00 PM,12:00:00 AM,1:30:00 AM,6:30:00 AM
+Japan,APAC,NK1 Index,NKY Index,4:00:00 AM,8:00:00 PM,12:00:00 AM,1:30:00 AM,6:30:00 AM
+Singapore,APAC,QZ1 Index,SIMSCI Index,5:30:00 AM,9:00:00 PM,1:00:00 AM,4:00:00 AM,9:00:00 AM
+Taiwan,APAC,TWT1 Index,FTCRTWRP Index,1:55:00 AM,9:00:00 PM,1:00:00 AM,12:30:00 AM,5:30:00 AM
+China,APAC,XU1 Index,XIN9I Index,4:40:00 AM,9:30:00 PM,1:30:00 AM,2:00:00 AM,7:00:00 AM
+Turkey,Europe,A51 Index,XU030 Index,2:30:00 AM,3:00:00 AM,7:00:00 AM,10:00:00 AM,3:00:00 PM
+South Africa,Europe,AI1 Index,TOP40 Index,2:30:00 AM,3:00:00 AM,7:00:00 AM,10:00:00 AM,3:00:00 PM
+Thailand,APAC,BC1 Index,SET50 Index,10:15:00 PM,10:00:00 PM,2:00:00 AM,4:30:00 AM,9:30:00 AM
+India,APAC,JGS1 Index,NIFTY Index,9:00:00 PM,12:00:00 AM,4:00:00 AM,5:00:00 AM,10:00:00 AM

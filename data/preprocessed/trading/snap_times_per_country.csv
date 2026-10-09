@@ -1,0 +1,34 @@
+asset_type,country,region,snap_time_utc
+bond,United States,Americas,10:00:00 PM
+bond,Canada,Americas,9:00:00 PM
+bond,United Kingdom,Europe,4:30:00 PM
+bond,Germany,Europe,9:00:00 PM
+bond,France,Europe,9:00:00 PM
+bond,Italy,Europe,9:00:00 PM
+bond,Australia,APAC,6:30:00 AM
+bond,Japan,APAC,6:00:00 AM
+bond,South Korea,APAC,6:30:00 AM
+equity,United States,Americas,9:00:00 PM
+equity,Canada,Americas,9:00:00 PM
+equity,Brazil,Americas,8:00:00 PM
+equity,United Kingdom,Europe,4:30:00 PM
+equity,France,Europe,4:30:00 PM
+equity,Germany,Europe,4:30:00 PM
+equity,Italy,Europe,4:30:00 PM
+equity,Spain,Europe,4:30:00 PM
+equity,Sweden,Europe,4:30:00 PM
+equity,Switzerland,Europe,4:30:00 PM
+equity,Netherlands,Europe,4:30:00 PM
+equity,Poland,Europe,4:00:00 PM
+equity,Australia,APAC,6:00:00 AM
+equity,Hong Kong,APAC,8:00:00 AM
+equity,Malaysia,APAC,9:00:00 AM
+equity,South Korea,APAC,6:30:00 AM
+equity,Japan,APAC,6:30:00 AM
+equity,Singapore,APAC,9:00:00 AM
+equity,Taiwan,APAC,5:30:00 AM
+equity,China,APAC,7:00:00 AM
+equity,Turkey,Europe,3:00:00 PM
+equity,South Africa,APAC,3:00:00 PM
+equity,Thailand,APAC,9:30:00 AM
+equity,India,APAC,10:00:00 AM
