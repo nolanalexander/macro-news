@@ -1,4 +1,10 @@
-log/
+# Ignore all local logs by default; only SLURM stdout/stderr (and the
+# dependent aggregator job's logs) round-trip from Rivanna for post-mortem.
+# This keeps unrelated local run logs (sa_pipeline, etc., some of which are
+# >100 MB and would exceed GitHub's hard limit) out of git.
+log/*
+!log/slurm_*.log
+!log/slurm_agg_*.log
 
 # Keep most data out of git by default, then whitelist the specific files
 # the production SLURM runs need. The large GDELT CSVs are committed as
