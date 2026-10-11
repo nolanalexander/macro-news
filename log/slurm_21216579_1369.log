@@ -1,0 +1,14 @@
+=== Task 1369 ===
+  mode=individual asset=equity family=gbt horizon=1
+  feature_type=standardized signal_combo=cross_sectional country=Singapore region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+Lmod has detected the following error: These module(s) or extension(s) exist
+but cannot be loaded as requested: "python/3.11.4"
+   Try: "module spider python/3.11.4" to see how to load the module(s).
+
+
+
+Traceback (most recent call last):
+  File "/scratch/nka5we/src/macro-news/pysrc/run_individual_models.py", line 21, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

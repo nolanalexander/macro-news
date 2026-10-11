@@ -1,0 +1,187 @@
+=== Task 23 ===
+  mode=pooled asset=equity family=penalized horizon=1
+  feature_type=standardized signal_combo=cross_sectional country=(pooled) region=apac
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+Lmod has detected the following error: These module(s) or extension(s) exist
+but cannot be loaded as requested: "python/3.11.4"
+   Try: "module spider python/3.11.4" to see how to load the module(s).
+
+
+
+venv not found at /scratch/nka5we/src/macro-news/.venv/bin/python; falling back to 'uv run python'
+Using CPython 3.13.9
+Creating virtual environment at: .venv
+   Building macro-news @ file:///sfs/weka/scratch/nka5we/src/macro-news
+Downloading statsmodels (9.8MiB)
+Downloading pyarrow (47.8MiB)
+Downloading xgboost (54.9MiB)
+Downloading nvidia-nccl-cu13 (291.0MiB)
+Downloading notebook (13.9MiB)
+Downloading linearmodels (1.5MiB)
+Downloading jupyterlab (11.9MiB)
+Downloading debugpy (5.1MiB)
+ Downloading linearmodels
+   Building xbbg==1.2.1
+ Downloading debugpy
+ Downloading notebook
+ Downloading jupyterlab
+      Built macro-news @ file:///sfs/weka/scratch/nka5we/src/macro-news
+ Downloading xgboost
+ Downloading nvidia-nccl-cu13
+ Downloading statsmodels
+ Downloading pyarrow
+  × Failed to build `xbbg==1.2.1`
+  ├─▶ The build backend returned an error
+  ╰─▶ Call to `setuptools.build_meta.build_wheel` failed (exit status: 1)
+
+      [stdout]
+      running bdist_wheel
+      running build
+      running build_py
+      creating build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/field_cache.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/_services_gen.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/_narwhals_plugin.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/__init__.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/blp.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/exceptions.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/backend.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/_sdk.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/_exports.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/_narwhals_impl.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/schema.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/testing.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/_arrow.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/services.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      creating build/lib.linux-x86_64-cpython-313/xbbg/ext
+      copying py-xbbg/src/xbbg/ext/_utils.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/ext
+      copying py-xbbg/src/xbbg/ext/fixed_income.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/ext
+      copying py-xbbg/src/xbbg/ext/__init__.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/ext
+      copying py-xbbg/src/xbbg/ext/bonds.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/ext
+      copying py-xbbg/src/xbbg/ext/cdx.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/ext
+      copying py-xbbg/src/xbbg/ext/futures.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/ext
+      copying py-xbbg/src/xbbg/ext/currency.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/ext
+      copying py-xbbg/src/xbbg/ext/options.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/ext
+      copying py-xbbg/src/xbbg/ext/historical.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/ext
+      creating build/lib.linux-x86_64-cpython-313/xbbg/markets
+      copying py-xbbg/src/xbbg/markets/info.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/markets
+      copying py-xbbg/src/xbbg/markets/resolvers.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/markets
+      copying py-xbbg/src/xbbg/markets/sessions.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/markets
+      copying py-xbbg/src/xbbg/markets/__init__.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/markets
+      copying py-xbbg/src/xbbg/markets/overrides.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/markets
+      copying py-xbbg/src/xbbg/markets/bloomberg.py ->
+      build/lib.linux-x86_64-cpython-313/xbbg/markets
+      running egg_info
+      writing py-xbbg/src/xbbg.egg-info/PKG-INFO
+      writing dependency_links to
+      py-xbbg/src/xbbg.egg-info/dependency_links.txt
+      writing entry points to py-xbbg/src/xbbg.egg-info/entry_points.txt
+      writing requirements to py-xbbg/src/xbbg.egg-info/requires.txt
+      writing top-level names to py-xbbg/src/xbbg.egg-info/top_level.txt
+      reading manifest file 'py-xbbg/src/xbbg.egg-info/SOURCES.txt'
+      reading manifest template 'MANIFEST.in'
+      adding license file 'LICENSE'
+      writing manifest file 'py-xbbg/src/xbbg.egg-info/SOURCES.txt'
+      copying py-xbbg/src/xbbg/__init__.pyi ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      copying py-xbbg/src/xbbg/py.typed ->
+      build/lib.linux-x86_64-cpython-313/xbbg
+      creating build/lib.linux-x86_64-cpython-313/xbbg/_core
+      copying py-xbbg/src/xbbg/_core/__init__.pyi ->
+      build/lib.linux-x86_64-cpython-313/xbbg/_core
+      running build_ext
+      running build_rust
+
+      [stderr]
+      no previously-included directories found matching
+      'crates/xbbg-core/examples'
+      no previously-included directories found matching
+      'crates/xbbg-core/tests'
+      no previously-included directories found matching
+      'crates/xbbg-async/tests'
+      no previously-included directories found matching 'bindings/dotnet-xbbg'
+      no previously-included directories found matching 'apps/xbbg-cli'
+      no previously-included directories found matching '.github'
+      no previously-included directories found matching 'docker'
+      no previously-included directories found matching 'archive'
+      no previously-included directories found matching 'py-xbbg/benchmarks'
+      no previously-included directories found matching 'py-xbbg/docker'
+      no previously-included directories found matching 'py-xbbg/examples'
+      no previously-included directories found matching 'scripts'
+      no previously-included directories found matching
+      'crates/blpapi-sys/vendor'
+      no previously-included directories found matching 'js-xbbg'
+      no previously-included directories found matching 'py-xbbg/tests'
+      no previously-included directories found matching 'target'
+      no previously-included directories found matching 'dist'
+      no previously-included directories found matching '.venv'
+      no previously-included directories found matching '.pixi'
+      no previously-included directories found matching '.uv-cache'
+      no previously-included directories found matching '.ruff_cache'
+      no previously-included directories found matching '.pytest_cache'
+      warning: no previously-included files found matching '.gitattributes'
+      warning: no previously-included files found matching '.gitignore'
+      warning: no previously-included files found matching
+      '.markdownlint.json'
+      warning: no previously-included files found matching
+      '.pre-commit-config.yaml'
+      warning: no previously-included files found matching
+      '.github/edge-cases.md'
+      warning: no previously-included files found matching 'pixi.toml'
+      warning: no previously-included files found matching 'pixi.lock'
+      warning: no previously-included files found matching 'CONTRIBUTING.md'
+      warning: no previously-included files found matching
+      'CODE_OF_CONDUCT.md'
+      warning: no previously-included files found matching
+      'RELEASE_PROCESS.md'
+      warning: no previously-included files found matching 'CHANGELOG.md'
+      error: can't find Rust compiler
+
+      If you are using an outdated pip version, it is possible a prebuilt
+      wheel is available for this package but pip is not able to install from
+      it. Installing from the wheel would avoid the need for a Rust compiler.
+
+      To update pip, run:
+
+          pip install --upgrade pip
+
+      and then retry package installation.
+
+      If you did intend to build this package from source, try installing
+      a Rust compiler from your system package manager and ensure it is
+      on the PATH during installation. Alternatively, rustup (available at
+      https://rustup.rs) is the recommended way to download and update the
+      Rust compiler toolchain.
+
+      hint: This usually indicates a problem with the package or the build
+      environment.
+  help: `xbbg` (v1.2.1) was included because `macro-news` (v0.1.0) depends
+        on `xbbg`
