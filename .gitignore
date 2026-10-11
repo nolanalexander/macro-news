@@ -34,6 +34,15 @@ data/processed/*
 !data/processed/event_study/
 !data/processed/event_study/**
 !data/processed/grid.csv
+# Production sweep outputs: track the per-leaf and aggregated metrics CSVs
+# (needed by generate_latex_snippets.py) but not the diagnostic forecasts /
+# returns parquets (~2.5 GB, regenerable).
+!data/processed/pooled_models/
+data/processed/pooled_models/*
+!data/processed/pooled_models/*.csv
+!data/processed/individual_models/
+data/processed/individual_models/*
+!data/processed/individual_models/*.csv
 
 # Legacy backup directories: still ignored
 data/processed/_backup_pre_sa_move_*/
