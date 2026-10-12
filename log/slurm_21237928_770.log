@@ -1,0 +1,10 @@
+=== Task 770 ===
+  mode=individual asset=equity family=penalized horizon=5
+  feature_type=raw signal_combo=cross_sectional country=South Africa region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-11 21:32:37,118 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h5_raw_cross_sectional_South Africa.log
+2026-10-11 21:32:37,119 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=5, feature_type=raw, signal_combo=cross_sectional, country=South Africa
+2026-10-11 21:32:37,122 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-11 21:33:36,323 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=cross_sectional, horizon=5
+/var/spool/slurm/slurmd/job21238908/slurm_script: line 123: 292424 Killed                  $PYTHON_CMD "$SCRIPT" --asset-class "$ASSET" --family "$FAMILY" --horizon "$HORIZON" --feature-type "$FEATURE_TYPE" --signal-combo "$SIGNAL_COMBO" --country "$COUNTRY" --output-dir "$OUTDIR"
+[2026-10-11T21:33:39.765] error: Detected 1 oom_kill event in StepId=21238908.batch. Some of the step tasks have been OOM Killed.

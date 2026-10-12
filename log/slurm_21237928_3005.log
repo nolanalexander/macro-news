@@ -1,0 +1,16 @@
+=== Task 3005 ===
+  mode=individual asset=bond family=rf horizon=1
+  feature_type=standardized signal_combo=all_features country=Germany region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-11 22:16:36,461 - INFO - Logging initialized. Log file: ./log/run_individual_models_bond_rf_h1_standardized_all_features_Germany.log
+2026-10-11 22:16:36,462 - INFO - Starting individual sweep: asset=bond, family=rf, horizon=1, feature_type=standardized, signal_combo=all_features, country=Germany
+2026-10-11 22:16:36,465 - INFO - [INDIVIDUAL] Loading bond data ...
+2026-10-11 22:17:03,657 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=all_features, horizon=1
+2026-10-11 22:17:05,832 - INFO - GDELT data filtered to 2395842 rows across 14 subnarratives
+2026-10-11 22:17:06,651 - INFO - Adding momentum features with windows [5, 21]
+2026-10-11 22:17:06,869 - INFO - Adding surprise features with window 20
+2026-10-11 22:17:06,993 - INFO - Adding cross-sectional features (relative to peers)
+2026-10-11 22:19:25,580 - INFO - Panel data prepared with 84 features
+2026-10-11 22:19:25,580 - INFO - Note: Returns are shifted so features[t] predict returns[t+1] (next day)
+2026-10-11 22:19:25,589 - INFO - [INDIVIDUAL] Fitting rf_standardized_all_features_1  (pending=6)
+2026-10-11 22:19:25,716 - INFO - Completed in 2.82 minutes
