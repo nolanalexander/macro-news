@@ -1434,9 +1434,13 @@ dependencies = [
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "statsmodels" },
     { name = "tqdm" },
-    { name = "xbbg" },
     { name = "xgboost", version = "3.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "xgboost", version = "3.4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+
+[package.optional-dependencies]
+bloomberg = [
+    { name = "xbbg" },
 ]
 
 [package.dev-dependencies]
@@ -1460,9 +1464,10 @@ requires-dist = [
     { name = "scipy", specifier = ">=1.10.0" },
     { name = "statsmodels", specifier = ">=0.14.0" },
     { name = "tqdm", specifier = ">=4.65.0" },
-    { name = "xbbg", specifier = ">=0.7.0" },
+    { name = "xbbg", marker = "extra == 'bloomberg'", specifier = ">=0.7.0" },
     { name = "xgboost", specifier = ">=2.0.0" },
 ]
+provides-extras = ["bloomberg"]
 
 [package.metadata.requires-dev]
 dev = [

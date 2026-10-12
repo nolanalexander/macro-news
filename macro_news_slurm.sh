@@ -75,14 +75,25 @@ lscpu | grep "Model name:" || true
 if command -v module >/dev/null 2>&1; then
   module purge || true
   module load uv || true
-  module load gcc/11.4.0 || true
-  module load python/3.11.4 || true
+  # python/gcc modules are nice-to-have but not required when a project .venv
+  # is present. Don't fail the task if they can't be loaded.
+  module load gcc/11.4.0 2>/dev/null || true
+  module load python/3.11.4 2>/dev/null || true
 fi
 
 PYTHON_CMD="${PROJECT_DIR}/.venv/bin/python"
 if [ ! -x "$PYTHON_CMD" ]; then
-  echo "venv not found at $PYTHON_CMD; falling back to 'uv run python'"
-  PYTHON_CMD="uv run python"
+  echo "ERROR: project .venv not found at $PYTHON_CMD" >&2
+  echo "Run 'uv sync' in $PROJECT_DIR once before launching the array." >&2
+  exit 1
+fi
+
+# Sanity check: make sure the imports we need actually resolve. If this fails,
+# the task would otherwise crash 3,000+ times with the same ModuleNotFoundError.
+if ! "$PYTHON_CMD" -c "import numpy, pandas, xgboost, sklearn" 2>/dev/null; then
+  echo "ERROR: project .venv is missing required deps (numpy/pandas/xgboost/sklearn)." >&2
+  echo "Run 'uv sync' in $PROJECT_DIR to install them." >&2
+  exit 1
 fi
 
 if [ "$MODE" = "pooled" ]; then

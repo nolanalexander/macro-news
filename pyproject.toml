@@ -13,9 +13,16 @@ dependencies = [
     "matplotlib>=3.7.0",
     "statsmodels>=0.14.0",
     "linearmodels>=5.0",
-    "xbbg>=0.7.0",
     "xgboost>=2.0.0",
     "pyarrow>=14.0.0",
+]
+
+[project.optional-dependencies]
+# Bloomberg data collection via xbbg -> blpapi. Only installable on a licensed
+# Bloomberg terminal; not needed on Rivanna/Afton since the futures CSVs were
+# already collected locally. Install with: uv sync --extra bloomberg
+bloomberg = [
+    "xbbg>=0.7.0",
 ]
 
 [build-system]

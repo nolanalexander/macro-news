@@ -42,12 +42,13 @@ cd "$PROJECT_DIR"
 if command -v module >/dev/null 2>&1; then
   module purge || true
   module load uv || true
-  module load python/3.11.4 || true
+  module load python/3.11.4 2>/dev/null || true
 fi
 
 PYTHON_CMD="${PROJECT_DIR}/.venv/bin/python"
 if [ ! -x "$PYTHON_CMD" ]; then
-  PYTHON_CMD="uv run python"
+  echo "ERROR: project .venv not found at $PYTHON_CMD. Run 'uv sync' once." >&2
+  exit 1
 fi
 
 echo "=== Aggregator: asset=$ASSET ==="
