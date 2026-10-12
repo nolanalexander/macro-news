@@ -1,0 +1,30 @@
+=== Task 1986 ===
+  mode=individual asset=equity family=rf horizon=1
+  feature_type=vol_scaled signal_combo=all_features country=Hong Kong region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-11 20:46:23,299 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h1_vol_scaled_all_features_Hong Kong.log
+2026-10-11 20:46:23,299 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=1, feature_type=vol_scaled, signal_combo=all_features, country=Hong Kong
+2026-10-11 20:46:23,316 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-11 20:46:23,321 - WARNING - Missing data for americas; skipping
+2026-10-11 20:46:23,322 - WARNING - Missing data for europe; skipping
+2026-10-11 20:46:23,328 - WARNING - Missing data for apac; skipping
+Traceback (most recent call last):
+  File "/scratch/nka5we/src/macro-news/pysrc/run_individual_models.py", line 381, in <module>
+    main()
+    ~~~~^^
+  File "/scratch/nka5we/src/macro-news/pysrc/run_individual_models.py", line 367, in main
+    run_individual(
+    ~~~~~~~~~~~~~~^
+        asset_class=args.asset_class,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        country_filter=args.country,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/scratch/nka5we/src/macro-news/pysrc/run_individual_models.py", line 148, in run_individual
+    gdelt_df, rets_df, countries_by_region, is_holiday_df = load_asset_class_data(asset_class, params)
+                                                            ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/nka5we/src/macro-news/pysrc/trainers/data_loader.py", line 50, in load_asset_class_data
+    raise RuntimeError(f"No data loaded for asset_class={asset_class}")
+RuntimeError: No data loaded for asset_class=equity
