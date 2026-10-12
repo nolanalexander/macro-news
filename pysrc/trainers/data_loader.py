@@ -37,7 +37,12 @@ def load_asset_class_data(asset_class: str, params: dict) -> Tuple[pd.DataFrame,
         rets_path = os.path.join(
             base_dir, data_dir, preprocessed_dir, params['trading_subdir'], rets_file,
         )
-        if not (os.path.exists(gdelt_path) and os.path.exists(rets_path)):
+        # Accept either the uncompressed .csv or an .xz-compressed companion
+        # (committed to git in place of the >100 MB CSVs to stay under
+        # GitHub's per-file hard limit). helpers.load_gdelt_data() picks the
+        # right one; pandas handles .xz decompression natively via the suffix.
+        gdelt_present = os.path.exists(gdelt_path) or os.path.exists(gdelt_path + '.xz')
+        if not (gdelt_present and os.path.exists(rets_path)):
             logging.warning(f"Missing data for {region}; skipping")
             continue
         g = hlp.load_gdelt_data(gdelt_path)
