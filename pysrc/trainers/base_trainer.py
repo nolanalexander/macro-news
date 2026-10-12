@@ -46,7 +46,13 @@ def walk_forward_predict(
             continue
 
         train_data = panel_df.loc[panel_df.index.get_level_values(0).isin(train_dates)]
-        train_valid = train_data.dropna(subset=['Return'] + X_cols, how='any')
+        # Only require Return to be non-NaN. Feature NaNs are handled by the
+        # trainers' standardize-nan-aware + nan_to_num path. Requiring every
+        # feature column to be non-NaN would drop >99% of vol_scaled /
+        # standardized panel rows (one subnarrative with missing coverage would
+        # take out the entire row), silently producing empty forecasts and no
+        # metrics output.
+        train_valid = train_data.dropna(subset=['Return'])
         if len(train_valid) < min_training_rows:
             train_end_idx = test_end_idx
             continue
