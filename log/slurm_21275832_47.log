@@ -1,0 +1,19 @@
+=== Task 47 ===
+  mode=pooled asset=equity family=penalized horizon=5
+  feature_type=standardized signal_combo=surprise country=(pooled) region=global
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-12 11:06:01,110 - INFO - Logging initialized. Log file: ./log/run_pooled_models_equity_penalized_h5_standardized_surprise.log
+2026-10-12 11:06:01,111 - INFO - Starting pooled sweep: asset=equity, family=penalized, horizon=5, feature_type=standardized, signal_combo=surprise, region=global
+2026-10-12 11:06:01,123 - INFO - [POOLED] Loading equity data ...
+2026-10-12 11:06:59,056 - INFO - [POOLED] Preparing panel for feature_type=standardized, combo=surprise, horizon=5, region=global
+2026-10-12 11:06:59,423 - INFO -   loaded cached panel (66941, 29)
+2026-10-12 11:06:59,423 - INFO - [POOLED] Fitting penalized_standardized_surprise_5_lasso_none  (pending=8)
+2026-10-12 11:07:41,885 - INFO - [POOLED] Fitting penalized_standardized_surprise_5_lasso_fixed  (pending=8)
+2026-10-12 11:08:25,958 - INFO - [POOLED] Fitting penalized_standardized_surprise_5_lasso_random  (pending=8)
+2026-10-12 11:09:11,200 - INFO - [POOLED] Fitting penalized_standardized_surprise_5_relaxed_lasso_none  (pending=8)
+2026-10-12 11:10:01,510 - INFO - [POOLED] Fitting penalized_standardized_surprise_5_relaxed_lasso_fixed  (pending=8)
+2026-10-12 11:10:52,729 - INFO - [POOLED] Fitting penalized_standardized_surprise_5_relaxed_lasso_random  (pending=8)
+2026-10-12 11:11:45,709 - INFO - [POOLED] Fitting penalized_standardized_surprise_5_elastic_net_none  (pending=8)
+2026-10-12 11:13:00,735 - INFO - [POOLED] Fitting penalized_standardized_surprise_5_elastic_net_fixed  (pending=8)
+2026-10-12 11:14:15,353 - INFO - [POOLED] Fitting penalized_standardized_surprise_5_elastic_net_random  (pending=8)
+2026-10-12 11:15:28,170 - INFO - Completed in 9.45 minutes

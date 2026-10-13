@@ -1,0 +1,13 @@
+=== Task 978 ===
+  mode=individual asset=equity family=penalized horizon=5
+  feature_type=standardized signal_combo=surprise country=Hong Kong region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-12 11:23:24,938 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h5_standardized_surprise_Hong Kong.log
+2026-10-12 11:23:24,939 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=5, feature_type=standardized, signal_combo=surprise, country=Hong Kong
+2026-10-12 11:23:24,941 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-12 11:24:18,709 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=surprise, horizon=5
+2026-10-12 11:24:18,783 - INFO -   loaded cached panel (66941, 29)
+2026-10-12 11:24:18,784 - INFO - [INDIVIDUAL] Fitting penalized_standardized_surprise_5_lasso  (pending=8)
+2026-10-12 11:24:20,440 - INFO - [INDIVIDUAL] Fitting penalized_standardized_surprise_5_relaxed_lasso  (pending=8)
+2026-10-12 11:24:22,819 - INFO - [INDIVIDUAL] Fitting penalized_standardized_surprise_5_elastic_net  (pending=8)
+2026-10-12 11:24:27,951 - INFO - Completed in 1.05 minutes

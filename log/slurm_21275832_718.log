@@ -1,0 +1,13 @@
+=== Task 718 ===
+  mode=individual asset=equity family=penalized horizon=5
+  feature_type=raw signal_combo=momentum country=Malaysia region=(n/a)
+Model name:          AMD EPYC 9454 48-Core Processor
+2026-10-12 11:19:02,718 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h5_raw_momentum_Malaysia.log
+2026-10-12 11:19:02,719 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=5, feature_type=raw, signal_combo=momentum, country=Malaysia
+2026-10-12 11:19:02,720 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-12 11:19:36,269 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=momentum, horizon=5
+2026-10-12 11:19:36,570 - INFO -   loaded cached panel (66941, 43)
+2026-10-12 11:19:36,584 - INFO - [INDIVIDUAL] Fitting penalized_raw_momentum_5_lasso  (pending=8)
+2026-10-12 11:19:37,992 - INFO - [INDIVIDUAL] Fitting penalized_raw_momentum_5_relaxed_lasso  (pending=8)
+2026-10-12 11:19:40,067 - INFO - [INDIVIDUAL] Fitting penalized_raw_momentum_5_elastic_net  (pending=8)
+2026-10-12 11:19:44,345 - INFO - Completed in 0.69 minutes

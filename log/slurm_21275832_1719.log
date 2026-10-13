@@ -1,0 +1,10 @@
+=== Task 1719 ===
+  mode=individual asset=equity family=gbt horizon=5
+  feature_type=standardized signal_combo=cross_sectional country=China region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-12 11:40:10,906 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_gbt_h5_standardized_cross_sectional_China.log
+2026-10-12 11:40:10,906 - INFO - Starting individual sweep: asset=equity, family=gbt, horizon=5, feature_type=standardized, signal_combo=cross_sectional, country=China
+2026-10-12 11:40:10,909 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-12 11:41:01,282 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=cross_sectional, horizon=5
+/var/spool/slurm/slurmd/job21278134/slurm_script: line 123: 175701 Killed                  $PYTHON_CMD "$SCRIPT" --asset-class "$ASSET" --family "$FAMILY" --horizon "$HORIZON" --feature-type "$FEATURE_TYPE" --signal-combo "$SIGNAL_COMBO" --country "$COUNTRY" --output-dir "$OUTDIR"
+[2026-10-12T11:41:02.143] error: Detected 1 oom_kill event in StepId=21278134.batch. Some of the step tasks have been OOM Killed.
