@@ -4,7 +4,7 @@
 #SBATCH -p standard
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=4G
-#SBATCH -t 2:00:00
+#SBATCH -t 4:00:00
 #SBATCH --array=0-3113%500
 #SBATCH --output=log/slurm_%A_%a.log
 #
