@@ -1,0 +1,11 @@
+=== Task 1715 ===
+  mode=individual asset=equity family=gbt horizon=5
+  feature_type=standardized signal_combo=surprise country=United States region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-13 20:31:10,700 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_gbt_h5_standardized_surprise_United States.log
+2026-10-13 20:31:10,700 - INFO - Starting individual sweep: asset=equity, family=gbt, horizon=5, feature_type=standardized, signal_combo=surprise, country=United States
+2026-10-13 20:31:10,713 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-13 20:32:08,602 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=surprise, horizon=5
+2026-10-13 20:32:08,810 - INFO -   loaded cached panel (66941, 29)
+2026-10-13 20:32:08,820 - INFO - [INDIVIDUAL] Fitting gbt_standardized_surprise_5  (pending=8)
+2026-10-13 20:33:51,636 - INFO - Completed in 2.68 minutes

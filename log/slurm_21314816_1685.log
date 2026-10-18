@@ -1,0 +1,11 @@
+=== Task 1685 ===
+  mode=individual asset=equity family=gbt horizon=5
+  feature_type=standardized signal_combo=momentum country=Sweden region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-13 20:31:41,209 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_gbt_h5_standardized_momentum_Sweden.log
+2026-10-13 20:31:41,209 - INFO - Starting individual sweep: asset=equity, family=gbt, horizon=5, feature_type=standardized, signal_combo=momentum, country=Sweden
+2026-10-13 20:31:41,221 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-13 20:32:37,423 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=momentum, horizon=5
+2026-10-13 20:32:37,799 - INFO -   loaded cached panel (66941, 43)
+2026-10-13 20:32:37,814 - INFO - [INDIVIDUAL] Fitting gbt_standardized_momentum_5  (pending=8)
+2026-10-13 20:35:03,429 - INFO - Completed in 3.37 minutes

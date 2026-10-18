@@ -1,0 +1,10 @@
+=== Task 1996 ===
+  mode=individual asset=equity family=rf horizon=1
+  feature_type=vol_scaled signal_combo=all_features country=Spain region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-13 20:44:21,434 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h1_vol_scaled_all_features_Spain.log
+2026-10-13 20:44:21,434 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=1, feature_type=vol_scaled, signal_combo=all_features, country=Spain
+2026-10-13 20:44:21,454 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-13 20:45:16,659 - INFO - [INDIVIDUAL] Preparing panel for feature_type=vol_scaled, combo=all_features, horizon=1
+/var/spool/slurm/slurmd/job21323178/slurm_script: line 123: 946360 Killed                  $PYTHON_CMD "$SCRIPT" --asset-class "$ASSET" --family "$FAMILY" --horizon "$HORIZON" --feature-type "$FEATURE_TYPE" --signal-combo "$SIGNAL_COMBO" --country "$COUNTRY" --output-dir "$OUTDIR"
+[2026-10-13T20:45:20.826] error: Detected 1 oom_kill event in StepId=21323178.batch. Some of the step tasks have been OOM Killed.

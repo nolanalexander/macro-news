@@ -1,0 +1,13 @@
+=== Task 478 ===
+  mode=individual asset=equity family=penalized horizon=1
+  feature_type=vol_scaled signal_combo=momentum country=Malaysia region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-13 19:55:12,326 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h1_vol_scaled_momentum_Malaysia.log
+2026-10-13 19:55:12,337 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=1, feature_type=vol_scaled, signal_combo=momentum, country=Malaysia
+2026-10-13 19:55:12,359 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-13 19:56:09,036 - INFO - [INDIVIDUAL] Preparing panel for feature_type=vol_scaled, combo=momentum, horizon=1
+2026-10-13 19:56:09,411 - INFO -   loaded cached panel (67129, 43)
+2026-10-13 19:56:09,423 - INFO - [INDIVIDUAL] Fitting penalized_vol_scaled_momentum_1_lasso  (pending=8)
+2026-10-13 19:56:11,212 - INFO - [INDIVIDUAL] Fitting penalized_vol_scaled_momentum_1_relaxed_lasso  (pending=8)
+2026-10-13 19:56:14,280 - INFO - [INDIVIDUAL] Fitting penalized_vol_scaled_momentum_1_elastic_net  (pending=8)
+2026-10-13 19:56:20,260 - INFO - Completed in 1.13 minutes

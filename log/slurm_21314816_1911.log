@@ -1,0 +1,11 @@
+=== Task 1911 ===
+  mode=individual asset=equity family=rf horizon=1
+  feature_type=vol_scaled signal_combo=momentum country=China region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-13 20:38:49,411 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h1_vol_scaled_momentum_China.log
+2026-10-13 20:38:49,411 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=1, feature_type=vol_scaled, signal_combo=momentum, country=China
+2026-10-13 20:38:49,423 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-13 20:40:23,139 - INFO - [INDIVIDUAL] Preparing panel for feature_type=vol_scaled, combo=momentum, horizon=1
+2026-10-13 20:40:23,606 - INFO -   loaded cached panel (67129, 43)
+2026-10-13 20:40:23,615 - INFO - [INDIVIDUAL] Fitting rf_vol_scaled_momentum_1  (pending=8)
+2026-10-13 21:01:34,706 - INFO - Completed in 22.75 minutes
