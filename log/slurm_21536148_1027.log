@@ -1,0 +1,18 @@
+=== Task 1027 ===
+  mode=individual asset=equity family=penalized horizon=5
+  feature_type=standardized signal_combo=all_features country=India region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-18 11:25:32,444 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h5_standardized_all_features_India.log
+2026-10-18 11:25:32,444 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=5, feature_type=standardized, signal_combo=all_features, country=India
+2026-10-18 11:25:32,447 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-18 11:26:22,639 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=all_features, horizon=5
+2026-10-18 11:26:27,967 - INFO - GDELT data filtered to 5721025 rows across 14 subnarratives
+2026-10-18 11:26:29,705 - INFO - Adding momentum features with windows [5, 21]
+2026-10-18 11:26:30,090 - INFO - Adding surprise features with window 20
+2026-10-18 11:26:30,326 - INFO - Adding cross-sectional features (relative to peers)
+2026-10-18 11:29:21,546 - INFO - Panel data prepared with 84 features
+2026-10-18 11:29:21,546 - INFO - Note: Returns are H-day forward sum: features[t] predict sum(returns[t+1..t+5])
+2026-10-18 11:29:21,577 - INFO - [INDIVIDUAL] Fitting penalized_standardized_all_features_5_lasso  (pending=6)
+2026-10-18 11:29:23,864 - INFO - [INDIVIDUAL] Fitting penalized_standardized_all_features_5_relaxed_lasso  (pending=6)
+2026-10-18 11:29:26,926 - INFO - [INDIVIDUAL] Fitting penalized_standardized_all_features_5_elastic_net  (pending=6)
+2026-10-18 11:29:34,310 - INFO - Completed in 4.03 minutes

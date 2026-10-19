@@ -1,0 +1,11 @@
+=== Task 2942 ===
+  mode=individual asset=bond family=rf horizon=1
+  feature_type=vol_scaled signal_combo=baseline country=Germany region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-18 12:04:40,674 - INFO - Logging initialized. Log file: ./log/run_individual_models_bond_rf_h1_vol_scaled_baseline_Germany.log
+2026-10-18 12:04:40,675 - INFO - Starting individual sweep: asset=bond, family=rf, horizon=1, feature_type=vol_scaled, signal_combo=baseline, country=Germany
+2026-10-18 12:04:40,680 - INFO - [INDIVIDUAL] Loading bond data ...
+2026-10-18 12:05:11,125 - INFO - [INDIVIDUAL] Preparing panel for feature_type=vol_scaled, combo=baseline, horizon=1
+2026-10-18 12:05:11,178 - INFO -   loaded cached panel (19104, 15)
+2026-10-18 12:05:11,178 - INFO - [INDIVIDUAL] Skip (cached): rf_vol_scaled_baseline_1_Germany
+2026-10-18 12:05:11,178 - INFO - Completed in 0.51 minutes

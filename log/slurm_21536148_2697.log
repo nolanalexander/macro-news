@@ -1,0 +1,11 @@
+=== Task 2697 ===
+  mode=individual asset=bond family=gbt horizon=1
+  feature_type=raw signal_combo=baseline country=Germany region=(n/a)
+Model name:          AMD EPYC 9454 48-Core Processor
+2026-10-18 11:56:40,015 - INFO - Logging initialized. Log file: ./log/run_individual_models_bond_gbt_h1_raw_baseline_Germany.log
+2026-10-18 11:56:40,015 - INFO - Starting individual sweep: asset=bond, family=gbt, horizon=1, feature_type=raw, signal_combo=baseline, country=Germany
+2026-10-18 11:56:40,017 - INFO - [INDIVIDUAL] Loading bond data ...
+2026-10-18 11:56:56,876 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=baseline, horizon=1
+2026-10-18 11:56:57,013 - INFO -   loaded cached panel (19104, 15)
+2026-10-18 11:56:57,014 - INFO - [INDIVIDUAL] Skip (cached): gbt_raw_baseline_1_Germany
+2026-10-18 11:56:57,014 - INFO - Completed in 0.28 minutes

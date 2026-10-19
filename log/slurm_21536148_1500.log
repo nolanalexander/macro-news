@@ -1,0 +1,16 @@
+=== Task 1500 ===
+  mode=individual asset=equity family=gbt horizon=5
+  feature_type=raw signal_combo=all_features country=Australia region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-18 11:39:19,964 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_gbt_h5_raw_all_features_Australia.log
+2026-10-18 11:39:19,964 - INFO - Starting individual sweep: asset=equity, family=gbt, horizon=5, feature_type=raw, signal_combo=all_features, country=Australia
+2026-10-18 11:39:19,983 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-18 11:40:16,138 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=all_features, horizon=5
+2026-10-18 11:40:21,058 - INFO - GDELT data filtered to 5721025 rows across 14 subnarratives
+2026-10-18 11:40:23,065 - INFO - Adding momentum features with windows [5, 21]
+2026-10-18 11:40:23,510 - INFO - Adding surprise features with window 20
+2026-10-18 11:40:23,791 - INFO - Adding cross-sectional features (relative to peers)
+2026-10-18 11:43:38,555 - INFO - Panel data prepared with 84 features
+2026-10-18 11:43:38,555 - INFO - Note: Returns are H-day forward sum: features[t] predict sum(returns[t+1..t+5])
+2026-10-18 11:43:38,586 - INFO - [INDIVIDUAL] Fitting gbt_raw_all_features_5  (pending=6)
+2026-10-18 11:48:10,940 - INFO - Completed in 8.85 minutes

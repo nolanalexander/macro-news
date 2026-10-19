@@ -1,0 +1,16 @@
+=== Task 524 ===
+  mode=individual asset=equity family=penalized horizon=1
+  feature_type=vol_scaled signal_combo=cross_sectional country=Italy region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-18 11:10:28,283 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h1_vol_scaled_cross_sectional_Italy.log
+2026-10-18 11:10:28,284 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=1, feature_type=vol_scaled, signal_combo=cross_sectional, country=Italy
+2026-10-18 11:10:28,286 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-18 11:11:24,657 - INFO - [INDIVIDUAL] Preparing panel for feature_type=vol_scaled, combo=cross_sectional, horizon=1
+2026-10-18 11:11:30,083 - INFO - GDELT data filtered to 5721025 rows across 14 subnarratives
+2026-10-18 11:11:32,187 - INFO - Adding cross-sectional features (relative to peers)
+2026-10-18 11:14:41,609 - INFO - Panel data prepared with 42 features
+2026-10-18 11:14:41,609 - INFO - Note: Returns are shifted so features[t] predict returns[t+1] (next day)
+2026-10-18 11:14:41,628 - INFO - [INDIVIDUAL] Fitting penalized_vol_scaled_cross_sectional_1_lasso  (pending=6)
+2026-10-18 11:14:43,773 - INFO - [INDIVIDUAL] Fitting penalized_vol_scaled_cross_sectional_1_relaxed_lasso  (pending=6)
+2026-10-18 11:14:46,981 - INFO - [INDIVIDUAL] Fitting penalized_vol_scaled_cross_sectional_1_elastic_net  (pending=6)
+2026-10-18 11:14:53,082 - INFO - Completed in 4.41 minutes
