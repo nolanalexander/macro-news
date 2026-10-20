@@ -1,0 +1,13 @@
+=== Task 388 ===
+  mode=individual asset=equity family=penalized horizon=1
+  feature_type=raw signal_combo=surprise country=Spain region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-19 11:08:57,639 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h1_raw_surprise_Spain.log
+2026-10-19 11:08:57,639 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=1, feature_type=raw, signal_combo=surprise, country=Spain
+2026-10-19 11:08:57,651 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-19 11:09:53,663 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=surprise, horizon=1
+2026-10-19 11:09:53,755 - INFO -   loaded cached panel (67129, 29)
+2026-10-19 11:09:53,765 - INFO - [INDIVIDUAL] Skip (cached): penalized_raw_surprise_1_lasso_Spain
+2026-10-19 11:09:53,765 - INFO - [INDIVIDUAL] Skip (cached): penalized_raw_surprise_1_relaxed_lasso_Spain
+2026-10-19 11:09:53,765 - INFO - [INDIVIDUAL] Skip (cached): penalized_raw_surprise_1_elastic_net_Spain
+2026-10-19 11:09:53,765 - INFO - Completed in 0.94 minutes

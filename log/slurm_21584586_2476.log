@@ -1,0 +1,16 @@
+=== Task 2476 ===
+  mode=individual asset=equity family=rf horizon=5
+  feature_type=standardized signal_combo=all_features country=Spain region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-19 12:01:20,153 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h5_standardized_all_features_Spain.log
+2026-10-19 12:01:20,153 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=5, feature_type=standardized, signal_combo=all_features, country=Spain
+2026-10-19 12:01:20,164 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-19 12:02:15,824 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=all_features, horizon=5
+2026-10-19 12:02:20,377 - INFO - GDELT data filtered to 5721025 rows across 14 subnarratives
+2026-10-19 12:02:22,214 - INFO - Adding momentum features with windows [5, 21]
+2026-10-19 12:02:22,625 - INFO - Adding surprise features with window 20
+2026-10-19 12:02:22,889 - INFO - Adding cross-sectional features (relative to peers)
+2026-10-19 12:05:54,587 - INFO - Panel data prepared with 84 features
+2026-10-19 12:05:54,588 - INFO - Note: Returns are H-day forward sum: features[t] predict sum(returns[t+1..t+5])
+2026-10-19 12:05:54,617 - INFO - [INDIVIDUAL] Skip (cached): rf_standardized_all_features_5_Spain
+2026-10-19 12:05:54,617 - INFO - Completed in 4.57 minutes

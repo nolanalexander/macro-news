@@ -1,0 +1,16 @@
+=== Task 2900 ===
+  mode=individual asset=bond family=gbt horizon=5
+  feature_type=standardized signal_combo=all_features country=Germany region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-19 12:20:50,979 - INFO - Logging initialized. Log file: ./log/run_individual_models_bond_gbt_h5_standardized_all_features_Germany.log
+2026-10-19 12:20:50,980 - INFO - Starting individual sweep: asset=bond, family=gbt, horizon=5, feature_type=standardized, signal_combo=all_features, country=Germany
+2026-10-19 12:20:50,983 - INFO - [INDIVIDUAL] Loading bond data ...
+2026-10-19 12:21:16,875 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=all_features, horizon=5
+2026-10-19 12:21:19,024 - INFO - GDELT data filtered to 2395842 rows across 14 subnarratives
+2026-10-19 12:21:19,723 - INFO - Adding momentum features with windows [5, 21]
+2026-10-19 12:21:19,918 - INFO - Adding surprise features with window 20
+2026-10-19 12:21:20,034 - INFO - Adding cross-sectional features (relative to peers)
+2026-10-19 12:23:42,157 - INFO - Panel data prepared with 84 features
+2026-10-19 12:23:42,157 - INFO - Note: Returns are H-day forward sum: features[t] predict sum(returns[t+1..t+5])
+2026-10-19 12:23:42,170 - INFO - [INDIVIDUAL] Skip (cached): gbt_standardized_all_features_5_Germany
+2026-10-19 12:23:42,170 - INFO - Completed in 2.85 minutes

@@ -1,0 +1,11 @@
+=== Task 2425 ===
+  mode=individual asset=equity family=rf horizon=5
+  feature_type=standardized signal_combo=surprise country=Singapore region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-19 11:58:19,594 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h5_standardized_surprise_Singapore.log
+2026-10-19 11:58:19,594 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=5, feature_type=standardized, signal_combo=surprise, country=Singapore
+2026-10-19 11:58:19,602 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-19 11:59:24,406 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=surprise, horizon=5
+2026-10-19 11:59:24,679 - INFO -   loaded cached panel (66941, 29)
+2026-10-19 11:59:24,681 - INFO - [INDIVIDUAL] Skip (cached): rf_standardized_surprise_5_Singapore
+2026-10-19 11:59:24,681 - INFO - Completed in 1.08 minutes
