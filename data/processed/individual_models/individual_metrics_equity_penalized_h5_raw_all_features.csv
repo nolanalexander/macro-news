@@ -1,0 +1,13 @@
+family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis,reg_method
+penalized,raw,all_features,5,directional,americas,equity,0.2080815730286095,0.0002989626258227,0.001436756851995,-0.0002999999999999,9595,77.19093018454028,6251.450587310808,lasso
+penalized,raw,all_features,5,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0,lasso
+penalized,raw,all_features,5,directional,apac,equity,-0.0903981748487404,-0.0015844845059282,0.0175278373548964,-0.1853808909090533,9595,-2.780396760690784,332.7398763542748,lasso
+penalized,raw,all_features,5,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0,lasso
+penalized,raw,all_features,5,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0,lasso
+penalized,raw,all_features,5,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0,lasso
+penalized,raw,all_features,5,directional,americas,equity,0.20808157302860952,0.0002989626258227701,0.0014367568519950838,-0.00029999999999996696,9595,77.19093018454028,6251.450587310808,relaxed_lasso
+penalized,raw,all_features,5,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0,relaxed_lasso
+penalized,raw,all_features,5,directional,apac,equity,-0.0903981748487404,-0.0015844845059282086,0.01752783735489641,-0.1853808909090533,9595,-2.7803967606907833,332.73987635427477,relaxed_lasso
+penalized,raw,all_features,5,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0,relaxed_lasso
+penalized,raw,all_features,5,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0,relaxed_lasso
+penalized,raw,all_features,5,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0,relaxed_lasso

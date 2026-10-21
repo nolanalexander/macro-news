@@ -1,0 +1,9 @@
+family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
+gbt,standardized,momentum,5,directional,americas,bond,,0.0,0.0,0.0,9454,0.0,0.0
+gbt,standardized,momentum,5,directional,europe,bond,,0.0,0.0,0.0,9454,0.0,0.0
+gbt,standardized,momentum,5,directional,apac,bond,,0.0,0.0,0.0,9454,0.0,0.0
+gbt,standardized,momentum,5,directional,global,bond,,0.0,0.0,0.0,9454,0.0,0.0
+gbt,standardized,momentum,5,cross_sectional,americas,bond,,0.0,0.0,0.0,9454,0.0,0.0
+gbt,standardized,momentum,5,cross_sectional,europe,bond,,0.0,0.0,0.0,9454,0.0,0.0
+gbt,standardized,momentum,5,cross_sectional,apac,bond,,0.0,0.0,0.0,9454,0.0,0.0
+gbt,standardized,momentum,5,cross_sectional,global,bond,,0.0,0.0,0.0,9454,0.0,0.0

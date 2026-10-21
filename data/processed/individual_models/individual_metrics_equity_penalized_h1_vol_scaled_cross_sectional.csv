@@ -1,0 +1,13 @@
+family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis,reg_method
+penalized,vol_scaled,cross_sectional,1,directional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0,lasso
+penalized,vol_scaled,cross_sectional,1,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0,lasso
+penalized,vol_scaled,cross_sectional,1,directional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0,lasso
+penalized,vol_scaled,cross_sectional,1,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0,lasso
+penalized,vol_scaled,cross_sectional,1,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0,lasso
+penalized,vol_scaled,cross_sectional,1,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0,lasso
+penalized,vol_scaled,cross_sectional,1,directional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0,elastic_net
+penalized,vol_scaled,cross_sectional,1,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0,elastic_net
+penalized,vol_scaled,cross_sectional,1,directional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0,elastic_net
+penalized,vol_scaled,cross_sectional,1,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0,elastic_net
+penalized,vol_scaled,cross_sectional,1,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0,elastic_net
+penalized,vol_scaled,cross_sectional,1,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0,elastic_net
