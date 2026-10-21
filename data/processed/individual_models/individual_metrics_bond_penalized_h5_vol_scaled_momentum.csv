@@ -15,3 +15,11 @@ penalized,vol_scaled,momentum,5,cross_sectional,americas,bond,,0.0,0.0,0.0,9454,
 penalized,vol_scaled,momentum,5,cross_sectional,europe,bond,,0.0,0.0,0.0,9454,0.0,0.0,lasso
 penalized,vol_scaled,momentum,5,cross_sectional,apac,bond,,0.0,0.0,0.0,9454,0.0,0.0,lasso
 penalized,vol_scaled,momentum,5,cross_sectional,global,bond,,0.0,0.0,0.0,9454,0.0,0.0,lasso
+penalized,vol_scaled,momentum,5,directional,americas,bond,,0.0,0.0,0.0,9454,0.0,0.0,elastic_net
+penalized,vol_scaled,momentum,5,directional,europe,bond,,0.0,0.0,0.0,9454,0.0,0.0,elastic_net
+penalized,vol_scaled,momentum,5,directional,apac,bond,,0.0,0.0,0.0,9454,0.0,0.0,elastic_net
+penalized,vol_scaled,momentum,5,directional,global,bond,,0.0,0.0,0.0,9454,0.0,0.0,elastic_net
+penalized,vol_scaled,momentum,5,cross_sectional,americas,bond,,0.0,0.0,0.0,9454,0.0,0.0,elastic_net
+penalized,vol_scaled,momentum,5,cross_sectional,europe,bond,,0.0,0.0,0.0,9454,0.0,0.0,elastic_net
+penalized,vol_scaled,momentum,5,cross_sectional,apac,bond,,0.0,0.0,0.0,9454,0.0,0.0,elastic_net
+penalized,vol_scaled,momentum,5,cross_sectional,global,bond,,0.0,0.0,0.0,9454,0.0,0.0,elastic_net
