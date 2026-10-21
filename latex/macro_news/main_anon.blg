@@ -1,15 +1,15 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
 [0] Config.pm:310> INFO - Logfile is 'main_anon.blg'
-[20] biber-darwin:340> INFO - === Sun Aug 23, 2026, 13:08:13
-[24] Biber.pm:419> INFO - Reading 'main_anon.bcf'
-[47] Biber.pm:979> INFO - Found 23 citekeys in bib section 0
-[51] Biber.pm:4419> INFO - Processing section 0
-[55] Biber.pm:4610> INFO - Looking for bibtex file 'macro_news.bib' for section 0
-[56] bibtex.pm:1713> INFO - LaTeX decoding ...
-[70] bibtex.pm:1519> INFO - Found BibTeX data source 'macro_news.bib'
-[126] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[126] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[126] Biber.pm:4239> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'en-US'
-[126] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
-[135] bbl.pm:660> INFO - Writing 'main_anon.bbl' with encoding 'UTF-8'
-[139] bbl.pm:763> INFO - Output to main_anon.bbl
+[19] biber-darwin:340> INFO - === Tue Oct 20, 2026, 14:50:17
+[23] Biber.pm:419> INFO - Reading 'main_anon.bcf'
+[48] Biber.pm:979> INFO - Found 33 citekeys in bib section 0
+[53] Biber.pm:4419> INFO - Processing section 0
+[56] Biber.pm:4610> INFO - Looking for bibtex file 'macro_news.bib' for section 0
+[58] bibtex.pm:1713> INFO - LaTeX decoding ...
+[80] bibtex.pm:1519> INFO - Found BibTeX data source 'macro_news.bib'
+[153] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[153] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[153] Biber.pm:4239> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'en-US'
+[153] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[165] bbl.pm:660> INFO - Writing 'main_anon.bbl' with encoding 'UTF-8'
+[171] bbl.pm:763> INFO - Output to main_anon.bbl
