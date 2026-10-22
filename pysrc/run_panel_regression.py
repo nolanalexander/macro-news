@@ -259,6 +259,39 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
             (panel_df['Return'] > 0).astype(float)
         )
 
+    # Feature-NaN handling. The expanded subnarrative set includes topics with
+    # sparse country-day coverage. Without this step the walk-forward predictor
+    # (which drops any row with a NaN in any feature column) silently returns
+    # NaN predictions almost everywhere and produces zero portfolio returns.
+    # Rule: drop any feature column with more than 30% nulls, then impute the
+    # remaining sentiment columns (polarity-derived) with 0 and volume columns
+    # with the last observed value within each country. All current features
+    # are polarity-derived, so the volume branch is dormant.
+    feature_cols = [c for c in panel_df.columns if c not in ('Return', 'Direction')]
+    if feature_cols:
+        null_frac_srs = panel_df[feature_cols].isna().mean()
+        drop_cols_list = null_frac_srs[null_frac_srs > 0.30].index.tolist()
+        if drop_cols_list:
+            logging.info(
+                f"Dropping {len(drop_cols_list)} feature columns with >30%% nulls: "
+                f"{drop_cols_list[:10]}{'...' if len(drop_cols_list) > 10 else ''}"
+            )
+            panel_df = panel_df.drop(columns=drop_cols_list)
+            feature_cols = [c for c in feature_cols if c not in drop_cols_list]
+
+        volume_cols_list = [c for c in feature_cols if 'volume' in c.lower()]
+        sentiment_cols_list = [c for c in feature_cols if c not in volume_cols_list]
+
+        if sentiment_cols_list:
+            panel_df[sentiment_cols_list] = panel_df[sentiment_cols_list].fillna(0.0)
+        if volume_cols_list:
+            panel_df = panel_df.reset_index()
+            panel_df[volume_cols_list] = (
+                panel_df.groupby('Country')[volume_cols_list]
+                .transform(lambda col: col.ffill())
+            )
+            panel_df = panel_df.set_index(['Datetime', 'Country'])
+
     n_features = len([c for c in panel_df.columns if c not in ['Return', 'Direction']])
     logging.info(f"Panel data prepared with {n_features} features")
     if forecast_horizon == 1:
