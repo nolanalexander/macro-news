@@ -1,0 +1,20 @@
+=== Task 2447 ===
+  mode=individual asset=equity family=rf horizon=5
+  feature_type=standardized signal_combo=cross_sectional country=Netherlands region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-22 01:06:31,879 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h5_standardized_cross_sectional_Netherlands.log
+2026-10-22 01:06:31,890 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=5, feature_type=standardized, signal_combo=cross_sectional, country=Netherlands
+2026-10-22 01:06:31,920 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-22 01:07:31,385 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=cross_sectional, horizon=5
+2026-10-22 01:07:41,115 - INFO - GDELT data filtered to 16309730 rows across 47 subnarratives
+2026-10-22 01:07:53,628 - INFO - Adding cross-sectional features (relative to peers)
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:238: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:238: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:253: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df['Return'] = rets_long['Return']
+2026-10-22 01:21:13,668 - INFO - Panel data prepared with 141 features
+2026-10-22 01:21:13,668 - INFO - Note: Returns are H-day forward sum: features[t] predict sum(returns[t+1..t+5])
+2026-10-22 01:21:13,738 - INFO - [INDIVIDUAL] Fitting rf_standardized_cross_sectional_5  (pending=6)
+2026-10-22 01:46:11,840 - INFO - Completed in 39.67 minutes

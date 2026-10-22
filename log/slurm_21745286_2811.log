@@ -1,0 +1,11 @@
+=== Task 2811 ===
+  mode=individual asset=bond family=gbt horizon=5
+  feature_type=raw signal_combo=momentum country=Japan region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-22 01:37:02,187 - INFO - Logging initialized. Log file: ./log/run_individual_models_bond_gbt_h5_raw_momentum_Japan.log
+2026-10-22 01:37:02,210 - INFO - Starting individual sweep: asset=bond, family=gbt, horizon=5, feature_type=raw, signal_combo=momentum, country=Japan
+2026-10-22 01:37:02,230 - INFO - [INDIVIDUAL] Loading bond data ...
+2026-10-22 01:37:31,195 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=momentum, horizon=5
+2026-10-22 01:37:31,677 - INFO -   loaded cached panel (17310, 142)
+2026-10-22 01:37:31,694 - INFO - [INDIVIDUAL] Fitting gbt_raw_momentum_5  (pending=8)
+2026-10-22 01:41:10,163 - INFO - Completed in 4.13 minutes

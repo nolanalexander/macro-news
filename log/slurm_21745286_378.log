@@ -1,0 +1,23 @@
+=== Task 378 ===
+  mode=individual asset=equity family=penalized horizon=1
+  feature_type=raw signal_combo=surprise country=Hong Kong region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-21 22:58:46,451 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h1_raw_surprise_Hong Kong.log
+2026-10-21 22:58:46,476 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=1, feature_type=raw, signal_combo=surprise, country=Hong Kong
+2026-10-21 22:58:46,488 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-21 22:59:45,154 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=surprise, horizon=1
+2026-10-21 22:59:45,397 - INFO -   loaded cached panel (67130, 95)
+2026-10-21 22:59:45,407 - INFO - [INDIVIDUAL] Fitting penalized_raw_surprise_1_lasso  (pending=8)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.003e-02, tolerance: 3.693e-02
+  model = cd_fast.enet_coordinate_descent(
+2026-10-21 23:00:13,962 - INFO - [INDIVIDUAL] Fitting penalized_raw_surprise_1_relaxed_lasso  (pending=8)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.003e-02, tolerance: 3.693e-02
+  model = cd_fast.enet_coordinate_descent(
+2026-10-21 23:00:44,983 - INFO - [INDIVIDUAL] Fitting penalized_raw_surprise_1_elastic_net  (pending=8)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.212e-01, tolerance: 3.693e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.348e-02, tolerance: 3.693e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.617e-02, tolerance: 3.693e-02
+  model = cd_fast.enet_coordinate_descent(
+2026-10-21 23:02:31,353 - INFO - Completed in 3.75 minutes

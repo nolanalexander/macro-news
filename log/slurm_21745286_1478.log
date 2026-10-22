@@ -1,0 +1,14 @@
+=== Task 1478 ===
+  mode=individual asset=equity family=gbt horizon=5
+  feature_type=raw signal_combo=cross_sectional country=Canada region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-21 23:55:00,109 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_gbt_h5_raw_cross_sectional_Canada.log
+2026-10-21 23:55:00,116 - INFO - Starting individual sweep: asset=equity, family=gbt, horizon=5, feature_type=raw, signal_combo=cross_sectional, country=Canada
+2026-10-21 23:55:00,123 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-21 23:55:58,416 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=cross_sectional, horizon=5
+2026-10-21 23:56:03,759 - INFO - GDELT data filtered to 16309730 rows across 47 subnarratives
+2026-10-21 23:56:11,654 - INFO - Adding cross-sectional features (relative to peers)
+2026-10-22 00:06:30,038 - INFO - Panel data prepared with 141 features
+2026-10-22 00:06:30,038 - INFO - Note: Returns are H-day forward sum: features[t] predict sum(returns[t+1..t+5])
+2026-10-22 00:06:30,101 - INFO - [INDIVIDUAL] Fitting gbt_raw_cross_sectional_5  (pending=6)
+2026-10-22 00:10:41,797 - INFO - Completed in 15.69 minutes

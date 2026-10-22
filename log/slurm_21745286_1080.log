@@ -1,0 +1,11 @@
+=== Task 1080 ===
+  mode=individual asset=equity family=gbt horizon=1
+  feature_type=raw signal_combo=momentum country=Poland region=(n/a)
+Model name:          AMD EPYC 9454 48-Core Processor
+2026-10-21 23:32:11,188 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_gbt_h1_raw_momentum_Poland.log
+2026-10-21 23:32:11,211 - INFO - Starting individual sweep: asset=equity, family=gbt, horizon=1, feature_type=raw, signal_combo=momentum, country=Poland
+2026-10-21 23:32:11,244 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-21 23:32:47,522 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=momentum, horizon=1
+2026-10-21 23:32:48,636 - INFO -   loaded cached panel (67130, 142)
+2026-10-21 23:32:48,690 - INFO - [INDIVIDUAL] Fitting gbt_raw_momentum_1  (pending=8)
+2026-10-21 23:37:00,871 - INFO - Completed in 4.83 minutes

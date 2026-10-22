@@ -1,0 +1,13 @@
+=== Task 348 ===
+  mode=individual asset=equity family=penalized horizon=1
+  feature_type=raw signal_combo=momentum country=Australia region=(n/a)
+Model name:          AMD EPYC 9454 48-Core Processor
+2026-10-21 22:57:12,538 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h1_raw_momentum_Australia.log
+2026-10-21 22:57:12,560 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=1, feature_type=raw, signal_combo=momentum, country=Australia
+2026-10-21 22:57:12,581 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-21 22:58:33,943 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=momentum, horizon=1
+2026-10-21 22:58:35,583 - INFO -   loaded cached panel (67130, 142)
+2026-10-21 22:58:35,651 - INFO - [INDIVIDUAL] Fitting penalized_raw_momentum_1_lasso  (pending=8)
+2026-10-21 22:58:41,340 - INFO - [INDIVIDUAL] Fitting penalized_raw_momentum_1_relaxed_lasso  (pending=8)
+2026-10-21 22:58:49,254 - INFO - [INDIVIDUAL] Fitting penalized_raw_momentum_1_elastic_net  (pending=8)
+2026-10-21 22:59:08,054 - INFO - Completed in 1.92 minutes

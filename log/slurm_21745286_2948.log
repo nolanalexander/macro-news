@@ -1,0 +1,11 @@
+=== Task 2948 ===
+  mode=individual asset=bond family=rf horizon=1
+  feature_type=vol_scaled signal_combo=momentum country=France region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-22 01:48:23,918 - INFO - Logging initialized. Log file: ./log/run_individual_models_bond_rf_h1_vol_scaled_momentum_France.log
+2026-10-22 01:48:23,921 - INFO - Starting individual sweep: asset=bond, family=rf, horizon=1, feature_type=vol_scaled, signal_combo=momentum, country=France
+2026-10-22 01:48:23,960 - INFO - [INDIVIDUAL] Loading bond data ...
+2026-10-22 01:48:52,333 - INFO - [INDIVIDUAL] Preparing panel for feature_type=vol_scaled, combo=momentum, horizon=1
+2026-10-22 01:48:53,142 - INFO -   loaded cached panel (19104, 142)
+2026-10-22 01:48:53,151 - INFO - [INDIVIDUAL] Fitting rf_vol_scaled_momentum_1  (pending=8)
+2026-10-22 02:21:20,122 - INFO - Completed in 32.94 minutes
