@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  20 OCT 2026 14:50
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  21 OCT 2026 09:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -859,8 +859,8 @@ Package microtype Info: Loading generic protrusion settings for font family
 [5] [6] (./tables/tex_snippets/gdelt_summary.tex) [7]
 (./tables/tex_snippets/futures_equity.tex) [8]
 (./tables/tex_snippets/futures_bond.tex) [9] [10{/usr/local/texlive/2024/texmf-
-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [11] [12] [13] [14]
-(./tables/tex_snippets/event_study_per_region.tex) [15]
+dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [11] [12] [13] [14] [15]
+(./tables/tex_snippets/event_study_per_region.tex)
 Underfull \hbox (badness 1983) in paragraph at lines 288--288
 [][][]\OT1/cmr/m/n/8 (+20) The nom-i-nal grid is $14[] \OMS/cmsy/m/n/8 ^^B \OT1
 /cmr/m/n/8 (+20) 8[] \OMS/cmsy/m/n/8 ^^B \OT1/cmr/m/n/8 (+20) 2[] \OMS/cmsy/m/n
@@ -868,18 +868,17 @@ Underfull \hbox (badness 1983) in paragraph at lines 288--288
  []
 
 [16]
-<plots/sharpe_distribution.png, id=343, 650.43pt x 397.485pt>
+<plots/sharpe_distribution.png, id=340, 650.43pt x 397.485pt>
 File: plots/sharpe_distribution.png Graphic file (type png)
 <use plots/sharpe_distribution.png>
 Package pdftex.def Info: plots/sharpe_distribution.png  used on input line 295.
 
 (pdftex.def)             Requested size: 327.74895pt x 200.29468pt.
- [17 <./plots/sharpe_distribution.png>]
-(./tables/tex_snippets/event_study_global.tex) [18]
-(./tables/tex_snippets/pooled_top.tex) [19]
-(./tables/tex_snippets/individual_top.tex)
-(./tables/tex_snippets/forecasting_summary.tex) [20] [21] [22] [23] [24]
-[25] [26] [27] (./main.aux)
+ [17] (./tables/tex_snippets/event_study_global.tex) [18 <./plots/sharpe_distri
+bution.png>] (./tables/tex_snippets/pooled_top.tex) [19]
+(./tables/tex_snippets/individual_top.tex) [20]
+(./tables/tex_snippets/forecasting_summary.tex) [21] [22] [23] [24] [25]
+[26] [27] [28] [29] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -891,13 +890,13 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 26000 strings out of 474116
- 509151 string characters out of 5743682
- 1950187 words of memory out of 5000000
- 47665 multiletter control sequences out of 15000+600000
- 584148 words of font info for 233 fonts, out of 8000000 for 9000
+ 26005 strings out of 474116
+ 509213 string characters out of 5743682
+ 1956187 words of memory out of 5000000
+ 47668 multiletter control sequences out of 15000+600000
+ 584205 words of font info for 233 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 66i,10n,81p,2220b,2039s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 66i,10n,81p,2550b,2039s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></
@@ -924,10 +923,10 @@ st/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texmf-dist
 /fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2024/texmf-dist/
 fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2024/texmf-d
 ist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on main.pdf (27 pages, 499904 bytes).
+Output written on main.pdf (29 pages, 502698 bytes).
 PDF statistics:
- 655 PDF objects out of 1000 (max. 8388607)
- 564 compressed objects within 6 object streams
- 109 named destinations out of 1000 (max. 500000)
+ 666 PDF objects out of 1000 (max. 8388607)
+ 573 compressed objects within 6 object streams
+ 111 named destinations out of 1000 (max. 500000)
  45806 words of extra memory for PDF output out of 51595 (max. 10000000)
 

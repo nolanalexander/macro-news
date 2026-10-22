@@ -59,6 +59,13 @@ gdelt_snapped_per_country_subdir: "snapped_per_country"
 gdelt_weighted_file: "gdelt_processed_data_weighted.csv"
 gdelt_agg_theme_weighted_file: "gdelt_processed_data_agg_theme_weighted.csv"
 
+# Themes-to-include files. The event study uses the original 14-subnarrative
+# list (themes_to_include.csv) to keep the event-study search space the same
+# as reported in the paper. The forecasting pipeline uses a richer 47-subnarrative
+# list (themes_to_include_forecasting.csv) to approach Freire's feature-set richness.
+themes_to_include_file: "themes_to_include.csv"
+themes_to_include_forecasting_file: "themes_to_include_forecasting.csv"
+
 # GDELT winsorization parameters
 gdelt_winsorize: true
 gdelt_winsorize_window: 252

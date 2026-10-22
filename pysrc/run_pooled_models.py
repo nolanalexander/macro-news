@@ -264,6 +264,7 @@ def run_pooled(
             if not combo_uses_cs:
                 cached = load_cached_panel(
                     PANEL_CACHE_DIR, asset_class, feature_type, combo_name, horizon,
+                    n_subnarratives=len(subnarratives),
                 )
             if cached is not None:
                 panel_df, X_cols = cached

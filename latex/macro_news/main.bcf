@@ -2423,20 +2423,23 @@
     <bcf:citekey order="58" intorder="1">caldaraMeasuringGeopoliticalRisk2022</bcf:citekey>
     <bcf:citekey order="59" intorder="1">blanqueBenefitNarrativesPrediction2022</bcf:citekey>
     <bcf:citekey order="60" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
-    <bcf:citekey order="61" intorder="1">baileyDeflatedSharpeRatio2014</bcf:citekey>
-    <bcf:citekey order="62" intorder="1">kozakShrinkingCrosssection2020</bcf:citekey>
-    <bcf:citekey order="63" intorder="1">tibshiraniRegressionShrinkageSelection1996a</bcf:citekey>
-    <bcf:citekey order="64" intorder="1">zouRegularizationVariableSelection2005a</bcf:citekey>
-    <bcf:citekey order="65" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
-    <bcf:citekey order="66" intorder="1">mundlakPoolingTimeSeries1978</bcf:citekey>
-    <bcf:citekey order="67" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
+    <bcf:citekey order="61" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
+    <bcf:citekey order="62" intorder="1">baileyDeflatedSharpeRatio2014</bcf:citekey>
+    <bcf:citekey order="63" intorder="1">kozakShrinkingCrosssection2020</bcf:citekey>
+    <bcf:citekey order="64" intorder="1">tibshiraniRegressionShrinkageSelection1996a</bcf:citekey>
+    <bcf:citekey order="65" intorder="1">zouRegularizationVariableSelection2005a</bcf:citekey>
+    <bcf:citekey order="66" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
+    <bcf:citekey order="67" intorder="1">mundlakPoolingTimeSeries1978</bcf:citekey>
     <bcf:citekey order="68" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
     <bcf:citekey order="69" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
     <bcf:citekey order="70" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
-    <bcf:citekey order="71" intorder="1">baileyDeflatedSharpeRatio2014</bcf:citekey>
+    <bcf:citekey order="71" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
     <bcf:citekey order="72" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
-    <bcf:citekey order="73" intorder="1">zhangInterpretableMachineLearning2025</bcf:citekey>
-    <bcf:citekey order="74" intorder="1">andrewsReplicationStudyZhang2026</bcf:citekey>
+    <bcf:citekey order="73" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
+    <bcf:citekey order="74" intorder="1">baileyDeflatedSharpeRatio2014</bcf:citekey>
+    <bcf:citekey order="75" intorder="1">freireGlobalNewsNetworks2025</bcf:citekey>
+    <bcf:citekey order="76" intorder="1">zhangInterpretableMachineLearning2025</bcf:citekey>
+    <bcf:citekey order="77" intorder="1">andrewsReplicationStudyZhang2026</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nyt">

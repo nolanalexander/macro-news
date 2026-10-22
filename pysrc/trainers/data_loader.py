@@ -75,13 +75,23 @@ def load_asset_class_data(asset_class: str, params: dict) -> Tuple[pd.DataFrame,
 
 
 def load_theme_metadata(params: dict) -> Tuple[pd.DataFrame, List[str]]:
+    """Load theme groupings and the forecasting-mode subnarrative list.
+
+    Forecasting (pooled and individual) uses the expanded subnarrative set from
+    themes_to_include_forecasting.csv so the regression and tree-based models
+    see a richer feature space. The event study continues to use the original
+    themes_to_include.csv via its own loader in run_event_study.py.
+    """
     tg_path = os.path.join(
         params['base_dir'], params['data_dir'], params['data_raw_dir'],
         params['gdelt_subdir'], 'theme_groupings.csv',
     )
+    forecasting_file = params.get(
+        'themes_to_include_forecasting_file', 'themes_to_include_forecasting.csv'
+    )
     sub_path = os.path.join(
         params['base_dir'], params['data_dir'], params['data_raw_dir'],
-        params['gdelt_subdir'], 'themes_to_include.csv',
+        params['gdelt_subdir'], forecasting_file,
     )
     theme_groupings = pd.read_csv(tg_path)
     subnarratives = pd.read_csv(sub_path)['Subnarrative'].tolist()

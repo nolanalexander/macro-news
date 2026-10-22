@@ -3,16 +3,23 @@
 Asset & Region & Family & Features & Signal Combo & Method & Portfolio Method & Sharpe & DSR \\
 \midrule
 \multicolumn{9}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$)}} \\
-equity & apac & penalized & raw & cross\_sectional & elastic\_net & directional & $-$0.099 & 0.263 \\
-equity & apac & penalized & raw & cross\_sectional & relaxed\_lasso & directional & $-$0.122 & 0.226 \\
-equity & apac & penalized & raw & cross\_sectional & lasso & directional & $-$0.122 & 0.226 \\
-equity & americas & penalized & raw & cross\_sectional & elastic\_net & directional &  &  \\
-equity & europe & penalized & raw & cross\_sectional & elastic\_net & directional &  &  \\
-equity & americas & penalized & raw & cross\_sectional & elastic\_net & cross\_sectional &  &  \\
-equity & europe & penalized & raw & cross\_sectional & elastic\_net & cross\_sectional &  &  \\
-equity & apac & penalized & raw & cross\_sectional & elastic\_net & cross\_sectional &  &  \\
+equity & americas & penalized & raw & surprise & elastic\_net & directional & 0.306 & 0.002 \\
+equity & americas & penalized & raw & surprise & relaxed\_lasso & directional & 0.306 & 0.002 \\
+equity & americas & penalized & raw & surprise & lasso & directional & 0.306 & 0.002 \\
+equity & europe & gbt & raw & momentum & gbt & directional & 0.226 & 0.000 \\
+equity & americas & penalized & raw & all\_features & elastic\_net & directional & 0.208 & 0.000 \\
+equity & americas & penalized & raw & all\_features & lasso & directional & 0.208 & 0.000 \\
+equity & americas & penalized & raw & all\_features & relaxed\_lasso & directional & 0.208 & 0.000 \\
+bond & americas & gbt & raw & momentum & gbt & directional & 0.194 & 0.000 \\
 \midrule
 \multicolumn{9}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$)}} \\
-\multicolumn{9}{c}{\textit{No weekly-regime results.}} \\
+equity & americas & penalized & raw & surprise & relaxed\_lasso & directional & 0.306 & 0.005 \\
+equity & americas & penalized & raw & surprise & lasso & directional & 0.306 & 0.005 \\
+equity & americas & penalized & raw & surprise & elastic\_net & directional & 0.306 & 0.005 \\
+equity & americas & penalized & raw & all\_features & lasso & directional & 0.208 & 0.000 \\
+equity & americas & penalized & raw & all\_features & elastic\_net & directional & 0.208 & 0.000 \\
+equity & americas & penalized & raw & all\_features & relaxed\_lasso & directional & 0.208 & 0.000 \\
+equity & americas & rf & raw & all\_features & rf & directional & 0.208 & 0.000 \\
+bond & apac & gbt & raw & surprise & gbt & directional & 0.165 & 0.000 \\
 \bottomrule
 \end{tabular}

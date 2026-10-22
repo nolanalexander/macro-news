@@ -45,17 +45,23 @@ CS_SIGNAL_COMBOS = {'cross_sectional', 'all_features'}
 
 
 def _panel_path(output_dir: str, asset_class: str, feature_type: str,
-                 signal_combo: str, horizon: int) -> str:
+                 signal_combo: str, horizon: int, n_subnarratives: int = 0) -> str:
+    """Panel cache path. Includes the subnarrative count so expanding the
+    themes_to_include list auto-invalidates the cache rather than silently
+    loading a stale panel with a smaller feature space.
+    """
+    tag = f'_s{n_subnarratives}' if n_subnarratives else ''
     return os.path.join(
         output_dir,
-        f'panel_{asset_class}_{feature_type}_{signal_combo}_h{horizon}.parquet',
+        f'panel_{asset_class}_{feature_type}_{signal_combo}_h{horizon}{tag}.parquet',
     )
 
 
 def load_cached_panel(output_dir: str, asset_class: str, feature_type: str,
-                     signal_combo: str, horizon: int):
+                     signal_combo: str, horizon: int, n_subnarratives: int = 0):
     """Return (panel_df, X_cols) from cache if present, else None."""
-    path = _panel_path(output_dir, asset_class, feature_type, signal_combo, horizon)
+    path = _panel_path(output_dir, asset_class, feature_type, signal_combo, horizon,
+                       n_subnarratives=n_subnarratives)
     if not os.path.exists(path):
         return None
     panel_df = pd.read_parquet(path)
@@ -68,16 +74,19 @@ def precompute_one(asset_class: str, feature_type: str, signal_combo: str,
                      theme_groupings=None, subnarratives=None,
                      combo_kwargs=None):
     """Compute one (asset_class, feature_type, signal_combo, horizon) panel and cache it."""
-    path = _panel_path(output_dir, asset_class, feature_type, signal_combo, horizon)
+    params = hlp.get_params()
+    if theme_groupings is None or subnarratives is None:
+        theme_groupings, subnarratives = load_theme_metadata(params)
+    n_subs = len(subnarratives)
+
+    path = _panel_path(output_dir, asset_class, feature_type, signal_combo, horizon,
+                       n_subnarratives=n_subs)
     if os.path.exists(path):
         logging.info(f"  skip (already exists): {path}")
         return
 
-    params = hlp.get_params()
     if gdelt_df is None or rets_df is None:
         gdelt_df, rets_df, _, _ = load_asset_class_data(asset_class, params)
-    if theme_groupings is None or subnarratives is None:
-        theme_groupings, subnarratives = load_theme_metadata(params)
     if combo_kwargs is None:
         combo_kwargs = dict(SIGNAL_FEATURE_COMBOS)[signal_combo]
 
