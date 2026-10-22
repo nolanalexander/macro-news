@@ -8,3 +8,4 @@ Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
 2026-10-21 22:44:13,270 - INFO - [POOLED] Preparing panel for feature_type=raw, combo=momentum, horizon=1, region=global
 2026-10-21 22:44:13,614 - INFO -   loaded cached panel (67130, 142)
 2026-10-21 22:44:13,614 - INFO - [POOLED] Fitting rf_raw_momentum_1  (pending=8)
+[2026-10-22T09:24:43.528] error: *** JOB 21745669 ON udc-aw32-4c0 CANCELLED AT 2026-10-22T09:24:43 DUE to SIGNAL Terminated ***
