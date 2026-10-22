@@ -18,6 +18,7 @@ data/raw/*
 data/raw/gdelt/*
 !data/raw/gdelt/theme_groupings.csv
 !data/raw/gdelt/themes_to_include.csv
+!data/raw/gdelt/themes_to_include_forecasting.csv
 !data/raw/gdelt/fips_codes.csv
 !data/raw/trading/
 !data/raw/trading/**
