@@ -1,0 +1,479 @@
+=== Task 913 ===
+  mode=individual asset=equity family=penalized horizon=5
+  feature_type=vol_scaled signal_combo=all_features country=Singapore region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-22 23:53:40,002 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h5_vol_scaled_all_features_Singapore.log
+2026-10-22 23:53:40,026 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=5, feature_type=vol_scaled, signal_combo=all_features, country=Singapore
+2026-10-22 23:53:40,038 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-22 23:54:36,358 - INFO - [INDIVIDUAL] Preparing panel for feature_type=vol_scaled, combo=all_features, horizon=5
+2026-10-22 23:54:40,549 - INFO - GDELT data filtered to 16309730 rows across 47 subnarratives
+2026-10-22 23:54:47,497 - INFO - Adding momentum features with windows [5, 21]
+2026-10-22 23:54:48,936 - INFO - Adding surprise features with window 20
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:170: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+2026-10-22 23:54:49,926 - INFO - Adding cross-sectional features (relative to peers)
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:175: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:175: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:181: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df['_Region'] = panel_df['Country'].map(countries_to_region)
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:193: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:194: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:202: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:202: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:238: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:238: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:253: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df['Return'] = rets_long['Return']
+2026-10-23 00:05:57,009 - INFO - Dropping 92 feature columns with >30%% nulls: ['polarity_Aid Groups', 'polarity_Attacks', 'polarity_Country at Risk', 'polarity_Demographic Trend Secular Stagnation', 'polarity_Disaster', 'polarity_Environmental Innovation', 'polarity_Environmental Law', 'polarity_Exchange Rate', 'polarity_Exteme Parties', 'polarity_Financial Markets']...
+2026-10-23 00:05:57,082 - INFO - Panel data prepared with 190 features
+2026-10-23 00:05:57,082 - INFO - Note: Returns are H-day forward sum: features[t] predict sum(returns[t+1..t+5])
+2026-10-23 00:05:57,154 - INFO - [INDIVIDUAL] Fitting penalized_vol_scaled_all_features_5_lasso  (pending=6)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.685e-02, tolerance: 1.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.554e-02, tolerance: 1.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.047e-01, tolerance: 1.956e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.799e-03, tolerance: 4.532e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.618e-02, tolerance: 9.091e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.564e-02, tolerance: 1.184e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.647e-02, tolerance: 1.184e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.008e-01, tolerance: 1.267e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.529e-02, tolerance: 1.267e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.025e-01, tolerance: 1.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.204e-01, tolerance: 1.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.322e-01, tolerance: 2.020e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.161e-02, tolerance: 2.020e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.366e-01, tolerance: 2.127e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.012e-01, tolerance: 2.127e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.170e+00, tolerance: 2.232e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.971e-02, tolerance: 2.232e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.123e-01, tolerance: 2.291e-02
+  model = cd_fast.enet_coordinate_descent(
+2026-10-23 00:06:21,272 - INFO - [INDIVIDUAL] Fitting penalized_vol_scaled_all_features_5_relaxed_lasso  (pending=6)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.685e-02, tolerance: 1.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.554e-02, tolerance: 1.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.047e-01, tolerance: 1.956e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.799e-03, tolerance: 4.532e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.618e-02, tolerance: 9.091e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.564e-02, tolerance: 1.184e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.647e-02, tolerance: 1.184e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.008e-01, tolerance: 1.267e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.529e-02, tolerance: 1.267e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.025e-01, tolerance: 1.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.204e-01, tolerance: 1.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.322e-01, tolerance: 2.020e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.161e-02, tolerance: 2.020e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.366e-01, tolerance: 2.127e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.012e-01, tolerance: 2.127e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.170e+00, tolerance: 2.232e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.971e-02, tolerance: 2.232e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.123e-01, tolerance: 2.291e-02
+  model = cd_fast.enet_coordinate_descent(
+2026-10-23 00:06:54,214 - INFO - [INDIVIDUAL] Fitting penalized_vol_scaled_all_features_5_elastic_net  (pending=6)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.508e-02, tolerance: 1.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.103e-02, tolerance: 1.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.272e-01, tolerance: 1.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.398e-02, tolerance: 1.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.713e-02, tolerance: 1.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.773e-01, tolerance: 1.956e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.641e-01, tolerance: 1.956e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.373e-01, tolerance: 1.956e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.815e-03, tolerance: 4.532e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.675e-03, tolerance: 4.532e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.071e-02, tolerance: 6.826e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.319e-02, tolerance: 6.826e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.299e-02, tolerance: 6.826e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.841e-02, tolerance: 9.091e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.205e-02, tolerance: 9.091e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.323e-02, tolerance: 9.091e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.041e-02, tolerance: 1.184e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.978e-02, tolerance: 1.184e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.110e-02, tolerance: 1.184e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.712e-02, tolerance: 1.184e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.571e-02, tolerance: 1.267e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.679e-02, tolerance: 1.267e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.404e-02, tolerance: 1.267e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.586e-02, tolerance: 1.267e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.729e-02, tolerance: 1.267e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.589e-02, tolerance: 1.267e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.531e-01, tolerance: 1.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.816e-01, tolerance: 1.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.016e-01, tolerance: 1.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.258e-01, tolerance: 1.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.855e-02, tolerance: 1.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.000e-02, tolerance: 1.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.651e-01, tolerance: 2.020e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.871e-01, tolerance: 2.020e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.635e-01, tolerance: 2.020e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.918e-02, tolerance: 2.020e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.811e-02, tolerance: 2.020e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.383e-02, tolerance: 2.020e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.376e-01, tolerance: 2.127e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.305e-01, tolerance: 2.127e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.341e-01, tolerance: 2.127e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.223e+00, tolerance: 2.232e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.062e+00, tolerance: 2.232e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.044e+00, tolerance: 2.232e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.276e-02, tolerance: 2.232e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.058e+00, tolerance: 2.291e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.105e-01, tolerance: 2.291e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.238e-01, tolerance: 2.291e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.704e-01, tolerance: 2.437e-02
+  model = cd_fast.enet_coordinate_descent(
+2026-10-23 00:08:10,896 - INFO - Completed in 14.51 minutes

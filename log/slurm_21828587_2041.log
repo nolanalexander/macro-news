@@ -1,0 +1,11 @@
+=== Task 2041 ===
+  mode=individual asset=equity family=rf horizon=1
+  feature_type=standardized signal_combo=momentum country=Singapore region=(n/a)
+Model name:          AMD EPYC 9454 48-Core Processor
+2026-10-23 00:49:45,307 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h1_standardized_momentum_Singapore.log
+2026-10-23 00:49:45,315 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=1, feature_type=standardized, signal_combo=momentum, country=Singapore
+2026-10-23 00:49:45,347 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-23 00:50:18,996 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=momentum, horizon=1
+2026-10-23 00:50:20,076 - INFO -   loaded cached panel (67130, 89)
+2026-10-23 00:50:20,079 - INFO - [INDIVIDUAL] Fitting rf_standardized_momentum_1  (pending=8)
+2026-10-23 01:07:23,615 - INFO - Completed in 17.64 minutes

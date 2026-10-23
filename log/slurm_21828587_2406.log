@@ -1,0 +1,11 @@
+=== Task 2406 ===
+  mode=individual asset=equity family=rf horizon=5
+  feature_type=standardized signal_combo=momentum country=Switzerland region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-23 01:19:01,095 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h5_standardized_momentum_Switzerland.log
+2026-10-23 01:19:01,104 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=5, feature_type=standardized, signal_combo=momentum, country=Switzerland
+2026-10-23 01:19:01,107 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-23 01:19:57,905 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=momentum, horizon=5
+2026-10-23 01:19:58,578 - INFO -   loaded cached panel (66942, 89)
+2026-10-23 01:19:58,600 - INFO - [INDIVIDUAL] Fitting rf_standardized_momentum_5  (pending=8)
+2026-10-23 01:45:12,798 - INFO - Completed in 26.19 minutes

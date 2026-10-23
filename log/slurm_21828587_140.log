@@ -1,0 +1,15 @@
+=== Task 140 ===
+  mode=pooled asset=equity family=rf horizon=5
+  feature_type=raw signal_combo=cross_sectional country=(pooled) region=apac
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-22 23:14:39,129 - INFO - Logging initialized. Log file: ./log/run_pooled_models_equity_rf_h5_raw_cross_sectional_apac.log
+2026-10-22 23:14:39,131 - INFO - Starting pooled sweep: asset=equity, family=rf, horizon=5, feature_type=raw, signal_combo=cross_sectional, region=apac
+2026-10-22 23:14:39,143 - INFO - [POOLED] Loading equity data ...
+2026-10-22 23:15:35,646 - INFO - [POOLED] Preparing panel for feature_type=raw, combo=cross_sectional, horizon=5, region=apac
+2026-10-22 23:15:37,383 - INFO - GDELT data filtered to 6904204 rows across 47 subnarratives
+2026-10-22 23:15:39,947 - INFO - Adding cross-sectional features (relative to peers)
+2026-10-22 23:20:34,060 - INFO - Dropping 42 feature columns with >30%% nulls: ['polarity_Aid Groups', 'polarity_Country at Risk', 'polarity_Disaster', 'polarity_Environmental Law', 'polarity_Exchange Rate', 'polarity_Green Finance', 'polarity_Health', 'polarity_Labor Productivity', 'polarity_Natural Resource Management', 'polarity_Protest']...
+2026-10-22 23:20:34,086 - INFO - Panel data prepared with 99 features
+2026-10-22 23:20:34,086 - INFO - Note: Returns are H-day forward sum: features[t] predict sum(returns[t+1..t+5])
+2026-10-22 23:20:34,102 - INFO - [POOLED] Fitting rf_raw_cross_sectional_5  (pending=2)
+2026-10-23 03:35:02,036 - INFO - Completed in 4.34 hours

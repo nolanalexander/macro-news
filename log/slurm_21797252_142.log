@@ -300,3 +300,4 @@ Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
 2026-10-22 15:41:03,107 - INFO - Panel data prepared with 209 features
 2026-10-22 15:41:03,107 - INFO - Note: Returns are H-day forward sum: features[t] predict sum(returns[t+1..t+5])
 2026-10-22 15:41:03,136 - INFO - [POOLED] Fitting rf_raw_all_features_5  (pending=2)
+[2026-10-22T23:06:38.624] error: *** JOB 21797591 ON udc-aw32-7c0 CANCELLED AT 2026-10-22T23:06:38 DUE to SIGNAL Terminated ***

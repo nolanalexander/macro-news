@@ -1,0 +1,11 @@
+=== Task 2127 ===
+  mode=individual asset=equity family=rf horizon=5
+  feature_type=raw signal_combo=baseline country=China region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-23 00:54:24,366 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h5_raw_baseline_China.log
+2026-10-23 00:54:24,367 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=5, feature_type=raw, signal_combo=baseline, country=China
+2026-10-23 00:54:24,370 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-23 00:55:21,412 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=baseline, horizon=5
+2026-10-23 00:55:21,575 - INFO -   loaded cached panel (66942, 37)
+2026-10-23 00:55:21,576 - INFO - [INDIVIDUAL] Fitting rf_raw_baseline_5  (pending=8)
+2026-10-23 01:08:22,533 - INFO - Completed in 13.97 minutes

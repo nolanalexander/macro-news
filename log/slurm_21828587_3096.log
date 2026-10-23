@@ -1,0 +1,11 @@
+=== Task 3096 ===
+  mode=individual asset=bond family=rf horizon=5
+  feature_type=standardized signal_combo=surprise country=Germany region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-23 01:57:21,354 - INFO - Logging initialized. Log file: ./log/run_individual_models_bond_rf_h5_standardized_surprise_Germany.log
+2026-10-23 01:57:21,377 - INFO - Starting individual sweep: asset=bond, family=rf, horizon=5, feature_type=standardized, signal_combo=surprise, country=Germany
+2026-10-23 01:57:21,380 - INFO - [INDIVIDUAL] Loading bond data ...
+2026-10-23 01:57:47,141 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=surprise, horizon=5
+2026-10-23 01:57:47,378 - INFO -   loaded cached panel (17310, 69)
+2026-10-23 01:57:47,389 - INFO - [INDIVIDUAL] Fitting rf_standardized_surprise_5  (pending=8)
+2026-10-23 02:14:11,170 - INFO - Completed in 16.83 minutes

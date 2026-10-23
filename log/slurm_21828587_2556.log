@@ -1,0 +1,13 @@
+=== Task 2556 ===
+  mode=individual asset=bond family=penalized horizon=1
+  feature_type=standardized signal_combo=baseline country=France region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-23 01:26:10,510 - INFO - Logging initialized. Log file: ./log/run_individual_models_bond_penalized_h1_standardized_baseline_France.log
+2026-10-23 01:26:10,533 - INFO - Starting individual sweep: asset=bond, family=penalized, horizon=1, feature_type=standardized, signal_combo=baseline, country=France
+2026-10-23 01:26:10,562 - INFO - [INDIVIDUAL] Loading bond data ...
+2026-10-23 01:26:36,771 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=baseline, horizon=1
+2026-10-23 01:26:37,078 - INFO -   loaded cached panel (19104, 30)
+2026-10-23 01:26:37,079 - INFO - [INDIVIDUAL] Fitting penalized_standardized_baseline_1_lasso  (pending=8)
+2026-10-23 01:26:39,573 - INFO - [INDIVIDUAL] Fitting penalized_standardized_baseline_1_relaxed_lasso  (pending=8)
+2026-10-23 01:26:43,410 - INFO - [INDIVIDUAL] Fitting penalized_standardized_baseline_1_elastic_net  (pending=8)
+2026-10-23 01:26:51,133 - INFO - Completed in 0.68 minutes

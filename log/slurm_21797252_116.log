@@ -300,3 +300,4 @@ Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
 2026-10-22 15:43:10,427 - INFO - Panel data prepared with 192 features
 2026-10-22 15:43:10,428 - INFO - Note: Returns are shifted so features[t] predict returns[t+1] (next day)
 2026-10-22 15:43:10,456 - INFO - [POOLED] Fitting rf_raw_all_features_1  (pending=2)
+[2026-10-22T23:06:38.612] error: *** JOB 21797565 ON udc-aw36-19c0 CANCELLED AT 2026-10-22T23:06:38 DUE to SIGNAL Terminated ***
