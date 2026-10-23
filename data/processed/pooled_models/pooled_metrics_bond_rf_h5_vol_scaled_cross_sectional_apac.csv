@@ -1,3 +1,3 @@
 family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-rf,vol_scaled,cross_sectional,5,directional,apac,bond,,0.0,0.0,0.0,9454,0.0,0.0
-rf,vol_scaled,cross_sectional,5,cross_sectional,apac,bond,,0.0,0.0,0.0,9454,0.0,0.0
+rf,vol_scaled,cross_sectional,5,directional,apac,bond,-1.8579860593101372,-0.011348388694062485,0.006107897654665988,-0.34946094552894114,9454,-3.6084658785744055,132.83219885901082
+rf,vol_scaled,cross_sectional,5,cross_sectional,apac,bond,-1.6923625342395114,-0.015611326332612904,0.009224575713990319,-0.4452854275827818,9454,0.06478882477206314,117.93634286842068

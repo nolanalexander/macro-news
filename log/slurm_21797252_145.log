@@ -1,0 +1,10 @@
+=== Task 145 ===
+  mode=pooled asset=equity family=rf horizon=5
+  feature_type=vol_scaled signal_combo=momentum country=(pooled) region=global
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-22 15:36:45,945 - INFO - Logging initialized. Log file: ./log/run_pooled_models_equity_rf_h5_vol_scaled_momentum.log
+2026-10-22 15:36:45,954 - INFO - Starting pooled sweep: asset=equity, family=rf, horizon=5, feature_type=vol_scaled, signal_combo=momentum, region=global
+2026-10-22 15:36:45,958 - INFO - [POOLED] Loading equity data ...
+2026-10-22 15:37:43,711 - INFO - [POOLED] Preparing panel for feature_type=vol_scaled, combo=momentum, horizon=5, region=global
+2026-10-22 15:37:44,006 - INFO -   loaded cached panel (66942, 89)
+2026-10-22 15:37:44,006 - INFO - [POOLED] Fitting rf_vol_scaled_momentum_5  (pending=8)

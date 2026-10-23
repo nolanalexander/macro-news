@@ -1,9 +1,9 @@
 family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-gbt,vol_scaled,surprise,1,directional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,surprise,1,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,surprise,1,directional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,surprise,1,directional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,surprise,1,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,surprise,1,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,surprise,1,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,surprise,1,cross_sectional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
+gbt,vol_scaled,surprise,1,directional,americas,equity,-0.31777185326970764,-0.016782652784372288,0.05281352835906481,-0.547541090624819,9595,-7.21237482112047,285.149006160488
+gbt,vol_scaled,surprise,1,directional,europe,equity,0.0648081306638492,0.014707596597906946,0.22694060833498214,-0.4123225742195741,9595,93.19750127329114,8982.037457973025
+gbt,vol_scaled,surprise,1,directional,apac,equity,-0.35342958726842927,-0.013091307838179295,0.03704078070927454,-0.4507101448530574,9595,-3.2003013610384308,231.93377611007313
+gbt,vol_scaled,surprise,1,directional,global,equity,-0.015753203707999625,-0.0016279354684110773,0.10333996173644329,-0.3186416788822094,9595,84.98715358961698,7970.4421035969735
+gbt,vol_scaled,surprise,1,cross_sectional,americas,equity,-0.36826234379110917,-0.026689232956775995,0.07247342392388355,-0.6997601014300623,9595,0.3200864585678434,46.660030772686326
+gbt,vol_scaled,surprise,1,cross_sectional,europe,equity,0.0950740495733216,0.07582680997202293,0.7975552773056638,-0.8175324599437286,9595,97.29845645083674,9509.573620854317
+gbt,vol_scaled,surprise,1,cross_sectional,apac,equity,-0.6996513275267929,-0.04789980178497334,0.06846238962240665,-0.8562740833849253,9595,-1.6590228100228601,55.239640537747285
+gbt,vol_scaled,surprise,1,cross_sectional,global,equity,-0.9995440999333385,-0.05206400726535963,0.052087754075915094,-0.8712320120368668,9595,-5.157580490749374,172.15659821042155

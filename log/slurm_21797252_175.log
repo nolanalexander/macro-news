@@ -1,0 +1,29 @@
+=== Task 175 ===
+  mode=pooled asset=bond family=penalized horizon=1
+  feature_type=vol_scaled signal_combo=cross_sectional country=(pooled) region=europe
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-22 15:39:02,097 - INFO - Logging initialized. Log file: ./log/run_pooled_models_bond_penalized_h1_vol_scaled_cross_sectional_europe.log
+2026-10-22 15:39:02,103 - INFO - Starting pooled sweep: asset=bond, family=penalized, horizon=1, feature_type=vol_scaled, signal_combo=cross_sectional, region=europe
+2026-10-22 15:39:02,106 - INFO - [POOLED] Loading bond data ...
+2026-10-22 15:39:30,266 - INFO - [POOLED] Preparing panel for feature_type=vol_scaled, combo=cross_sectional, horizon=1, region=europe
+2026-10-22 15:39:30,935 - INFO - GDELT data filtered to 2333132 rows across 47 subnarratives
+2026-10-22 15:39:31,815 - INFO - Adding cross-sectional features (relative to peers)
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:238: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:238: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:253: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df['Return'] = rets_long['Return']
+2026-10-22 15:42:25,622 - INFO - Dropping 40 feature columns with >30%% nulls: ['polarity_Aid Groups', 'polarity_Country at Risk', 'polarity_Disaster', 'polarity_Environmental Law', 'polarity_Exchange Rate', 'polarity_Financial Markets', 'polarity_Green Finance', 'polarity_Health', 'polarity_Inequality', 'polarity_Job Skills']...
+2026-10-22 15:42:25,640 - INFO - Panel data prepared with 101 features
+2026-10-22 15:42:25,640 - INFO - Note: Returns are shifted so features[t] predict returns[t+1] (next day)
+2026-10-22 15:42:25,648 - INFO - [POOLED] Fitting penalized_vol_scaled_cross_sectional_1_lasso_none  (pending=2)
+2026-10-22 15:43:08,741 - INFO - [POOLED] Fitting penalized_vol_scaled_cross_sectional_1_lasso_fixed  (pending=2)
+2026-10-22 15:43:53,509 - INFO - [POOLED] Fitting penalized_vol_scaled_cross_sectional_1_lasso_random  (pending=2)
+2026-10-22 15:44:38,099 - INFO - [POOLED] Fitting penalized_vol_scaled_cross_sectional_1_relaxed_lasso_none  (pending=2)
+2026-10-22 15:45:28,507 - INFO - [POOLED] Fitting penalized_vol_scaled_cross_sectional_1_relaxed_lasso_fixed  (pending=2)
+2026-10-22 15:46:19,058 - INFO - [POOLED] Fitting penalized_vol_scaled_cross_sectional_1_relaxed_lasso_random  (pending=2)
+2026-10-22 15:47:10,465 - INFO - [POOLED] Fitting penalized_vol_scaled_cross_sectional_1_elastic_net_none  (pending=2)
+2026-10-22 15:48:36,938 - INFO - [POOLED] Fitting penalized_vol_scaled_cross_sectional_1_elastic_net_fixed  (pending=2)
+2026-10-22 15:50:02,290 - INFO - [POOLED] Fitting penalized_vol_scaled_cross_sectional_1_elastic_net_random  (pending=2)
+2026-10-22 15:51:29,562 - INFO - Completed in 12.46 minutes

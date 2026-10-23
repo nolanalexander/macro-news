@@ -1,0 +1,13 @@
+=== Task 369 ===
+  mode=individual asset=equity family=penalized horizon=1
+  feature_type=raw signal_combo=momentum country=Turkey region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-22 15:52:41,639 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h1_raw_momentum_Turkey.log
+2026-10-22 15:52:41,641 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=1, feature_type=raw, signal_combo=momentum, country=Turkey
+2026-10-22 15:52:41,651 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-22 15:53:32,545 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=momentum, horizon=1
+2026-10-22 15:53:32,913 - INFO -   loaded cached panel (67130, 101)
+2026-10-22 15:53:32,913 - INFO - [INDIVIDUAL] Fitting penalized_raw_momentum_1_lasso  (pending=8)
+2026-10-22 15:53:41,433 - INFO - [INDIVIDUAL] Fitting penalized_raw_momentum_1_relaxed_lasso  (pending=8)
+2026-10-22 15:53:52,398 - INFO - [INDIVIDUAL] Fitting penalized_raw_momentum_1_elastic_net  (pending=8)
+2026-10-22 15:54:22,675 - INFO - Completed in 1.68 minutes

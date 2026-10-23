@@ -1,9 +1,9 @@
 family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-gbt,vol_scaled,momentum,5,directional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,momentum,5,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,momentum,5,directional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,momentum,5,directional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,momentum,5,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,momentum,5,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,momentum,5,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,vol_scaled,momentum,5,cross_sectional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
+gbt,vol_scaled,momentum,5,directional,americas,equity,-0.5271241382212901,-0.027403403937319996,0.051986623169618294,-0.6912950131610924,9595,-10.323505385798649,354.7788168607961
+gbt,vol_scaled,momentum,5,directional,europe,equity,0.13182943916873335,0.02990511424322527,0.22684701104545105,-0.28770432905417376,9595,93.04033389054449,8960.54328013582
+gbt,vol_scaled,momentum,5,directional,apac,equity,-0.27639971869575874,-0.010038657371671278,0.03631934728096132,-0.47514009151087144,9595,-3.8261818076530796,115.81913380541991
+gbt,vol_scaled,momentum,5,directional,global,equity,0.05599078388624907,0.005771246708083002,0.10307494032960626,-0.3148763453656337,9595,85.51150066151514,8026.081009779379
+gbt,vol_scaled,momentum,5,cross_sectional,americas,equity,-0.22893399223997543,-0.01670149783246136,0.07295333326889418,-0.6556592855789198,9595,-0.2545963785047588,52.43003368654483
+gbt,vol_scaled,momentum,5,cross_sectional,europe,equity,-0.8424232935761586,-0.045427954435442675,0.053925330391325174,-0.842922230192229,9595,-0.23005786172822704,39.62690684169016
+gbt,vol_scaled,momentum,5,cross_sectional,apac,equity,-0.37323364861682906,-0.024247879333356086,0.06496702380189082,-0.6641240167719655,9595,-0.3212302104822995,40.4016763556855
+gbt,vol_scaled,momentum,5,cross_sectional,global,equity,-0.6464512418197271,-0.032808612444212876,0.05075187473050297,-0.7444529482055631,9595,-1.4663788482063906,67.51445685693609

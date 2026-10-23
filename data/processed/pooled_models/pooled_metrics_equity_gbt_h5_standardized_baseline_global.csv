@@ -1,9 +1,9 @@
 family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-gbt,standardized,baseline,5,directional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,baseline,5,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,baseline,5,directional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,baseline,5,directional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,baseline,5,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,baseline,5,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,baseline,5,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,baseline,5,cross_sectional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
+gbt,standardized,baseline,5,directional,americas,equity,-0.5032975247405946,-0.024742771883516406,0.04916132241315734,-0.6466200604993837,9595,-6.937569880952888,242.36326973667414
+gbt,standardized,baseline,5,directional,europe,equity,0.0944070772432879,0.021321007212480887,0.22584119575629336,-0.3986300272191613,9595,94.72474170492764,9177.008929939271
+gbt,standardized,baseline,5,directional,apac,equity,-0.718281845338407,-0.023227204102998958,0.032337172732043416,-0.6167837084534569,9595,-6.285921424317842,189.78724238896206
+gbt,standardized,baseline,5,directional,global,equity,-0.010844172400122214,-0.0010996944784080636,0.10140879707848154,-0.3933234395214752,9595,89.76527197896414,8553.183468156007
+gbt,standardized,baseline,5,cross_sectional,americas,equity,-0.2101429818627116,-0.015874360447687377,0.07554075947232085,-0.6198432163273072,9595,1.4844583506785334,53.380319331856384
+gbt,standardized,baseline,5,cross_sectional,europe,equity,-0.49860465557548883,-0.027656347491236768,0.05546748748127081,-0.6958848849388262,9595,0.2659415954326357,43.42183898992142
+gbt,standardized,baseline,5,cross_sectional,apac,equity,-0.7783912881640939,-0.053113226574940345,0.06823461077039118,-0.8882992709860268,9595,-1.3361290132088632,45.627914285343
+gbt,standardized,baseline,5,cross_sectional,global,equity,-0.9831651118957198,-0.04810475677312179,0.048928461955253015,-0.8647676311198452,9595,-2.1457365994935182,61.81922412834903

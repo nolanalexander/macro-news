@@ -1,9 +1,9 @@
 family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-gbt,standardized,momentum,5,directional,americas,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,momentum,5,directional,europe,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,momentum,5,directional,apac,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,momentum,5,directional,global,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,momentum,5,cross_sectional,americas,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,momentum,5,cross_sectional,europe,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,momentum,5,cross_sectional,apac,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,momentum,5,cross_sectional,global,bond,,0.0,0.0,0.0,9454,0.0,0.0
+gbt,standardized,momentum,5,directional,americas,bond,-0.5234632687161997,-0.011103439930835292,0.021211497719919526,-0.36096192781170977,9454,-1.6003123836626523,40.0307040762615
+gbt,standardized,momentum,5,directional,europe,bond,-0.49772656168812696,-0.010292131101953523,0.02067828380917819,-0.33269890681060243,9454,-0.7378859119693449,52.46899295906456
+gbt,standardized,momentum,5,directional,apac,bond,-1.6012954891919753,-0.00957358945726295,0.005978652610889356,-0.3055960369047144,9454,-3.936001533993513,154.92066038857814
+gbt,standardized,momentum,5,directional,global,bond,-1.2881611603879335,-0.010664522117228025,0.008278872586110557,-0.3323578105519537,9454,-4.274817892430332,124.19302439056717
+gbt,standardized,momentum,5,cross_sectional,americas,bond,-1.47785546632211,-0.018143170012028965,0.012276687690699062,-0.5017423058675965,9454,-2.912662062581654,61.75822778986712
+gbt,standardized,momentum,5,cross_sectional,europe,bond,-1.432076837607067,-0.029309247185988093,0.020466253217922628,-0.669623567182829,9454,-5.425957822793182,281.505720300919
+gbt,standardized,momentum,5,cross_sectional,apac,bond,-1.7402705541610417,-0.016056369963826898,0.009226364214136482,-0.46008321377520234,9454,-5.533526926198228,122.76152457274469
+gbt,standardized,momentum,5,cross_sectional,global,bond,-1.4900838054671184,-0.042405947294534466,0.028458766640471513,-0.7993805975730214,9454,-2.0792952088823986,82.78216774666983

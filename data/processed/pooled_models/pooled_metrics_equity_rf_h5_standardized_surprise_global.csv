@@ -1,9 +1,9 @@
 family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-rf,standardized,surprise,5,directional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,surprise,5,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,surprise,5,directional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,surprise,5,directional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,surprise,5,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,surprise,5,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,surprise,5,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,surprise,5,cross_sectional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
+rf,standardized,surprise,5,directional,americas,equity,0.026593475528411445,0.0015226832114534627,0.0572577739914697,-0.3232695978784812,9595,-5.951325918176622,197.41953288815606
+rf,standardized,surprise,5,directional,europe,equity,0.1706558616808135,0.03932212166650491,0.23041764448765967,-0.33797113087829433,9595,88.72153359433838,8417.522015052042
+rf,standardized,surprise,5,directional,apac,equity,-0.0309374442974992,-0.0014597535998994036,0.04718403969837294,-0.3825372341746487,9595,-2.9282410163429544,72.60919759386901
+rf,standardized,surprise,5,directional,global,equity,0.17308991399760448,0.018716939414192543,0.10813420020794269,-0.3263923305979165,9595,75.15542610750843,6778.455622228799
+rf,standardized,surprise,5,cross_sectional,americas,equity,-0.23617897373130517,-0.01705743829189891,0.07222250999915313,-0.6304110182440092,9595,0.7141343038654309,44.339045168605786
+rf,standardized,surprise,5,cross_sectional,europe,equity,0.12520626500490648,0.11386914102707534,0.9094524225494078,-0.6947471470954389,9595,97.38537220701092,9520.805254482195
+rf,standardized,surprise,5,cross_sectional,apac,equity,-0.7922118851290866,-0.05517445780749534,0.06964608691588232,-0.8961098732571311,9595,-0.8781129399054212,49.22633568371388
+rf,standardized,surprise,5,cross_sectional,global,equity,0.07019099471828245,0.03663511609922263,0.5219347046763021,-0.8353805331671004,9595,96.37391554247236,9389.312645867281

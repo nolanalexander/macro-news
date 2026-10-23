@@ -1,9 +1,9 @@
 family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-rf,vol_scaled,baseline,5,directional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,baseline,5,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,baseline,5,directional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,baseline,5,directional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,baseline,5,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,baseline,5,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,baseline,5,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,baseline,5,cross_sectional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
+rf,vol_scaled,baseline,5,directional,americas,equity,0.012181173340150281,0.0007939040058122448,0.06517467436371366,-0.37441325266968917,9595,-2.668235281873047,213.7271056530249
+rf,vol_scaled,baseline,5,directional,europe,equity,0.1859229121402502,0.04288419978754437,0.23065580940984212,-0.33202115811150135,9595,88.46997505117393,8383.46435978201
+rf,vol_scaled,baseline,5,directional,apac,equity,-0.03625339114534564,-0.001733386522495404,0.047813086382622265,-0.41472661650798504,9595,-3.419882700372279,87.54817836837805
+rf,vol_scaled,baseline,5,directional,global,equity,0.18917971751754958,0.020534113331198027,0.10854289033015997,-0.3266109032327438,9595,73.83987806731317,6626.601661434271
+rf,vol_scaled,baseline,5,cross_sectional,americas,equity,-0.4675590740379167,-0.035746903031583975,0.07645430281754104,-0.826987778889235,9595,0.058093183751282244,38.06532595454205
+rf,vol_scaled,baseline,5,cross_sectional,europe,equity,-0.5303760668301534,-0.03129195088029292,0.058999553029065704,-0.735643826517257,9595,-0.6136941831405093,69.74292816534891
+rf,vol_scaled,baseline,5,cross_sectional,apac,equity,-0.5830396293504219,-0.03925597269587564,0.06732985327191507,-0.8353046691065864,9595,-0.35840658943728454,42.82898054688233
+rf,vol_scaled,baseline,5,cross_sectional,global,equity,-0.8527503462066232,-0.04553512449230392,0.0533979548584911,-0.8518093400570977,9595,-0.21387536181232156,34.10823752214766
