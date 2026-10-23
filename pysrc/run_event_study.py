@@ -306,7 +306,7 @@ def scale_by_volatility(positions_df: pd.DataFrame, rets_df: pd.DataFrame,
 
 
 def compute_backtest_returns(positions_df: pd.DataFrame, rets_df: pd.DataFrame,
-                              transaction_cost_bps: float = 3.0) -> pd.Series:
+                              transaction_cost_bps: float = 2.0) -> pd.Series:
     """
     Compute backtest returns from positions.
 
@@ -414,7 +414,7 @@ def step_event_state(z_row: pd.Series, ret_row: pd.Series, holiday_row: pd.Serie
 def compute_sharpe_for_holding_days(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
                                      threshold: float, holding_days: int,
                                      strategy: str, is_holiday_df: pd.DataFrame = None,
-                                     transaction_cost_bps: float = 3.0,
+                                     transaction_cost_bps: float = 2.0,
                                      eval_start_idx: int = 0) -> float:
     """
     Compute Sharpe ratio for a given holding_days parameter over the full input window.
@@ -481,7 +481,7 @@ def estimate_optimal_holding_days(z_scores_df: pd.DataFrame, rets_df: pd.DataFra
                                    threshold: float, strategy: str,
                                    is_holiday_df: pd.DataFrame = None,
                                    holding_days_range: range = range(1, 16),
-                                   transaction_cost_bps: float = 3.0) -> int:
+                                   transaction_cost_bps: float = 2.0) -> int:
     """
     Find optimal holding_days that maximizes Sharpe ratio on the full training window.
 
@@ -573,7 +573,7 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
                               is_holiday_df: pd.DataFrame = None,
                               burn_in_days: int = 756,
                               retrain_freq: int = 63,
-                              transaction_cost_bps: float = 3.0,
+                              transaction_cost_bps: float = 2.0,
                               existing_holding_days_history_df: pd.DataFrame = None
                               ) -> Tuple[pd.Series, pd.DataFrame, pd.DataFrame]:
     """

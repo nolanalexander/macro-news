@@ -225,7 +225,7 @@ def forecast_penalized(
     X_cols: List[str],
     reg_method: str,
     panel_type: str = 'none',
-    burn_in_days: int = 1260,
+    burn_in_days: int = 504,
     retrain_freq: int = 63,
     forecast_horizon: int = 1,
 ) -> pd.DataFrame:

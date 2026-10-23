@@ -17,7 +17,7 @@ def build_directional_portfolios(
     vol_df: pd.DataFrame,
     countries_by_region: Dict[str, List[str]],
     is_holiday_df: Optional[pd.DataFrame] = None,
-    transaction_cost_bps: float = 3.0,
+    transaction_cost_bps: float = 2.0,
 ) -> Dict[str, pd.Series]:
     """Return dict of region_name -> daily net return series.
 

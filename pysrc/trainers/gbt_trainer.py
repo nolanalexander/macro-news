@@ -97,7 +97,7 @@ def make_gbt_fit_predict():
 def forecast_gbt(
     panel_df: pd.DataFrame,
     X_cols: List[str],
-    burn_in_days: int = 1260,
+    burn_in_days: int = 504,
     retrain_freq: int = 63,
     forecast_horizon: int = 1,
 ) -> pd.DataFrame:

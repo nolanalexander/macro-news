@@ -57,7 +57,7 @@ def build_cross_sectional_portfolios(
     vol_df: pd.DataFrame,
     countries_by_region: Dict[str, List[str]],
     is_holiday_df: Optional[pd.DataFrame] = None,
-    transaction_cost_bps: float = 3.0,
+    transaction_cost_bps: float = 2.0,
 ) -> Dict[str, pd.Series]:
     regions = dict(countries_by_region)
     all_countries = sorted({c for cs in regions.values() for c in cs})

@@ -1,15 +1,15 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
 [0] Config.pm:310> INFO - Logfile is 'main.blg'
-[24] biber-darwin:340> INFO - === Thu Oct 22, 2026, 09:30:31
-[30] Biber.pm:419> INFO - Reading 'main.bcf'
-[55] Biber.pm:979> INFO - Found 33 citekeys in bib section 0
-[59] Biber.pm:4419> INFO - Processing section 0
-[63] Biber.pm:4610> INFO - Looking for bibtex file 'macro_news.bib' for section 0
-[66] bibtex.pm:1713> INFO - LaTeX decoding ...
-[87] bibtex.pm:1519> INFO - Found BibTeX data source 'macro_news.bib'
-[165] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[165] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[165] Biber.pm:4239> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'en-US'
-[165] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
-[177] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[184] bbl.pm:763> INFO - Output to main.bbl
+[19] biber-darwin:340> INFO - === Thu Oct 22, 2026, 23:01:41
+[24] Biber.pm:419> INFO - Reading 'main.bcf'
+[50] Biber.pm:979> INFO - Found 33 citekeys in bib section 0
+[54] Biber.pm:4419> INFO - Processing section 0
+[57] Biber.pm:4610> INFO - Looking for bibtex file 'macro_news.bib' for section 0
+[59] bibtex.pm:1713> INFO - LaTeX decoding ...
+[81] bibtex.pm:1519> INFO - Found BibTeX data source 'macro_news.bib'
+[157] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[158] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[158] Biber.pm:4239> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'en-US'
+[158] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
+[169] bbl.pm:660> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[176] bbl.pm:763> INFO - Output to main.bbl

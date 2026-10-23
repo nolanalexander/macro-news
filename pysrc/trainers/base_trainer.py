@@ -10,7 +10,7 @@ def walk_forward_predict(
     X_cols: List[str],
     fit_fn: Callable[[pd.DataFrame, List[str]], object],
     predict_fn: Callable[[object, pd.DataFrame, List[str]], np.ndarray],
-    burn_in_days: int = 1260,
+    burn_in_days: int = 504,
     retrain_freq: int = 63,
     forecast_horizon: int = 1,
     expanding_window: bool = True,

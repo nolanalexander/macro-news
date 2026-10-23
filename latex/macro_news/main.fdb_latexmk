@@ -1,13 +1,13 @@
 # Fdb version 4
-["biber main"] 1792588169.57111 "main.bcf" "main.bbl" "main" 1792588178.22434 0
+["biber main"] 1792724494.6436 "main.bcf" "main.bbl" "main" 1792724498.56159 0
   "macro_news.bib" 1791039787.67012 52727 8ac7e3bcac30e76d9cecef27a3970e81 ""
-  "main.bcf" 1792588178.16567 114498 fa821e64bdf924d525cc9287b28e8261 "pdflatex"
+  "main.bcf" 1792724498.50335 115002 900320571914a18a1145648ba4cc8d37 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1792588177.0073 "/Users/nolanalexander/Desktop/src/macro-news/latex/macro_news/main.tex" "main.pdf" "main" 1792588178.22453 0
-  "/Users/nolanalexander/Desktop/src/macro-news/latex/macro_news/main.tex" 1792588176.84998 63620 cfe3ed05871f0f16d81d029472cd6eaa ""
+["pdflatex"] 1792724497.35166 "/Users/nolanalexander/Desktop/src/macro-news/latex/macro_news/main.tex" "main.pdf" "main" 1792724498.56178 0
+  "/Users/nolanalexander/Desktop/src/macro-news/latex/macro_news/main.tex" 1792724493.24452 67024 5a89ce07d7f5c02c24c276c455c1790a ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -185,11 +185,11 @@
   "/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1720800250.2863 5467645 128b85b7cde5f5edc5cb7f1dd7ff8736 ""
   "/usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1720800074 8221431 d82c126088649c12b74cb766b7b390c0 ""
   "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
-  "main.aux" 1792588178.15933 24350 d357a068204cc6db1e3787f8073e7759 "pdflatex"
-  "main.bbl" 1792588171.1431 99988 8c966703716dddacaed92e81ad30be58 "biber main"
-  "main.out" 1792588178.16501 4976 63086292c79e4bbcda872807eb3a701c "pdflatex"
-  "main.run.xml" 1792588178.16664 2377 14a95ef983c0c4e1166e6ac5ba7c6512 "pdflatex"
-  "main.tex" 1792588176.84998 63620 cfe3ed05871f0f16d81d029472cd6eaa ""
+  "main.aux" 1792724498.49583 25068 dfed29eac434608b79d60e28a02d724a "pdflatex"
+  "main.bbl" 1792724496.10746 99988 8c966703716dddacaed92e81ad30be58 "biber main"
+  "main.out" 1792724498.50247 4976 63086292c79e4bbcda872807eb3a701c "pdflatex"
+  "main.run.xml" 1792724498.50379 2377 14a95ef983c0c4e1166e6ac5ba7c6512 "pdflatex"
+  "main.tex" 1792724493.24452 67024 5a89ce07d7f5c02c24c276c455c1790a ""
   "plots/sharpe_distribution.png" 1786993620.77059 82899 7d09f4eae1dd733e4f49df4a9173a6f4 ""
   "tables/tex_snippets/event_study_global.tex" 1792588099.66099 1138 754126081771df6c04711c153d479220 ""
   "tables/tex_snippets/event_study_per_region.tex" 1792588099.66035 1809 19a88b6e2a75e39778c7411c88dff253 ""

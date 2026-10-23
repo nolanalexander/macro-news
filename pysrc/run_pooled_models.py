@@ -58,9 +58,9 @@ PENALIZED_PANEL_TYPES = ['none', 'fixed', 'random']
 PORTFOLIO_METHODS = ['directional', 'cross_sectional']
 REGIONS_OUT = ['americas', 'europe', 'apac', 'global']
 
-BURN_IN_DAYS = 1260
+BURN_IN_DAYS = 504
 RETRAIN_FREQ = 63
-TRANSACTION_COST_BPS = 3.0
+TRANSACTION_COST_BPS = 2.0
 
 
 def _config_id_cols(family: str) -> List[str]:

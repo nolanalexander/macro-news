@@ -1,15 +1,15 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
 [0] Config.pm:310> INFO - Logfile is 'main_anon.blg'
-[20] biber-darwin:340> INFO - === Thu Oct 22, 2026, 09:30:36
-[25] Biber.pm:419> INFO - Reading 'main_anon.bcf'
-[49] Biber.pm:979> INFO - Found 33 citekeys in bib section 0
-[53] Biber.pm:4419> INFO - Processing section 0
+[19] biber-darwin:340> INFO - === Thu Oct 22, 2026, 23:01:46
+[24] Biber.pm:419> INFO - Reading 'main_anon.bcf'
+[50] Biber.pm:979> INFO - Found 33 citekeys in bib section 0
+[54] Biber.pm:4419> INFO - Processing section 0
 [57] Biber.pm:4610> INFO - Looking for bibtex file 'macro_news.bib' for section 0
 [59] bibtex.pm:1713> INFO - LaTeX decoding ...
 [81] bibtex.pm:1519> INFO - Found BibTeX data source 'macro_news.bib'
-[156] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[156] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[156] Biber.pm:4239> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'en-US'
+[157] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[157] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[157] Biber.pm:4239> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'en-US'
 [157] Biber.pm:4245> INFO - No sort tailoring available for locale 'en-US'
-[168] bbl.pm:660> INFO - Writing 'main_anon.bbl' with encoding 'UTF-8'
-[175] bbl.pm:763> INFO - Output to main_anon.bbl
+[169] bbl.pm:660> INFO - Writing 'main_anon.bbl' with encoding 'UTF-8'
+[177] bbl.pm:763> INFO - Output to main_anon.bbl

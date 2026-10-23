@@ -90,7 +90,7 @@ def make_rf_fit_predict():
 def forecast_rf(
     panel_df: pd.DataFrame,
     X_cols: List[str],
-    burn_in_days: int = 1260,
+    burn_in_days: int = 504,
     retrain_freq: int = 63,
     forecast_horizon: int = 1,
 ) -> pd.DataFrame:
