@@ -1,0 +1,4 @@
+asset_class,family,feature_type,signal_combo,horizon,reg_method,country,sharpe,n_days
+equity,penalized,raw,cross_sectional,1,elastic_net,Australia,-0.16963480857630872,1619
+equity,penalized,raw,cross_sectional,1,lasso,Australia,-0.22559158489688325,1619
+equity,penalized,raw,cross_sectional,1,relaxed_lasso,Australia,-0.22559158489688325,1619
