@@ -876,7 +876,7 @@ def run_full_event_study(asset_class: str, region: str,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0,
+                        transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
                     )
 
@@ -938,7 +938,7 @@ def run_full_event_study(asset_class: str, region: str,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0,
+                        transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
                     )
 
@@ -1012,7 +1012,7 @@ def run_full_event_study(asset_class: str, region: str,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0,
+                        transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
                     )
 
@@ -1080,7 +1080,7 @@ def run_full_event_study(asset_class: str, region: str,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0,
+                        transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
                     )
 
@@ -1402,7 +1402,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0,
+                        transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
                     )
 
@@ -1461,7 +1461,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0,
+                        transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
                     )
 
@@ -1530,7 +1530,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0,
+                        transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
                     )
 
@@ -1581,7 +1581,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                         is_holiday_df=is_holiday_df,
                         burn_in_days=756,
                         retrain_freq=63,
-                        transaction_cost_bps=3.0,
+                        transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
                     )
 

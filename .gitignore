@@ -35,6 +35,10 @@ data/preprocessed/gdelt/*
 data/preprocessed/gdelt/snapped/*
 !data/preprocessed/gdelt/snapped/*.csv.xz
 !data/preprocessed/gdelt/snapped/gdelt_agg_theme_weighted_*.csv
+!data/preprocessed/gdelt/snapped_per_country/
+data/preprocessed/gdelt/snapped_per_country/*
+!data/preprocessed/gdelt/snapped_per_country/*.csv.xz
+!data/preprocessed/gdelt/snapped_per_country/gdelt_agg_theme_weighted_*.csv
 
 !data/processed/
 data/processed/*
