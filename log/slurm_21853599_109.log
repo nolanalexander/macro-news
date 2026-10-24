@@ -8,3 +8,4 @@ Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
 2026-10-23 09:39:08,090 - INFO - [POOLED] Preparing panel for feature_type=raw, combo=momentum, horizon=1, region=global
 2026-10-23 09:39:08,385 - INFO -   loaded cached panel (67130, 101)
 2026-10-23 09:39:08,397 - INFO - [POOLED] Fitting rf_raw_momentum_1  (pending=8)
+2026-10-24 00:00:46,440 - INFO - Completed in 14.38 hours
