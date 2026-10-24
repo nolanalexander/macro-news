@@ -1,7 +1,7 @@
 family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-gbt,standardized,cross_sectional,1,directional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,cross_sectional,1,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,cross_sectional,1,directional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,cross_sectional,1,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,cross_sectional,1,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-gbt,standardized,cross_sectional,1,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
+gbt,standardized,cross_sectional,1,directional,americas,equity,0.14908071135517087,0.00854042426422943,0.05728725189593888,-0.27451812841112355,9595,-1.347069314976955,152.00134570447537
+gbt,standardized,cross_sectional,1,directional,europe,equity,0.12189753991373956,0.02742065438289418,0.22494838207808238,-0.26725778134005274,9595,94.98662486072885,9209.528584264006
+gbt,standardized,cross_sectional,1,directional,apac,equity,-0.24439354101411956,-0.007812996050757182,0.03196891381964058,-0.32440504993248487,9595,-2.1968622157391327,106.42221173844364
+gbt,standardized,cross_sectional,1,cross_sectional,americas,equity,-0.11791096410006872,-0.010505631153540217,0.08909800062888379,-0.6353752308701786,9595,0.37289374319084456,31.865450276706763
+gbt,standardized,cross_sectional,1,cross_sectional,europe,equity,0.11660690342133162,0.12051760510476908,1.033537479932102,-0.7495485123901282,9595,97.28982169161908,9508.378203962031
+gbt,standardized,cross_sectional,1,cross_sectional,apac,equity,-0.2629653422066118,-0.02029128661089362,0.07716334951451802,-0.6563273614603192,9595,0.65590669256331,29.416617084913657

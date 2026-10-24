@@ -1,0 +1,11 @@
+=== Task 1209 ===
+  mode=individual asset=equity family=gbt horizon=1
+  feature_type=vol_scaled signal_combo=momentum country=Turkey region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-23 10:27:09,987 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_gbt_h1_vol_scaled_momentum_Turkey.log
+2026-10-23 10:27:09,996 - INFO - Starting individual sweep: asset=equity, family=gbt, horizon=1, feature_type=vol_scaled, signal_combo=momentum, country=Turkey
+2026-10-23 10:27:10,003 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-23 10:28:06,989 - INFO - [INDIVIDUAL] Preparing panel for feature_type=vol_scaled, combo=momentum, horizon=1
+2026-10-23 10:28:07,779 - INFO -   loaded cached panel (67130, 89)
+2026-10-23 10:28:07,782 - INFO - [INDIVIDUAL] Skip (cached): gbt_vol_scaled_momentum_1_Turkey
+2026-10-23 10:28:07,783 - INFO - Completed in 0.96 minutes

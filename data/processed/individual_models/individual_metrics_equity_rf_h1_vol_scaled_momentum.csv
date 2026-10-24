@@ -1,9 +1,9 @@
 family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-rf,vol_scaled,momentum,1,directional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,momentum,1,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,momentum,1,directional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,momentum,1,directional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,momentum,1,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,momentum,1,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,momentum,1,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,vol_scaled,momentum,1,cross_sectional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
+rf,vol_scaled,momentum,1,directional,americas,equity,-0.06144204755286147,-0.0031258903565222294,0.05087542621090027,-0.33199767474538877,9595,0.30183039153476776,44.37296558979831
+rf,vol_scaled,momentum,1,directional,europe,equity,0.13144451214746916,0.029757736156738573,0.22639009929416465,-0.3013280949132774,9595,93.67653620481191,9040.095885741648
+rf,vol_scaled,momentum,1,directional,apac,equity,-0.5118981051823355,-0.016735852038733744,0.03269371749827541,-0.5053504401851425,9595,-1.8432994172669788,54.1785807281535
+rf,vol_scaled,momentum,1,directional,global,equity,0.061467301191538974,0.006270728593867756,0.10201730793950863,-0.267042574416517,9595,89.7557660631798,8537.814245371397
+rf,vol_scaled,momentum,1,cross_sectional,americas,equity,-0.6206378317409426,-0.05592192701747812,0.09010396105021878,-0.909045308624072,9595,-0.13732314501961523,35.34928016655935
+rf,vol_scaled,momentum,1,cross_sectional,europe,equity,0.11004121473299269,0.10365038079340912,0.9419232697940452,-0.8305783192668446,9595,97.1130874800266,9485.39654860617
+rf,vol_scaled,momentum,1,cross_sectional,apac,equity,-0.1509305768165924,-0.012130381979937046,0.08037060637936624,-0.5484174169056459,9595,0.0030914329341116984,27.037413288177028
+rf,vol_scaled,momentum,1,cross_sectional,global,equity,0.059613578759835924,0.020555562877465395,0.3448134352120881,-0.7363480359505011,9595,93.9565185755852,9076.498673343009

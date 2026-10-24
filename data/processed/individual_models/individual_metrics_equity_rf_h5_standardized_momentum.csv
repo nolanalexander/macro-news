@@ -1,9 +1,9 @@
 family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-rf,standardized,momentum,5,directional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,momentum,5,directional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,momentum,5,directional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,momentum,5,directional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,momentum,5,cross_sectional,americas,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,momentum,5,cross_sectional,europe,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,momentum,5,cross_sectional,apac,equity,,0.0,0.0,0.0,9595,0.0,0.0
-rf,standardized,momentum,5,cross_sectional,global,equity,,0.0,0.0,0.0,9595,0.0,0.0
+rf,standardized,momentum,5,directional,americas,equity,-0.09042106829736428,-0.005343129635808316,0.05909164464012494,-0.44593104832427655,9595,-2.7418583076268077,93.68735433466317
+rf,standardized,momentum,5,directional,europe,equity,-0.13585966354726695,-0.030916858674152142,0.22756466391068206,-1.440263155351913,9595,-91.77379649770563,8797.337127931829
+rf,standardized,momentum,5,directional,apac,equity,-0.21458029435028564,-0.0073028152520771845,0.034033019081220514,-0.29575234652720916,9595,-2.9423014763649085,77.37679269247113
+rf,standardized,momentum,5,directional,global,equity,-0.1744863015263142,-0.017941159054521386,0.10282273678553323,-0.6866484600965825,9595,-86.07115330482937,8071.239250472295
+rf,standardized,momentum,5,cross_sectional,americas,equity,-0.5853240585328838,-0.053421277796869365,0.09126786609586822,-0.894360754073613,9595,-0.5341471442729914,35.34883550653025
+rf,standardized,momentum,5,cross_sectional,europe,equity,-0.22793811236540387,-0.12235796506923732,0.5368034498464533,-2.1920427703751,9595,-94.99181167637293,9210.347674090708
+rf,standardized,momentum,5,cross_sectional,apac,equity,-0.22624255602871268,-0.017751045925588408,0.07846024301164457,-0.6196392748942703,9595,-0.5790119309019358,58.26943649657521
+rf,standardized,momentum,5,cross_sectional,global,equity,-0.474833751349134,-0.028727021146932753,0.06049911377468713,-0.7059451537929259,9595,0.3527019732594255,62.49346529113787

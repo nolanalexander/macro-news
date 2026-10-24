@@ -1,9 +1,9 @@
 family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-gbt,standardized,surprise,5,directional,americas,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,surprise,5,directional,europe,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,surprise,5,directional,apac,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,surprise,5,directional,global,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,surprise,5,cross_sectional,americas,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,surprise,5,cross_sectional,europe,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,surprise,5,cross_sectional,apac,bond,,0.0,0.0,0.0,9454,0.0,0.0
-gbt,standardized,surprise,5,cross_sectional,global,bond,,0.0,0.0,0.0,9454,0.0,0.0
+gbt,standardized,surprise,5,directional,americas,bond,-0.23597624146040816,-0.005508063162150435,0.02334160052750299,-0.28437496715035193,9454,-0.19458952347005273,30.68749430996563
+gbt,standardized,surprise,5,directional,europe,bond,-0.4297754488939467,-0.008596761436575704,0.020002914216482103,-0.2977645950702328,9454,-1.8489776639390938,65.18865479784392
+gbt,standardized,surprise,5,directional,apac,bond,-1.9259576014913213,-0.01165564972058705,0.006051872435593476,-0.35644524736782146,9454,-4.124442847915244,127.70202811192603
+gbt,standardized,surprise,5,directional,global,bond,-1.4177020501578563,-0.01158838146686154,0.008174059891901274,-0.3549776522863104,9454,-2.7201688376867095,81.32285621762453
+gbt,standardized,surprise,5,cross_sectional,americas,bond,-1.0720046017218356,-0.014274396695898165,0.013315611400334357,-0.4176835853046308,9454,0.5569895574250234,42.17373820985178
+gbt,standardized,surprise,5,cross_sectional,europe,bond,-0.8554828863487121,-0.02403395884851805,0.028094026463927797,-0.6039889354599846,9454,-1.5270400411697842,119.13930897379518
+gbt,standardized,surprise,5,cross_sectional,apac,bond,-1.517333369940924,-0.013996922961691775,0.009224685384884624,-0.4135069496916499,9454,-2.3006564882709424,122.84145088513206
+gbt,standardized,surprise,5,cross_sectional,global,bond,-0.8784076922225683,-0.02937865859360527,0.0334453566990866,-0.6846890203094134,9454,-0.8781697910962777,74.3788924538096
