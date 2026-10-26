@@ -18,6 +18,7 @@ def build_directional_portfolios(
     countries_by_region: Dict[str, List[str]],
     is_holiday_df: Optional[pd.DataFrame] = None,
     transaction_cost_bps: float = 2.0,
+    return_components: bool = False,
 ) -> Dict[str, pd.Series]:
     """Return dict of region_name -> daily net return series.
 
@@ -30,9 +31,15 @@ def build_directional_portfolios(
             A 'global' key is auto-added as the union.
         is_holiday_df: Wide boolean DataFrame, True = holiday for that country-day.
         transaction_cost_bps: Per-dollar-of-position-change cost in bps.
+        return_components: If True, return a dict region -> {'gross','change','net'}
+            of per-component series instead of just the net series. This lets the
+            caller apply any TC post-hoc via ``net = gross - (tc_bps/10000)*change``,
+            which decouples the sweep from the transaction-cost assumption.
 
     Returns:
-        Dict region -> pd.Series of daily net returns indexed by date.
+        Dict region -> pd.Series of daily net returns (default), or dict
+        region -> dict of 'gross', 'change', 'net' Series when
+        ``return_components=True``.
     """
     regions = dict(countries_by_region)
     all_countries = sorted({c for cs in regions.values() for c in cs})
@@ -81,10 +88,21 @@ def build_directional_portfolios(
 
         change = pos_norm.diff().abs()
         change.iloc[0] = pos_norm.iloc[0].abs()
-        tc = change.sum(axis=1) * (transaction_cost_bps / 10000.0)
+        change_sum = change.sum(axis=1)
+        tc = change_sum * (transaction_cost_bps / 10000.0)
 
-        net = (gross - tc).dropna()
-        net.name = region_name
-        out[region_name] = net
+        gross_series = gross.rename(region_name)
+        change_series = change_sum.rename(region_name)
+        net = (gross - tc).rename(region_name).dropna()
+        if return_components:
+            # Align gross/change to net's index for consistency downstream
+            idx = net.index
+            out[region_name] = {
+                'gross': gross_series.reindex(idx).fillna(0.0),
+                'change': change_series.reindex(idx).fillna(0.0),
+                'net': net,
+            }
+        else:
+            out[region_name] = net
 
     return out

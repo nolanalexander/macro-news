@@ -307,6 +307,66 @@
       \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2006.00885.x
       \endverb
     \endentry
+    \entry{bakerMeasuringEconomicPolicy2016}{article}{}
+      \name{author}{3}{}{%
+        {{hash=44c1fb654911b2846ca5c9262f750497}{%
+           family={Baker},
+           familyi={B\bibinitperiod},
+           given={Scott\bibnamedelima R.},
+           giveni={S\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=1f9ed1162402cc5a63ec1d1f470ea527}{%
+           family={Bloom},
+           familyi={B\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod}}}%
+        {{hash=436e25609a5e8f78d485f754f4af4176}{%
+           family={Davis},
+           familyi={D\bibinitperiod},
+           given={Steven\bibnamedelima J.},
+           giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{d8d72ca78173273239b3a45b739acce9}
+      \strng{fullhash}{06807450d490fd8ee92d0ce9beddc842}
+      \strng{bibnamehash}{06807450d490fd8ee92d0ce9beddc842}
+      \strng{authorbibnamehash}{06807450d490fd8ee92d0ce9beddc842}
+      \strng{authornamehash}{d8d72ca78173273239b3a45b739acce9}
+      \strng{authorfullhash}{06807450d490fd8ee92d0ce9beddc842}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We develop a new index of economic policy uncertainty (EPU) based on newspaper coverage frequency. Several types of evidence—including human readings of 12,000 newspaper articles—indicate that our index proxies for movements in policy-related economic uncertainty. Our U.S. index spikes near tight presidential elections, Gulf Wars I and II, the 9/11 attacks, the failure of Lehman Brothers, the 2011 debt ceiling dispute, and other major battles over fiscal policy. Using firm-level data, we find that policy uncertainty is associated with greater stock price volatility and reduced investment and employment in policy-sensitive sectors like defense, health care, finance, and infrastructure construction. At the macro level, innovations in policy uncertainty foreshadow declines in investment, output, and employment in the United States and, in a panel vector autoregressive setting, for 12 major economies. Extending our U.S. index back to 1900, EPU rose dramatically in the 1930s (from late 1931) and has drifted upward since the 1960s.}
+      \field{day}{1}
+      \field{issn}{0033-5533}
+      \field{journaltitle}{The Quarterly Journal of Economics}
+      \field{month}{11}
+      \field{number}{4}
+      \field{shortjournal}{Q. J. Econ.}
+      \field{title}{Measuring {{Economic Policy Uncertainty}}}
+      \field{urlday}{26}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{volume}{131}
+      \field{year}{2016}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{1593\bibrangedash 1636}
+      \range{pages}{44}
+      \verb{doi}
+      \verb 10.1093/qje/qjw024
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/5ZFPNI2B/Baker et al. - 2016 - Measuring Economic Policy Uncertainty.pdf;/Users/nolanalexander/Zotero/storage/CM235FA3/qjw024.html
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1093/qje/qjw024
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1093/qje/qjw024
+      \endverb
+    \endentry
     \entry{barberisModelInvestorSentiment1998}{article}{}
       \name{author}{3}{}{%
         {{hash=fa08e0e081b644c1db857cf040be9d3a}{%
@@ -561,6 +621,62 @@
       \verb https://www.aeaweb.org/articles?id=10.1257/aer.20191823
       \endverb
       \keyw{Business Fluctuations; Cycles,Capacity National Security and War Economic History: Government War Law International Relations and Regulation: General International or Comparative,Capital Budgeting; Fixed Investment and Inventory Studies; Capacity,Cycles International Conflicts,Economic History: Government War Law International Relations and Regulation: General International or Comparative,Economic Nationalism Capital Budgeting,Fixed Investment and Inventory Studies,Index Numbers and Aggregation,Index Numbers and Aggregation; leading indicators,International Conflicts; Negotiations; Sanctions,leading indicators Business Fluctuations,National Security and War,National Security; Economic Nationalism,Negotiations,Sanctions National Security}
+    \endentry
+    \entry{calomirisHowNewsIts2019}{article}{}
+      \name{author}{2}{}{%
+        {{hash=2895ccf2cd0909458abd5fed71a2b9ae}{%
+           family={Calomiris},
+           familyi={C\bibinitperiod},
+           given={Charles\bibnamedelima W.},
+           giveni={C\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=4f6d5834fef48e011eb9bdbc9dbc7121}{%
+           family={Mamaysky},
+           familyi={M\bibinitperiod},
+           given={Harry},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{627a377e02b1a0cfce8de7561734e6a7}
+      \strng{fullhash}{627a377e02b1a0cfce8de7561734e6a7}
+      \strng{bibnamehash}{627a377e02b1a0cfce8de7561734e6a7}
+      \strng{authorbibnamehash}{627a377e02b1a0cfce8de7561734e6a7}
+      \strng{authornamehash}{627a377e02b1a0cfce8de7561734e6a7}
+      \strng{authorfullhash}{627a377e02b1a0cfce8de7561734e6a7}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We develop a classification methodology for the context and content of news articles to predict risk and return in stock markets in 51 developed and emerging economies. A parsimonious summary of news, including topic-specific sentiment, frequency, and unusualness (entropy) of word flow, predicts future country-level returns, volatilities, and drawdowns. Economic and statistical significance are high and larger for year ahead than monthly predictions. The effect of news measures on market outcomes differs by country type and over time. News stories about emerging markets contain more incremental information. Out-of-sample testing confirms the economic value of our approach for forecasting country-level market outcomes.}
+      \field{day}{1}
+      \field{issn}{0304-405X}
+      \field{journaltitle}{Journal of Financial Economics}
+      \field{month}{8}
+      \field{number}{2}
+      \field{shortjournal}{J. Financ. Econ.}
+      \field{title}{How News and Its Context Drive Risk and Returns around the World}
+      \field{urlday}{26}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{volume}{133}
+      \field{year}{2019}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{299\bibrangedash 336}
+      \range{pages}{38}
+      \verb{doi}
+      \verb 10.1016/j.jfineco.2018.11.009
+      \endverb
+      \verb{file}
+      \verb /Users/nolanalexander/Zotero/storage/X8R64BTI/Calomiris and Mamaysky - 2019 - How news and its context drive risk and returns around the world.pdf;/Users/nolanalexander/Zotero/storage/PAPGIJFH/S0304405X18303180.html
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0304405X18303180
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0304405X18303180
+      \endverb
+      \keyw{Empirical asset pricing,Financial news media,International markets,Natural language processing}
     \endentry
     \entry{consoliEmotionsMacroeconomicNews2021}{article}{}
       \name{author}{3}{}{%

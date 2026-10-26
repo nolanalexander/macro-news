@@ -1,0 +1,47 @@
+Reviewer: 1
+
+Recommendation: Major Revision
+
+Comments:
+This is an interesting paper with a broad cross-country sample and a careful out-of-sample evaluation. However, the paper would benefit from a clearer discussion of its contribution relative to recent related studies, more detail on country-level news construction and coverage, and a more cautious interpretation of the weak trading results. I have provided several suggestions that I hope these comments are helpful in improving the paper.
+
+Additional Questions:
+1. Originality: Does the paper contain new and significant information adequate to justify publication?: The paper covers a broad cross-country sample and jointly studies equity and bond futures. However, the originality claim is currently overstated because closely related recent studies already use GDELT-based sentiment to predict equity index futures and Treasury futures returns.
+
+2. Relationship to Literature:  Does the paper demonstrate an adequate understanding of the relevant literature in the field and cite an appropriate range of literature sources?  Is any significant work ignored?: The literature review is not yet sufficient. Several closely related recent studies, including Freire et al. (2025), Zhang (2025), and Consoli et al. (2021), should be discussed more carefully.
+
+3. Methodology:  Is the paper's argument built on an appropriate base of theory, concepts, or other ideas? Has the research or equivalent intellectual work on which the paper is based been well designed?  Are the methods employed appropriate?: The walk-forward out-of-sample design and multiple-testing adjustment are important strengths. However, the paper needs more detail and robustness checks regarding country-level news construction, differences in news coverage, holding-period choices, and cross-country heterogeneity.
+
+4. Results:  Are results presented clearly and analysed appropriately?  Do the conclusions adequately tie together the other elements of the paper?: The results are generally presented clearly, and the use of Deflated Sharpe Ratios helps evaluate the large number of strategies. However, the interpretation of the weak results should be more cautious and should distinguish weak country-level predictability from the effects of combining countries into a portfolio.
+
+5. Practicality and/or Research implications:  Does the paper identify clearly any implications for practice and/or further research?  Are these implications consistent with the findings and conclusions of the paper?: The paper has useful implications for the robustness of news-based trading strategies, but these implications should be stated more carefully. In particular, future research could examine country-level heterogeneity, source-country information, and time-varying theme importance.
+
+6. Quality of Communication:   Does the paper clearly express its case, measured against the technical language of the field and the expected knowledge of the journal's readership?  Has attention been paid to the clarity of expression and readability, such as sentence structure, jargon use, acronyms, etc.: The paper is generally clear and readable. Some terminology and claims, such as the use of “event study” and the statement about a “conservative bias,” should be clarified or softened.
+
+
+Reviewer: 2
+
+Recommendation: Reject
+
+Comments:
+I think the paper's contribution is insufficient for publication.
+The paper is not highly original. It mainly applies well-known methods and an established dataset to a set of futures markets.
+The paper provides no tables showing the statistical significance of its results. Although framed as an event study, it does not even report cumulative abnormal returns around the events.
+It is unclear how much value there is in a null result obtained from events that the authors defined in an ad hoc manner. Several studies have reported significant predictive power of news sentiment, although they use different methodologies and markets. The paper also offers little discussion of why its findings differ from theirs. Given that the paper analyzes a different market, the authors should at least verify whether the results remain weak when the methodologies of these prior studies are applied to their data.
+
+Additional Questions:
+1. Originality: Does the paper contain new and significant information adequate to justify publication?: The paper is not highly original. It mainly applies well-known methods and an established dataset to a set of futures markets. However, I am not aware of a closely comparable study that applies GDELT sentiment to a broad cross-country set of equity index and government bond futures and evaluates the results with the Deflated Sharpe Ratio.
+
+2. Relationship to Literature:  Does the paper demonstrate an adequate understanding of the relevant literature in the field and cite an appropriate range of literature sources?  Is any significant work ignored?: The literature review covers the classic news-sentiment studies but omits several directly relevant works, including the following:
+
+Baker, S. R., Bloom, N., & Davis, S. J. (2016). Measuring economic policy uncertainty. The quarterly journal of economics, 131(4), 1593-1636.
+Calomiris, C. W., & Mamaysky, H. (2019). How news and its context drive risk and returns around the world. Journal of Financial Economics, 133(2), 299-336.
+Consoli, S., Pezzoli, L. T., & Tosetti, E. (2021). Emotions in macroeconomic news and their impact on the european bond market. Journal of International Money and Finance, 118, 102472.
+
+3. Methodology:  Is the paper's argument built on an appropriate base of theory, concepts, or other ideas? Has the research or equivalent intellectual work on which the paper is based been well designed?  Are the methods employed appropriate?: The paper provides no tables showing the statistical significance of its results. Although framed as an event study, it does not even report cumulative abnormal returns around the events.
+
+4. Results:  Are results presented clearly and analysed appropriately?  Do the conclusions adequately tie together the other elements of the paper?: It is unclear how much value there is in a null result obtained from events that the authors defined in an ad hoc manner. Several studies have reported significant predictive power of news sentiment, although they use different methodologies and markets. The paper also offers little discussion of why its findings differ from theirs. Given that the paper analyzes a different market, the authors should at least verify whether the results remain weak when the methodologies of these prior studies are applied to their data.
+
+5. Practicality and/or Research implications:  Does the paper identify clearly any implications for practice and/or further research?  Are these implications consistent with the findings and conclusions of the paper?: The practical implications are limited. Based on the results of this paper alone, it is difficult to conclude that GDELT data contain no useful information for predicting futures returns, since the null result is obtained from a specific, ad hoc event construction and linear panel models.
+
+6. Quality of Communication:   Does the paper clearly express its case, measured against the technical language of the field and the expected knowledge of the journal's readership?  Has attention been paid to the clarity of expression and readability, such as sentence structure, jargon use, acronyms, etc.: There doesn't seem to be a particular issue in this part.

@@ -135,6 +135,18 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
         gdelt_agg['Positive_Volume'],
         gdelt_agg['Negative_Volume']
     )
+    # Combined sentiment-dispersion feature per subnarrative, following
+    # Zhang (2025). The volume-weighted combination of the positive-side and
+    # negative-side cross-theme std summarizes how much disagreement there is
+    # inside each (country, day, subnarrative) group.
+    pos_vol_safe = gdelt_agg['Positive_Volume'].replace(0, np.nan)
+    neg_vol_safe = gdelt_agg['Negative_Volume'].replace(0, np.nan)
+    total_vol = (pos_vol_safe.fillna(0) + neg_vol_safe.fillna(0)).replace(0, np.nan)
+    gdelt_agg['dispersion'] = (
+        gdelt_agg.get('Positive_Sentiment_Std', 0) * pos_vol_safe.fillna(0)
+        + gdelt_agg.get('Negative_Sentiment_Std', 0) * neg_vol_safe.fillna(0)
+    ) / total_vol
+    gdelt_agg['dispersion'] = gdelt_agg['dispersion'].fillna(0)
 
     polarity_pivot = (
         gdelt_agg
@@ -142,10 +154,19 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
         .unstack('Subnarrative')
     )
     polarity_pivot.columns = [f'polarity_{s}' for s in polarity_pivot.columns]
+    dispersion_pivot = (
+        gdelt_agg
+        .set_index(['Datetime', 'Country', 'Subnarrative'])['dispersion']
+        .unstack('Subnarrative')
+    )
+    dispersion_pivot.columns = [f'dispersion_{s}' for s in dispersion_pivot.columns]
 
-    panel_df = polarity_pivot.copy()
+    panel_df = polarity_pivot.join(dispersion_pivot, how='outer').copy()
 
-    polarity_cols = [c for c in panel_df.columns if c.startswith('polarity_')]
+    # Treat polarity_* and dispersion_* as the base feature set so the same
+    # momentum / surprise / cross_sectional / feature_type transforms apply to
+    # both the mean-sentiment features and the Zhang-style dispersion features.
+    polarity_cols = [c for c in panel_df.columns if c.startswith('polarity_') or c.startswith('dispersion_')]
 
     if add_momentum:
         logging.info(f"Adding momentum features with windows {momentum_windows}")

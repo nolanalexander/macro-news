@@ -359,7 +359,7 @@ def generate_event_study_tables(event_df: pd.DataFrame, output_dir: str) -> None
     equity_top = equity_top.drop_duplicates(subset=['theme', 'region', 'feature', 'window', 'sharpe'])
 
     equity_table = equity_top[['theme', 'feature', 'window', 'strategy', 'region',
-                                'sharpe', 'dsr', 'pct_days_in_position']].head(15).copy()
+                                'sharpe', 'dsr', 'pct_days_in_position', 'n_obs']].head(15).copy()
     equity_table['theme'] = equity_table['theme'].str.replace('_', ' ')
     equity_table['feature'] = equity_table['feature'].str.replace('_', ' ')
     equity_table['region'] = equity_table['region'].map(
@@ -369,7 +369,7 @@ def generate_event_study_tables(event_df: pd.DataFrame, output_dir: str) -> None
     equity_table['dsr'] = equity_table['dsr'].round(3)
     equity_table['pct_days_in_position'] = equity_table['pct_days_in_position'].round(1)
     equity_table.columns = ['Theme', 'Signal', 'Window', 'Strategy', 'Region',
-                             'Sharpe', 'DSR', 'Pct Days Active']
+                             'Sharpe', 'DSR', 'Pct Days Active', 'N Days']
 
     equity_path = os.path.join(output_dir, 'event_study_equity.csv')
     equity_table.to_csv(equity_path, index=False)
@@ -382,7 +382,7 @@ def generate_event_study_tables(event_df: pd.DataFrame, output_dir: str) -> None
     bond_top = bond_top.drop_duplicates(subset=['theme', 'region', 'feature', 'window', 'sharpe'])
 
     bond_table = bond_top[['theme', 'feature', 'window', 'strategy', 'region',
-                            'sharpe', 'dsr', 'pct_days_in_position']].head(15).copy()
+                            'sharpe', 'dsr', 'pct_days_in_position', 'n_obs']].head(15).copy()
     bond_table['theme'] = bond_table['theme'].str.replace('_', ' ')
     bond_table['feature'] = bond_table['feature'].str.replace('_', ' ')
     bond_table['region'] = bond_table['region'].map(
@@ -392,7 +392,7 @@ def generate_event_study_tables(event_df: pd.DataFrame, output_dir: str) -> None
     bond_table['dsr'] = bond_table['dsr'].round(3)
     bond_table['pct_days_in_position'] = bond_table['pct_days_in_position'].round(1)
     bond_table.columns = ['Theme', 'Signal', 'Window', 'Strategy', 'Region',
-                           'Sharpe', 'DSR', 'Pct Days Active']
+                           'Sharpe', 'DSR', 'Pct Days Active', 'N Days']
 
     bond_path = os.path.join(output_dir, 'event_study_bond.csv')
     bond_table.to_csv(bond_path, index=False)
@@ -405,14 +405,14 @@ def generate_event_study_tables(event_df: pd.DataFrame, output_dir: str) -> None
     global_top = global_top.drop_duplicates(subset=['asset', 'theme', 'feature', 'window', 'sharpe'])
 
     global_table = global_top[['asset', 'theme', 'feature', 'window', 'strategy',
-                                'sharpe', 'dsr', 'pct_days_in_position']].head(15).copy()
+                                'sharpe', 'dsr', 'pct_days_in_position', 'n_obs']].head(15).copy()
     global_table['theme'] = global_table['theme'].str.replace('_', ' ')
     global_table['feature'] = global_table['feature'].str.replace('_', ' ')
     global_table['sharpe'] = global_table['sharpe'].round(2)
     global_table['dsr'] = global_table['dsr'].round(3)
     global_table['pct_days_in_position'] = global_table['pct_days_in_position'].round(1)
     global_table.columns = ['Asset', 'Theme', 'Signal', 'Window', 'Strategy',
-                             'Sharpe', 'DSR', 'Pct Days Active']
+                             'Sharpe', 'DSR', 'Pct Days Active', 'N Days']
 
     global_path = os.path.join(output_dir, 'event_study_global.csv')
     global_table.to_csv(global_path, index=False)

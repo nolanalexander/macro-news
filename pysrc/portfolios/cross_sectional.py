@@ -58,7 +58,11 @@ def build_cross_sectional_portfolios(
     countries_by_region: Dict[str, List[str]],
     is_holiday_df: Optional[pd.DataFrame] = None,
     transaction_cost_bps: float = 2.0,
+    return_components: bool = False,
 ) -> Dict[str, pd.Series]:
+    """When ``return_components=True``, returns dict region -> {'gross','change','net'}
+    instead of a bare net-returns Series. Lets the caller apply any TC post-hoc.
+    """
     regions = dict(countries_by_region)
     all_countries = sorted({c for cs in regions.values() for c in cs})
     regions['global'] = all_countries
@@ -96,9 +100,19 @@ def build_cross_sectional_portfolios(
         gross = (pos_df.shift(1) * r.reindex(pos_df.index)).sum(axis=1)
         change = pos_df.diff().abs()
         change.iloc[0] = pos_df.iloc[0].abs()
-        tc = change.sum(axis=1) * (transaction_cost_bps / 10000.0)
-        net = (gross - tc).dropna()
-        net.name = region_name
-        out[region_name] = net
+        change_sum = change.sum(axis=1)
+        tc = change_sum * (transaction_cost_bps / 10000.0)
+        gross_series = gross.rename(region_name)
+        change_series = change_sum.rename(region_name)
+        net = (gross - tc).rename(region_name).dropna()
+        if return_components:
+            idx = net.index
+            out[region_name] = {
+                'gross': gross_series.reindex(idx).fillna(0.0),
+                'change': change_series.reindex(idx).fillna(0.0),
+                'net': net,
+            }
+        else:
+            out[region_name] = net
 
     return out

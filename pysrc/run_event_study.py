@@ -574,7 +574,8 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
                               burn_in_days: int = 756,
                               retrain_freq: int = 63,
                               transaction_cost_bps: float = 2.0,
-                              existing_holding_days_history_df: pd.DataFrame = None
+                              existing_holding_days_history_df: pd.DataFrame = None,
+                              fixed_holding_days: int = None
                               ) -> Tuple[pd.Series, pd.DataFrame, pd.DataFrame]:
     """
     Run full event study backtest with rolling parameter estimation.
@@ -659,6 +660,11 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
             n_reused += 1
             logging.info(f"Period {test_start_date.date()} to {test_end_date.date()}: "
                           f"reusing saved holding_days={current_optimal_hd}")
+        elif fixed_holding_days is not None:
+            # Fixed-h mode: skip the optimizer and use the user-specified holding period
+            current_optimal_hd = int(fixed_holding_days)
+            logging.info(f"Period {test_start_date.date()} to {test_end_date.date()}: "
+                          f"fixed holding_days={current_optimal_hd}")
         else:
             train_z = z_scores_df.loc[:train_end_date]
             train_rets = rets_df.loc[:train_end_date]
@@ -774,7 +780,8 @@ def run_full_event_study(asset_class: str, region: str,
                           params: dict, use_theme_data: bool = False,
                           theme: str = None,
                           output_dir: str = None,
-                          force_rerun: bool = False) -> Dict:
+                          force_rerun: bool = False,
+                          fixed_holding_days: int = None) -> Dict:
     """
     Run complete event study for one asset class and region.
     Uses per-country snapped GDELT data (each country snapped at its own market close).
@@ -878,6 +885,7 @@ def run_full_event_study(asset_class: str, region: str,
                         retrain_freq=63,
                         transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
+                        fixed_holding_days=fixed_holding_days,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -940,6 +948,7 @@ def run_full_event_study(asset_class: str, region: str,
                         retrain_freq=63,
                         transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
+                        fixed_holding_days=fixed_holding_days,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1014,6 +1023,7 @@ def run_full_event_study(asset_class: str, region: str,
                         retrain_freq=63,
                         transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
+                        fixed_holding_days=fixed_holding_days,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1082,6 +1092,7 @@ def run_full_event_study(asset_class: str, region: str,
                         retrain_freq=63,
                         transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
+                        fixed_holding_days=fixed_holding_days,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1299,7 +1310,8 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                                    params: dict, subnarrative: str,
                                    theme_groupings_df: pd.DataFrame,
                                    output_dir: str = None,
-                                   force_rerun: bool = False) -> Dict:
+                                   force_rerun: bool = False,
+                                   fixed_holding_days: int = None) -> Dict:
     """
     Run event study for a specific subnarrative.
     Uses per-country snapped GDELT data (each country snapped at its own market close).
@@ -1404,6 +1416,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                         retrain_freq=63,
                         transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
+                        fixed_holding_days=fixed_holding_days,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1463,6 +1476,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                         retrain_freq=63,
                         transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
+                        fixed_holding_days=fixed_holding_days,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1532,6 +1546,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                         retrain_freq=63,
                         transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
+                        fixed_holding_days=fixed_holding_days,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1583,6 +1598,7 @@ def run_subnarrative_event_study(asset_class: str, region: str,
                         retrain_freq=63,
                         transaction_cost_bps=2.0,
                         existing_holding_days_history_df=existing_hd_df,
+                        fixed_holding_days=fixed_holding_days,
                     )
 
                     if len(portfolio_rets.dropna()) > 0:
@@ -1713,7 +1729,8 @@ def process_asset_region(asset_class: str, region: str, params: dict,
                           subnarratives_to_include: List[str],
                           output_base: str, log_dir: str,
                           worker_log: bool = True,
-                          force_rerun: bool = False
+                          force_rerun: bool = False,
+                          fixed_holding_days: int = None
                           ) -> Tuple[List[Dict], List[Dict]]:
     """
     Run the full event study for a single (asset_class, region) combination.
@@ -1771,7 +1788,8 @@ def process_asset_region(asset_class: str, region: str, params: dict,
         results = run_full_event_study(asset_class, region, params,
                                         use_theme_data=False,
                                         output_dir=output_dir,
-                                        force_rerun=force_rerun)
+                                        force_rerun=force_rerun,
+                                        fixed_holding_days=fixed_holding_days)
         save_event_study_results(results, asset_class, region, output_dir)
 
         for key, result in results.items():
@@ -1792,6 +1810,7 @@ def process_asset_region(asset_class: str, region: str, params: dict,
             results = run_subnarrative_event_study(
                 asset_class, region, params, subnarrative, theme_groupings_df,
                 output_dir=output_dir, force_rerun=force_rerun,
+                fixed_holding_days=fixed_holding_days,
             )
 
             if results:
@@ -1844,6 +1863,22 @@ def parse_args() -> argparse.Namespace:
               "model hyperparameters (burn_in_days, retrain_freq, threshold "
               "grid, etc.) have changed.")
     )
+    parser.add_argument(
+        '--fixed_holding_days', type=int, default=None,
+        help=("Skip the per-retrain holding-period optimizer and use this fixed "
+              "h for every retrain window. Produces a parallel set of outputs "
+              "that can be reported alongside the optimized h-star results so "
+              "the reader can see how much of the Sharpe comes from the search "
+              "over h vs the trigger structure itself. Typical values: 1, 5, "
+              "10, 15. Default (None) runs the standard optimizer.")
+    )
+    parser.add_argument(
+        '--output_subdir', type=str, default='event_study',
+        help=("Subdirectory under data/processed/ to write results into. "
+              "Default 'event_study' is the standard optimized-h output. Fixed-h "
+              "sweeps should set this to e.g. 'event_study_h5' so they do not "
+              "overwrite the optimized-h outputs.")
+    )
     return parser.parse_args()
 
 
@@ -1856,18 +1891,21 @@ def main():
     regions = args.regions
     n_cores = max(1, int(args.n_cores))
     force_rerun = bool(args.force_rerun)
+    fixed_h = args.fixed_holding_days
 
     logging.info("Starting Event Study Analysis")
     logging.info(f"Regions to run: {regions}")
     logging.info(f"Worker processes: {n_cores}")
     logging.info(f"Mode: {'full rerun' if force_rerun else 'incremental update'}")
+    if fixed_h is not None:
+        logging.info(f"Fixed holding period: h={fixed_h} (optimizer disabled)")
 
     PARAMS = hlp.get_params()
 
     asset_classes = ['bond', 'equity']
 
     output_base = os.path.join(PARAMS['base_dir'], PARAMS['data_dir'],
-                                PARAMS['data_processed_dir'], 'event_study')
+                                PARAMS['data_processed_dir'], args.output_subdir)
     hlp.mkdir(output_base)
 
     log_dir = os.path.join(PARAMS['base_dir'], PARAMS['log_dir'])
@@ -1895,6 +1933,7 @@ def main():
                 subnarratives_to_include, output_base, log_dir,
                 worker_log=False,
                 force_rerun=force_rerun,
+                fixed_holding_days=fixed_h,
             )
             all_aggregate_results_list.extend(agg_records)
             all_subnarrative_results_list.extend(sub_records)
@@ -1905,7 +1944,7 @@ def main():
                 executor.submit(
                     process_asset_region, asset_class, region, PARAMS,
                     theme_groupings_df, subnarratives_to_include,
-                    output_base, log_dir, True, force_rerun,
+                    output_base, log_dir, True, force_rerun, fixed_h,
                 ): (asset_class, region)
                 for asset_class, region in combos_list
             }

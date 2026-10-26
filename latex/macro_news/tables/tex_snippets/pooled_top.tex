@@ -1,25 +1,25 @@
-\begin{tabular}{lllllllrr}
+\begin{tabular}{lllllllrrr}
 \toprule
-Asset & Region & Family & Features & Signal Combo & Method & Portfolio Method & Sharpe & DSR \\
+Asset & Region & Family & Features & Signal Combo & Method & Portfolio Method & Sharpe & $t$-stat & DSR \\
 \midrule
-\multicolumn{9}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$)}} \\
-equity & americas & penalized & raw & surprise & relaxed\_lasso/random & directional & 0.306 & 0.000 \\
-equity & americas & penalized & raw & surprise & lasso/random & directional & 0.306 & 0.000 \\
-equity & americas & penalized & raw & surprise & elastic\_net/none & directional & 0.306 & 0.000 \\
-equity & americas & penalized & raw & surprise & elastic\_net/random & directional & 0.306 & 0.000 \\
-equity & americas & penalized & raw & surprise & lasso/none & directional & 0.306 & 0.000 \\
-equity & americas & penalized & raw & surprise & relaxed\_lasso/none & directional & 0.306 & 0.000 \\
-equity & apac & penalized & raw & momentum & lasso/fixed & cross\_sectional & 0.282 & 0.000 \\
-equity & apac & penalized & raw & momentum & relaxed\_lasso/none & cross\_sectional & 0.282 & 0.000 \\
+\multicolumn{10}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$)}} \\
+equity & americas & rf & standardized & cross\_sectional & rf & directional & 0.284 & 1.75 & 0.000 \\
+equity & americas & penalized & standardized & cross\_sectional & elastic\_net/random & directional & 0.276 & 1.71 & 0.006 \\
+equity & americas & penalized & standardized & all\_features & lasso/none & directional & 0.276 & 1.71 & 0.006 \\
+equity & americas & penalized & vol\_scaled & all\_features & relaxed\_lasso/none & directional & 0.276 & 1.71 & 0.006 \\
+equity & americas & penalized & raw & all\_features & relaxed\_lasso/none & directional & 0.276 & 1.71 & 0.006 \\
+equity & americas & penalized & vol\_scaled & all\_features & relaxed\_lasso/random & directional & 0.276 & 1.71 & 0.006 \\
+equity & americas & penalized & vol\_scaled & cross\_sectional & lasso/none & directional & 0.276 & 1.71 & 0.006 \\
+equity & americas & penalized & vol\_scaled & all\_features & elastic\_net/none & directional & 0.276 & 1.71 & 0.006 \\
 \midrule
-\multicolumn{9}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$)}} \\
-equity & americas & penalized & raw & surprise & elastic\_net/none & directional & 0.306 & 0.000 \\
-equity & americas & penalized & raw & surprise & lasso/none & directional & 0.306 & 0.000 \\
-equity & americas & penalized & raw & surprise & relaxed\_lasso/random & directional & 0.306 & 0.000 \\
-equity & americas & penalized & raw & surprise & relaxed\_lasso/none & directional & 0.306 & 0.000 \\
-equity & americas & penalized & raw & surprise & elastic\_net/random & directional & 0.306 & 0.000 \\
-equity & americas & penalized & raw & surprise & lasso/random & directional & 0.306 & 0.000 \\
-equity & americas & rf & raw & surprise & rf & directional & 0.287 & 0.008 \\
-equity & apac & penalized & raw & momentum & lasso/random & cross\_sectional & 0.282 & 0.000 \\
+\multicolumn{10}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$)}} \\
+bond & europe & penalized & raw & baseline & lasso/none & cross\_sectional & 0.295 & 1.80 & 0.009 \\
+equity & americas & penalized & raw & cross\_sectional & relaxed\_lasso/none & directional & 0.276 & 1.70 & 0.007 \\
+equity & americas & penalized & vol\_scaled & all\_features & relaxed\_lasso/none & directional & 0.276 & 1.70 & 0.007 \\
+equity & americas & penalized & raw & all\_features & relaxed\_lasso/none & directional & 0.276 & 1.70 & 0.007 \\
+equity & americas & penalized & raw & all\_features & relaxed\_lasso/random & directional & 0.276 & 1.70 & 0.007 \\
+equity & americas & penalized & standardized & all\_features & elastic\_net/random & directional & 0.276 & 1.70 & 0.007 \\
+equity & americas & penalized & raw & all\_features & elastic\_net/none & directional & 0.276 & 1.70 & 0.007 \\
+equity & americas & penalized & standardized & all\_features & elastic\_net/none & directional & 0.276 & 1.70 & 0.007 \\
 \bottomrule
 \end{tabular}

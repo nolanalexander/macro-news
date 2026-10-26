@@ -37,6 +37,8 @@ from run_pooled_models import (
     _append_rows,
     _metrics_row,
     _save_returns,
+    _save_components,
+    _net_from_components,
 )
 from trainers.data_loader import load_asset_class_data
 
@@ -135,16 +137,20 @@ def aggregate(asset_class: str, output_dir: str, params: dict):
             tag_parts.append(reg_method)
         tag = '_'.join(tag_parts)
 
-        dir_pf = build_directional_portfolios(
+        dir_components = build_directional_portfolios(
             combined, rets_df, vol_df, countries_by_region,
             is_holiday_df=is_holiday_df,
             transaction_cost_bps=TRANSACTION_COST_BPS,
+            return_components=True,
         )
-        cs_pf = build_cross_sectional_portfolios(
+        cs_components = build_cross_sectional_portfolios(
             combined, rets_df, vol_df, countries_by_region,
             is_holiday_df=is_holiday_df,
             transaction_cost_bps=TRANSACTION_COST_BPS,
+            return_components=True,
         )
+        dir_pf = _net_from_components(dir_components)
+        cs_pf = _net_from_components(cs_components)
 
         # Drop the lookahead-contaminated global column from the CS/all-features
         # diagnostic returns parquet so downstream readers see the same regions
@@ -152,9 +158,13 @@ def aggregate(asset_class: str, output_dir: str, params: dict):
         if signal_combo in CS_SIGNAL_COMBOS:
             dir_pf_save = {k: v for k, v in dir_pf.items() if k != 'global'}
             cs_pf_save = {k: v for k, v in cs_pf.items() if k != 'global'}
+            dir_components_save = {k: v for k, v in dir_components.items() if k != 'global'}
+            cs_components_save = {k: v for k, v in cs_components.items() if k != 'global'}
         else:
             dir_pf_save = dir_pf
             cs_pf_save = cs_pf
+            dir_components_save = dir_components
+            cs_components_save = cs_components
 
         _save_returns(
             os.path.join(output_dir, 'returns',
@@ -165,6 +175,21 @@ def aggregate(asset_class: str, output_dir: str, params: dict):
             os.path.join(output_dir, 'returns',
                           f'individual_{asset_class}_{tag}_cross_sectional_returns.parquet'),
             cs_pf_save,
+        )
+        # Save gross-return and position-change series for post-hoc TC application
+        _save_components(
+            os.path.join(output_dir, 'returns',
+                          f'individual_{asset_class}_{tag}_directional_gross.parquet'),
+            os.path.join(output_dir, 'returns',
+                          f'individual_{asset_class}_{tag}_directional_change.parquet'),
+            dir_components_save,
+        )
+        _save_components(
+            os.path.join(output_dir, 'returns',
+                          f'individual_{asset_class}_{tag}_cross_sectional_gross.parquet'),
+            os.path.join(output_dir, 'returns',
+                          f'individual_{asset_class}_{tag}_cross_sectional_change.parquet'),
+            cs_components_save,
         )
 
         metrics_file = os.path.join(

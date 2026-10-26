@@ -111,6 +111,30 @@ def _save_returns(path: str, series_by_region: Dict[str, pd.Series]):
         df.to_parquet(path)
 
 
+def _save_components(path_gross: str, path_change: str,
+                      components_by_region: Dict[str, Dict[str, pd.Series]]):
+    """Save gross-return and position-change series so TC can be applied post-hoc.
+
+    components_by_region[region] is {'gross': Series, 'change': Series, 'net': Series}.
+    We write the gross series to path_gross and the per-region abs-position-change
+    series to path_change. Net returns are still written to the usual returns path
+    at the sweep's primary TC assumption.
+    """
+    gross_df = pd.DataFrame({k: v['gross'] for k, v in components_by_region.items() if len(v.get('gross', [])) > 0})
+    change_df = pd.DataFrame({k: v['change'] for k, v in components_by_region.items() if len(v.get('change', [])) > 0})
+    if not gross_df.empty:
+        hlp.mkdir(os.path.dirname(path_gross))
+        gross_df.to_parquet(path_gross)
+    if not change_df.empty:
+        hlp.mkdir(os.path.dirname(path_change))
+        change_df.to_parquet(path_change)
+
+
+def _net_from_components(components_by_region: Dict[str, Dict[str, pd.Series]]) -> Dict[str, pd.Series]:
+    """Extract the net-return series dict from a components dict (for metrics)."""
+    return {r: comps['net'] for r, comps in components_by_region.items()}
+
+
 def _metrics_row(ret_series: pd.Series) -> Dict[str, float]:
     s = ret_series.dropna()
     if len(s) < 20:
@@ -334,17 +358,22 @@ def run_pooled(
             )
             _save_forecasts(fc_path, forecasts)
 
-            dir_pf = build_directional_portfolios(
+            dir_components = build_directional_portfolios(
                 forecasts, rets_df, vol_df, countries_by_region,
                 is_holiday_df=is_holiday_df,
                 transaction_cost_bps=TRANSACTION_COST_BPS,
+                return_components=True,
             )
-            cs_pf = build_cross_sectional_portfolios(
+            cs_components = build_cross_sectional_portfolios(
                 forecasts, rets_df, vol_df, countries_by_region,
                 is_holiday_df=is_holiday_df,
                 transaction_cost_bps=TRANSACTION_COST_BPS,
+                return_components=True,
             )
+            dir_pf = _net_from_components(dir_components)
+            cs_pf = _net_from_components(cs_components)
 
+            # Net-returns parquet at the sweep's primary TC (unchanged interface)
             _save_returns(
                 os.path.join(output_dir, 'returns',
                              f'pooled_{asset_class}_{tag_str}_{region_tag}_directional_returns.parquet'),
@@ -354,6 +383,21 @@ def run_pooled(
                 os.path.join(output_dir, 'returns',
                              f'pooled_{asset_class}_{tag_str}_{region_tag}_cross_sectional_returns.parquet'),
                 cs_pf,
+            )
+            # Also save gross-returns + position-change parquets for post-hoc TC application
+            _save_components(
+                os.path.join(output_dir, 'returns',
+                             f'pooled_{asset_class}_{tag_str}_{region_tag}_directional_gross.parquet'),
+                os.path.join(output_dir, 'returns',
+                             f'pooled_{asset_class}_{tag_str}_{region_tag}_directional_change.parquet'),
+                dir_components,
+            )
+            _save_components(
+                os.path.join(output_dir, 'returns',
+                             f'pooled_{asset_class}_{tag_str}_{region_tag}_cross_sectional_gross.parquet'),
+                os.path.join(output_dir, 'returns',
+                             f'pooled_{asset_class}_{tag_str}_{region_tag}_cross_sectional_change.parquet'),
+                cs_components,
             )
 
             rows = []

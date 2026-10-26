@@ -112,18 +112,30 @@ def aggregate_gdelt_volume_weighted(gdelt_df: pd.DataFrame,
     df['_pos_contrib'] = df['Positive_Sentiment'] * df['Positive_Volume']
     df['_neg_contrib'] = df['Negative_Sentiment'] * df['Negative_Volume']
 
+    # Cross-row sentiment dispersion within each group. For a subnarrative-level
+    # aggregation this captures how much the per-theme sentiment values disagree
+    # within the same (country, day, subnarrative), which is the Zhang (2025)
+    # "sentiment dispersion" idea at theme granularity. The std is unweighted
+    # across source rows and reflects spread across themes.
     agg = df.groupby(group_cols).agg({
         '_pos_contrib': 'sum',
         '_neg_contrib': 'sum',
         'Positive_Volume': 'sum',
         'Negative_Volume': 'sum',
         'Neutral_Volume': 'sum',
+        'Positive_Sentiment': 'std',
+        'Negative_Sentiment': 'std',
+    }).rename(columns={
+        'Positive_Sentiment': 'Positive_Sentiment_Std',
+        'Negative_Sentiment': 'Negative_Sentiment_Std',
     }).reset_index()
 
     pos_vol_safe = agg['Positive_Volume'].replace(0, np.nan)
     neg_vol_safe = agg['Negative_Volume'].replace(0, np.nan)
     agg['Positive_Sentiment'] = (agg['_pos_contrib'] / pos_vol_safe).fillna(0)
     agg['Negative_Sentiment'] = (agg['_neg_contrib'] / neg_vol_safe).fillna(0)
+    agg['Positive_Sentiment_Std'] = agg['Positive_Sentiment_Std'].fillna(0)
+    agg['Negative_Sentiment_Std'] = agg['Negative_Sentiment_Std'].fillna(0)
 
     agg = agg.drop(columns=['_pos_contrib', '_neg_contrib'])
 

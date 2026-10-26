@@ -80,6 +80,18 @@ def gen_gdelt_summary() -> None:
     write_snippet('gdelt_summary.tex', '\n'.join(lines) + '\n')
 
 
+def _tstat(sharpe: float, n_days: float) -> float:
+    """Annualized Sharpe t-stat: Sharpe times sqrt of sample length in years."""
+    try:
+        n = float(n_days)
+        s = float(sharpe)
+        if n <= 0 or pd.isna(s):
+            return float('nan')
+        return s * (n / 252.0) ** 0.5
+    except Exception:
+        return float('nan')
+
+
 def _event_study_row(r: pd.Series, include_asset: bool = False) -> str:
     """Format a single event-study row. Columns come from event_study_{equity,bond,global}.csv."""
     cells = []
@@ -93,8 +105,10 @@ def _event_study_row(r: pd.Series, include_asset: bool = False) -> str:
     ])
     if not include_asset:
         cells.append(tex_escape(r['Region']))
+    tstat = _tstat(r.get('Sharpe'), r.get('N Days', 252))
     cells.extend([
         fmt_num(r['Sharpe'], 2),
+        fmt_num(tstat, 2),
         fmt_num(r['DSR'], 3),
         fmt_num(r['Pct Days Active'], 1),
     ])
@@ -106,16 +120,16 @@ def gen_event_study_per_region() -> None:
     eq = pd.read_csv(os.path.join(TABLES_DIR, 'event_study_equity.csv')).head(10)
     bd = pd.read_csv(os.path.join(TABLES_DIR, 'event_study_bond.csv')).head(10)
     lines = [
-        r"\begin{tabular}{llclcrrr}",
+        r"\begin{tabular}{llclcrrrr}",
         r"\toprule",
-        r"Theme & Signal & Win & Strategy & Region & Sharpe & DSR & \% Days \\",
+        r"Theme & Signal & Win & Strategy & Region & Sharpe & $t$-stat & DSR & \% Days \\",
         r"\midrule",
-        r"\multicolumn{8}{l}{\textit{Panel A: Equity Futures (Top 10)}} \\",
+        r"\multicolumn{9}{l}{\textit{Panel A: Equity Futures (Top 10)}} \\",
     ]
     for _, r in eq.iterrows():
         lines.append(_event_study_row(r))
     lines.append(r"\midrule")
-    lines.append(r"\multicolumn{8}{l}{\textit{Panel B: Bond Futures (Top 10)}} \\")
+    lines.append(r"\multicolumn{9}{l}{\textit{Panel B: Bond Futures (Top 10)}} \\")
     for _, r in bd.iterrows():
         lines.append(_event_study_row(r))
     lines.append(r"\bottomrule")
@@ -126,9 +140,9 @@ def gen_event_study_per_region() -> None:
 def gen_event_study_global() -> None:
     df = pd.read_csv(os.path.join(TABLES_DIR, 'event_study_global.csv'))
     lines = [
-        r"\begin{tabular}{lllclrrr}",
+        r"\begin{tabular}{lllclrrrr}",
         r"\toprule",
-        r"Asset & Theme & Signal & Win & Strategy & Sharpe & DSR & \% Days \\",
+        r"Asset & Theme & Signal & Win & Strategy & Sharpe & $t$-stat & DSR & \% Days \\",
         r"\midrule",
     ]
     for _, r in df.iterrows():
@@ -226,6 +240,7 @@ def _format_method(r: pd.Series) -> str:
 
 
 def _forecast_row(r: pd.Series) -> str:
+    tstat = _tstat(r.get('sharpe'), r.get('n_days', 252))
     return ' & '.join([
         tex_escape(str(r.get('asset_class', ''))),
         tex_escape(str(r.get('region', ''))),
@@ -235,6 +250,7 @@ def _forecast_row(r: pd.Series) -> str:
         tex_escape(_format_method(r)),
         tex_escape(str(r.get('portfolio_method', ''))),
         fmt_num(r.get('sharpe'), 3),
+        fmt_num(tstat, 2),
         fmt_num(r.get('DSR'), 3),
     ]) + r' \\'
 
@@ -257,21 +273,21 @@ def _write_forecast_top_snippet(df: pd.DataFrame, label: str, out_name: str) -> 
     d = _top_rows(df, 1)
     w = _top_rows(df, 5)
     lines = [
-        r"\begin{tabular}{lllllllrr}",
+        r"\begin{tabular}{lllllllrrr}",
         r"\toprule",
-        r"Asset & Region & Family & Features & Signal Combo & Method & Portfolio Method & Sharpe & DSR \\",
+        r"Asset & Region & Family & Features & Signal Combo & Method & Portfolio Method & Sharpe & $t$-stat & DSR \\",
         r"\midrule",
-        r"\multicolumn{9}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$)}} \\",
+        r"\multicolumn{10}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$)}} \\",
     ]
     if d.empty:
-        lines.append(r"\multicolumn{9}{c}{\textit{No daily-regime results.}} \\")
+        lines.append(r"\multicolumn{10}{c}{\textit{No daily-regime results.}} \\")
     else:
         for _, rr in d.iterrows():
             lines.append(_forecast_row(rr))
     lines.append(r"\midrule")
-    lines.append(r"\multicolumn{9}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$)}} \\")
+    lines.append(r"\multicolumn{10}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$)}} \\")
     if w.empty:
-        lines.append(r"\multicolumn{9}{c}{\textit{No weekly-regime results.}} \\")
+        lines.append(r"\multicolumn{10}{c}{\textit{No weekly-regime results.}} \\")
     else:
         for _, rr in w.iterrows():
             lines.append(_forecast_row(rr))
