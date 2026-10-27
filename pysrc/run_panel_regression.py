@@ -280,6 +280,16 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
             (panel_df['Return'] > 0).astype(float)
         )
 
+    # Replace infinities (produced by near-zero rolling-std denominators in
+    # the vol-scaling and standardization steps on sparse-coverage features
+    # like the Zhang (2025) dispersion columns) with NaN so they are picked up
+    # by the >30% null drop rule below and the per-row NaN check in the
+    # walk-forward predictor. Without this, XGBoost's input validation
+    # ("Input data contains inf or a value too large") kills the task.
+    feature_cols_pre = [c for c in panel_df.columns if c not in ('Return', 'Direction')]
+    if feature_cols_pre:
+        panel_df[feature_cols_pre] = panel_df[feature_cols_pre].replace([np.inf, -np.inf], np.nan)
+
     # Feature-NaN handling. The expanded subnarrative set includes topics with
     # sparse country-day coverage. Without this step the walk-forward predictor
     # (which drops any row with a NaN in any feature column) silently returns
