@@ -27,8 +27,10 @@ data/raw/gdelt/*
 data/preprocessed/*
 !data/preprocessed/trading/
 !data/preprocessed/trading/**
-!data/preprocessed/panels/
-!data/preprocessed/panels/**
+# Panels are regenerated on Rivanna via preprocess_panels.py at the start of
+# every sweep, so they do not need to round-trip through git. Some of the
+# equity momentum / all_features panels exceed GitHub's 100 MB per-file hard
+# limit after the dispersion feature was added.
 !data/preprocessed/gdelt/
 data/preprocessed/gdelt/*
 !data/preprocessed/gdelt/snapped/
