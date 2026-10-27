@@ -1,0 +1,12 @@
+=== Task 2037 ===
+  mode=individual asset=equity family=rf horizon=1
+  feature_type=standardized signal_combo=momentum country=Japan region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-26 19:44:51,128 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h1_standardized_momentum_Japan.log
+2026-10-26 19:44:51,128 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=1, feature_type=standardized, signal_combo=momentum, country=Japan
+2026-10-26 19:44:51,132 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-26 19:45:50,308 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=momentum, horizon=1
+2026-10-26 19:45:50,633 - INFO -   loaded cached panel (67130, 176)
+2026-10-26 19:45:50,634 - INFO - [INDIVIDUAL] Fitting rf_standardized_momentum_1  (pending=8)
+2026-10-26 19:58:30,530 - WARNING - Per-country fit failed for Japan: Input X contains infinity or a value too large for dtype('float32').
+2026-10-26 19:58:30,531 - INFO - Completed in 13.66 minutes

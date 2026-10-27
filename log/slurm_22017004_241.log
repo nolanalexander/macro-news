@@ -1,0 +1,873 @@
+=== Task 241 ===
+  mode=pooled asset=bond family=gbt horizon=1
+  feature_type=standardized signal_combo=all_features country=(pooled) region=europe
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-26 18:14:46,180 - INFO - Logging initialized. Log file: ./log/run_pooled_models_bond_gbt_h1_standardized_all_features_europe.log
+2026-10-26 18:14:46,181 - INFO - Starting pooled sweep: asset=bond, family=gbt, horizon=1, feature_type=standardized, signal_combo=all_features, region=europe
+2026-10-26 18:14:46,185 - INFO - [POOLED] Loading bond data ...
+2026-10-26 18:15:11,866 - INFO - [POOLED] Preparing panel for feature_type=standardized, combo=all_features, horizon=1, region=europe
+2026-10-26 18:15:12,467 - INFO - GDELT data filtered to 2333132 rows across 47 subnarratives
+2026-10-26 18:15:13,432 - INFO - Adding momentum features with windows [5, 21]
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:177: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[mom_col] = panel_df.groupby('Country')[col].transform(
+2026-10-26 18:15:14,044 - INFO - Adding surprise features with window 20
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:184: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:184: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:191: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[surp_col] = panel_df[col] - rolling_mean
+2026-10-26 18:15:14,510 - INFO - Adding cross-sectional features (relative to peers)
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:196: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:196: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:202: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df['_Region'] = panel_df['Country'].map(countries_to_region)
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:232: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:232: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:259: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:259: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:274: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df['Return'] = rets_long['Return']
+2026-10-26 18:20:08,160 - INFO - Dropping 145 feature columns with >30%% nulls: ['polarity_Aid Groups', 'polarity_Country at Risk', 'polarity_Disaster', 'polarity_Environmental Law', 'polarity_Exchange Rate', 'polarity_Financial Markets', 'polarity_Green Finance', 'polarity_Health', 'polarity_Inequality', 'polarity_Job Skills']...
+2026-10-26 18:20:08,214 - INFO - Panel data prepared with 419 features
+2026-10-26 18:20:08,214 - INFO - Note: Returns are shifted so features[t] predict returns[t+1] (next day)
+2026-10-26 18:20:08,233 - INFO - [POOLED] Fitting gbt_standardized_all_features_1  (pending=2)
+2026-10-26 18:20:08,376 - ERROR - Model fit failed for gbt_standardized_all_features_1: [18:20:08] /__w/xgboost/xgboost/src/data/gradient_index.h:99: Check failed: valid: Input data contains `inf` or a value too large, while `missing` is not set to `inf`
+Stack trace:
+  [bt] (0) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(+0x21ec5c) [0x14f63f800c5c]
+  [bt] (1) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(+0x5c1de1) [0x14f63fba3de1]
+  [bt] (2) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(+0x5dfcf9) [0x14f63fbc1cf9]
+  [bt] (3) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(+0x5e087d) [0x14f63fbc287d]
+  [bt] (4) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(+0x536e1a) [0x14f63fb18e1a]
+  [bt] (5) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(XGQuantileDMatrixCreateFromCallback+0x14d) [0x14f63f7101dd]
+  [bt] (6) /scratch/nka5we/src/macro-news/.venv/bin/python() [0x910052]
+  [bt] (7) /scratch/nka5we/src/macro-news/.venv/bin/python() [0x90f1f1]
+  [bt] (8) /scratch/nka5we/src/macro-news/.venv/bin/python() [0x90edfe]
+
+
+2026-10-26 18:20:08,393 - ERROR - Traceback (most recent call last):
+  File "/scratch/nka5we/src/macro-news/pysrc/run_pooled_models.py", line 337, in run_pooled
+    forecasts = _run_single_model(
+        family, panel_df, X_cols, horizon,
+        reg_method=extra.get('reg_method'),
+        panel_type=extra.get('panel_type'),
+    )
+  File "/scratch/nka5we/src/macro-news/pysrc/run_pooled_models.py", line 184, in _run_single_model
+    return forecast_gbt(
+        panel_df=panel_df, X_cols=X_cols,
+        burn_in_days=BURN_IN_DAYS, retrain_freq=RETRAIN_FREQ,
+        forecast_horizon=forecast_horizon,
+    )
+  File "/scratch/nka5we/src/macro-news/pysrc/trainers/gbt_trainer.py", line 105, in forecast_gbt
+    return walk_forward_predict(
+        panel_df=panel_df,
+    ...<6 lines>...
+        expanding_window=True,
+    )
+  File "/scratch/nka5we/src/macro-news/pysrc/trainers/base_trainer.py", line 60, in walk_forward_predict
+    model = fit_fn(train_valid, X_cols)
+  File "/scratch/nka5we/src/macro-news/pysrc/trainers/gbt_trainer.py", line 76, in fit_fn
+    params = _cv_select_xgb(X, y)
+  File "/scratch/nka5we/src/macro-news/pysrc/trainers/gbt_trainer.py", line 56, in _cv_select_xgb
+    m.fit(Xtr, ytr)
+    ~~~~~^^^^^^^^^^
+  File "/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/core.py", line 569, in inner_f
+    return func(**kwargs)
+  File "/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/sklearn.py", line 1405, in fit
+    train_dmatrix, evals = _wrap_evaluation_matrices(
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        missing=self.missing,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<14 lines>...
+        feature_types=feature_types,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/sklearn.py", line 766, in _wrap_evaluation_matrices
+    train_dmatrix = create_dmatrix(
+        data=X,
+    ...<9 lines>...
+        ref=None,
+    )
+  File "/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/sklearn.py", line 1319, in _create_dmatrix
+    return QuantileDMatrix(
+        **kwargs, ref=ref, nthread=self.n_jobs, max_bin=self.max_bin
+    )
+  File "/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/core.py", line 569, in inner_f
+    return func(**kwargs)
+  File "/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/core.py", line 1556, in __init__
+    self._init(
+    ~~~~~~~~~~^
+        data,
+        ^^^^^
+    ...<12 lines>...
+        max_quantile_blocks=max_quantile_batches,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/core.py", line 1617, in _init
+    _check_call(ret)
+    ~~~~~~~~~~~^^^^^
+  File "/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/_c_api.py", line 190, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost._c_api.XGBoostError: [18:20:08] /__w/xgboost/xgboost/src/data/gradient_index.h:99: Check failed: valid: Input data contains `inf` or a value too large, while `missing` is not set to `inf`
+Stack trace:
+  [bt] (0) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(+0x21ec5c) [0x14f63f800c5c]
+  [bt] (1) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(+0x5c1de1) [0x14f63fba3de1]
+  [bt] (2) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(+0x5dfcf9) [0x14f63fbc1cf9]
+  [bt] (3) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(+0x5e087d) [0x14f63fbc287d]
+  [bt] (4) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(+0x536e1a) [0x14f63fb18e1a]
+  [bt] (5) /scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/xgboost/lib/libxgboost.so(XGQuantileDMatrixCreateFromCallback+0x14d) [0x14f63f7101dd]
+  [bt] (6) /scratch/nka5we/src/macro-news/.venv/bin/python() [0x910052]
+  [bt] (7) /scratch/nka5we/src/macro-news/.venv/bin/python() [0x90f1f1]
+  [bt] (8) /scratch/nka5we/src/macro-news/.venv/bin/python() [0x90edfe]
+
+
+
+2026-10-26 18:20:08,394 - INFO - Completed in 5.37 minutes

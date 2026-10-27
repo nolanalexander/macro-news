@@ -1,3 +1,0 @@
-family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-gbt,vol_scaled,cross_sectional,1,directional,europe,equity,0.07023806317882023,0.016006603684313937,0.22789073274361885,-0.5212359123267745,9595,92.1754779302579,8853.120640147592
-gbt,vol_scaled,cross_sectional,1,cross_sectional,europe,equity,0.09666458655380904,0.0707523665125943,0.7319367830038719,-0.7092778032200098,9595,96.88271873506879,9455.411479653718

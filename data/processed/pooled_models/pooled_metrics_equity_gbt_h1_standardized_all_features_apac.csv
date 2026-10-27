@@ -1,3 +1,0 @@
-family,feature_type,signal_combo,horizon,portfolio_method,region,asset_class,sharpe,ann_ret,ann_vol,max_drawdown,n_days,skew,excess_kurtosis
-gbt,standardized,all_features,1,directional,apac,equity,-0.13329790422652957,-0.004967081275693495,0.037263011031683745,-0.3028459580901236,9595,2.110471298758727,102.24179020977716
-gbt,standardized,all_features,1,cross_sectional,apac,equity,-0.41079924457129674,-0.032481544101766624,0.07906914272849705,-0.7514398842531085,9595,-0.5301548668125113,40.500166964044034

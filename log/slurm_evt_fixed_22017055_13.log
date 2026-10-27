@@ -1,0 +1,1113 @@
+=== Fixed-h event study: region=europe h=15 ===
+2026-10-26 18:01:24,745 - INFO - Logging initialized. Log file: ./log/run_event_study.log
+2026-10-26 18:01:24,748 - INFO - Starting Event Study Analysis
+2026-10-26 18:01:24,748 - INFO - Regions to run: ['europe']
+2026-10-26 18:01:24,749 - INFO - Worker processes: 2
+2026-10-26 18:01:24,749 - INFO - Mode: full rerun
+2026-10-26 18:01:24,750 - INFO - Fixed holding period: h=15 (optimizer disabled)
+2026-10-26 18:01:24,829 - INFO - Will analyze 14 subnarratives: ['Innovation', 'Fiscal Policy', 'Macroeconomic Risk', 'Employment', 'Growth', 'Productivity', 'Labor Productivity', 'Central Bank Intervention', 'Financial Markets', 'Interest Rates', 'Monetary Policy', 'Inflation', 'Crisis', 'Tensions']
+2026-10-26 18:01:24,851 - INFO - Dispatching 2 combos to 2 workers
+Processing asset/region combinations:   0%|          | 0/2 [00:00<?, ?it/s]2026-10-26 18:01:24,902 - INFO - Logging initialized. Log file: ./log/run_event_study_bond_europe.log
+2026-10-26 18:01:24,974 - INFO - Logging initialized. Log file: ./log/run_event_study_equity_europe.log
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+2026-10-26 18:10:37,433 - INFO - Completed bond europe: 40 aggregate, 560 subnarrative records
+Processing asset/region combinations:  50%|█████     | 1/2 [09:12<09:12, 552.57s/it]/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+/sfs/weka/scratch/nka5we/src/macro-news/pysrc/portfolio_metrics.py:30: RuntimeWarning: invalid value encountered in scalar divide
+  return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
+2026-10-26 18:17:43,739 - INFO - Completed equity europe: 40 aggregate, 560 subnarrative records
+Processing asset/region combinations: 100%|██████████| 2/2 [16:18<00:00, 478.30s/it]Processing asset/region combinations: 100%|██████████| 2/2 [16:18<00:00, 489.44s/it]
+2026-10-26 18:17:43,825 - INFO - Saved aggregate results summary to ./data/processed/event_study_h15/all_aggregate_results_summary.csv
+2026-10-26 18:17:43,861 - INFO - 
+Top 10 aggregate configs by Sharpe:
+    asset_class    region      theme  ...        MDD  win_rate_days  win_rate_months
+0        equity  americas  aggregate  ...  -6.170700      55.172414        12.820513
+1        equity  americas  aggregate  ...  -6.170700      55.172414        12.820513
+85         bond    europe  aggregate  ...  -2.313332      48.484848        64.705882
+148      equity    europe  aggregate  ...  -7.075992      55.118110        11.458333
+2          bond  americas  aggregate  ...  -2.828117      50.270270        50.000000
+128      equity    europe  aggregate  ... -10.302030      52.727273        19.000000
+3        equity  americas  aggregate  ... -12.890736      55.080214        23.762376
+140      equity    europe  aggregate  ...  -5.905410      54.679803        75.000000
+87         bond    europe  aggregate  ...  -3.460085      46.753247        47.058824
+143      equity    europe  aggregate  ...  -5.083208      55.172414        58.333333
+
+[10 rows x 15 columns]
+2026-10-26 18:17:43,928 - INFO - Saved subnarrative results summary to ./data/processed/event_study_h15/all_subnarrative_results_summary.csv
+2026-10-26 18:17:43,949 - INFO - 
+Top 10 subnarratives by Sharpe:
+     asset_class    region  ... win_rate_days win_rate_months
+0           bond  americas  ...     56.250000       42.857143
+1           bond  americas  ...     54.166667       40.000000
+1945      equity    europe  ...     52.610442       47.540984
+1920      equity    europe  ...     55.263158       32.786885
+2         equity  americas  ...     57.021277       28.125000
+1924      equity    europe  ...     58.095238       40.625000
+3         equity  americas  ...     58.188825       36.842105
+1856      equity    europe  ...     61.250000        6.382979
+1947      equity    europe  ...     54.901961       34.545455
+4         equity  americas  ...     44.230769       22.807018
+
+[10 rows x 15 columns]
+2026-10-26 18:17:44,017 - INFO - Saved combined results summary to ./data/processed/event_study_h15/all_results_summary.csv
+2026-10-26 18:17:44,024 - INFO - Completed in 16.32 minutes
+2026-10-26 18:17:44,024 - INFO - Event Study Analysis Complete
