@@ -1,0 +1,11 @@
+=== Task 1191 ===
+  mode=individual asset=equity family=gbt horizon=1
+  feature_type=vol_scaled signal_combo=momentum country=China region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-27 15:47:51,295 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_gbt_h1_vol_scaled_momentum_China.log
+2026-10-27 15:47:51,295 - INFO - Starting individual sweep: asset=equity, family=gbt, horizon=1, feature_type=vol_scaled, signal_combo=momentum, country=China
+2026-10-27 15:47:51,306 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-27 15:48:47,042 - INFO - [INDIVIDUAL] Preparing panel for feature_type=vol_scaled, combo=momentum, horizon=1
+2026-10-27 15:48:47,527 - INFO -   loaded cached panel (67130, 176)
+2026-10-27 15:48:47,539 - INFO - [INDIVIDUAL] Fitting gbt_vol_scaled_momentum_1  (pending=8)
+2026-10-27 15:58:28,549 - INFO - Completed in 10.62 minutes

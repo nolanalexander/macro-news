@@ -1,0 +1,11 @@
+=== Task 2283 ===
+  mode=individual asset=equity family=rf horizon=5
+  feature_type=vol_scaled signal_combo=momentum country=South Korea region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-10-27 17:16:07,135 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h5_vol_scaled_momentum_South Korea.log
+2026-10-27 17:16:07,135 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=5, feature_type=vol_scaled, signal_combo=momentum, country=South Korea
+2026-10-27 17:16:07,138 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-10-27 17:16:57,315 - INFO - [INDIVIDUAL] Preparing panel for feature_type=vol_scaled, combo=momentum, horizon=5
+2026-10-27 17:16:57,559 - INFO -   loaded cached panel (66942, 176)
+2026-10-27 17:16:57,560 - INFO - [INDIVIDUAL] Fitting rf_vol_scaled_momentum_5  (pending=8)
+2026-10-27 17:57:09,811 - INFO - Completed in 41.04 minutes
