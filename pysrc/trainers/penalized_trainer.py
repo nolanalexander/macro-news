@@ -28,15 +28,22 @@ def _fit_elastic_net(
 
 
 def _fit_relaxed_lasso(X: np.ndarray, y: np.ndarray, alpha: float) -> Tuple[np.ndarray, float]:
-    coef_lasso, _ = _fit_lasso(X, y, alpha)
+    coef_lasso, intercept_lasso = _fit_lasso(X, y, alpha)
     active = np.abs(coef_lasso) > 1e-8
     if not active.any():
         return coef_lasso, 0.0
-    ols = LinearRegression()
-    ols.fit(X[:, active], y)
-    coef = np.zeros_like(coef_lasso)
-    coef[active] = ols.coef_
-    return coef, float(ols.intercept_)
+    try:
+        ols = LinearRegression()
+        ols.fit(X[:, active], y)
+        coef = np.zeros_like(coef_lasso)
+        coef[active] = ols.coef_
+        return coef, float(ols.intercept_)
+    except np.linalg.LinAlgError:
+        # SVD occasionally fails to converge on near-collinear active sets
+        # (e.g. when polarity and dispersion columns for the same subnarrative
+        # both get selected). Fall back to the original lasso coefficients
+        # instead of letting the error propagate and skip the model variant.
+        return coef_lasso, intercept_lasso
 
 
 def _cv_select_alpha(

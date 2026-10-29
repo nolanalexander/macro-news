@@ -49,7 +49,7 @@ def _cv_select_rf(
             m = RandomForestRegressor(
                 **params,
                 bootstrap=True,
-                n_jobs=1,
+                n_jobs=-1,
                 random_state=0,
             )
             m.fit(Xtr, ytr)
