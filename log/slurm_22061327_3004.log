@@ -778,3 +778,4 @@ Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
 2026-10-27 18:42:28,407 - INFO - Panel data prepared with 423 features
 2026-10-27 18:42:28,407 - INFO - Note: Returns are shifted so features[t] predict returns[t+1] (next day)
 2026-10-27 18:42:28,464 - INFO - [INDIVIDUAL] Fitting rf_standardized_all_features_1  (pending=6)
+2026-10-27 20:31:52,814 - INFO - Completed in 2.08 hours
