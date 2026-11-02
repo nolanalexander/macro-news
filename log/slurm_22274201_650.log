@@ -1,0 +1,579 @@
+=== Task 650 ===
+  mode=individual asset=equity family=penalized horizon=1
+  feature_type=standardized signal_combo=cross_sectional country=South Africa region=(n/a)
+Model name:          AMD EPYC 9454 48-Core Processor
+2026-11-01 23:26:15,149 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h1_standardized_cross_sectional_South Africa.log
+2026-11-01 23:26:15,149 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=1, feature_type=standardized, signal_combo=cross_sectional, country=South Africa
+2026-11-01 23:26:15,151 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-11-01 23:26:47,766 - INFO - [INDIVIDUAL] Preparing panel for feature_type=standardized, combo=cross_sectional, horizon=1
+2026-11-01 23:26:50,059 - INFO - GDELT data filtered to 16309730 rows across 47 subnarratives
+2026-11-01 23:26:54,060 - INFO - Adding cross-sectional features (relative to peers)
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:214: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_zscore_col] = (panel_df[col] - date_mean) / date_std
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:215: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df[cs_rank_col] = panel_df.groupby(group_cols)[col].transform(
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:232: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:232: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:259: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:259: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df = panel_df.reset_index()
+/scratch/nka5we/src/macro-news/pysrc/run_panel_regression.py:274: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  panel_df['Return'] = rets_long['Return']
+2026-11-01 23:38:18,244 - INFO - Dropping 103 feature columns with >30%% nulls: ['polarity_Aid Groups', 'polarity_Attacks', 'polarity_Country at Risk', 'polarity_Demographic Trend Secular Stagnation', 'polarity_Disaster', 'polarity_Environmental Innovation', 'polarity_Environmental Law', 'polarity_Exchange Rate', 'polarity_Exteme Parties', 'polarity_Financial Markets']...
+2026-11-01 23:38:18,277 - INFO - Panel data prepared with 179 features
+2026-11-01 23:38:18,277 - INFO - Note: Returns are shifted so features[t] predict returns[t+1] (next day)
+2026-11-01 23:38:18,357 - INFO - [INDIVIDUAL] Fitting penalized_standardized_cross_sectional_1_lasso  (pending=6)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.371e-01, tolerance: 3.446e-03
+  model = cd_fast.enet_coordinate_descent(
+2026-11-01 23:38:22,416 - INFO - [INDIVIDUAL] Fitting penalized_standardized_cross_sectional_1_relaxed_lasso  (pending=6)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.371e-01, tolerance: 3.446e-03
+  model = cd_fast.enet_coordinate_descent(
+2026-11-01 23:38:33,884 - INFO - [INDIVIDUAL] Fitting penalized_standardized_cross_sectional_1_elastic_net  (pending=6)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.426e-01, tolerance: 3.446e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.733e-01, tolerance: 1.767e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.324e-01, tolerance: 2.757e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.132e-01, tolerance: 3.605e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.283e-01, tolerance: 4.325e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.478e-01, tolerance: 3.446e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.698e-02, tolerance: 3.446e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.798e-03, tolerance: 3.446e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.945e-02, tolerance: 4.192e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.990e-01, tolerance: 2.033e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.077e-01, tolerance: 3.530e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.852e-01, tolerance: 4.400e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.604e-01, tolerance: 5.141e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.390e-02, tolerance: 4.192e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.137e-02, tolerance: 4.192e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.385e-02, tolerance: 4.192e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.348e-01, tolerance: 6.730e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.239e+00, tolerance: 2.368e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.664e-01, tolerance: 3.937e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.669e-01, tolerance: 4.902e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.855e-01, tolerance: 5.774e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.806e-02, tolerance: 6.730e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.292e-01, tolerance: 2.368e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.774e-02, tolerance: 6.730e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.404e-02, tolerance: 6.730e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.387e-01, tolerance: 8.532e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.812e-01, tolerance: 2.912e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.850e-01, tolerance: 4.483e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.170e-01, tolerance: 5.686e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.102e-01, tolerance: 6.414e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.698e-02, tolerance: 8.532e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.245e-01, tolerance: 1.152e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.630e-01, tolerance: 3.518e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.257e-01, tolerance: 5.231e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.081e-01, tolerance: 6.386e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.292e-01, tolerance: 7.026e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.720e-01, tolerance: 5.231e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.182e-01, tolerance: 1.152e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.215e-01, tolerance: 1.471e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.243e-01, tolerance: 3.979e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.053e-01, tolerance: 5.236e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.074e-01, tolerance: 6.431e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.536e-01, tolerance: 7.045e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.957e-01, tolerance: 1.471e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.597e-01, tolerance: 1.778e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.986e-01, tolerance: 4.131e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.960e-01, tolerance: 5.524e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.159e-01, tolerance: 6.526e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.289e-01, tolerance: 7.181e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.171e-01, tolerance: 1.778e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.874e-01, tolerance: 1.778e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.061e+00, tolerance: 2.019e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.591e-01, tolerance: 4.245e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.139e-01, tolerance: 5.863e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.944e-01, tolerance: 6.760e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.145e-01, tolerance: 7.691e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.578e-02, tolerance: 2.019e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.030e+00, tolerance: 2.036e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.348e-01, tolerance: 4.123e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.530e-01, tolerance: 5.744e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.887e-01, tolerance: 6.487e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.608e-01, tolerance: 7.712e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.903e-01, tolerance: 2.108e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.540e-01, tolerance: 4.711e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.325e-01, tolerance: 6.030e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.137e-01, tolerance: 6.752e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.551e-01, tolerance: 8.534e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.617e-01, tolerance: 2.108e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.143e-01, tolerance: 2.282e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.658e-01, tolerance: 4.940e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.725e-01, tolerance: 6.327e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.631e-01, tolerance: 7.100e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.078e+00, tolerance: 9.266e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.097e+00, tolerance: 2.389e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.894e-01, tolerance: 5.092e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.673e-01, tolerance: 6.512e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.160e-01, tolerance: 7.766e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.058e+00, tolerance: 1.051e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.280e-01, tolerance: 2.389e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.276e-01, tolerance: 2.389e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.632e+00, tolerance: 2.601e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.404e-01, tolerance: 5.410e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.861e-01, tolerance: 6.854e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.686e-01, tolerance: 8.320e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.731e+00, tolerance: 1.116e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.127e-01, tolerance: 2.601e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.617e+00, tolerance: 2.302e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.715e-01, tolerance: 4.551e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.519e-01, tolerance: 5.683e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.988e-01, tolerance: 7.226e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.441e-01, tolerance: 9.339e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.900e-01, tolerance: 2.061e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.724e-01, tolerance: 4.024e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.011e-01, tolerance: 2.061e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.289e-01, tolerance: 2.258e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.263e-01, tolerance: 4.186e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.375e-01, tolerance: 8.492e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.883e-01, tolerance: 2.258e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.495e-01, tolerance: 2.410e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.895e-01, tolerance: 4.326e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.784e-01, tolerance: 5.108e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.216e+00, tolerance: 2.674e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.221e-01, tolerance: 4.452e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.428e-01, tolerance: 5.507e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.177e-01, tolerance: 2.825e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.020e-01, tolerance: 4.566e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.077e+00, tolerance: 5.805e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.976e-01, tolerance: 2.915e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.115e+00, tolerance: 4.674e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.075e-01, tolerance: 6.016e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.173e-01, tolerance: 2.990e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.113e+00, tolerance: 4.722e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.035e+00, tolerance: 6.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.992e-01, tolerance: 6.355e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.951e-01, tolerance: 3.057e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.533e-01, tolerance: 4.843e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.952e-01, tolerance: 6.707e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.686e-01, tolerance: 3.045e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.178e+00, tolerance: 4.848e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.116e+00, tolerance: 6.754e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.906e-01, tolerance: 3.045e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.105e+00, tolerance: 4.811e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.836e-01, tolerance: 7.176e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.023e-01, tolerance: 3.045e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.407e-01, tolerance: 3.038e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.746e-01, tolerance: 4.779e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.920e-01, tolerance: 7.350e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.591e+00, tolerance: 1.610e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.041e+00, tolerance: 3.164e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.098e+00, tolerance: 4.883e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.490e-01, tolerance: 7.674e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.617e+00, tolerance: 1.377e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.015e+00, tolerance: 1.670e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.273e+00, tolerance: 3.451e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.066e+00, tolerance: 4.946e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.421e-01, tolerance: 7.828e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.919e+00, tolerance: 1.718e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.307e-01, tolerance: 4.946e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.475e-01, tolerance: 3.451e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.405e-01, tolerance: 3.536e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.473e-01, tolerance: 5.087e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.027e-01, tolerance: 8.019e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.411e+00, tolerance: 1.796e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.508e-01, tolerance: 3.581e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.451e-01, tolerance: 5.153e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.053e+00, tolerance: 1.524e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.596e+00, tolerance: 1.873e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.473e-01, tolerance: 3.632e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.347e+00, tolerance: 1.555e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.815e+00, tolerance: 1.978e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.923e-01, tolerance: 3.720e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.670e-01, tolerance: 5.674e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.557e+00, tolerance: 2.073e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.993e-01, tolerance: 3.802e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.894e-01, tolerance: 5.938e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.865e+00, tolerance: 1.674e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.239e+00, tolerance: 2.169e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.772e-01, tolerance: 4.003e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.158e-01, tolerance: 6.140e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.547e+00, tolerance: 1.739e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.390e+00, tolerance: 2.238e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.689e-01, tolerance: 4.145e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.944e-01, tolerance: 6.397e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.819e+00, tolerance: 1.803e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.170e-01, tolerance: 4.146e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.023e+00, tolerance: 6.582e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.108e+00, tolerance: 1.823e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.514e+00, tolerance: 2.335e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.574e-01, tolerance: 4.336e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.789e-01, tolerance: 6.877e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.449e+00, tolerance: 1.898e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.077e+00, tolerance: 2.412e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.902e-01, tolerance: 4.438e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.143e+00, tolerance: 7.222e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.547e+00, tolerance: 1.979e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.259e+00, tolerance: 2.501e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.525e-01, tolerance: 4.552e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.354e+00, tolerance: 7.329e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.276e+00, tolerance: 1.568e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.929e+00, tolerance: 2.044e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.316e+00, tolerance: 2.538e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.193e-01, tolerance: 4.472e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.221e+00, tolerance: 2.065e-01
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.020e+00, tolerance: 2.474e-01
+  model = cd_fast.enet_coordinate_descent(
+2026-11-01 23:41:02,780 - INFO - Completed in 14.79 minutes

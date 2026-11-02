@@ -1,0 +1,757 @@
+=== Task 391 ===
+  mode=individual asset=equity family=penalized horizon=1
+  feature_type=raw signal_combo=surprise country=Taiwan region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-11-01 23:26:21,311 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_penalized_h1_raw_surprise_Taiwan.log
+2026-11-01 23:26:21,323 - INFO - Starting individual sweep: asset=equity, family=penalized, horizon=1, feature_type=raw, signal_combo=surprise, country=Taiwan
+2026-11-01 23:26:21,333 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-11-01 23:27:19,878 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=surprise, horizon=1
+2026-11-01 23:27:20,162 - INFO -   loaded cached panel (67130, 141)
+2026-11-01 23:27:20,172 - INFO - [INDIVIDUAL] Fitting penalized_raw_surprise_1_lasso  (pending=8)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.097e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.376e+01, tolerance: 1.289e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.792e+00, tolerance: 2.363e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.086e+00, tolerance: 2.960e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.621e+00, tolerance: 3.869e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.806e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.807e-01, tolerance: 1.289e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.106e-01, tolerance: 2.363e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.319e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.286e-01, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.275e+01, tolerance: 1.349e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.326e+00, tolerance: 2.543e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.989e-01, tolerance: 3.165e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.868e-01, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.372e-01, tolerance: 1.349e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.885e-02, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.373e-01, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.658e+01, tolerance: 2.163e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.933e-02, tolerance: 2.824e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.190e+00, tolerance: 3.806e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.550e-01, tolerance: 5.073e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.107e-01, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.652e+00, tolerance: 2.163e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.612e-02, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.295e+00, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.869e+01, tolerance: 2.332e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.496e-01, tolerance: 3.074e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.593e+00, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.639e+00, tolerance: 2.332e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.285e-02, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.533e+00, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.628e+00, tolerance: 2.547e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.177e-01, tolerance: 3.375e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.492e-01, tolerance: 5.376e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.312e-01, tolerance: 6.850e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.800e+00, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.884e-01, tolerance: 2.547e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.878e-02, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.798e+00, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.488e-01, tolerance: 2.838e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.738e+00, tolerance: 4.150e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.143e-01, tolerance: 5.980e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.554e+00, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.127e-01, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.759e+00, tolerance: 1.360e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.657e+00, tolerance: 3.158e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.319e+00, tolerance: 4.719e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.929e+00, tolerance: 1.360e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.305e+01, tolerance: 1.481e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.469e-01, tolerance: 3.409e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.422e-01, tolerance: 7.579e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.045e-01, tolerance: 1.481e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.855e+01, tolerance: 1.503e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.109e-01, tolerance: 3.437e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.063e-01, tolerance: 5.839e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.852e-01, tolerance: 1.503e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.543e+01, tolerance: 1.311e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.238e-01, tolerance: 5.266e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.035e+00, tolerance: 1.311e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.132e+01, tolerance: 1.388e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.125e-01, tolerance: 1.388e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.876e+01, tolerance: 2.119e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.973e+00, tolerance: 3.482e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.040e+00, tolerance: 2.119e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.102e+01, tolerance: 1.783e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.455e-02, tolerance: 3.141e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.478e-01, tolerance: 1.783e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.391e+01, tolerance: 1.846e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.330e+00, tolerance: 3.418e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.942e-01, tolerance: 1.846e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.572e+00, tolerance: 1.904e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.274e-01, tolerance: 1.904e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.418e+00, tolerance: 1.851e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.081e-02, tolerance: 1.851e-02
+  model = cd_fast.enet_coordinate_descent(
+2026-11-01 23:28:13,799 - INFO - [INDIVIDUAL] Fitting penalized_raw_surprise_1_relaxed_lasso  (pending=8)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.097e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.376e+01, tolerance: 1.289e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.792e+00, tolerance: 2.363e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.086e+00, tolerance: 2.960e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.621e+00, tolerance: 3.869e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.806e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.807e-01, tolerance: 1.289e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.106e-01, tolerance: 2.363e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.319e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.286e-01, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.275e+01, tolerance: 1.349e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.326e+00, tolerance: 2.543e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.989e-01, tolerance: 3.165e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.868e-01, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.372e-01, tolerance: 1.349e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.885e-02, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.373e-01, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.658e+01, tolerance: 2.163e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.933e-02, tolerance: 2.824e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.190e+00, tolerance: 3.806e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.550e-01, tolerance: 5.073e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.107e-01, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.652e+00, tolerance: 2.163e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.612e-02, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.295e+00, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.869e+01, tolerance: 2.332e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.496e-01, tolerance: 3.074e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.593e+00, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.639e+00, tolerance: 2.332e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.285e-02, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.533e+00, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.628e+00, tolerance: 2.547e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.177e-01, tolerance: 3.375e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.492e-01, tolerance: 5.376e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.312e-01, tolerance: 6.850e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.800e+00, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.884e-01, tolerance: 2.547e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.878e-02, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.798e+00, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.488e-01, tolerance: 2.838e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.738e+00, tolerance: 4.150e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.143e-01, tolerance: 5.980e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.554e+00, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.127e-01, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.759e+00, tolerance: 1.360e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.657e+00, tolerance: 3.158e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.319e+00, tolerance: 4.719e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.929e+00, tolerance: 1.360e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.305e+01, tolerance: 1.481e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.469e-01, tolerance: 3.409e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.422e-01, tolerance: 7.579e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.045e-01, tolerance: 1.481e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.855e+01, tolerance: 1.503e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.109e-01, tolerance: 3.437e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.063e-01, tolerance: 5.839e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.852e-01, tolerance: 1.503e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.543e+01, tolerance: 1.311e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.238e-01, tolerance: 5.266e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.035e+00, tolerance: 1.311e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.132e+01, tolerance: 1.388e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.125e-01, tolerance: 1.388e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.876e+01, tolerance: 2.119e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.973e+00, tolerance: 3.482e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.040e+00, tolerance: 2.119e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.102e+01, tolerance: 1.783e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.455e-02, tolerance: 3.141e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.478e-01, tolerance: 1.783e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.391e+01, tolerance: 1.846e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.330e+00, tolerance: 3.418e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.942e-01, tolerance: 1.846e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.572e+00, tolerance: 1.904e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.274e-01, tolerance: 1.904e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.418e+00, tolerance: 1.851e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.081e-02, tolerance: 1.851e-02
+  model = cd_fast.enet_coordinate_descent(
+2026-11-01 23:29:10,959 - INFO - [INDIVIDUAL] Fitting penalized_raw_surprise_1_elastic_net  (pending=8)
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.722e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.660e+01, tolerance: 1.289e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.538e+01, tolerance: 2.363e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.127e+00, tolerance: 2.960e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.828e+01, tolerance: 3.869e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.672e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.422e+01, tolerance: 1.289e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.296e+00, tolerance: 2.363e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.968e+00, tolerance: 2.960e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.856e+00, tolerance: 3.869e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.784e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.295e+01, tolerance: 1.289e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.201e+00, tolerance: 2.363e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.272e+00, tolerance: 2.960e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.008e+00, tolerance: 3.869e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.395e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.015e-01, tolerance: 1.289e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.071e-02, tolerance: 2.363e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.975e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.557e-01, tolerance: 1.289e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.722e-02, tolerance: 2.363e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.221e-01, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.835e-01, tolerance: 1.289e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.232e-01, tolerance: 2.363e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.622e-02, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.442e-02, tolerance: 5.934e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.399e-01, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.881e+01, tolerance: 1.349e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.645e+00, tolerance: 2.543e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.115e+00, tolerance: 3.165e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.286e-01, tolerance: 4.370e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.874e-01, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.507e+01, tolerance: 1.349e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.427e+00, tolerance: 2.543e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.557e+00, tolerance: 3.165e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.072e-02, tolerance: 4.370e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.304e-01, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.328e+01, tolerance: 1.349e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.177e+00, tolerance: 2.543e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.216e+00, tolerance: 3.165e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.996e-01, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.517e-01, tolerance: 1.349e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.282e-01, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.469e-01, tolerance: 1.349e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.605e-01, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.198e-01, tolerance: 1.349e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.775e-02, tolerance: 6.578e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.366e-01, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.458e+01, tolerance: 2.163e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.756e-01, tolerance: 2.824e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.636e+01, tolerance: 3.806e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.327e+00, tolerance: 5.073e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.880e-01, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.737e+01, tolerance: 2.163e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.163e-01, tolerance: 2.824e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.892e+00, tolerance: 3.806e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.438e-01, tolerance: 5.073e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.513e-01, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.433e+01, tolerance: 2.163e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.175e-02, tolerance: 2.824e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.354e+00, tolerance: 3.806e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.516e-01, tolerance: 5.073e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.577e-01, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.211e-01, tolerance: 2.163e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.924e-01, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.728e-01, tolerance: 2.163e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.067e-01, tolerance: 7.011e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.437e-01, tolerance: 2.163e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.531e+00, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.110e+01, tolerance: 2.332e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.607e+00, tolerance: 3.074e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.618e-01, tolerance: 4.461e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.067e-01, tolerance: 5.985e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.452e+00, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.360e+01, tolerance: 2.332e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.402e+00, tolerance: 3.074e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.019e-01, tolerance: 4.461e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.410e+00, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.090e+01, tolerance: 2.332e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.033e+00, tolerance: 3.074e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.145e-01, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.535e-01, tolerance: 2.332e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.633e-01, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.548e-01, tolerance: 2.332e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.089e+00, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.134e+00, tolerance: 2.332e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.720e-02, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.510e-02, tolerance: 8.266e-03
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.018e+00, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.691e+01, tolerance: 2.547e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.792e+00, tolerance: 3.375e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.139e-01, tolerance: 5.376e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.166e-01, tolerance: 6.850e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.781e+00, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.873e+00, tolerance: 2.547e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.967e-01, tolerance: 3.375e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.150e-01, tolerance: 5.376e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.774e-01, tolerance: 6.850e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.609e+00, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.436e+00, tolerance: 2.547e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.856e-01, tolerance: 3.375e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.585e-01, tolerance: 5.376e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.373e-01, tolerance: 6.850e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.458e+00, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.117e-01, tolerance: 2.547e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.077e+00, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.652e-02, tolerance: 2.547e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.832e+00, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.949e-01, tolerance: 2.547e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.008e-02, tolerance: 1.056e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.071e+00, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.068e+00, tolerance: 2.838e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.805e+01, tolerance: 4.150e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.101e+00, tolerance: 5.980e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.621e+00, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.804e-01, tolerance: 2.838e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.302e+00, tolerance: 4.150e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.562e-01, tolerance: 5.980e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.035e+00, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.699e-01, tolerance: 2.838e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.805e+00, tolerance: 4.150e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.445e-01, tolerance: 5.980e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.486e-01, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.996e-01, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.737e-01, tolerance: 1.111e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.971e+00, tolerance: 1.360e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.959e+01, tolerance: 3.158e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.302e+01, tolerance: 4.719e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.583e-01, tolerance: 7.018e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.768e+00, tolerance: 1.360e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.064e+01, tolerance: 3.158e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.773e+00, tolerance: 4.719e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.041e+00, tolerance: 1.360e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.718e+00, tolerance: 3.158e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.016e+00, tolerance: 4.719e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.003e-01, tolerance: 1.360e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.060e+00, tolerance: 1.360e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.377e+00, tolerance: 1.360e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.704e+01, tolerance: 1.481e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.840e+00, tolerance: 3.409e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.940e-01, tolerance: 5.297e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.417e-01, tolerance: 7.579e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.503e+01, tolerance: 1.481e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.472e-01, tolerance: 3.409e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.417e-01, tolerance: 5.297e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.656e-01, tolerance: 7.579e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.369e+01, tolerance: 1.481e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.597e-01, tolerance: 3.409e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.699e-02, tolerance: 5.297e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.387e-01, tolerance: 7.579e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.143e-01, tolerance: 1.481e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.098e-01, tolerance: 1.481e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.100e-01, tolerance: 1.481e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.101e+01, tolerance: 1.503e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.756e+00, tolerance: 3.437e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.211e-01, tolerance: 5.839e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.875e+01, tolerance: 1.503e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.746e-01, tolerance: 3.437e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.424e-01, tolerance: 5.839e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.736e+01, tolerance: 1.503e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.537e-01, tolerance: 3.437e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.059e-01, tolerance: 5.839e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.847e+00, tolerance: 1.503e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.211e+00, tolerance: 1.503e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.184e-01, tolerance: 1.503e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.906e+01, tolerance: 1.311e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.038e-01, tolerance: 3.026e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.577e-01, tolerance: 5.266e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.580e+01, tolerance: 1.311e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.433e-01, tolerance: 5.266e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.403e+01, tolerance: 1.311e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.508e-01, tolerance: 5.266e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.443e-01, tolerance: 1.311e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.240e-01, tolerance: 1.311e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.314e-01, tolerance: 1.311e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.801e+01, tolerance: 1.388e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.604e+00, tolerance: 3.257e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.325e+01, tolerance: 1.388e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.136e-01, tolerance: 3.257e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.047e+01, tolerance: 1.388e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.272e-01, tolerance: 3.257e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.913e-01, tolerance: 1.388e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.317e-01, tolerance: 1.388e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.236e-01, tolerance: 1.388e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.917e+01, tolerance: 2.119e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.060e+00, tolerance: 3.482e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.401e+01, tolerance: 2.119e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.606e+00, tolerance: 3.482e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.116e+01, tolerance: 2.119e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.016e+00, tolerance: 3.482e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.027e+00, tolerance: 2.119e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.225e-01, tolerance: 2.119e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.713e-01, tolerance: 2.119e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.061e+01, tolerance: 1.783e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.424e+00, tolerance: 3.141e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.463e+01, tolerance: 1.783e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.444e-01, tolerance: 3.141e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.202e+01, tolerance: 1.783e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.895e-01, tolerance: 3.141e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.428e-01, tolerance: 1.783e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.816e-01, tolerance: 1.783e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.232e-01, tolerance: 1.783e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.865e+01, tolerance: 1.846e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.857e+00, tolerance: 3.418e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.210e+01, tolerance: 1.846e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.162e+00, tolerance: 3.418e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.241e+00, tolerance: 1.846e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.152e+00, tolerance: 3.418e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.594e-01, tolerance: 1.846e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.859e-02, tolerance: 1.846e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.646e-01, tolerance: 1.846e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.310e+01, tolerance: 1.904e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.372e-02, tolerance: 3.642e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.111e+00, tolerance: 1.904e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.648e+00, tolerance: 1.904e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.719e-02, tolerance: 1.904e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.379e-02, tolerance: 1.904e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.618e-01, tolerance: 1.904e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.011e+01, tolerance: 1.851e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.577e+00, tolerance: 1.851e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.978e+00, tolerance: 1.851e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.041e-02, tolerance: 1.851e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.161e-02, tolerance: 1.851e-02
+  model = cd_fast.enet_coordinate_descent(
+/scratch/nka5we/src/macro-news/.venv/lib/python3.13/site-packages/sklearn/linear_model/_coordinate_descent.py:716: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.133e-01, tolerance: 1.851e-02
+  model = cd_fast.enet_coordinate_descent(
+2026-11-01 23:32:03,867 - INFO - Completed in 5.71 minutes

@@ -1,0 +1,11 @@
+=== Task 1822 ===
+  mode=individual asset=equity family=rf horizon=1
+  feature_type=raw signal_combo=surprise country=Malaysia region=(n/a)
+Model name:          Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+2026-11-02 00:48:06,586 - INFO - Logging initialized. Log file: ./log/run_individual_models_equity_rf_h1_raw_surprise_Malaysia.log
+2026-11-02 00:48:06,587 - INFO - Starting individual sweep: asset=equity, family=rf, horizon=1, feature_type=raw, signal_combo=surprise, country=Malaysia
+2026-11-02 00:48:06,610 - INFO - [INDIVIDUAL] Loading equity data ...
+2026-11-02 00:48:58,459 - INFO - [INDIVIDUAL] Preparing panel for feature_type=raw, combo=surprise, horizon=1
+2026-11-02 00:48:58,874 - INFO -   loaded cached panel (67130, 141)
+2026-11-02 00:48:58,884 - INFO - [INDIVIDUAL] Fitting rf_raw_surprise_1  (pending=8)
+2026-11-02 01:01:51,881 - INFO - Completed in 13.75 minutes
