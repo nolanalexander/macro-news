@@ -1,6 +1,7 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  28 OCT 2026 21:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  2 NOV 2026 11:09
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
 **main.tex
 (./main.tex
@@ -907,11 +908,11 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 26077 strings out of 474116
- 511303 string characters out of 5743682
+ 26075 strings out of 474116
+ 511285 string characters out of 5743682
  1960187 words of memory out of 5000000
  47722 multiletter control sequences out of 15000+600000
- 584241 words of font info for 232 fonts, out of 8000000 for 9000
+ 584133 words of font info for 231 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  66i,10n,81p,2004b,2041s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
@@ -942,7 +943,7 @@ type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texmf-dist/fonts/ty
 pe1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2024/texmf-dist/fonts/typ
 e1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2024/texmf-dist/fonts
 /type1/public/cm-super/sfrm1000.pfb>
-Output written on main.pdf (33 pages, 695812 bytes).
+Output written on main.pdf (33 pages, 695908 bytes).
 PDF statistics:
  757 PDF objects out of 1000 (max. 8388607)
  651 compressed objects within 7 object streams

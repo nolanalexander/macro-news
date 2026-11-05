@@ -55,7 +55,13 @@ if [ ! -x "$PYTHON_CMD" ]; then
   exit 1
 fi
 
-echo "=== Per-country Freire backtest: asset=$ASSET ==="
+END_DATE_ARG=""
+if [ -n "${END_DATE:-}" ]; then
+  END_DATE_ARG="--end-date ${END_DATE}"
+fi
+
+echo "=== Per-country Freire backtest: asset=$ASSET end_date=${END_DATE:-(full OOS)} ==="
 $PYTHON_CMD "${PROJECT_DIR}/pysrc/per_country_freire_backtest.py" \
   --asset-class "$ASSET" \
-  --output-dir "${PROJECT_DIR}/data/processed/individual_models"
+  --output-dir "${PROJECT_DIR}/data/processed/individual_models" \
+  $END_DATE_ARG

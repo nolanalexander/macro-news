@@ -29,7 +29,7 @@ import re
 import sys
 import time
 from collections import defaultdict
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -104,13 +104,19 @@ def _group_shards_by_leaf(forecasts_dir: str, asset_class: str
 
 
 def per_country_backtest(asset_class: str, output_dir: str, params: dict,
-                          transaction_cost_bps: float = TRANSACTION_COST_BPS):
+                          transaction_cost_bps: float = TRANSACTION_COST_BPS,
+                          end_date: Optional[str] = None):
     forecasts_dir = os.path.join(output_dir, 'forecasts')
     if not os.path.isdir(forecasts_dir):
         logging.warning(f"No forecasts dir at {forecasts_dir}, nothing to do")
         return
 
     _, rets_df, _, _ = load_asset_class_data(asset_class, params)
+    if end_date is not None:
+        cutoff = pd.Timestamp(end_date)
+        rets_df = rets_df.loc[rets_df.index <= cutoff]
+        logging.info(f"Truncating OOS to end_date={end_date}; rets_df now spans "
+                     f"{rets_df.index.min().date()} to {rets_df.index.max().date()}")
 
     groups = _group_shards_by_leaf(forecasts_dir, asset_class)
     logging.info(f"Found {len(groups)} leaves for {asset_class}")
@@ -193,8 +199,9 @@ def per_country_backtest(asset_class: str, output_dir: str, params: dict,
     summary_df = pd.DataFrame(leaf_rows).sort_values('best_country_sharpe',
                                                       ascending=False, na_position='last')
     detail_df = pd.DataFrame(country_rows)
-    out_summary = os.path.join(output_dir, f'per_country_freire_summary_{asset_class}.csv')
-    out_detail = os.path.join(output_dir, f'per_country_freire_detail_{asset_class}.csv')
+    suffix = f'_until_{end_date}' if end_date is not None else ''
+    out_summary = os.path.join(output_dir, f'per_country_freire_summary_{asset_class}{suffix}.csv')
+    out_detail = os.path.join(output_dir, f'per_country_freire_detail_{asset_class}{suffix}.csv')
     summary_df.to_csv(out_summary, index=False)
     detail_df.to_csv(out_detail, index=False)
     logging.info(f"Wrote {out_summary} ({len(summary_df)} leaves)")
@@ -217,13 +224,18 @@ def main():
     p.add_argument('--asset-class', choices=['equity', 'bond'], required=True)
     p.add_argument('--output-dir', default='data/processed/individual_models')
     p.add_argument('--transaction-cost-bps', type=float, default=TRANSACTION_COST_BPS)
+    p.add_argument('--end-date', default=None,
+                   help='Truncate OOS to this YYYY-MM-DD (inclusive). '
+                        'Used to compare against Freire sample ending Dec 2023.')
     args = p.parse_args()
 
-    hlp.setup_logging(f'per_country_freire_{args.asset_class}.log')
+    suffix = f'_until_{args.end_date}' if args.end_date else ''
+    hlp.setup_logging(f'per_country_freire_{args.asset_class}{suffix}.log')
     t0 = time.time()
     params = hlp.get_params()
     per_country_backtest(args.asset_class, args.output_dir, params,
-                         transaction_cost_bps=args.transaction_cost_bps)
+                         transaction_cost_bps=args.transaction_cost_bps,
+                         end_date=args.end_date)
     hlp.print_completed_time(t0)
 
 
