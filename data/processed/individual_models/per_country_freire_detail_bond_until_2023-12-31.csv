@@ -1,0 +1,1051 @@
+asset_class,family,feature_type,signal_combo,horizon,reg_method,country,sharpe,n_days
+bond,gbt,raw,all_features,1,,Australia,-4.893055837192145,1699
+bond,gbt,raw,all_features,1,,Canada,-1.1102864558645549,1535
+bond,gbt,raw,all_features,1,,France,-0.6868505300260717,1699
+bond,gbt,raw,all_features,1,,Germany,-0.6270309147535275,1699
+bond,gbt,raw,all_features,1,,Italy,-0.051904146740811216,1697
+bond,gbt,raw,all_features,1,,Japan,-2.3302461173147955,1457
+bond,gbt,raw,all_features,1,,United States,-0.5520379744686894,1585
+bond,gbt,raw,all_features,5,,Australia,-4.138171201134118,1623
+bond,gbt,raw,all_features,5,,Canada,-0.33035587476478395,1209
+bond,gbt,raw,all_features,5,,France,-1.4027879502053002,1600
+bond,gbt,raw,all_features,5,,Germany,-0.8375432581890028,1600
+bond,gbt,raw,all_features,5,,Italy,-1.201914457221852,1596
+bond,gbt,raw,all_features,5,,Japan,-1.5138006859357747,1095
+bond,gbt,raw,all_features,5,,United States,-0.21369201893936707,1308
+bond,gbt,raw,baseline,1,,Australia,-5.104170100453819,1699
+bond,gbt,raw,baseline,1,,Canada,-0.5693688959404201,1535
+bond,gbt,raw,baseline,1,,France,-0.6380579036872623,1699
+bond,gbt,raw,baseline,1,,Germany,-1.3625113044075237,1699
+bond,gbt,raw,baseline,1,,Italy,-0.24132888633645708,1697
+bond,gbt,raw,baseline,1,,Japan,-1.5931063952133417,1457
+bond,gbt,raw,baseline,1,,United States,-1.1482337062140893,1585
+bond,gbt,raw,baseline,5,,Australia,-4.446756967939253,1623
+bond,gbt,raw,baseline,5,,Canada,-0.6041795999357653,1209
+bond,gbt,raw,baseline,5,,France,-0.52078520690322,1600
+bond,gbt,raw,baseline,5,,Germany,-0.25884120065380484,1600
+bond,gbt,raw,baseline,5,,Italy,-0.5736114337848041,1596
+bond,gbt,raw,baseline,5,,Japan,-1.9160435202553867,1095
+bond,gbt,raw,baseline,5,,United States,-0.3897762408221231,1308
+bond,gbt,raw,cross_sectional,1,,Australia,-5.20744319622888,1699
+bond,gbt,raw,cross_sectional,1,,Canada,-0.17427125582541103,1535
+bond,gbt,raw,cross_sectional,1,,France,-0.7445872341447407,1699
+bond,gbt,raw,cross_sectional,1,,Germany,-0.43601757374910044,1699
+bond,gbt,raw,cross_sectional,1,,Italy,-0.7714682434181185,1697
+bond,gbt,raw,cross_sectional,1,,Japan,-1.8368296234407258,1457
+bond,gbt,raw,cross_sectional,1,,United States,-1.6356346125109131,1585
+bond,gbt,raw,cross_sectional,5,,Australia,-4.133676606070261,1623
+bond,gbt,raw,cross_sectional,5,,Canada,-0.6774842549537974,1209
+bond,gbt,raw,cross_sectional,5,,France,-1.3738559214516894,1600
+bond,gbt,raw,cross_sectional,5,,Germany,-0.5749330022195235,1600
+bond,gbt,raw,cross_sectional,5,,Italy,-0.5119358783675405,1596
+bond,gbt,raw,cross_sectional,5,,Japan,-2.191686417611371,1095
+bond,gbt,raw,cross_sectional,5,,United States,-0.08930817116501102,1308
+bond,gbt,raw,momentum,1,,Australia,-4.564596393878477,1699
+bond,gbt,raw,momentum,1,,Canada,-0.3447246820162014,1535
+bond,gbt,raw,momentum,1,,France,-0.9749480982274576,1699
+bond,gbt,raw,momentum,1,,Germany,-0.6235779213453502,1699
+bond,gbt,raw,momentum,1,,Italy,-0.2678503807069953,1697
+bond,gbt,raw,momentum,1,,Japan,-2.4297157695727565,1457
+bond,gbt,raw,momentum,1,,United States,-0.8470166029077443,1585
+bond,gbt,raw,momentum,5,,Australia,-4.6343088764027796,1623
+bond,gbt,raw,momentum,5,,Canada,-1.1129380220919287,1209
+bond,gbt,raw,momentum,5,,France,-0.79327699143557,1600
+bond,gbt,raw,momentum,5,,Germany,-0.6841631383653177,1600
+bond,gbt,raw,momentum,5,,Italy,-0.8799554983773096,1596
+bond,gbt,raw,momentum,5,,Japan,-1.88699998434216,1095
+bond,gbt,raw,momentum,5,,United States,-0.804779156338128,1308
+bond,gbt,raw,surprise,1,,Australia,-5.533829898627273,1699
+bond,gbt,raw,surprise,1,,Canada,-0.9530079120783078,1535
+bond,gbt,raw,surprise,1,,France,-0.44032155105250775,1699
+bond,gbt,raw,surprise,1,,Germany,-1.1251679065665001,1699
+bond,gbt,raw,surprise,1,,Italy,-0.5457710804668041,1697
+bond,gbt,raw,surprise,1,,Japan,-2.0899906122297933,1457
+bond,gbt,raw,surprise,1,,United States,-0.8818984602304807,1585
+bond,gbt,raw,surprise,5,,Australia,-4.361088039300185,1623
+bond,gbt,raw,surprise,5,,Canada,-0.8178363773885776,1209
+bond,gbt,raw,surprise,5,,France,-0.37325408457984344,1600
+bond,gbt,raw,surprise,5,,Germany,-0.044569043688592144,1600
+bond,gbt,raw,surprise,5,,Italy,-0.7532260631470477,1596
+bond,gbt,raw,surprise,5,,Japan,-1.3627086769780676,1095
+bond,gbt,raw,surprise,5,,United States,-0.378780707072677,1308
+bond,gbt,standardized,all_features,1,,Australia,-4.779290806230518,1699
+bond,gbt,standardized,all_features,1,,Canada,-0.8895454409832001,1535
+bond,gbt,standardized,all_features,1,,France,-0.8687071195683216,1699
+bond,gbt,standardized,all_features,1,,Germany,-1.0845438723245833,1699
+bond,gbt,standardized,all_features,1,,Italy,-0.5004341213297998,1697
+bond,gbt,standardized,all_features,1,,Japan,-2.2168202162120876,1457
+bond,gbt,standardized,all_features,1,,United States,-0.260580821426347,1585
+bond,gbt,standardized,all_features,5,,Australia,-3.8653530310433064,1623
+bond,gbt,standardized,all_features,5,,Canada,-0.584162242951526,1209
+bond,gbt,standardized,all_features,5,,France,-1.2111273075837783,1600
+bond,gbt,standardized,all_features,5,,Germany,-0.288568218468195,1600
+bond,gbt,standardized,all_features,5,,Italy,-0.9552135084616432,1596
+bond,gbt,standardized,all_features,5,,Japan,-1.1260692661335479,1095
+bond,gbt,standardized,all_features,5,,United States,-1.103568641764932,1308
+bond,gbt,standardized,baseline,1,,Australia,-4.6857174285800545,1699
+bond,gbt,standardized,baseline,1,,Canada,-1.1469061461990118,1535
+bond,gbt,standardized,baseline,1,,France,-0.9011406838296667,1699
+bond,gbt,standardized,baseline,1,,Germany,-0.8791231266833128,1699
+bond,gbt,standardized,baseline,1,,Italy,-0.06220198164526425,1697
+bond,gbt,standardized,baseline,1,,Japan,-1.3824620179904035,1457
+bond,gbt,standardized,baseline,1,,United States,-1.2387150079153937,1585
+bond,gbt,standardized,baseline,5,,Australia,-3.9115417065630878,1623
+bond,gbt,standardized,baseline,5,,Canada,-1.110270075142238,1209
+bond,gbt,standardized,baseline,5,,France,-0.9225251487611399,1600
+bond,gbt,standardized,baseline,5,,Germany,-0.528905369377795,1600
+bond,gbt,standardized,baseline,5,,Italy,0.09608703293501399,1596
+bond,gbt,standardized,baseline,5,,Japan,-2.1476758202722426,1095
+bond,gbt,standardized,baseline,5,,United States,-1.4231343457989278,1308
+bond,gbt,standardized,cross_sectional,1,,Australia,-4.177465911395863,1699
+bond,gbt,standardized,cross_sectional,1,,Canada,-0.5079054115072372,1535
+bond,gbt,standardized,cross_sectional,1,,France,-0.8802618991673175,1699
+bond,gbt,standardized,cross_sectional,1,,Germany,-0.23572890546433745,1699
+bond,gbt,standardized,cross_sectional,1,,Italy,-0.6111705885084104,1697
+bond,gbt,standardized,cross_sectional,1,,Japan,-1.2854119717261017,1457
+bond,gbt,standardized,cross_sectional,1,,United States,-1.957708129573397,1585
+bond,gbt,standardized,cross_sectional,5,,Australia,-4.699556930723989,1623
+bond,gbt,standardized,cross_sectional,5,,Canada,-0.7483245671941097,1209
+bond,gbt,standardized,cross_sectional,5,,France,-1.2828096240670954,1600
+bond,gbt,standardized,cross_sectional,5,,Germany,-0.6264611301411628,1600
+bond,gbt,standardized,cross_sectional,5,,Italy,-0.9054027917461981,1596
+bond,gbt,standardized,cross_sectional,5,,Japan,-1.663613499009309,1095
+bond,gbt,standardized,cross_sectional,5,,United States,-1.4866940570805223,1308
+bond,gbt,standardized,momentum,1,,Australia,-4.077725203236252,1699
+bond,gbt,standardized,momentum,1,,Canada,-0.36158711866583343,1535
+bond,gbt,standardized,momentum,1,,France,-0.7013513764629158,1699
+bond,gbt,standardized,momentum,1,,Germany,-0.463102670824016,1699
+bond,gbt,standardized,momentum,1,,Italy,-0.42111524354558183,1697
+bond,gbt,standardized,momentum,1,,Japan,-1.9065727980915963,1457
+bond,gbt,standardized,momentum,1,,United States,-0.21050897336640784,1585
+bond,gbt,standardized,momentum,5,,Australia,-4.131996342582074,1623
+bond,gbt,standardized,momentum,5,,Canada,-0.424893743359311,1209
+bond,gbt,standardized,momentum,5,,France,-0.8079974266852671,1600
+bond,gbt,standardized,momentum,5,,Germany,-0.6135636913400887,1600
+bond,gbt,standardized,momentum,5,,Italy,-0.41762643017618745,1596
+bond,gbt,standardized,momentum,5,,Japan,-1.656380860930152,1095
+bond,gbt,standardized,momentum,5,,United States,-1.0194847208628475,1308
+bond,gbt,standardized,surprise,1,,Australia,-4.9752716306071365,1699
+bond,gbt,standardized,surprise,1,,Canada,-0.720575426703551,1535
+bond,gbt,standardized,surprise,1,,France,-0.732653683345906,1699
+bond,gbt,standardized,surprise,1,,Germany,-1.2821633704031963,1699
+bond,gbt,standardized,surprise,1,,Italy,-0.5456596953309205,1697
+bond,gbt,standardized,surprise,1,,Japan,-2.186452444999991,1457
+bond,gbt,standardized,surprise,1,,United States,-1.1669614065769964,1585
+bond,gbt,standardized,surprise,5,,Australia,-3.3602108788448177,1623
+bond,gbt,standardized,surprise,5,,Canada,-1.247299440155272,1209
+bond,gbt,standardized,surprise,5,,France,-0.4259732725244932,1600
+bond,gbt,standardized,surprise,5,,Germany,0.023442719544601275,1600
+bond,gbt,standardized,surprise,5,,Italy,-0.3717316547046895,1596
+bond,gbt,standardized,surprise,5,,Japan,-2.0946372915306246,1095
+bond,gbt,standardized,surprise,5,,United States,-0.8911111136508678,1308
+bond,gbt,vol_scaled,all_features,1,,Australia,-4.125864922457171,1699
+bond,gbt,vol_scaled,all_features,1,,Canada,-1.0498011757583288,1535
+bond,gbt,vol_scaled,all_features,1,,France,-0.78888027360836,1699
+bond,gbt,vol_scaled,all_features,1,,Germany,-1.1752516882974056,1699
+bond,gbt,vol_scaled,all_features,1,,Italy,-0.13041645700556656,1697
+bond,gbt,vol_scaled,all_features,1,,Japan,-2.404097317809093,1457
+bond,gbt,vol_scaled,all_features,1,,United States,-0.8482754055280355,1585
+bond,gbt,vol_scaled,all_features,5,,Australia,-3.8235742278597815,1623
+bond,gbt,vol_scaled,all_features,5,,Canada,-0.9398858403163176,1209
+bond,gbt,vol_scaled,all_features,5,,France,-1.1682162441609332,1600
+bond,gbt,vol_scaled,all_features,5,,Germany,0.152315678227211,1600
+bond,gbt,vol_scaled,all_features,5,,Italy,-0.8434793963815622,1596
+bond,gbt,vol_scaled,all_features,5,,Japan,-1.502808432181775,1095
+bond,gbt,vol_scaled,all_features,5,,United States,-0.7269823641787204,1308
+bond,gbt,vol_scaled,baseline,1,,Australia,-5.163281976379474,1699
+bond,gbt,vol_scaled,baseline,1,,Canada,-0.39982200426266,1535
+bond,gbt,vol_scaled,baseline,1,,France,-0.3433544740518911,1699
+bond,gbt,vol_scaled,baseline,1,,Germany,-0.8209868262856266,1699
+bond,gbt,vol_scaled,baseline,1,,Italy,-0.4160480346791869,1697
+bond,gbt,vol_scaled,baseline,1,,Japan,-1.4263058032145146,1457
+bond,gbt,vol_scaled,baseline,1,,United States,-1.7926404207746702,1585
+bond,gbt,vol_scaled,baseline,5,,Australia,-4.308323377679867,1623
+bond,gbt,vol_scaled,baseline,5,,Canada,-1.2537754428201837,1209
+bond,gbt,vol_scaled,baseline,5,,France,-0.30734356928135925,1600
+bond,gbt,vol_scaled,baseline,5,,Germany,-0.576210415325198,1600
+bond,gbt,vol_scaled,baseline,5,,Italy,-0.5698836239053318,1596
+bond,gbt,vol_scaled,baseline,5,,Japan,-1.095493507384274,1095
+bond,gbt,vol_scaled,baseline,5,,United States,-0.3301931442676646,1308
+bond,gbt,vol_scaled,cross_sectional,1,,Australia,-4.539650343101482,1699
+bond,gbt,vol_scaled,cross_sectional,1,,Canada,-1.0399847839840883,1535
+bond,gbt,vol_scaled,cross_sectional,1,,France,-0.9590507464509793,1699
+bond,gbt,vol_scaled,cross_sectional,1,,Germany,-0.20158041334843876,1699
+bond,gbt,vol_scaled,cross_sectional,1,,Italy,-0.8160306939517155,1697
+bond,gbt,vol_scaled,cross_sectional,1,,Japan,-1.2131358797264031,1457
+bond,gbt,vol_scaled,cross_sectional,1,,United States,-1.0626075336730196,1585
+bond,gbt,vol_scaled,cross_sectional,5,,Australia,-4.089833665248238,1623
+bond,gbt,vol_scaled,cross_sectional,5,,Canada,-1.3482291857588342,1209
+bond,gbt,vol_scaled,cross_sectional,5,,France,-0.9514925158953809,1600
+bond,gbt,vol_scaled,cross_sectional,5,,Germany,-0.34822936486142736,1600
+bond,gbt,vol_scaled,cross_sectional,5,,Italy,-0.6634704647543878,1596
+bond,gbt,vol_scaled,cross_sectional,5,,Japan,-2.4407540894975783,1095
+bond,gbt,vol_scaled,cross_sectional,5,,United States,-1.0316455824100104,1308
+bond,gbt,vol_scaled,momentum,1,,Australia,-4.5889335337548465,1699
+bond,gbt,vol_scaled,momentum,1,,Canada,0.13150750539436892,1535
+bond,gbt,vol_scaled,momentum,1,,France,-0.7436143265884403,1699
+bond,gbt,vol_scaled,momentum,1,,Germany,-0.7183986685773671,1699
+bond,gbt,vol_scaled,momentum,1,,Italy,-0.3104261288175168,1697
+bond,gbt,vol_scaled,momentum,1,,Japan,-1.2024042602402691,1457
+bond,gbt,vol_scaled,momentum,1,,United States,-0.28267882849350373,1585
+bond,gbt,vol_scaled,momentum,5,,Australia,-3.8405629147518576,1623
+bond,gbt,vol_scaled,momentum,5,,Canada,-1.3106870878870482,1209
+bond,gbt,vol_scaled,momentum,5,,France,-0.7360296233387948,1600
+bond,gbt,vol_scaled,momentum,5,,Germany,-0.35716839346976925,1600
+bond,gbt,vol_scaled,momentum,5,,Italy,-0.6271367864571977,1596
+bond,gbt,vol_scaled,momentum,5,,Japan,-1.321801233825096,1095
+bond,gbt,vol_scaled,momentum,5,,United States,-0.9145555556917362,1308
+bond,gbt,vol_scaled,surprise,1,,Australia,-4.763528165759771,1699
+bond,gbt,vol_scaled,surprise,1,,Canada,-0.6094291413059235,1535
+bond,gbt,vol_scaled,surprise,1,,France,-0.6962217979791544,1699
+bond,gbt,vol_scaled,surprise,1,,Germany,-0.6197159406532922,1699
+bond,gbt,vol_scaled,surprise,1,,Italy,-0.9786064562734869,1697
+bond,gbt,vol_scaled,surprise,1,,Japan,-1.3278363710056629,1457
+bond,gbt,vol_scaled,surprise,1,,United States,-0.7648857525120822,1585
+bond,gbt,vol_scaled,surprise,5,,Australia,-3.4568504761539542,1623
+bond,gbt,vol_scaled,surprise,5,,Canada,-1.1545145953276226,1209
+bond,gbt,vol_scaled,surprise,5,,France,0.00362621855150083,1600
+bond,gbt,vol_scaled,surprise,5,,Germany,-0.24257755828993618,1600
+bond,gbt,vol_scaled,surprise,5,,Italy,-0.5139420657018958,1596
+bond,gbt,vol_scaled,surprise,5,,Japan,-1.175421286922805,1095
+bond,gbt,vol_scaled,surprise,5,,United States,-0.7178044882208461,1308
+bond,penalized,raw,all_features,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,raw,all_features,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,raw,all_features,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,raw,all_features,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,raw,all_features,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,raw,all_features,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,raw,all_features,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,raw,all_features,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,raw,all_features,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,raw,all_features,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,raw,all_features,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,raw,all_features,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,raw,all_features,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,raw,all_features,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,raw,all_features,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,raw,all_features,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,raw,all_features,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,raw,all_features,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,raw,all_features,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,raw,all_features,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,raw,all_features,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,raw,all_features,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,raw,all_features,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,raw,all_features,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,raw,all_features,5,elastic_net,Germany,0.04162543915515545,1600
+bond,penalized,raw,all_features,5,elastic_net,Italy,0.28034181004705355,1596
+bond,penalized,raw,all_features,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,raw,all_features,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,raw,all_features,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,raw,all_features,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,raw,all_features,5,lasso,France,0.13179215960670576,1600
+bond,penalized,raw,all_features,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,raw,all_features,5,lasso,Italy,0.3240256238325395,1596
+bond,penalized,raw,all_features,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,raw,all_features,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,raw,all_features,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,raw,all_features,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,raw,all_features,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,raw,all_features,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,raw,all_features,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,raw,all_features,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,raw,all_features,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,raw,baseline,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,raw,baseline,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,raw,baseline,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,raw,baseline,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,raw,baseline,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,raw,baseline,1,elastic_net,Japan,0.1902718132485563,1457
+bond,penalized,raw,baseline,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,raw,baseline,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,raw,baseline,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,raw,baseline,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,raw,baseline,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,raw,baseline,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,raw,baseline,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,raw,baseline,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,raw,baseline,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,raw,baseline,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,raw,baseline,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,raw,baseline,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,raw,baseline,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,raw,baseline,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,raw,baseline,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,raw,baseline,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,raw,baseline,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,raw,baseline,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,raw,baseline,5,elastic_net,Germany,0.04162543915515545,1600
+bond,penalized,raw,baseline,5,elastic_net,Italy,0.33107225996220535,1596
+bond,penalized,raw,baseline,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,raw,baseline,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,raw,baseline,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,raw,baseline,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,raw,baseline,5,lasso,France,0.13179215960670576,1600
+bond,penalized,raw,baseline,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,raw,baseline,5,lasso,Italy,0.33107225996220535,1596
+bond,penalized,raw,baseline,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,raw,baseline,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,raw,baseline,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,raw,baseline,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,raw,baseline,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,raw,baseline,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,raw,baseline,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,raw,baseline,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,raw,baseline,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,raw,cross_sectional,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,raw,cross_sectional,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,raw,cross_sectional,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,raw,cross_sectional,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,raw,cross_sectional,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,raw,cross_sectional,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,raw,cross_sectional,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,raw,cross_sectional,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,raw,cross_sectional,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,raw,cross_sectional,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,raw,cross_sectional,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,raw,cross_sectional,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,raw,cross_sectional,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,raw,cross_sectional,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,raw,cross_sectional,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,raw,cross_sectional,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,raw,cross_sectional,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,raw,cross_sectional,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,raw,cross_sectional,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,raw,cross_sectional,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,raw,cross_sectional,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,raw,cross_sectional,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,raw,cross_sectional,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,raw,cross_sectional,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,raw,cross_sectional,5,elastic_net,Germany,0.04162543915515545,1600
+bond,penalized,raw,cross_sectional,5,elastic_net,Italy,0.33107225996220535,1596
+bond,penalized,raw,cross_sectional,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,raw,cross_sectional,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,raw,cross_sectional,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,raw,cross_sectional,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,raw,cross_sectional,5,lasso,France,0.13179215960670576,1600
+bond,penalized,raw,cross_sectional,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,raw,cross_sectional,5,lasso,Italy,0.33107225996220535,1596
+bond,penalized,raw,cross_sectional,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,raw,cross_sectional,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,raw,cross_sectional,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,raw,cross_sectional,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,raw,cross_sectional,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,raw,cross_sectional,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,raw,cross_sectional,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,raw,cross_sectional,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,raw,cross_sectional,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,raw,momentum,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,raw,momentum,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,raw,momentum,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,raw,momentum,1,elastic_net,Germany,-0.17837253398898054,1699
+bond,penalized,raw,momentum,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,raw,momentum,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,raw,momentum,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,raw,momentum,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,raw,momentum,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,raw,momentum,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,raw,momentum,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,raw,momentum,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,raw,momentum,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,raw,momentum,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,raw,momentum,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,raw,momentum,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,raw,momentum,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,raw,momentum,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,raw,momentum,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,raw,momentum,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,raw,momentum,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,raw,momentum,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,raw,momentum,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,raw,momentum,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,raw,momentum,5,elastic_net,Germany,0.04162543915515545,1600
+bond,penalized,raw,momentum,5,elastic_net,Italy,0.3880118416269268,1596
+bond,penalized,raw,momentum,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,raw,momentum,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,raw,momentum,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,raw,momentum,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,raw,momentum,5,lasso,France,0.13179215960670576,1600
+bond,penalized,raw,momentum,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,raw,momentum,5,lasso,Italy,0.3880118416269268,1596
+bond,penalized,raw,momentum,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,raw,momentum,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,raw,momentum,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,raw,momentum,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,raw,momentum,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,raw,momentum,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,raw,momentum,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,raw,momentum,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,raw,momentum,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,raw,surprise,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,raw,surprise,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,raw,surprise,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,raw,surprise,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,raw,surprise,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,raw,surprise,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,raw,surprise,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,raw,surprise,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,raw,surprise,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,raw,surprise,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,raw,surprise,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,raw,surprise,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,raw,surprise,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,raw,surprise,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,raw,surprise,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,raw,surprise,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,raw,surprise,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,raw,surprise,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,raw,surprise,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,raw,surprise,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,raw,surprise,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,raw,surprise,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,raw,surprise,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,raw,surprise,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,raw,surprise,5,elastic_net,Germany,0.03113502065854193,1600
+bond,penalized,raw,surprise,5,elastic_net,Italy,0.2993007892101387,1596
+bond,penalized,raw,surprise,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,raw,surprise,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,raw,surprise,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,raw,surprise,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,raw,surprise,5,lasso,France,0.13179215960670576,1600
+bond,penalized,raw,surprise,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,raw,surprise,5,lasso,Italy,0.33107225996220535,1596
+bond,penalized,raw,surprise,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,raw,surprise,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,raw,surprise,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,raw,surprise,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,raw,surprise,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,raw,surprise,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,raw,surprise,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,raw,surprise,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,raw,surprise,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,standardized,all_features,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,all_features,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,all_features,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,standardized,all_features,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,all_features,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,standardized,all_features,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,standardized,all_features,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,standardized,all_features,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,all_features,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,all_features,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,standardized,all_features,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,all_features,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,standardized,all_features,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,standardized,all_features,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,standardized,all_features,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,all_features,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,all_features,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,standardized,all_features,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,all_features,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,standardized,all_features,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,standardized,all_features,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,standardized,all_features,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,all_features,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,all_features,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,standardized,all_features,5,elastic_net,Germany,0.04162543915515545,1600
+bond,penalized,standardized,all_features,5,elastic_net,Italy,0.22207769520913395,1596
+bond,penalized,standardized,all_features,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,standardized,all_features,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,standardized,all_features,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,all_features,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,all_features,5,lasso,France,0.13179215960670576,1600
+bond,penalized,standardized,all_features,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,standardized,all_features,5,lasso,Italy,0.3116592401674415,1596
+bond,penalized,standardized,all_features,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,standardized,all_features,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,standardized,all_features,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,all_features,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,all_features,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,standardized,all_features,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,standardized,all_features,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,standardized,all_features,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,standardized,all_features,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,standardized,baseline,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,baseline,1,elastic_net,Canada,-0.8459439055266139,1535
+bond,penalized,standardized,baseline,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,standardized,baseline,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,baseline,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,standardized,baseline,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,standardized,baseline,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,standardized,baseline,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,baseline,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,baseline,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,standardized,baseline,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,baseline,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,standardized,baseline,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,standardized,baseline,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,standardized,baseline,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,baseline,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,baseline,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,standardized,baseline,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,baseline,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,standardized,baseline,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,standardized,baseline,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,standardized,baseline,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,baseline,5,elastic_net,Canada,-0.3872564624469807,1209
+bond,penalized,standardized,baseline,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,standardized,baseline,5,elastic_net,Germany,0.08414098668275208,1600
+bond,penalized,standardized,baseline,5,elastic_net,Italy,0.130481012028155,1596
+bond,penalized,standardized,baseline,5,elastic_net,Japan,0.3446938303417976,1095
+bond,penalized,standardized,baseline,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,standardized,baseline,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,baseline,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,baseline,5,lasso,France,0.13179215960670576,1600
+bond,penalized,standardized,baseline,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,standardized,baseline,5,lasso,Italy,0.1988210648225044,1596
+bond,penalized,standardized,baseline,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,standardized,baseline,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,standardized,baseline,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,baseline,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,baseline,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,standardized,baseline,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,standardized,baseline,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,standardized,baseline,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,standardized,baseline,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,standardized,cross_sectional,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,cross_sectional,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,cross_sectional,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,standardized,cross_sectional,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,cross_sectional,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,standardized,cross_sectional,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,standardized,cross_sectional,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,standardized,cross_sectional,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,cross_sectional,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,cross_sectional,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,standardized,cross_sectional,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,cross_sectional,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,standardized,cross_sectional,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,standardized,cross_sectional,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,standardized,cross_sectional,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,cross_sectional,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,cross_sectional,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,standardized,cross_sectional,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,cross_sectional,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,standardized,cross_sectional,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,standardized,cross_sectional,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,standardized,cross_sectional,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,cross_sectional,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,cross_sectional,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,standardized,cross_sectional,5,elastic_net,Germany,0.04162543915515545,1600
+bond,penalized,standardized,cross_sectional,5,elastic_net,Italy,0.3462857881689281,1596
+bond,penalized,standardized,cross_sectional,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,standardized,cross_sectional,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,standardized,cross_sectional,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,cross_sectional,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,cross_sectional,5,lasso,France,0.13179215960670576,1600
+bond,penalized,standardized,cross_sectional,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,standardized,cross_sectional,5,lasso,Italy,0.33107225996220535,1596
+bond,penalized,standardized,cross_sectional,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,standardized,cross_sectional,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,standardized,cross_sectional,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,cross_sectional,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,cross_sectional,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,standardized,cross_sectional,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,standardized,cross_sectional,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,standardized,cross_sectional,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,standardized,cross_sectional,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,standardized,momentum,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,momentum,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,momentum,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,standardized,momentum,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,momentum,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,standardized,momentum,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,standardized,momentum,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,standardized,momentum,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,momentum,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,momentum,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,standardized,momentum,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,momentum,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,standardized,momentum,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,standardized,momentum,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,standardized,momentum,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,momentum,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,momentum,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,standardized,momentum,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,momentum,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,standardized,momentum,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,standardized,momentum,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,standardized,momentum,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,momentum,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,momentum,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,standardized,momentum,5,elastic_net,Germany,0.04162543915515545,1600
+bond,penalized,standardized,momentum,5,elastic_net,Italy,0.34541915357417713,1596
+bond,penalized,standardized,momentum,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,standardized,momentum,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,standardized,momentum,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,momentum,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,momentum,5,lasso,France,0.13179215960670576,1600
+bond,penalized,standardized,momentum,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,standardized,momentum,5,lasso,Italy,0.3880118416269268,1596
+bond,penalized,standardized,momentum,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,standardized,momentum,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,standardized,momentum,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,momentum,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,momentum,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,standardized,momentum,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,standardized,momentum,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,standardized,momentum,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,standardized,momentum,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,standardized,surprise,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,surprise,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,surprise,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,standardized,surprise,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,surprise,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,standardized,surprise,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,standardized,surprise,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,standardized,surprise,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,surprise,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,surprise,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,standardized,surprise,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,surprise,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,standardized,surprise,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,standardized,surprise,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,standardized,surprise,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,standardized,surprise,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,standardized,surprise,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,standardized,surprise,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,standardized,surprise,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,standardized,surprise,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,standardized,surprise,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,standardized,surprise,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,surprise,5,elastic_net,Canada,-0.5869232402969824,1209
+bond,penalized,standardized,surprise,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,standardized,surprise,5,elastic_net,Germany,-0.09526939023581968,1600
+bond,penalized,standardized,surprise,5,elastic_net,Italy,0.25340277613470547,1596
+bond,penalized,standardized,surprise,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,standardized,surprise,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,standardized,surprise,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,surprise,5,lasso,Canada,-0.37111490864644997,1209
+bond,penalized,standardized,surprise,5,lasso,France,0.13179215960670576,1600
+bond,penalized,standardized,surprise,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,standardized,surprise,5,lasso,Italy,0.33107225996220535,1596
+bond,penalized,standardized,surprise,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,standardized,surprise,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,standardized,surprise,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,standardized,surprise,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,standardized,surprise,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,standardized,surprise,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,standardized,surprise,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,standardized,surprise,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,standardized,surprise,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,all_features,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,all_features,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,all_features,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,all_features,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,all_features,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,all_features,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,all_features,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,all_features,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,all_features,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,all_features,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,all_features,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,all_features,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,all_features,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,all_features,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,all_features,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,all_features,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,all_features,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,all_features,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,all_features,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,all_features,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,all_features,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,all_features,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,all_features,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,all_features,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,all_features,5,elastic_net,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,all_features,5,elastic_net,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,all_features,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,all_features,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,all_features,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,all_features,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,all_features,5,lasso,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,all_features,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,all_features,5,lasso,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,all_features,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,all_features,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,all_features,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,all_features,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,all_features,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,all_features,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,all_features,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,all_features,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,all_features,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,baseline,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,baseline,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,baseline,1,elastic_net,France,-0.08530952201180729,1699
+bond,penalized,vol_scaled,baseline,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,baseline,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,baseline,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,baseline,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,baseline,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,baseline,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,baseline,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,baseline,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,baseline,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,baseline,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,baseline,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,baseline,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,baseline,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,baseline,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,baseline,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,baseline,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,baseline,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,baseline,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,baseline,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,baseline,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,baseline,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,baseline,5,elastic_net,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,baseline,5,elastic_net,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,baseline,5,elastic_net,Japan,0.33794067712119596,1095
+bond,penalized,vol_scaled,baseline,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,baseline,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,baseline,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,baseline,5,lasso,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,baseline,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,baseline,5,lasso,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,baseline,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,baseline,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,baseline,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,baseline,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,baseline,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,baseline,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,baseline,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,baseline,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,baseline,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,cross_sectional,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,cross_sectional,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,cross_sectional,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,cross_sectional,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,cross_sectional,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,cross_sectional,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,cross_sectional,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,cross_sectional,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,cross_sectional,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,cross_sectional,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,cross_sectional,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,cross_sectional,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,cross_sectional,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,cross_sectional,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,cross_sectional,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,cross_sectional,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,cross_sectional,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,cross_sectional,5,elastic_net,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,cross_sectional,5,elastic_net,Italy,0.3462857881689281,1596
+bond,penalized,vol_scaled,cross_sectional,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,cross_sectional,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,cross_sectional,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,cross_sectional,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,cross_sectional,5,lasso,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,cross_sectional,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,cross_sectional,5,lasso,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,cross_sectional,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,cross_sectional,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,momentum,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,momentum,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,momentum,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,momentum,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,momentum,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,momentum,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,momentum,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,momentum,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,momentum,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,momentum,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,momentum,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,momentum,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,momentum,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,momentum,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,momentum,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,momentum,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,momentum,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,momentum,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,momentum,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,momentum,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,momentum,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,momentum,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,momentum,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,momentum,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,momentum,5,elastic_net,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,momentum,5,elastic_net,Italy,0.3880118416269268,1596
+bond,penalized,vol_scaled,momentum,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,momentum,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,momentum,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,momentum,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,momentum,5,lasso,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,momentum,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,momentum,5,lasso,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,momentum,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,momentum,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,momentum,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,momentum,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,momentum,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,momentum,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,momentum,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,momentum,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,momentum,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,surprise,1,elastic_net,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,surprise,1,elastic_net,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,surprise,1,elastic_net,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,surprise,1,elastic_net,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,surprise,1,elastic_net,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,surprise,1,elastic_net,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,surprise,1,elastic_net,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,surprise,1,lasso,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,surprise,1,lasso,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,surprise,1,lasso,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,surprise,1,lasso,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,surprise,1,lasso,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,surprise,1,lasso,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,surprise,1,lasso,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,surprise,1,relaxed_lasso,Australia,-0.32795361211405627,1699
+bond,penalized,vol_scaled,surprise,1,relaxed_lasso,Canada,-0.6634785091240826,1535
+bond,penalized,vol_scaled,surprise,1,relaxed_lasso,France,-0.07843856710449883,1699
+bond,penalized,vol_scaled,surprise,1,relaxed_lasso,Germany,-0.1750027609840597,1699
+bond,penalized,vol_scaled,surprise,1,relaxed_lasso,Italy,0.32646945744726147,1697
+bond,penalized,vol_scaled,surprise,1,relaxed_lasso,Japan,0.2854911360617063,1457
+bond,penalized,vol_scaled,surprise,1,relaxed_lasso,United States,-0.08653429547344146,1585
+bond,penalized,vol_scaled,surprise,5,elastic_net,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,surprise,5,elastic_net,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,surprise,5,elastic_net,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,surprise,5,elastic_net,Germany,0.010883863559657932,1600
+bond,penalized,vol_scaled,surprise,5,elastic_net,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,surprise,5,elastic_net,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,surprise,5,elastic_net,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,surprise,5,lasso,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,surprise,5,lasso,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,surprise,5,lasso,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,surprise,5,lasso,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,surprise,5,lasso,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,surprise,5,lasso,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,surprise,5,lasso,United States,-0.03195124538587831,1308
+bond,penalized,vol_scaled,surprise,5,relaxed_lasso,Australia,-0.6001235754251364,1623
+bond,penalized,vol_scaled,surprise,5,relaxed_lasso,Canada,-0.2993907933804413,1209
+bond,penalized,vol_scaled,surprise,5,relaxed_lasso,France,0.13179215960670576,1600
+bond,penalized,vol_scaled,surprise,5,relaxed_lasso,Germany,0.04162543915515545,1600
+bond,penalized,vol_scaled,surprise,5,relaxed_lasso,Italy,0.33107225996220535,1596
+bond,penalized,vol_scaled,surprise,5,relaxed_lasso,Japan,0.3617463798201391,1095
+bond,penalized,vol_scaled,surprise,5,relaxed_lasso,United States,-0.03195124538587831,1308
+bond,rf,raw,all_features,1,,Australia,-4.155743429018259,1699
+bond,rf,raw,all_features,1,,Canada,-0.2248325892733715,1535
+bond,rf,raw,all_features,1,,France,-1.0707958200618206,1699
+bond,rf,raw,all_features,1,,Germany,-0.2842086626162934,1699
+bond,rf,raw,all_features,1,,Italy,-0.39584184217646634,1697
+bond,rf,raw,all_features,1,,Japan,-0.8371979051292255,1457
+bond,rf,raw,all_features,1,,United States,-0.3416866453568035,1585
+bond,rf,raw,all_features,5,,Australia,-3.5301937929573555,1623
+bond,rf,raw,all_features,5,,Canada,-0.7060220410750558,1209
+bond,rf,raw,all_features,5,,France,-0.9007457736145298,1600
+bond,rf,raw,all_features,5,,Germany,-0.007828201071319247,1600
+bond,rf,raw,all_features,5,,Italy,-0.9426085098964655,1596
+bond,rf,raw,all_features,5,,Japan,-1.1260325668206752,1095
+bond,rf,raw,all_features,5,,United States,-0.3550793490364128,1308
+bond,rf,raw,baseline,1,,Australia,-4.495634949764839,1699
+bond,rf,raw,baseline,1,,Canada,-0.4949239852071639,1535
+bond,rf,raw,baseline,1,,France,-0.7991413688898006,1699
+bond,rf,raw,baseline,1,,Germany,-0.6767122256600525,1699
+bond,rf,raw,baseline,1,,Italy,-0.5518517858663395,1697
+bond,rf,raw,baseline,1,,Japan,-1.3410197486030777,1457
+bond,rf,raw,baseline,1,,United States,-1.1009755358379352,1585
+bond,rf,raw,baseline,5,,Australia,-3.7719781512479025,1623
+bond,rf,raw,baseline,5,,Canada,-0.25310489079309806,1209
+bond,rf,raw,baseline,5,,France,-0.6366670208254581,1600
+bond,rf,raw,baseline,5,,Germany,-0.23585638277411333,1600
+bond,rf,raw,baseline,5,,Italy,-0.7286294459295855,1596
+bond,rf,raw,baseline,5,,Japan,-1.5470818926280927,1095
+bond,rf,raw,baseline,5,,United States,-0.3624075478181646,1308
+bond,rf,raw,cross_sectional,1,,Australia,-4.541432525304293,1699
+bond,rf,raw,cross_sectional,1,,Canada,-0.12878720830847482,1535
+bond,rf,raw,cross_sectional,1,,France,-1.0587472035798555,1699
+bond,rf,raw,cross_sectional,1,,Germany,-0.6030008483963573,1699
+bond,rf,raw,cross_sectional,1,,Italy,-0.38853301802089824,1697
+bond,rf,raw,cross_sectional,1,,Japan,-1.3066961189509132,1457
+bond,rf,raw,cross_sectional,1,,United States,-0.8587980412716535,1585
+bond,rf,raw,cross_sectional,5,,Australia,-3.480792162060994,1623
+bond,rf,raw,cross_sectional,5,,Canada,-0.6288545708359227,1209
+bond,rf,raw,cross_sectional,5,,France,-0.56162854857942,1600
+bond,rf,raw,cross_sectional,5,,Germany,-0.36317543121123974,1600
+bond,rf,raw,cross_sectional,5,,Italy,-0.8588632733903719,1596
+bond,rf,raw,cross_sectional,5,,Japan,-1.3994293640072344,1095
+bond,rf,raw,cross_sectional,5,,United States,-0.03848797594417696,1308
+bond,rf,raw,momentum,1,,Australia,-4.738422238211723,1699
+bond,rf,raw,momentum,1,,Canada,-0.44550120377518465,1535
+bond,rf,raw,momentum,1,,France,-0.4177936401890706,1699
+bond,rf,raw,momentum,1,,Germany,-0.7429974213451275,1699
+bond,rf,raw,momentum,1,,Italy,-0.29033039480429995,1697
+bond,rf,raw,momentum,1,,Japan,-1.5983666722802654,1457
+bond,rf,raw,momentum,1,,United States,-0.30814565138689154,1585
+bond,rf,raw,momentum,5,,Australia,-3.6765480132656143,1623
+bond,rf,raw,momentum,5,,Canada,-0.5047115195022296,1209
+bond,rf,raw,momentum,5,,France,-0.6932653677990327,1600
+bond,rf,raw,momentum,5,,Germany,-0.2885784412152275,1600
+bond,rf,raw,momentum,5,,Italy,-0.6374050635156095,1596
+bond,rf,raw,momentum,5,,Japan,-1.2658091813030101,1095
+bond,rf,raw,momentum,5,,United States,-0.6604412365051241,1308
+bond,rf,raw,surprise,1,,Australia,-4.851179528892678,1699
+bond,rf,raw,surprise,1,,Canada,-0.9609637894127762,1535
+bond,rf,raw,surprise,1,,France,-0.7393186045925615,1699
+bond,rf,raw,surprise,1,,Germany,-1.2532363498381562,1699
+bond,rf,raw,surprise,1,,Italy,-1.1893862889870854,1697
+bond,rf,raw,surprise,1,,Japan,-0.9750517350203153,1457
+bond,rf,raw,surprise,1,,United States,-0.8224800849972174,1585
+bond,rf,raw,surprise,5,,Australia,-3.3072182446296634,1623
+bond,rf,raw,surprise,5,,Canada,-0.9644548007339894,1209
+bond,rf,raw,surprise,5,,France,-0.45990551265447716,1600
+bond,rf,raw,surprise,5,,Germany,-0.1860057959699702,1600
+bond,rf,raw,surprise,5,,Italy,-0.6580569510972751,1596
+bond,rf,raw,surprise,5,,Japan,-1.1831424292711699,1095
+bond,rf,raw,surprise,5,,United States,-0.06712581163047662,1308
+bond,rf,standardized,all_features,1,,Australia,-4.182787760187846,1699
+bond,rf,standardized,all_features,1,,Canada,-0.573544531898757,1535
+bond,rf,standardized,all_features,1,,France,-0.6485935280073031,1699
+bond,rf,standardized,all_features,1,,Germany,-0.2627569699996762,1699
+bond,rf,standardized,all_features,1,,Italy,-0.25440869124681054,1697
+bond,rf,standardized,all_features,1,,Japan,-1.0472383253675277,1457
+bond,rf,standardized,all_features,1,,United States,-1.2040786774556422,1585
+bond,rf,standardized,all_features,5,,Australia,-3.685180434630779,1623
+bond,rf,standardized,all_features,5,,Canada,-1.0357510787173232,1209
+bond,rf,standardized,all_features,5,,France,-0.538957826577887,1600
+bond,rf,standardized,all_features,5,,Germany,-0.22152892144856878,1600
+bond,rf,standardized,all_features,5,,Italy,-0.6931499045069178,1596
+bond,rf,standardized,all_features,5,,Japan,-0.7917316054006216,1095
+bond,rf,standardized,all_features,5,,United States,-0.9255915949205498,1308
+bond,rf,standardized,baseline,1,,Australia,-4.05911120804878,1699
+bond,rf,standardized,baseline,1,,Canada,-0.6148334945671923,1535
+bond,rf,standardized,baseline,1,,France,-0.5481980762964391,1699
+bond,rf,standardized,baseline,1,,Germany,-0.868510381466192,1699
+bond,rf,standardized,baseline,1,,Italy,-0.6221423385084607,1697
+bond,rf,standardized,baseline,1,,Japan,-1.7104182300509239,1457
+bond,rf,standardized,baseline,1,,United States,-1.0808996707798906,1585
+bond,rf,standardized,baseline,5,,Australia,-3.467107107091494,1623
+bond,rf,standardized,baseline,5,,Canada,-0.710582025001883,1209
+bond,rf,standardized,baseline,5,,France,-0.5112543253393766,1600
+bond,rf,standardized,baseline,5,,Germany,-0.41140216156755754,1600
+bond,rf,standardized,baseline,5,,Italy,-0.15045657087557096,1596
+bond,rf,standardized,baseline,5,,Japan,-1.89805221467654,1095
+bond,rf,standardized,baseline,5,,United States,-0.7141633202793333,1308
+bond,rf,standardized,cross_sectional,1,,Australia,-4.307798437588198,1699
+bond,rf,standardized,cross_sectional,1,,Canada,-0.32006590911646354,1535
+bond,rf,standardized,cross_sectional,1,,France,-1.0744746365708173,1699
+bond,rf,standardized,cross_sectional,1,,Germany,-0.7819036358606397,1699
+bond,rf,standardized,cross_sectional,1,,Italy,-0.15617982730980245,1697
+bond,rf,standardized,cross_sectional,1,,Japan,-2.268944491419767,1457
+bond,rf,standardized,cross_sectional,1,,United States,-1.5557013634795969,1585
+bond,rf,standardized,cross_sectional,5,,Australia,-3.6640826487571587,1623
+bond,rf,standardized,cross_sectional,5,,Canada,-1.3153554240999994,1209
+bond,rf,standardized,cross_sectional,5,,France,-1.0283074926634557,1600
+bond,rf,standardized,cross_sectional,5,,Germany,-0.702016468534193,1600
+bond,rf,standardized,cross_sectional,5,,Italy,-0.4748147688909153,1596
+bond,rf,standardized,cross_sectional,5,,Japan,-1.5786175553680637,1095
+bond,rf,standardized,cross_sectional,5,,United States,-1.4810540977915287,1308
+bond,rf,standardized,momentum,1,,Australia,-3.962970354040282,1699
+bond,rf,standardized,momentum,1,,Canada,-1.2875818595199064,1535
+bond,rf,standardized,momentum,1,,France,-0.7859449364968983,1699
+bond,rf,standardized,momentum,1,,Germany,-0.6949120348850282,1699
+bond,rf,standardized,momentum,1,,Italy,-0.6954979038102771,1697
+bond,rf,standardized,momentum,1,,Japan,-1.3108261560042205,1457
+bond,rf,standardized,momentum,1,,United States,-0.5319476785031696,1585
+bond,rf,standardized,momentum,5,,Australia,-3.0680664023165005,1623
+bond,rf,standardized,momentum,5,,Canada,-0.5514183568403312,1209
+bond,rf,standardized,momentum,5,,France,-0.47879404219702054,1600
+bond,rf,standardized,momentum,5,,Germany,-0.14602492153030866,1600
+bond,rf,standardized,momentum,5,,Italy,-0.7197375663426887,1596
+bond,rf,standardized,momentum,5,,Japan,-0.7499802589617324,1095
+bond,rf,standardized,momentum,5,,United States,-1.1461462221911187,1308
+bond,rf,standardized,surprise,1,,Australia,-4.196972410577674,1699
+bond,rf,standardized,surprise,1,,Canada,-0.33172347012626496,1535
+bond,rf,standardized,surprise,1,,France,-0.747835969101999,1699
+bond,rf,standardized,surprise,1,,Germany,-0.6952892505692063,1699
+bond,rf,standardized,surprise,1,,Italy,-0.4165145981116558,1697
+bond,rf,standardized,surprise,1,,Japan,-1.5515863528460927,1457
+bond,rf,standardized,surprise,1,,United States,-0.8162637711248261,1585
+bond,rf,standardized,surprise,5,,Australia,-3.5482948919568926,1623
+bond,rf,standardized,surprise,5,,Canada,-0.7905287939739825,1209
+bond,rf,standardized,surprise,5,,France,-0.33343763499360013,1600
+bond,rf,standardized,surprise,5,,Germany,-0.18386694794070693,1600
+bond,rf,standardized,surprise,5,,Italy,-0.4944553753471967,1596
+bond,rf,standardized,surprise,5,,Japan,-1.2249867306057927,1095
+bond,rf,standardized,surprise,5,,United States,-1.04406089249183,1308
+bond,rf,vol_scaled,all_features,1,,Australia,-4.480849339788329,1699
+bond,rf,vol_scaled,all_features,1,,Canada,-0.8215649678387007,1535
+bond,rf,vol_scaled,all_features,1,,France,-0.6036809905825107,1699
+bond,rf,vol_scaled,all_features,1,,Germany,-0.453397939279258,1699
+bond,rf,vol_scaled,all_features,1,,Italy,-0.21465709509501438,1697
+bond,rf,vol_scaled,all_features,1,,Japan,-0.9677389731467309,1457
+bond,rf,vol_scaled,all_features,1,,United States,-0.31078567705657506,1585
+bond,rf,vol_scaled,all_features,5,,Australia,-3.145799136619495,1623
+bond,rf,vol_scaled,all_features,5,,Canada,-0.9998980877649768,1209
+bond,rf,vol_scaled,all_features,5,,France,-0.6950205247385767,1600
+bond,rf,vol_scaled,all_features,5,,Germany,-0.17885218819619694,1600
+bond,rf,vol_scaled,all_features,5,,Italy,-0.608361771283411,1596
+bond,rf,vol_scaled,all_features,5,,Japan,-0.6630485010532304,1095
+bond,rf,vol_scaled,all_features,5,,United States,-0.7890374451612653,1308
+bond,rf,vol_scaled,baseline,1,,Australia,-4.488522101919365,1699
+bond,rf,vol_scaled,baseline,1,,Canada,-0.5523802797806496,1535
+bond,rf,vol_scaled,baseline,1,,France,-0.40122526088071053,1699
+bond,rf,vol_scaled,baseline,1,,Germany,-0.36287709060459533,1699
+bond,rf,vol_scaled,baseline,1,,Italy,-0.5771815643305502,1697
+bond,rf,vol_scaled,baseline,1,,Japan,-1.1294415824142856,1457
+bond,rf,vol_scaled,baseline,1,,United States,-1.1322026196923174,1585
+bond,rf,vol_scaled,baseline,5,,Australia,-3.402890135850603,1623
+bond,rf,vol_scaled,baseline,5,,Canada,-1.0938609644199606,1209
+bond,rf,vol_scaled,baseline,5,,France,-0.38080751162932497,1600
+bond,rf,vol_scaled,baseline,5,,Germany,-0.440473298770865,1600
+bond,rf,vol_scaled,baseline,5,,Italy,-0.34481261514585987,1596
+bond,rf,vol_scaled,baseline,5,,Japan,-1.289110385973063,1095
+bond,rf,vol_scaled,baseline,5,,United States,-1.2058510142986738,1308
+bond,rf,vol_scaled,cross_sectional,1,,Australia,-4.790662255855004,1699
+bond,rf,vol_scaled,cross_sectional,1,,Canada,-0.7156571539794454,1535
+bond,rf,vol_scaled,cross_sectional,1,,France,-0.970649199198415,1699
+bond,rf,vol_scaled,cross_sectional,1,,Germany,-0.17957318677055709,1699
+bond,rf,vol_scaled,cross_sectional,1,,Italy,0.271133432916309,1697
+bond,rf,vol_scaled,cross_sectional,1,,Japan,-1.8040334489292824,1457
+bond,rf,vol_scaled,cross_sectional,1,,United States,-1.5929464385393075,1585
+bond,rf,vol_scaled,cross_sectional,5,,Australia,-3.4482633763115835,1623
+bond,rf,vol_scaled,cross_sectional,5,,Canada,-0.7846471495858662,1209
+bond,rf,vol_scaled,cross_sectional,5,,France,-0.971358454554957,1600
+bond,rf,vol_scaled,cross_sectional,5,,Germany,-0.647954136158086,1600
+bond,rf,vol_scaled,cross_sectional,5,,Italy,-0.5615734059813404,1596
+bond,rf,vol_scaled,cross_sectional,5,,Japan,-1.8121987822801073,1095
+bond,rf,vol_scaled,cross_sectional,5,,United States,-1.0941517714475866,1308
+bond,rf,vol_scaled,momentum,1,,Australia,-4.374408291575937,1699
+bond,rf,vol_scaled,momentum,1,,Canada,-0.4363308329380776,1535
+bond,rf,vol_scaled,momentum,1,,France,-0.579941854735841,1699
+bond,rf,vol_scaled,momentum,1,,Germany,-0.8604200496484595,1699
+bond,rf,vol_scaled,momentum,1,,Italy,-0.6522899986916992,1697
+bond,rf,vol_scaled,momentum,1,,Japan,-1.0491341189733023,1457
+bond,rf,vol_scaled,momentum,1,,United States,-0.14736504993916857,1585
+bond,rf,vol_scaled,momentum,5,,Australia,-3.4930619658643844,1623
+bond,rf,vol_scaled,momentum,5,,Canada,-0.9025365247923782,1209
+bond,rf,vol_scaled,momentum,5,,France,-0.8895681256588156,1600
+bond,rf,vol_scaled,momentum,5,,Germany,-0.08436438551559429,1600
+bond,rf,vol_scaled,momentum,5,,Italy,-0.5208835311703361,1596
+bond,rf,vol_scaled,momentum,5,,Japan,-0.8182170930237672,1095
+bond,rf,vol_scaled,momentum,5,,United States,-0.6872488463922606,1308
+bond,rf,vol_scaled,surprise,1,,Australia,-4.255462876550776,1699
+bond,rf,vol_scaled,surprise,1,,Canada,-0.5397819457116823,1535
+bond,rf,vol_scaled,surprise,1,,France,-0.12883548982255674,1699
+bond,rf,vol_scaled,surprise,1,,Germany,-0.6193205558023134,1699
+bond,rf,vol_scaled,surprise,1,,Italy,-1.2804208281978384,1697
+bond,rf,vol_scaled,surprise,1,,Japan,-1.1795001509910057,1457
+bond,rf,vol_scaled,surprise,1,,United States,-1.0599457648946802,1585
+bond,rf,vol_scaled,surprise,5,,Australia,-3.075315428035354,1623
+bond,rf,vol_scaled,surprise,5,,Canada,-1.228822168028746,1209
+bond,rf,vol_scaled,surprise,5,,France,-0.601095917290805,1600
+bond,rf,vol_scaled,surprise,5,,Germany,-0.24663925670771786,1600
+bond,rf,vol_scaled,surprise,5,,Italy,-0.6427568520797724,1596
+bond,rf,vol_scaled,surprise,5,,Japan,-1.2179962105211317,1095
+bond,rf,vol_scaled,surprise,5,,United States,-0.4826514323281527,1308
