@@ -1,12 +1,13 @@
 # Fdb version 4
-["biber main"] 1793635794.12709 "main.bcf" "main.bbl" "main" 1793635800.45157 0
+["biber main"] 1793635794.12709 "main.bcf" "main.bbl" "main" 1794515084.29328 0
   "macro_news.bib" 1793020092.73818 56020 819f8766a7527cc18e9f33fa91a40c98 ""
-  "main.bcf" 1793635800.33074 116687 f5d935cc80d9f0a67154730a393332ba "pdflatex"
+  "main.bcf" 1794515084.23176 116687 f5d935cc80d9f0a67154730a393332ba "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1793635799.00646 "main.tex" "main.pdf" "main" 1793635800.45214 0
+["pdflatex"] 1794515081.81691 "/Users/nolanalexander/Desktop/src/macro-news/latex/macro_news/main.tex" "main.pdf" "main" 1794515084.2935 0
+  "/Users/nolanalexander/Desktop/src/macro-news/latex/macro_news/main.tex" 1794515079.95992 75189 6bf130b0bed50747163a6427d0c143cc ""
   "/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -186,11 +187,11 @@
   "/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1720800250.2863 5467645 128b85b7cde5f5edc5cb7f1dd7ff8736 ""
   "/usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1720800074 8221431 d82c126088649c12b74cb766b7b390c0 ""
   "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
-  "main.aux" 1793635800.32216 32100 fe21d28ccc38ad8ef028cee52c1f7eaf "pdflatex"
+  "main.aux" 1794515084.22278 32100 a00e8eda09b03ebed01bec4419e3e2c5 "pdflatex"
   "main.bbl" 1793635796.11424 106435 c652f9230856bd67a7ef47030c22ec3c "biber main"
-  "main.out" 1793635800.33008 5523 fc786b6ac21480d6850c71fe70760496 "pdflatex"
-  "main.run.xml" 1793635800.33116 2377 14a95ef983c0c4e1166e6ac5ba7c6512 "pdflatex"
-  "main.tex" 1793635759.71268 74954 8ae3b8e8712cd7e96563848d4c9de043 ""
+  "main.out" 1794515084.23107 5523 619e3eb05bd1e6b126f840aa3bcbfe01 "pdflatex"
+  "main.run.xml" 1794515084.2322 2377 14a95ef983c0c4e1166e6ac5ba7c6512 "pdflatex"
+  "main.tex" 1794515079.95992 75189 6bf130b0bed50747163a6427d0c143cc ""
   "plots/event_study_car.png" 1793020562.96722 177776 e008f39167a1ec47b383670aaf855d85 ""
   "plots/sharpe_distribution.png" 1786993620.77059 82899 7d09f4eae1dd733e4f49df4a9173a6f4 ""
   "tables/tex_snippets/event_study_global.tex" 1793634139.03637 1241 cee3de9445d029b701e51b8f9ee00bd8 ""

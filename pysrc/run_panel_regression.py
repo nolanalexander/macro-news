@@ -1124,7 +1124,6 @@ SIGNAL_FEATURE_COMBOS = [
     ('momentum', {'add_momentum': True, 'add_surprise': False, 'add_cross_sectional': False}),
     ('surprise', {'add_momentum': False, 'add_surprise': True, 'add_cross_sectional': False}),
     ('cross_sectional', {'add_momentum': False, 'add_surprise': False, 'add_cross_sectional': True}),
-    ('all_features', {'add_momentum': True, 'add_surprise': True, 'add_cross_sectional': True}),
 ]
 
 

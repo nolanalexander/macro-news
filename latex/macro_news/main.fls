@@ -2,7 +2,7 @@ PWD /Users/nolanalexander/Desktop/src/macro-news/latex/macro_news
 INPUT /usr/local/texlive/2024/texmf.cnf
 INPUT /usr/local/texlive/2024/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT main.tex
+INPUT /Users/nolanalexander/Desktop/src/macro-news/latex/macro_news/main.tex
 OUTPUT main.log
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/base/article.cls
 INPUT /usr/local/texlive/2024/texmf-dist/tex/latex/base/article.cls
@@ -331,6 +331,11 @@ INPUT ./plots/sharpe_distribution.png
 INPUT ./tables/tex_snippets/event_study_global.tex
 INPUT ./tables/tex_snippets/event_study_global.tex
 INPUT tables/tex_snippets/event_study_global.tex
+INPUT ./plots/event_study_car.png
+INPUT ./plots/event_study_car.png
+INPUT ./plots/event_study_car.png
+INPUT ./plots/event_study_car.png
+INPUT ./plots/event_study_car.png
 INPUT ./tables/tex_snippets/pooled_top.tex
 INPUT ./tables/tex_snippets/pooled_top.tex
 INPUT tables/tex_snippets/pooled_top.tex
@@ -341,11 +346,6 @@ INPUT tables/tex_snippets/individual_top.tex
 INPUT ./tables/tex_snippets/forecasting_summary.tex
 INPUT ./tables/tex_snippets/forecasting_summary.tex
 INPUT tables/tex_snippets/forecasting_summary.tex
-INPUT ./plots/event_study_car.png
-INPUT ./plots/event_study_car.png
-INPUT ./plots/event_study_car.png
-INPUT ./plots/event_study_car.png
-INPUT ./plots/event_study_car.png
 INPUT ./tables/tex_snippets/per_country_freire.tex
 INPUT ./tables/tex_snippets/per_country_freire.tex
 INPUT tables/tex_snippets/per_country_freire.tex

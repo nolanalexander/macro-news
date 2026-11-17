@@ -47,7 +47,6 @@ SIGNAL_FEATURE_COMBOS = [
     ('momentum', {'add_momentum': True, 'add_surprise': False, 'add_cross_sectional': False}),
     ('surprise', {'add_momentum': False, 'add_surprise': True, 'add_cross_sectional': False}),
     ('cross_sectional', {'add_momentum': False, 'add_surprise': False, 'add_cross_sectional': True}),
-    ('all_features', {'add_momentum': True, 'add_surprise': True, 'add_cross_sectional': True}),
 ]
 
 FEATURE_TYPES = ['raw', 'vol_scaled', 'standardized']
@@ -204,7 +203,7 @@ def _enumerate_configs(family: str, feature_type: str, signal_combo: str, horizo
         yield {}
 
 
-CS_SIGNAL_COMBOS = {'cross_sectional', 'all_features'}
+CS_SIGNAL_COMBOS = {'cross_sectional'}
 
 
 def run_pooled(
