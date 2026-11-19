@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  16 NOV 2026 08:54
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  18 NOV 2026 19:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -871,14 +871,14 @@ Underfull \hbox (badness 1983) in paragraph at lines 252--252
 (./tables/tex_snippets/individual_top.tex)
 (./tables/tex_snippets/forecasting_summary.tex) [17]
 (./tables/tex_snippets/per_country_freire.tex) [18] [19] [20] [21] [22]
-[23] [24] [25] [26] (./tables/tex_snippets/gdelt_summary.tex) [27]
+[23] [24] [25] [26] (./tables/tex_snippets/gdelt_summary.tex)
 (./tables/tex_snippets/per_country_coverage.tex)
 Overfull \hbox (74.37881pt too wide) in paragraph at lines 1--405
  [][] 
  []
 
-[28] (./tables/tex_snippets/futures_equity.tex) [29]
-(./tables/tex_snippets/futures_bond.tex) [30]
+[27] (./tables/tex_snippets/futures_equity.tex) [28]
+(./tables/tex_snippets/futures_bond.tex) [29]
 (./tables/tex_snippets/holding_period_distribution.tex)
 Overfull \hbox (5.13297pt too wide) in paragraph at lines 1--439
  [][] 
@@ -889,19 +889,19 @@ Overfull \hbox (1.0872pt too wide) in paragraph at lines 441--441
 []\OT1/cmr/bx/n/14.4 (-20) Sharpe-Ratio Dis-tri-bu-tion Across Event-Study
  []
 
-<plots/sharpe_distribution.png, id=611, 650.43pt x 397.485pt>
+<plots/sharpe_distribution.png, id=603, 650.43pt x 397.485pt>
 File: plots/sharpe_distribution.png Graphic file (type png)
 <use plots/sharpe_distribution.png>
 Package pdftex.def Info: plots/sharpe_distribution.png  used on input line 446.
 
 (pdftex.def)             Requested size: 327.74895pt x 200.29468pt.
-[31]
-<plots/event_study_car.png, id=623, 930.92793pt x 313.47113pt>
+[30]
+<plots/event_study_car.png, id=613, 930.92793pt x 313.47113pt>
 File: plots/event_study_car.png Graphic file (type png)
 <use plots/event_study_car.png>
 Package pdftex.def Info: plots/event_study_car.png  used on input line 457.
 (pdftex.def)             Requested size: 345.0pt x 116.17381pt.
- [32 <./plots/sharpe_distribution.png>] [33 <./plots/event_study_car.png>]
+ [31 <./plots/sharpe_distribution.png>] [32 <./plots/event_study_car.png>]
 (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -914,13 +914,13 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 26094 strings out of 474116
- 511693 string characters out of 5743682
+ 26074 strings out of 474116
+ 511314 string characters out of 5743682
  1960187 words of memory out of 5000000
- 47733 multiletter control sequences out of 15000+600000
- 584806 words of font info for 234 fonts, out of 8000000 for 9000
+ 47726 multiletter control sequences out of 15000+600000
+ 583944 words of font info for 228 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 66i,10n,81p,1852b,2041s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 66i,10n,81p,1880b,2041s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></
@@ -944,15 +944,14 @@ st/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf-dist
 /fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2024/texmf-dist/f
 onts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2024/texmf-dist/fon
 ts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/texmf-dist/font
-s/type1/public/amsfonts/cm/cmti8.pfb></usr/local/texlive/2024/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texmf-dist/fonts/ty
-pe1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2024/texmf-dist/fonts/typ
-e1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2024/texmf-dist/fonts
-/type1/public/cm-super/sfrm1000.pfb>
-Output written on main.pdf (33 pages, 694441 bytes).
+s/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2024/texmf-dist/fonts/t
+ype1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2024/texmf-dist/fon
+ts/type1/public/cm-super/sfrm1000.pfb>
+Output written on main.pdf (32 pages, 677594 bytes).
 PDF statistics:
- 783 PDF objects out of 1000 (max. 8388607)
- 677 compressed objects within 7 object streams
- 128 named destinations out of 1000 (max. 500000)
- 49971 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 770 PDF objects out of 1000 (max. 8388607)
+ 667 compressed objects within 7 object streams
+ 126 named destinations out of 1000 (max. 500000)
+ 47923 words of extra memory for PDF output out of 51595 (max. 10000000)
 

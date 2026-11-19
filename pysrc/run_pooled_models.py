@@ -51,8 +51,8 @@ SIGNAL_FEATURE_COMBOS = [
 
 FEATURE_TYPES = ['raw', 'vol_scaled', 'standardized']
 
-PENALIZED_REG_METHODS = ['lasso', 'relaxed_lasso', 'elastic_net']
-PENALIZED_PANEL_TYPES = ['none', 'fixed', 'random']
+PENALIZED_REG_METHODS = ['lasso', 'elastic_net']
+PENALIZED_PANEL_TYPES = ['none']
 
 PORTFOLIO_METHODS = ['directional', 'cross_sectional']
 REGIONS_OUT = ['americas', 'europe', 'apac', 'global']
@@ -431,7 +431,7 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Pooled model sweep")
     p.add_argument('--asset-class', choices=['equity', 'bond'], required=True)
     p.add_argument('--family', choices=['penalized', 'gbt', 'rf'], required=True)
-    p.add_argument('--horizon', type=int, choices=[1, 5], required=True)
+    p.add_argument('--horizon', type=int, choices=[1], required=True)
     p.add_argument('--output-dir',
                    default='data/processed/pooled_models')
     p.add_argument('--no-checkpoint', action='store_true')

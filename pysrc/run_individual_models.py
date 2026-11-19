@@ -336,7 +336,7 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Individual (per-country) model sweep")
     p.add_argument('--asset-class', choices=['equity', 'bond'], required=True)
     p.add_argument('--family', choices=['penalized', 'gbt', 'rf'], required=True)
-    p.add_argument('--horizon', type=int, choices=[1, 5], required=True)
+    p.add_argument('--horizon', type=int, choices=[1], required=True)
     p.add_argument('--output-dir',
                    default='data/processed/individual_models')
     p.add_argument('--no-checkpoint', action='store_true')

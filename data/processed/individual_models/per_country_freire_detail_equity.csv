@@ -23,30 +23,6 @@ equity,gbt,raw,baseline,1,,Thailand,-0.2746242878826688,2375
 equity,gbt,raw,baseline,1,,Turkey,0.3621278886206158,2394
 equity,gbt,raw,baseline,1,,United Kingdom,-0.1100069600491615,2394
 equity,gbt,raw,baseline,1,,United States,-0.7872834350956951,2386
-equity,gbt,raw,baseline,5,,Australia,0.0809269356478985,2367
-equity,gbt,raw,baseline,5,,Brazil,-0.0766410684898298,2378
-equity,gbt,raw,baseline,5,,Canada,-0.389017772492304,2378
-equity,gbt,raw,baseline,5,,China,-0.1329467848478311,2368
-equity,gbt,raw,baseline,5,,France,0.052938623763118,2386
-equity,gbt,raw,baseline,5,,Germany,-0.1912149422115353,2386
-equity,gbt,raw,baseline,5,,Hong Kong,-0.5642845927496987,2367
-equity,gbt,raw,baseline,5,,India,0.5169307362480863,1501
-equity,gbt,raw,baseline,5,,Italy,-0.2246284406584048,2386
-equity,gbt,raw,baseline,5,,Japan,0.080781219207702,2366
-equity,gbt,raw,baseline,5,,Malaysia,-1.1991139591114657,2367
-equity,gbt,raw,baseline,5,,Netherlands,-0.2279811171581432,2386
-equity,gbt,raw,baseline,5,,Poland,-0.7988175249721322,2386
-equity,gbt,raw,baseline,5,,Singapore,-0.6889856516473232,2367
-equity,gbt,raw,baseline,5,,South Africa,-0.3783869924936516,2386
-equity,gbt,raw,baseline,5,,South Korea,-0.1953757051715504,2368
-equity,gbt,raw,baseline,5,,Spain,-0.3817852320394205,2386
-equity,gbt,raw,baseline,5,,Sweden,-0.2108893864304824,2386
-equity,gbt,raw,baseline,5,,Switzerland,0.2169106796215425,2385
-equity,gbt,raw,baseline,5,,Taiwan,-0.1847918678880164,958
-equity,gbt,raw,baseline,5,,Thailand,0.2193776739541288,2367
-equity,gbt,raw,baseline,5,,Turkey,0.3129685471775746,2386
-equity,gbt,raw,baseline,5,,United Kingdom,0.2845812029157519,2386
-equity,gbt,raw,baseline,5,,United States,-0.6897543338380426,2378
 equity,gbt,raw,cross_sectional,1,,Australia,-0.5445864537855855,2375
 equity,gbt,raw,cross_sectional,1,,Brazil,-0.2186809270948271,2386
 equity,gbt,raw,cross_sectional,1,,Canada,-0.345474331805421,2386
@@ -71,30 +47,6 @@ equity,gbt,raw,cross_sectional,1,,Thailand,-0.4248092081288373,2375
 equity,gbt,raw,cross_sectional,1,,Turkey,0.3709099854023316,2394
 equity,gbt,raw,cross_sectional,1,,United Kingdom,-0.4755318622181361,2394
 equity,gbt,raw,cross_sectional,1,,United States,-0.6259185407304139,2386
-equity,gbt,raw,cross_sectional,5,,Australia,-0.2841358191990326,2367
-equity,gbt,raw,cross_sectional,5,,Brazil,0.0913022119845284,2378
-equity,gbt,raw,cross_sectional,5,,Canada,-0.5021224849815082,2378
-equity,gbt,raw,cross_sectional,5,,China,-0.8079562987637154,2368
-equity,gbt,raw,cross_sectional,5,,France,0.3584644937332251,2386
-equity,gbt,raw,cross_sectional,5,,Germany,-0.0880219990783333,2386
-equity,gbt,raw,cross_sectional,5,,Hong Kong,0.1582259418670281,2367
-equity,gbt,raw,cross_sectional,5,,India,0.281039320159697,1501
-equity,gbt,raw,cross_sectional,5,,Italy,0.3011729002833975,2386
-equity,gbt,raw,cross_sectional,5,,Japan,-0.3201266059965737,2366
-equity,gbt,raw,cross_sectional,5,,Malaysia,-0.3419978137489662,2367
-equity,gbt,raw,cross_sectional,5,,Netherlands,-0.3341885430685997,2386
-equity,gbt,raw,cross_sectional,5,,Poland,-0.4471017595218358,2386
-equity,gbt,raw,cross_sectional,5,,Singapore,-0.5404295227547938,2367
-equity,gbt,raw,cross_sectional,5,,South Africa,-0.4356857319084293,2386
-equity,gbt,raw,cross_sectional,5,,South Korea,-0.307411424670696,2368
-equity,gbt,raw,cross_sectional,5,,Spain,0.2512956843488447,2386
-equity,gbt,raw,cross_sectional,5,,Sweden,-0.3037841355032131,2386
-equity,gbt,raw,cross_sectional,5,,Switzerland,0.360117419901738,2385
-equity,gbt,raw,cross_sectional,5,,Taiwan,-0.1691226782932276,958
-equity,gbt,raw,cross_sectional,5,,Thailand,0.4357547991738762,2367
-equity,gbt,raw,cross_sectional,5,,Turkey,0.3502919327420435,2386
-equity,gbt,raw,cross_sectional,5,,United Kingdom,-0.5732228701197227,2386
-equity,gbt,raw,cross_sectional,5,,United States,-0.8000630992815566,2378
 equity,gbt,raw,momentum,1,,Australia,-0.5839677150205392,2375
 equity,gbt,raw,momentum,1,,Brazil,-0.5379673703167336,2386
 equity,gbt,raw,momentum,1,,Canada,-0.2957836794813155,2386
@@ -119,30 +71,6 @@ equity,gbt,raw,momentum,1,,Thailand,-0.1316832133072889,2375
 equity,gbt,raw,momentum,1,,Turkey,0.2942891098158213,2394
 equity,gbt,raw,momentum,1,,United Kingdom,-0.1273733152711314,2394
 equity,gbt,raw,momentum,1,,United States,-0.3348071392050072,2386
-equity,gbt,raw,momentum,5,,Australia,-0.265989478940613,2367
-equity,gbt,raw,momentum,5,,Brazil,-0.2188193865224975,2378
-equity,gbt,raw,momentum,5,,Canada,-0.0549864206152229,2378
-equity,gbt,raw,momentum,5,,China,-0.3157147187572021,2368
-equity,gbt,raw,momentum,5,,France,-0.1871908183928846,2386
-equity,gbt,raw,momentum,5,,Germany,-0.0711624342337358,2386
-equity,gbt,raw,momentum,5,,Hong Kong,-1.0501845046673282,2367
-equity,gbt,raw,momentum,5,,India,1.001310574449547,1501
-equity,gbt,raw,momentum,5,,Italy,-0.0227369787035773,2386
-equity,gbt,raw,momentum,5,,Japan,0.0302607529950268,2366
-equity,gbt,raw,momentum,5,,Malaysia,-1.1912778666525257,2367
-equity,gbt,raw,momentum,5,,Netherlands,0.0519193688530287,2386
-equity,gbt,raw,momentum,5,,Poland,-0.0864008579703624,2386
-equity,gbt,raw,momentum,5,,Singapore,-0.5202228323707393,2367
-equity,gbt,raw,momentum,5,,South Africa,-0.0121851734400901,2386
-equity,gbt,raw,momentum,5,,South Korea,-0.3707352004521904,2368
-equity,gbt,raw,momentum,5,,Spain,-0.1966040511737827,2386
-equity,gbt,raw,momentum,5,,Sweden,0.2399484363686208,2386
-equity,gbt,raw,momentum,5,,Switzerland,0.3277543455888461,2385
-equity,gbt,raw,momentum,5,,Taiwan,0.4710159457762849,958
-equity,gbt,raw,momentum,5,,Thailand,-0.0251938503740754,2367
-equity,gbt,raw,momentum,5,,Turkey,0.2870249428504918,2386
-equity,gbt,raw,momentum,5,,United Kingdom,-0.1255701252559097,2386
-equity,gbt,raw,momentum,5,,United States,-0.6240724721565324,2378
 equity,gbt,raw,surprise,1,,Australia,-0.0427006821173154,2375
 equity,gbt,raw,surprise,1,,Brazil,-0.4407253803652163,2386
 equity,gbt,raw,surprise,1,,Canada,-0.3457350374070209,2386
@@ -167,30 +95,6 @@ equity,gbt,raw,surprise,1,,Thailand,-0.3720436825081112,2375
 equity,gbt,raw,surprise,1,,Turkey,0.3288576504275429,2394
 equity,gbt,raw,surprise,1,,United Kingdom,-0.3929731843388741,2394
 equity,gbt,raw,surprise,1,,United States,-0.3763805642886774,2386
-equity,gbt,raw,surprise,5,,Australia,-0.1390839954510457,2367
-equity,gbt,raw,surprise,5,,Brazil,-1.0884150672895467,2378
-equity,gbt,raw,surprise,5,,Canada,-0.1392507211674991,2378
-equity,gbt,raw,surprise,5,,China,-0.3123190524579501,2368
-equity,gbt,raw,surprise,5,,France,-0.4583488813179572,2386
-equity,gbt,raw,surprise,5,,Germany,0.0213845037971695,2386
-equity,gbt,raw,surprise,5,,Hong Kong,-0.5595797228019084,2367
-equity,gbt,raw,surprise,5,,India,0.4052853221199601,1501
-equity,gbt,raw,surprise,5,,Italy,-0.3699290491841784,2386
-equity,gbt,raw,surprise,5,,Japan,-0.0288668132217214,2366
-equity,gbt,raw,surprise,5,,Malaysia,-0.5618016280216641,2367
-equity,gbt,raw,surprise,5,,Netherlands,-0.2111753913725738,2386
-equity,gbt,raw,surprise,5,,Poland,-0.5411495204797911,2386
-equity,gbt,raw,surprise,5,,Singapore,-0.4303592127181575,2367
-equity,gbt,raw,surprise,5,,South Africa,-0.6096125010891112,2386
-equity,gbt,raw,surprise,5,,South Korea,0.0212296812364464,2368
-equity,gbt,raw,surprise,5,,Spain,-0.1401152747009912,2386
-equity,gbt,raw,surprise,5,,Sweden,0.1207691605805641,2386
-equity,gbt,raw,surprise,5,,Switzerland,-0.412135432973676,2385
-equity,gbt,raw,surprise,5,,Taiwan,0.6492431233119086,958
-equity,gbt,raw,surprise,5,,Thailand,-0.1847148260839955,2367
-equity,gbt,raw,surprise,5,,Turkey,0.3110434431145543,2386
-equity,gbt,raw,surprise,5,,United Kingdom,-0.5216046479904409,2386
-equity,gbt,raw,surprise,5,,United States,-0.6498558945121313,2378
 equity,gbt,standardized,baseline,1,,Australia,0.0182322126332798,2375
 equity,gbt,standardized,baseline,1,,Brazil,-0.0126115932862555,2386
 equity,gbt,standardized,baseline,1,,Canada,0.1511113520129548,2386
@@ -215,30 +119,6 @@ equity,gbt,standardized,baseline,1,,Thailand,-0.0275055994107113,2375
 equity,gbt,standardized,baseline,1,,Turkey,0.3715760631501971,2394
 equity,gbt,standardized,baseline,1,,United Kingdom,-0.6093034008884788,2394
 equity,gbt,standardized,baseline,1,,United States,-0.4717235666326714,2386
-equity,gbt,standardized,baseline,5,,Australia,-0.2038141037739366,2367
-equity,gbt,standardized,baseline,5,,Brazil,-0.1664092101991048,2378
-equity,gbt,standardized,baseline,5,,Canada,-0.1158173018725609,2378
-equity,gbt,standardized,baseline,5,,China,-0.3976778221373606,2368
-equity,gbt,standardized,baseline,5,,France,-0.4037734460522252,2386
-equity,gbt,standardized,baseline,5,,Germany,0.2814361878048661,2386
-equity,gbt,standardized,baseline,5,,Hong Kong,-0.0801265951625362,2367
-equity,gbt,standardized,baseline,5,,India,0.3719975850754536,1501
-equity,gbt,standardized,baseline,5,,Italy,-0.2921275832996675,2386
-equity,gbt,standardized,baseline,5,,Japan,0.0210265461095522,2366
-equity,gbt,standardized,baseline,5,,Malaysia,-0.3956886418806466,2367
-equity,gbt,standardized,baseline,5,,Netherlands,-0.5357799647914554,2386
-equity,gbt,standardized,baseline,5,,Poland,-0.5520051834411142,2386
-equity,gbt,standardized,baseline,5,,Singapore,-0.7994573239272795,2367
-equity,gbt,standardized,baseline,5,,South Africa,-0.7169149375971441,2386
-equity,gbt,standardized,baseline,5,,South Korea,0.2183883862070542,2368
-equity,gbt,standardized,baseline,5,,Spain,-0.5540580602449929,2386
-equity,gbt,standardized,baseline,5,,Sweden,-0.1359256440787755,2386
-equity,gbt,standardized,baseline,5,,Switzerland,-0.1577620797882104,2385
-equity,gbt,standardized,baseline,5,,Taiwan,0.7254815238601757,958
-equity,gbt,standardized,baseline,5,,Thailand,0.1938846418592408,2367
-equity,gbt,standardized,baseline,5,,Turkey,0.3860506138066168,2386
-equity,gbt,standardized,baseline,5,,United Kingdom,-0.1407077639753601,2386
-equity,gbt,standardized,baseline,5,,United States,-0.3525422231238777,2378
 equity,gbt,standardized,cross_sectional,1,,Australia,-0.0149284882304052,2375
 equity,gbt,standardized,cross_sectional,1,,Brazil,-0.0632655812601251,2386
 equity,gbt,standardized,cross_sectional,1,,Canada,-0.2736685972178128,2386
@@ -263,30 +143,6 @@ equity,gbt,standardized,cross_sectional,1,,Thailand,-0.0459899570075701,2375
 equity,gbt,standardized,cross_sectional,1,,Turkey,-0.2445276345985289,2394
 equity,gbt,standardized,cross_sectional,1,,United Kingdom,-0.3474429571097197,2394
 equity,gbt,standardized,cross_sectional,1,,United States,-0.0807971093847376,2386
-equity,gbt,standardized,cross_sectional,5,,Australia,0.406707579075408,2367
-equity,gbt,standardized,cross_sectional,5,,Brazil,-0.2690583786285068,2378
-equity,gbt,standardized,cross_sectional,5,,Canada,-0.3507919348820233,2378
-equity,gbt,standardized,cross_sectional,5,,China,0.1582808555649493,2368
-equity,gbt,standardized,cross_sectional,5,,France,-0.0061402180788189,2386
-equity,gbt,standardized,cross_sectional,5,,Germany,-0.1878529460856819,2386
-equity,gbt,standardized,cross_sectional,5,,Hong Kong,-0.0109669761814344,2367
-equity,gbt,standardized,cross_sectional,5,,India,0.0564283905436621,1501
-equity,gbt,standardized,cross_sectional,5,,Italy,-0.3655865668113407,2386
-equity,gbt,standardized,cross_sectional,5,,Japan,-0.0931203678599218,2366
-equity,gbt,standardized,cross_sectional,5,,Malaysia,-0.6660105464314262,2367
-equity,gbt,standardized,cross_sectional,5,,Netherlands,0.0684135420406784,2386
-equity,gbt,standardized,cross_sectional,5,,Poland,-0.5640538774956823,2386
-equity,gbt,standardized,cross_sectional,5,,Singapore,-0.3226890019875656,2367
-equity,gbt,standardized,cross_sectional,5,,South Africa,-0.5830672089338457,2386
-equity,gbt,standardized,cross_sectional,5,,South Korea,-0.392750352394425,2368
-equity,gbt,standardized,cross_sectional,5,,Spain,0.0997041436380298,2386
-equity,gbt,standardized,cross_sectional,5,,Sweden,-0.26016683545533,2386
-equity,gbt,standardized,cross_sectional,5,,Switzerland,-0.0341162109466166,2385
-equity,gbt,standardized,cross_sectional,5,,Taiwan,0.6921287163312784,958
-equity,gbt,standardized,cross_sectional,5,,Thailand,0.0777036236172187,2367
-equity,gbt,standardized,cross_sectional,5,,Turkey,0.3179811721642842,2386
-equity,gbt,standardized,cross_sectional,5,,United Kingdom,-0.617912617044477,2386
-equity,gbt,standardized,cross_sectional,5,,United States,-0.6444128942454226,2378
 equity,gbt,standardized,momentum,1,,Australia,-0.294574053403525,2375
 equity,gbt,standardized,momentum,1,,Brazil,-0.1492840412385345,2386
 equity,gbt,standardized,momentum,1,,Canada,-0.2592822613991028,2386
@@ -311,30 +167,6 @@ equity,gbt,standardized,momentum,1,,Thailand,-0.3175396945625027,2375
 equity,gbt,standardized,momentum,1,,Turkey,0.2983570006635719,2394
 equity,gbt,standardized,momentum,1,,United Kingdom,0.1271752461189453,2394
 equity,gbt,standardized,momentum,1,,United States,-0.3512579884134766,2386
-equity,gbt,standardized,momentum,5,,Australia,0.1792035730506961,2367
-equity,gbt,standardized,momentum,5,,Brazil,-0.3411110892111169,2378
-equity,gbt,standardized,momentum,5,,Canada,-0.0506692766153786,2378
-equity,gbt,standardized,momentum,5,,China,-0.5064351605342596,2368
-equity,gbt,standardized,momentum,5,,France,-0.1876935389780269,2386
-equity,gbt,standardized,momentum,5,,Germany,-0.0218824275420956,2386
-equity,gbt,standardized,momentum,5,,Hong Kong,-0.3894997823337447,2367
-equity,gbt,standardized,momentum,5,,India,0.5170487787610705,1501
-equity,gbt,standardized,momentum,5,,Italy,0.1799958465411112,2386
-equity,gbt,standardized,momentum,5,,Japan,0.2791752133542752,2366
-equity,gbt,standardized,momentum,5,,Malaysia,-0.8824438277535664,2367
-equity,gbt,standardized,momentum,5,,Netherlands,0.0247742619252398,2386
-equity,gbt,standardized,momentum,5,,Poland,-0.7741307452555801,2386
-equity,gbt,standardized,momentum,5,,Singapore,-0.700274818432897,2367
-equity,gbt,standardized,momentum,5,,South Africa,-0.1546887401253045,2386
-equity,gbt,standardized,momentum,5,,South Korea,-0.4569033541359874,2368
-equity,gbt,standardized,momentum,5,,Spain,0.2405364212394692,2386
-equity,gbt,standardized,momentum,5,,Sweden,0.1230537902830103,2386
-equity,gbt,standardized,momentum,5,,Switzerland,-0.0228013754801316,2385
-equity,gbt,standardized,momentum,5,,Taiwan,0.1351981010665806,958
-equity,gbt,standardized,momentum,5,,Thailand,-0.4541409389062854,2367
-equity,gbt,standardized,momentum,5,,Turkey,0.320651543876901,2386
-equity,gbt,standardized,momentum,5,,United Kingdom,-0.0185580360184819,2386
-equity,gbt,standardized,momentum,5,,United States,-0.7940080029363984,2378
 equity,gbt,standardized,surprise,1,,Australia,-0.487764124555739,2375
 equity,gbt,standardized,surprise,1,,Brazil,-0.2625544417293736,2386
 equity,gbt,standardized,surprise,1,,Canada,-0.0816149922080922,2386
@@ -359,30 +191,6 @@ equity,gbt,standardized,surprise,1,,Thailand,0.0385642985466709,2375
 equity,gbt,standardized,surprise,1,,Turkey,0.3456791173009602,2394
 equity,gbt,standardized,surprise,1,,United Kingdom,-0.135206492689448,2394
 equity,gbt,standardized,surprise,1,,United States,0.0913795348193148,2386
-equity,gbt,standardized,surprise,5,,Australia,0.0801169571994002,2367
-equity,gbt,standardized,surprise,5,,Brazil,-0.5226668101529398,2378
-equity,gbt,standardized,surprise,5,,Canada,-0.1197942076114222,2378
-equity,gbt,standardized,surprise,5,,China,-0.5007485592494532,2368
-equity,gbt,standardized,surprise,5,,France,0.1558452374594094,2386
-equity,gbt,standardized,surprise,5,,Germany,-0.0229100414973699,2386
-equity,gbt,standardized,surprise,5,,Hong Kong,-0.0958965595392837,2367
-equity,gbt,standardized,surprise,5,,India,0.1388337531839219,1501
-equity,gbt,standardized,surprise,5,,Italy,-0.7115692285088518,2386
-equity,gbt,standardized,surprise,5,,Japan,-0.0244434752550806,2366
-equity,gbt,standardized,surprise,5,,Malaysia,-0.1879495413031997,2367
-equity,gbt,standardized,surprise,5,,Netherlands,-0.1669160717504537,2386
-equity,gbt,standardized,surprise,5,,Poland,-0.8181779193633546,2386
-equity,gbt,standardized,surprise,5,,Singapore,-0.3792835054004348,2367
-equity,gbt,standardized,surprise,5,,South Africa,-0.7138824705156109,2386
-equity,gbt,standardized,surprise,5,,South Korea,0.1741999656582153,2368
-equity,gbt,standardized,surprise,5,,Spain,0.3440917975416598,2386
-equity,gbt,standardized,surprise,5,,Sweden,0.1453382364105383,2386
-equity,gbt,standardized,surprise,5,,Switzerland,-0.3829386664972062,2385
-equity,gbt,standardized,surprise,5,,Taiwan,0.8572861449221814,958
-equity,gbt,standardized,surprise,5,,Thailand,-0.259585661279306,2367
-equity,gbt,standardized,surprise,5,,Turkey,0.3298903408742145,2386
-equity,gbt,standardized,surprise,5,,United Kingdom,-0.2794362014953333,2386
-equity,gbt,standardized,surprise,5,,United States,-0.5067658820573059,2378
 equity,gbt,vol_scaled,baseline,1,,Australia,-0.5065305479952424,2375
 equity,gbt,vol_scaled,baseline,1,,Brazil,-0.591325808576227,2386
 equity,gbt,vol_scaled,baseline,1,,Canada,0.2657658258288325,2386
@@ -407,30 +215,6 @@ equity,gbt,vol_scaled,baseline,1,,Thailand,-0.3187775603442179,2375
 equity,gbt,vol_scaled,baseline,1,,Turkey,0.3490529185240469,2394
 equity,gbt,vol_scaled,baseline,1,,United Kingdom,-0.2649549087293399,2394
 equity,gbt,vol_scaled,baseline,1,,United States,-0.1824610930082345,2386
-equity,gbt,vol_scaled,baseline,5,,Australia,0.0524578328874096,2367
-equity,gbt,vol_scaled,baseline,5,,Brazil,-0.1431911158220391,2378
-equity,gbt,vol_scaled,baseline,5,,Canada,0.5424872204261392,2378
-equity,gbt,vol_scaled,baseline,5,,China,-0.5642295895674121,2368
-equity,gbt,vol_scaled,baseline,5,,France,0.0834850176065452,2386
-equity,gbt,vol_scaled,baseline,5,,Germany,0.1185276454794697,2386
-equity,gbt,vol_scaled,baseline,5,,Hong Kong,-0.3502699847746319,2367
-equity,gbt,vol_scaled,baseline,5,,India,0.3285082228269627,1501
-equity,gbt,vol_scaled,baseline,5,,Italy,0.5096841451942459,2386
-equity,gbt,vol_scaled,baseline,5,,Japan,-0.1554301536237292,2366
-equity,gbt,vol_scaled,baseline,5,,Malaysia,-0.2728736606398368,2367
-equity,gbt,vol_scaled,baseline,5,,Netherlands,-0.2117219580351435,2386
-equity,gbt,vol_scaled,baseline,5,,Poland,-0.6821987355901018,2386
-equity,gbt,vol_scaled,baseline,5,,Singapore,-0.7958270139122322,2367
-equity,gbt,vol_scaled,baseline,5,,South Africa,-0.3866706607531486,2386
-equity,gbt,vol_scaled,baseline,5,,South Korea,-0.1174255180576943,2368
-equity,gbt,vol_scaled,baseline,5,,Spain,-0.3753071695558058,2386
-equity,gbt,vol_scaled,baseline,5,,Sweden,0.4282495580828598,2386
-equity,gbt,vol_scaled,baseline,5,,Switzerland,0.0855111491484976,2385
-equity,gbt,vol_scaled,baseline,5,,Taiwan,0.1439337050652394,958
-equity,gbt,vol_scaled,baseline,5,,Thailand,-0.1638249786560496,2367
-equity,gbt,vol_scaled,baseline,5,,Turkey,0.3716857704256333,2386
-equity,gbt,vol_scaled,baseline,5,,United Kingdom,-0.1452481180526574,2386
-equity,gbt,vol_scaled,baseline,5,,United States,-0.2684352223562687,2378
 equity,gbt,vol_scaled,cross_sectional,1,,Australia,-0.3167625358015812,2375
 equity,gbt,vol_scaled,cross_sectional,1,,Brazil,0.0373664441678654,2386
 equity,gbt,vol_scaled,cross_sectional,1,,Canada,-0.1789461416694073,2386
@@ -455,30 +239,6 @@ equity,gbt,vol_scaled,cross_sectional,1,,Thailand,-0.6064694962424758,2375
 equity,gbt,vol_scaled,cross_sectional,1,,Turkey,-0.3144495248428449,2394
 equity,gbt,vol_scaled,cross_sectional,1,,United Kingdom,-0.4555944924675905,2394
 equity,gbt,vol_scaled,cross_sectional,1,,United States,-0.3756770442345367,2386
-equity,gbt,vol_scaled,cross_sectional,5,,Australia,-0.1393743044710713,2367
-equity,gbt,vol_scaled,cross_sectional,5,,Brazil,-0.3673996485269946,2378
-equity,gbt,vol_scaled,cross_sectional,5,,Canada,-0.4692352830023074,2378
-equity,gbt,vol_scaled,cross_sectional,5,,China,-0.5048620893656202,2368
-equity,gbt,vol_scaled,cross_sectional,5,,France,0.1883399203241174,2386
-equity,gbt,vol_scaled,cross_sectional,5,,Germany,-0.1647206283939808,2386
-equity,gbt,vol_scaled,cross_sectional,5,,Hong Kong,-0.2694787212834393,2367
-equity,gbt,vol_scaled,cross_sectional,5,,India,0.155284921578998,1501
-equity,gbt,vol_scaled,cross_sectional,5,,Italy,0.2007604478373195,2386
-equity,gbt,vol_scaled,cross_sectional,5,,Japan,-0.1458984352390201,2366
-equity,gbt,vol_scaled,cross_sectional,5,,Malaysia,-0.6623322496097588,2367
-equity,gbt,vol_scaled,cross_sectional,5,,Netherlands,-0.1252558899851912,2386
-equity,gbt,vol_scaled,cross_sectional,5,,Poland,-0.6124024138003469,2386
-equity,gbt,vol_scaled,cross_sectional,5,,Singapore,-0.7029712941383689,2367
-equity,gbt,vol_scaled,cross_sectional,5,,South Africa,-0.4086910662442802,2386
-equity,gbt,vol_scaled,cross_sectional,5,,South Korea,-0.2943310469947296,2368
-equity,gbt,vol_scaled,cross_sectional,5,,Spain,-0.2494468482894243,2386
-equity,gbt,vol_scaled,cross_sectional,5,,Sweden,-0.2951506712682502,2386
-equity,gbt,vol_scaled,cross_sectional,5,,Switzerland,0.0292525376539516,2385
-equity,gbt,vol_scaled,cross_sectional,5,,Taiwan,0.1517429522431228,958
-equity,gbt,vol_scaled,cross_sectional,5,,Thailand,0.4231558769805075,2367
-equity,gbt,vol_scaled,cross_sectional,5,,Turkey,0.3235950015635003,2386
-equity,gbt,vol_scaled,cross_sectional,5,,United Kingdom,-0.8484795420610661,2386
-equity,gbt,vol_scaled,cross_sectional,5,,United States,-0.5510980634026383,2378
 equity,gbt,vol_scaled,momentum,1,,Australia,-0.692839335362706,2375
 equity,gbt,vol_scaled,momentum,1,,Brazil,-0.0535254314123723,2386
 equity,gbt,vol_scaled,momentum,1,,Canada,-0.4208092080544985,2386
@@ -503,30 +263,6 @@ equity,gbt,vol_scaled,momentum,1,,Thailand,-0.3550934179305842,2375
 equity,gbt,vol_scaled,momentum,1,,Turkey,0.3120309298426719,2394
 equity,gbt,vol_scaled,momentum,1,,United Kingdom,-0.229056610476406,2394
 equity,gbt,vol_scaled,momentum,1,,United States,-0.0582399916006372,2386
-equity,gbt,vol_scaled,momentum,5,,Australia,-0.0634680805595697,2367
-equity,gbt,vol_scaled,momentum,5,,Brazil,-0.2025371065212022,2378
-equity,gbt,vol_scaled,momentum,5,,Canada,0.2514453312414935,2378
-equity,gbt,vol_scaled,momentum,5,,China,-0.1443446265854605,2368
-equity,gbt,vol_scaled,momentum,5,,France,-0.0540504083310412,2386
-equity,gbt,vol_scaled,momentum,5,,Germany,-0.0305195975553818,2386
-equity,gbt,vol_scaled,momentum,5,,Hong Kong,-1.0032611434178775,2367
-equity,gbt,vol_scaled,momentum,5,,India,0.0126698514745111,1501
-equity,gbt,vol_scaled,momentum,5,,Italy,0.5383348172248675,2386
-equity,gbt,vol_scaled,momentum,5,,Japan,0.2803672328653033,2366
-equity,gbt,vol_scaled,momentum,5,,Malaysia,-0.3819201899678792,2367
-equity,gbt,vol_scaled,momentum,5,,Netherlands,-0.4834839164303212,2386
-equity,gbt,vol_scaled,momentum,5,,Poland,-0.4413634513581881,2386
-equity,gbt,vol_scaled,momentum,5,,Singapore,-0.7367349048046345,2367
-equity,gbt,vol_scaled,momentum,5,,South Africa,0.0184856760167627,2386
-equity,gbt,vol_scaled,momentum,5,,South Korea,-0.601276112858361,2368
-equity,gbt,vol_scaled,momentum,5,,Spain,0.10564984305921,2386
-equity,gbt,vol_scaled,momentum,5,,Sweden,0.1890461633431066,2386
-equity,gbt,vol_scaled,momentum,5,,Switzerland,-0.0644331877288504,2385
-equity,gbt,vol_scaled,momentum,5,,Taiwan,0.7904924283169551,958
-equity,gbt,vol_scaled,momentum,5,,Thailand,0.0286930615025687,2367
-equity,gbt,vol_scaled,momentum,5,,Turkey,0.2554314294965585,2386
-equity,gbt,vol_scaled,momentum,5,,United Kingdom,-0.1190392874893901,2386
-equity,gbt,vol_scaled,momentum,5,,United States,-0.4811564838590281,2378
 equity,gbt,vol_scaled,surprise,1,,Australia,-0.4823525198135363,2375
 equity,gbt,vol_scaled,surprise,1,,Brazil,-0.2907170778960383,2386
 equity,gbt,vol_scaled,surprise,1,,Canada,-0.1872929091926613,2386
@@ -551,30 +287,6 @@ equity,gbt,vol_scaled,surprise,1,,Thailand,-0.5514827149071592,2375
 equity,gbt,vol_scaled,surprise,1,,Turkey,0.3133313355431203,2394
 equity,gbt,vol_scaled,surprise,1,,United Kingdom,-0.3811091622400368,2394
 equity,gbt,vol_scaled,surprise,1,,United States,-0.3196008382229527,2386
-equity,gbt,vol_scaled,surprise,5,,Australia,0.3501438214038181,2367
-equity,gbt,vol_scaled,surprise,5,,Brazil,-0.3023895661901924,2378
-equity,gbt,vol_scaled,surprise,5,,Canada,-0.3740001475980255,2378
-equity,gbt,vol_scaled,surprise,5,,China,-0.2731458207520798,2368
-equity,gbt,vol_scaled,surprise,5,,France,-0.1542132080664593,2386
-equity,gbt,vol_scaled,surprise,5,,Germany,-0.2075825938404693,2386
-equity,gbt,vol_scaled,surprise,5,,Hong Kong,-0.1184923789835357,2367
-equity,gbt,vol_scaled,surprise,5,,India,-0.033753549142252,1501
-equity,gbt,vol_scaled,surprise,5,,Italy,-0.3737031113150173,2386
-equity,gbt,vol_scaled,surprise,5,,Japan,-0.1740979217051482,2366
-equity,gbt,vol_scaled,surprise,5,,Malaysia,-0.4345025753488679,2367
-equity,gbt,vol_scaled,surprise,5,,Netherlands,-0.4872306914208121,2386
-equity,gbt,vol_scaled,surprise,5,,Poland,-0.5275039618616778,2386
-equity,gbt,vol_scaled,surprise,5,,Singapore,-0.5463163963184363,2367
-equity,gbt,vol_scaled,surprise,5,,South Africa,-0.4000028067681086,2386
-equity,gbt,vol_scaled,surprise,5,,South Korea,0.429354014934925,2368
-equity,gbt,vol_scaled,surprise,5,,Spain,0.0707615522596274,2386
-equity,gbt,vol_scaled,surprise,5,,Sweden,-0.267195929078018,2386
-equity,gbt,vol_scaled,surprise,5,,Switzerland,-0.1448122464178029,2385
-equity,gbt,vol_scaled,surprise,5,,Taiwan,0.0429849759329683,958
-equity,gbt,vol_scaled,surprise,5,,Thailand,-0.3635995619801734,2367
-equity,gbt,vol_scaled,surprise,5,,Turkey,0.2992470269849802,2386
-equity,gbt,vol_scaled,surprise,5,,United Kingdom,-0.304639573678096,2386
-equity,gbt,vol_scaled,surprise,5,,United States,-0.2886140478975119,2378
 equity,penalized,raw,baseline,1,elastic_net,Australia,0.000743432341576,2375
 equity,penalized,raw,baseline,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,raw,baseline,1,elastic_net,Canada,0.2056332274220601,2386
@@ -623,102 +335,6 @@ equity,penalized,raw,baseline,1,lasso,Thailand,-0.5963054568874404,2375
 equity,penalized,raw,baseline,1,lasso,Turkey,-0.2988671449844176,2394
 equity,penalized,raw,baseline,1,lasso,United Kingdom,0.067707054774564,2394
 equity,penalized,raw,baseline,1,lasso,United States,0.6477671545834807,2386
-equity,penalized,raw,baseline,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,raw,baseline,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,raw,baseline,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,raw,baseline,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,raw,baseline,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,raw,baseline,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,raw,baseline,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,raw,baseline,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,raw,baseline,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,raw,baseline,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,raw,baseline,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,raw,baseline,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,raw,baseline,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,raw,baseline,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,raw,baseline,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,raw,baseline,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,raw,baseline,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,raw,baseline,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,raw,baseline,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,raw,baseline,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,raw,baseline,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,raw,baseline,1,relaxed_lasso,Turkey,-0.2974440459179162,2394
-equity,penalized,raw,baseline,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,raw,baseline,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,raw,baseline,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,raw,baseline,5,elastic_net,Brazil,0.2676783261557519,2378
-equity,penalized,raw,baseline,5,elastic_net,Canada,0.2615779870017914,2378
-equity,penalized,raw,baseline,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,raw,baseline,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,raw,baseline,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,raw,baseline,5,elastic_net,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,baseline,5,elastic_net,India,0.3478588560647551,1501
-equity,penalized,raw,baseline,5,elastic_net,Italy,0.4170199344907174,2386
-equity,penalized,raw,baseline,5,elastic_net,Japan,0.6067946266220027,2366
-equity,penalized,raw,baseline,5,elastic_net,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,baseline,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,baseline,5,elastic_net,Poland,-0.4468968635545145,2386
-equity,penalized,raw,baseline,5,elastic_net,Singapore,-0.4054919205923127,2367
-equity,penalized,raw,baseline,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,raw,baseline,5,elastic_net,South Korea,0.3613468663786403,2368
-equity,penalized,raw,baseline,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,raw,baseline,5,elastic_net,Sweden,0.5922130000271261,2386
-equity,penalized,raw,baseline,5,elastic_net,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,baseline,5,elastic_net,Taiwan,1.1625118544101924,958
-equity,penalized,raw,baseline,5,elastic_net,Thailand,-0.957790478140454,2367
-equity,penalized,raw,baseline,5,elastic_net,Turkey,-0.293207100787037,2386
-equity,penalized,raw,baseline,5,elastic_net,United Kingdom,0.0664550106343945,2386
-equity,penalized,raw,baseline,5,elastic_net,United States,0.6454692650678066,2378
-equity,penalized,raw,baseline,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,raw,baseline,5,lasso,Brazil,0.2676783261557519,2378
-equity,penalized,raw,baseline,5,lasso,Canada,0.2615779870017914,2378
-equity,penalized,raw,baseline,5,lasso,China,0.2921838808503346,2368
-equity,penalized,raw,baseline,5,lasso,France,0.4755075677790751,2386
-equity,penalized,raw,baseline,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,raw,baseline,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,baseline,5,lasso,India,0.3516884937915359,1501
-equity,penalized,raw,baseline,5,lasso,Italy,0.4170199344907174,2386
-equity,penalized,raw,baseline,5,lasso,Japan,0.6105556206070438,2366
-equity,penalized,raw,baseline,5,lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,baseline,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,baseline,5,lasso,Poland,-0.1531873281393664,2386
-equity,penalized,raw,baseline,5,lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,raw,baseline,5,lasso,South Africa,0.2009942039811689,2386
-equity,penalized,raw,baseline,5,lasso,South Korea,0.3613468663786403,2368
-equity,penalized,raw,baseline,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,raw,baseline,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,raw,baseline,5,lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,baseline,5,lasso,Taiwan,1.1625118544101924,958
-equity,penalized,raw,baseline,5,lasso,Thailand,-0.8003994278958083,2367
-equity,penalized,raw,baseline,5,lasso,Turkey,-0.2918469010036659,2386
-equity,penalized,raw,baseline,5,lasso,United Kingdom,0.1532363713254637,2386
-equity,penalized,raw,baseline,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,raw,baseline,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,raw,baseline,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,raw,baseline,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,raw,baseline,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,raw,baseline,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,raw,baseline,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,raw,baseline,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,baseline,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,raw,baseline,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,raw,baseline,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,raw,baseline,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,baseline,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,baseline,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,raw,baseline,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,raw,baseline,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,raw,baseline,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,raw,baseline,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,raw,baseline,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,raw,baseline,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,baseline,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,raw,baseline,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,raw,baseline,5,relaxed_lasso,Turkey,-0.2968596698970649,2386
-equity,penalized,raw,baseline,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,raw,baseline,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,penalized,raw,cross_sectional,1,elastic_net,Australia,-0.0177613545324215,2375
 equity,penalized,raw,cross_sectional,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,raw,cross_sectional,1,elastic_net,Canada,0.2663407547710172,2386
@@ -767,102 +383,6 @@ equity,penalized,raw,cross_sectional,1,lasso,Thailand,-0.5963054568874404,2375
 equity,penalized,raw,cross_sectional,1,lasso,Turkey,-0.2760922082638595,2394
 equity,penalized,raw,cross_sectional,1,lasso,United Kingdom,0.1139091400566632,2394
 equity,penalized,raw,cross_sectional,1,lasso,United States,0.6477671545834807,2386
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,Turkey,-0.2700630227227508,2394
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,raw,cross_sectional,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,raw,cross_sectional,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,raw,cross_sectional,5,elastic_net,Brazil,0.2676783261557519,2378
-equity,penalized,raw,cross_sectional,5,elastic_net,Canada,0.2615779870017914,2378
-equity,penalized,raw,cross_sectional,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,raw,cross_sectional,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,raw,cross_sectional,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,raw,cross_sectional,5,elastic_net,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,cross_sectional,5,elastic_net,India,0.3959479644439279,1501
-equity,penalized,raw,cross_sectional,5,elastic_net,Italy,0.4170199344907174,2386
-equity,penalized,raw,cross_sectional,5,elastic_net,Japan,0.3971506885663782,2366
-equity,penalized,raw,cross_sectional,5,elastic_net,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,cross_sectional,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,cross_sectional,5,elastic_net,Poland,-0.1749070696531001,2386
-equity,penalized,raw,cross_sectional,5,elastic_net,Singapore,-0.4054919205923127,2367
-equity,penalized,raw,cross_sectional,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,raw,cross_sectional,5,elastic_net,South Korea,0.3613468663786403,2368
-equity,penalized,raw,cross_sectional,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,raw,cross_sectional,5,elastic_net,Sweden,0.5922130000271261,2386
-equity,penalized,raw,cross_sectional,5,elastic_net,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,cross_sectional,5,elastic_net,Taiwan,1.1625118544101924,958
-equity,penalized,raw,cross_sectional,5,elastic_net,Thailand,-1.0576569829007754,2367
-equity,penalized,raw,cross_sectional,5,elastic_net,Turkey,-0.2889382855548694,2386
-equity,penalized,raw,cross_sectional,5,elastic_net,United Kingdom,0.1067837126104496,2386
-equity,penalized,raw,cross_sectional,5,elastic_net,United States,0.6416724197181064,2378
-equity,penalized,raw,cross_sectional,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,raw,cross_sectional,5,lasso,Brazil,0.2676783261557519,2378
-equity,penalized,raw,cross_sectional,5,lasso,Canada,0.2615779870017914,2378
-equity,penalized,raw,cross_sectional,5,lasso,China,0.2921838808503346,2368
-equity,penalized,raw,cross_sectional,5,lasso,France,0.4755075677790751,2386
-equity,penalized,raw,cross_sectional,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,raw,cross_sectional,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,cross_sectional,5,lasso,India,0.3959479644439279,1501
-equity,penalized,raw,cross_sectional,5,lasso,Italy,0.4170199344907174,2386
-equity,penalized,raw,cross_sectional,5,lasso,Japan,0.3847448989722434,2366
-equity,penalized,raw,cross_sectional,5,lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,cross_sectional,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,cross_sectional,5,lasso,Poland,-0.1749070696531001,2386
-equity,penalized,raw,cross_sectional,5,lasso,Singapore,-0.398149229036839,2367
-equity,penalized,raw,cross_sectional,5,lasso,South Africa,0.2009942039811689,2386
-equity,penalized,raw,cross_sectional,5,lasso,South Korea,0.3613468663786403,2368
-equity,penalized,raw,cross_sectional,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,raw,cross_sectional,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,raw,cross_sectional,5,lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,cross_sectional,5,lasso,Taiwan,1.1625118544101924,958
-equity,penalized,raw,cross_sectional,5,lasso,Thailand,-0.8527662867013688,2367
-equity,penalized,raw,cross_sectional,5,lasso,Turkey,-0.2846351927310549,2386
-equity,penalized,raw,cross_sectional,5,lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,raw,cross_sectional,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,Turkey,-0.2888231524507896,2386
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,raw,cross_sectional,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,penalized,raw,momentum,1,elastic_net,Australia,-0.0179209888685724,2375
 equity,penalized,raw,momentum,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,raw,momentum,1,elastic_net,Canada,0.2663407547710172,2386
@@ -911,102 +431,6 @@ equity,penalized,raw,momentum,1,lasso,Thailand,-0.5963054568874404,2375
 equity,penalized,raw,momentum,1,lasso,Turkey,-0.2881574881830557,2394
 equity,penalized,raw,momentum,1,lasso,United Kingdom,0.1064873360127738,2394
 equity,penalized,raw,momentum,1,lasso,United States,0.6477671545834807,2386
-equity,penalized,raw,momentum,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,raw,momentum,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,raw,momentum,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,raw,momentum,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,raw,momentum,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,raw,momentum,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,raw,momentum,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,raw,momentum,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,raw,momentum,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,raw,momentum,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,raw,momentum,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,raw,momentum,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,raw,momentum,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,raw,momentum,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,raw,momentum,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,raw,momentum,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,raw,momentum,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,raw,momentum,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,raw,momentum,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,raw,momentum,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,raw,momentum,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,raw,momentum,1,relaxed_lasso,Turkey,-0.2977105101923457,2394
-equity,penalized,raw,momentum,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,raw,momentum,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,raw,momentum,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,raw,momentum,5,elastic_net,Brazil,0.2676783261557519,2378
-equity,penalized,raw,momentum,5,elastic_net,Canada,0.2615779870017914,2378
-equity,penalized,raw,momentum,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,raw,momentum,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,raw,momentum,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,raw,momentum,5,elastic_net,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,momentum,5,elastic_net,India,0.3619364791641301,1501
-equity,penalized,raw,momentum,5,elastic_net,Italy,0.3877675789097705,2386
-equity,penalized,raw,momentum,5,elastic_net,Japan,0.6960591134248563,2366
-equity,penalized,raw,momentum,5,elastic_net,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,momentum,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,momentum,5,elastic_net,Poland,-0.1613343527182848,2386
-equity,penalized,raw,momentum,5,elastic_net,Singapore,-0.4054919205923127,2367
-equity,penalized,raw,momentum,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,raw,momentum,5,elastic_net,South Korea,0.3613468663786403,2368
-equity,penalized,raw,momentum,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,raw,momentum,5,elastic_net,Sweden,0.5922130000271261,2386
-equity,penalized,raw,momentum,5,elastic_net,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,momentum,5,elastic_net,Taiwan,1.1625118544101924,958
-equity,penalized,raw,momentum,5,elastic_net,Thailand,-0.966461433490358,2367
-equity,penalized,raw,momentum,5,elastic_net,Turkey,-0.2961133998713062,2386
-equity,penalized,raw,momentum,5,elastic_net,United Kingdom,0.1396830787477679,2386
-equity,penalized,raw,momentum,5,elastic_net,United States,0.6416724197181064,2378
-equity,penalized,raw,momentum,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,raw,momentum,5,lasso,Brazil,0.2676783261557519,2378
-equity,penalized,raw,momentum,5,lasso,Canada,0.2615779870017914,2378
-equity,penalized,raw,momentum,5,lasso,China,0.2921838808503346,2368
-equity,penalized,raw,momentum,5,lasso,France,0.4755075677790751,2386
-equity,penalized,raw,momentum,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,raw,momentum,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,momentum,5,lasso,India,0.3703468647756417,1501
-equity,penalized,raw,momentum,5,lasso,Italy,0.4170199344907174,2386
-equity,penalized,raw,momentum,5,lasso,Japan,0.6960591134248563,2366
-equity,penalized,raw,momentum,5,lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,momentum,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,momentum,5,lasso,Poland,-0.1531873281393664,2386
-equity,penalized,raw,momentum,5,lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,raw,momentum,5,lasso,South Africa,0.2001883524392634,2386
-equity,penalized,raw,momentum,5,lasso,South Korea,0.3613468663786403,2368
-equity,penalized,raw,momentum,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,raw,momentum,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,raw,momentum,5,lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,momentum,5,lasso,Taiwan,1.1625118544101924,958
-equity,penalized,raw,momentum,5,lasso,Thailand,-0.966461433490358,2367
-equity,penalized,raw,momentum,5,lasso,Turkey,-0.2957522123901945,2386
-equity,penalized,raw,momentum,5,lasso,United Kingdom,0.1388605739790357,2386
-equity,penalized,raw,momentum,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,raw,momentum,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,raw,momentum,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,raw,momentum,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,raw,momentum,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,raw,momentum,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,raw,momentum,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,raw,momentum,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,momentum,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,raw,momentum,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,raw,momentum,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,raw,momentum,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,momentum,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,momentum,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,raw,momentum,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,raw,momentum,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,raw,momentum,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,raw,momentum,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,raw,momentum,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,raw,momentum,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,momentum,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,raw,momentum,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,raw,momentum,5,relaxed_lasso,Turkey,-0.3011808678869751,2386
-equity,penalized,raw,momentum,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,raw,momentum,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,penalized,raw,surprise,1,elastic_net,Australia,-0.0565784151894264,2375
 equity,penalized,raw,surprise,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,raw,surprise,1,elastic_net,Canada,0.2158792550076538,2386
@@ -1055,102 +479,6 @@ equity,penalized,raw,surprise,1,lasso,Thailand,-0.5963054568874404,2375
 equity,penalized,raw,surprise,1,lasso,Turkey,-0.2947118430839174,2394
 equity,penalized,raw,surprise,1,lasso,United Kingdom,0.074236033821838,2394
 equity,penalized,raw,surprise,1,lasso,United States,0.6477671545834807,2386
-equity,penalized,raw,surprise,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,raw,surprise,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,raw,surprise,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,raw,surprise,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,raw,surprise,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,raw,surprise,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,raw,surprise,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,raw,surprise,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,raw,surprise,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,raw,surprise,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,raw,surprise,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,raw,surprise,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,raw,surprise,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,raw,surprise,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,raw,surprise,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,raw,surprise,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,raw,surprise,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,raw,surprise,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,raw,surprise,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,raw,surprise,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,raw,surprise,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,raw,surprise,1,relaxed_lasso,Turkey,-0.2992865996442967,2394
-equity,penalized,raw,surprise,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,raw,surprise,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,raw,surprise,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,raw,surprise,5,elastic_net,Brazil,0.2676783261557519,2378
-equity,penalized,raw,surprise,5,elastic_net,Canada,0.2615779870017914,2378
-equity,penalized,raw,surprise,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,raw,surprise,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,raw,surprise,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,raw,surprise,5,elastic_net,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,surprise,5,elastic_net,India,0.0621614294855832,1501
-equity,penalized,raw,surprise,5,elastic_net,Italy,0.4170199344907174,2386
-equity,penalized,raw,surprise,5,elastic_net,Japan,0.5369902627202235,2366
-equity,penalized,raw,surprise,5,elastic_net,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,surprise,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,surprise,5,elastic_net,Poland,-0.3094056107671404,2386
-equity,penalized,raw,surprise,5,elastic_net,Singapore,-0.4054919205923127,2367
-equity,penalized,raw,surprise,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,raw,surprise,5,elastic_net,South Korea,0.3613468663786403,2368
-equity,penalized,raw,surprise,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,raw,surprise,5,elastic_net,Sweden,0.5922130000271261,2386
-equity,penalized,raw,surprise,5,elastic_net,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,surprise,5,elastic_net,Taiwan,1.1625118544101924,958
-equity,penalized,raw,surprise,5,elastic_net,Thailand,-0.9729577206690236,2367
-equity,penalized,raw,surprise,5,elastic_net,Turkey,-0.3126293546692181,2386
-equity,penalized,raw,surprise,5,elastic_net,United Kingdom,0.1290495705340031,2386
-equity,penalized,raw,surprise,5,elastic_net,United States,0.6416724197181064,2378
-equity,penalized,raw,surprise,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,raw,surprise,5,lasso,Brazil,0.2676783261557519,2378
-equity,penalized,raw,surprise,5,lasso,Canada,0.2615779870017914,2378
-equity,penalized,raw,surprise,5,lasso,China,0.2921838808503346,2368
-equity,penalized,raw,surprise,5,lasso,France,0.4755075677790751,2386
-equity,penalized,raw,surprise,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,raw,surprise,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,surprise,5,lasso,India,0.2632316458666323,1501
-equity,penalized,raw,surprise,5,lasso,Italy,0.4170199344907174,2386
-equity,penalized,raw,surprise,5,lasso,Japan,0.6105556206070438,2366
-equity,penalized,raw,surprise,5,lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,surprise,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,surprise,5,lasso,Poland,-0.0493959188865165,2386
-equity,penalized,raw,surprise,5,lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,raw,surprise,5,lasso,South Africa,0.2009942039811689,2386
-equity,penalized,raw,surprise,5,lasso,South Korea,0.3613468663786403,2368
-equity,penalized,raw,surprise,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,raw,surprise,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,raw,surprise,5,lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,surprise,5,lasso,Taiwan,1.1625118544101924,958
-equity,penalized,raw,surprise,5,lasso,Thailand,-0.9544317129207748,2367
-equity,penalized,raw,surprise,5,lasso,Turkey,-0.3189241327254113,2386
-equity,penalized,raw,surprise,5,lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,raw,surprise,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,raw,surprise,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,raw,surprise,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,raw,surprise,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,raw,surprise,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,raw,surprise,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,raw,surprise,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,raw,surprise,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,raw,surprise,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,raw,surprise,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,raw,surprise,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,raw,surprise,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,raw,surprise,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,raw,surprise,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,raw,surprise,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,raw,surprise,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,raw,surprise,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,raw,surprise,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,raw,surprise,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,raw,surprise,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,raw,surprise,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,raw,surprise,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,raw,surprise,5,relaxed_lasso,Turkey,-0.295400958204675,2386
-equity,penalized,raw,surprise,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,raw,surprise,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,penalized,standardized,baseline,1,elastic_net,Australia,-0.0367009298443776,2375
 equity,penalized,standardized,baseline,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,standardized,baseline,1,elastic_net,Canada,0.2272397231098518,2386
@@ -1199,102 +527,6 @@ equity,penalized,standardized,baseline,1,lasso,Thailand,-0.5963054568874404,2375
 equity,penalized,standardized,baseline,1,lasso,Turkey,-0.2882835589970207,2394
 equity,penalized,standardized,baseline,1,lasso,United Kingdom,0.1064873360127738,2394
 equity,penalized,standardized,baseline,1,lasso,United States,0.6140001634123349,2386
-equity,penalized,standardized,baseline,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,standardized,baseline,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,standardized,baseline,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,standardized,baseline,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,standardized,baseline,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,standardized,baseline,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,standardized,baseline,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,standardized,baseline,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,standardized,baseline,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,standardized,baseline,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,standardized,baseline,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,standardized,baseline,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,standardized,baseline,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,standardized,baseline,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,standardized,baseline,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,standardized,baseline,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,standardized,baseline,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,standardized,baseline,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,standardized,baseline,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,standardized,baseline,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,standardized,baseline,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,standardized,baseline,1,relaxed_lasso,Turkey,-0.294679461373626,2394
-equity,penalized,standardized,baseline,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,standardized,baseline,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,standardized,baseline,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,standardized,baseline,5,elastic_net,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,baseline,5,elastic_net,Canada,0.2667595664029696,2378
-equity,penalized,standardized,baseline,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,standardized,baseline,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,standardized,baseline,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,baseline,5,elastic_net,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,baseline,5,elastic_net,India,0.6176624071726977,1501
-equity,penalized,standardized,baseline,5,elastic_net,Italy,0.3426121213330702,2386
-equity,penalized,standardized,baseline,5,elastic_net,Japan,0.6246718130087519,2366
-equity,penalized,standardized,baseline,5,elastic_net,Malaysia,-0.0683715856917533,2367
-equity,penalized,standardized,baseline,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,baseline,5,elastic_net,Poland,-0.2827919823527499,2386
-equity,penalized,standardized,baseline,5,elastic_net,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,baseline,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,baseline,5,elastic_net,South Korea,0.2790424088160591,2368
-equity,penalized,standardized,baseline,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,baseline,5,elastic_net,Sweden,0.5922130000271261,2386
-equity,penalized,standardized,baseline,5,elastic_net,Switzerland,0.5743279865715301,2385
-equity,penalized,standardized,baseline,5,elastic_net,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,baseline,5,elastic_net,Thailand,-0.966461433490358,2367
-equity,penalized,standardized,baseline,5,elastic_net,Turkey,-0.2864565414048784,2386
-equity,penalized,standardized,baseline,5,elastic_net,United Kingdom,0.1067837126104496,2386
-equity,penalized,standardized,baseline,5,elastic_net,United States,0.6416724197181064,2378
-equity,penalized,standardized,baseline,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,standardized,baseline,5,lasso,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,baseline,5,lasso,Canada,0.2615779870017914,2378
-equity,penalized,standardized,baseline,5,lasso,China,0.2921838808503346,2368
-equity,penalized,standardized,baseline,5,lasso,France,0.4755075677790751,2386
-equity,penalized,standardized,baseline,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,baseline,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,baseline,5,lasso,India,0.5157723717788517,1501
-equity,penalized,standardized,baseline,5,lasso,Italy,0.3675109197877004,2386
-equity,penalized,standardized,baseline,5,lasso,Japan,0.6246718130087519,2366
-equity,penalized,standardized,baseline,5,lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,standardized,baseline,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,baseline,5,lasso,Poland,-0.1749070696531001,2386
-equity,penalized,standardized,baseline,5,lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,baseline,5,lasso,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,baseline,5,lasso,South Korea,0.312542622425068,2368
-equity,penalized,standardized,baseline,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,baseline,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,standardized,baseline,5,lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,standardized,baseline,5,lasso,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,baseline,5,lasso,Thailand,-0.966461433490358,2367
-equity,penalized,standardized,baseline,5,lasso,Turkey,-0.2842849169001001,2386
-equity,penalized,standardized,baseline,5,lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,standardized,baseline,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,standardized,baseline,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,standardized,baseline,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,baseline,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,standardized,baseline,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,standardized,baseline,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,standardized,baseline,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,baseline,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,baseline,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,standardized,baseline,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,standardized,baseline,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,standardized,baseline,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,standardized,baseline,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,baseline,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,standardized,baseline,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,baseline,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,baseline,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,standardized,baseline,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,baseline,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,standardized,baseline,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,standardized,baseline,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,baseline,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,standardized,baseline,5,relaxed_lasso,Turkey,-0.2877949976138036,2386
-equity,penalized,standardized,baseline,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,standardized,baseline,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,penalized,standardized,cross_sectional,1,elastic_net,Australia,-0.0284591078570215,2375
 equity,penalized,standardized,cross_sectional,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,standardized,cross_sectional,1,elastic_net,Canada,0.2663407547710172,2386
@@ -1343,102 +575,6 @@ equity,penalized,standardized,cross_sectional,1,lasso,Thailand,-0.59630545688744
 equity,penalized,standardized,cross_sectional,1,lasso,Turkey,-0.2807212406864708,2394
 equity,penalized,standardized,cross_sectional,1,lasso,United Kingdom,0.1064873360127738,2394
 equity,penalized,standardized,cross_sectional,1,lasso,United States,0.6477671545834807,2386
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,Turkey,-0.2819477607172618,2394
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,standardized,cross_sectional,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,standardized,cross_sectional,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,standardized,cross_sectional,5,elastic_net,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,cross_sectional,5,elastic_net,Canada,0.2615779870017914,2378
-equity,penalized,standardized,cross_sectional,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,standardized,cross_sectional,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,standardized,cross_sectional,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,cross_sectional,5,elastic_net,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,cross_sectional,5,elastic_net,India,0.1301569072293614,1501
-equity,penalized,standardized,cross_sectional,5,elastic_net,Italy,0.4170199344907174,2386
-equity,penalized,standardized,cross_sectional,5,elastic_net,Japan,0.6960591134248563,2366
-equity,penalized,standardized,cross_sectional,5,elastic_net,Malaysia,-0.0683715856917533,2367
-equity,penalized,standardized,cross_sectional,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,cross_sectional,5,elastic_net,Poland,-0.1749070696531001,2386
-equity,penalized,standardized,cross_sectional,5,elastic_net,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,cross_sectional,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,cross_sectional,5,elastic_net,South Korea,0.3613468663786403,2368
-equity,penalized,standardized,cross_sectional,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,cross_sectional,5,elastic_net,Sweden,0.5922130000271261,2386
-equity,penalized,standardized,cross_sectional,5,elastic_net,Switzerland,0.5743279865715301,2385
-equity,penalized,standardized,cross_sectional,5,elastic_net,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,cross_sectional,5,elastic_net,Thailand,-0.9696155963900988,2367
-equity,penalized,standardized,cross_sectional,5,elastic_net,Turkey,-0.2849751729143638,2386
-equity,penalized,standardized,cross_sectional,5,elastic_net,United Kingdom,0.1067837126104496,2386
-equity,penalized,standardized,cross_sectional,5,elastic_net,United States,0.6416724197181064,2378
-equity,penalized,standardized,cross_sectional,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,standardized,cross_sectional,5,lasso,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,cross_sectional,5,lasso,Canada,0.2615779870017914,2378
-equity,penalized,standardized,cross_sectional,5,lasso,China,0.2921838808503346,2368
-equity,penalized,standardized,cross_sectional,5,lasso,France,0.4755075677790751,2386
-equity,penalized,standardized,cross_sectional,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,cross_sectional,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,cross_sectional,5,lasso,India,-0.0058776112289645,1501
-equity,penalized,standardized,cross_sectional,5,lasso,Italy,0.4170199344907174,2386
-equity,penalized,standardized,cross_sectional,5,lasso,Japan,0.6960591134248563,2366
-equity,penalized,standardized,cross_sectional,5,lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,standardized,cross_sectional,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,cross_sectional,5,lasso,Poland,-0.1749070696531001,2386
-equity,penalized,standardized,cross_sectional,5,lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,cross_sectional,5,lasso,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,cross_sectional,5,lasso,South Korea,0.3613468663786403,2368
-equity,penalized,standardized,cross_sectional,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,cross_sectional,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,standardized,cross_sectional,5,lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,standardized,cross_sectional,5,lasso,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,cross_sectional,5,lasso,Thailand,-1.077482531782774,2367
-equity,penalized,standardized,cross_sectional,5,lasso,Turkey,-0.2842773664038807,2386
-equity,penalized,standardized,cross_sectional,5,lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,standardized,cross_sectional,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,Turkey,-0.2989478079536227,2386
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,standardized,cross_sectional,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,penalized,standardized,momentum,1,elastic_net,Australia,-0.0104912298964121,2375
 equity,penalized,standardized,momentum,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,standardized,momentum,1,elastic_net,Canada,0.2663407547710172,2386
@@ -1487,102 +623,6 @@ equity,penalized,standardized,momentum,1,lasso,Thailand,-0.5963054568874404,2375
 equity,penalized,standardized,momentum,1,lasso,Turkey,-0.2979771991701783,2394
 equity,penalized,standardized,momentum,1,lasso,United Kingdom,0.1064873360127738,2394
 equity,penalized,standardized,momentum,1,lasso,United States,0.6477671545834807,2386
-equity,penalized,standardized,momentum,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,standardized,momentum,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,standardized,momentum,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,standardized,momentum,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,standardized,momentum,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,standardized,momentum,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,standardized,momentum,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,standardized,momentum,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,standardized,momentum,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,standardized,momentum,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,standardized,momentum,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,standardized,momentum,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,standardized,momentum,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,standardized,momentum,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,standardized,momentum,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,standardized,momentum,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,standardized,momentum,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,standardized,momentum,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,standardized,momentum,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,standardized,momentum,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,standardized,momentum,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,standardized,momentum,1,relaxed_lasso,Turkey,-0.3012498204418301,2394
-equity,penalized,standardized,momentum,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,standardized,momentum,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,standardized,momentum,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,standardized,momentum,5,elastic_net,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,momentum,5,elastic_net,Canada,0.2615779870017914,2378
-equity,penalized,standardized,momentum,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,standardized,momentum,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,standardized,momentum,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,momentum,5,elastic_net,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,momentum,5,elastic_net,India,0.4544647171114592,1501
-equity,penalized,standardized,momentum,5,elastic_net,Italy,0.6437625821304483,2386
-equity,penalized,standardized,momentum,5,elastic_net,Japan,0.6960591134248563,2366
-equity,penalized,standardized,momentum,5,elastic_net,Malaysia,-0.0683715856917533,2367
-equity,penalized,standardized,momentum,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,momentum,5,elastic_net,Poland,-0.2303712883045084,2386
-equity,penalized,standardized,momentum,5,elastic_net,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,momentum,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,momentum,5,elastic_net,South Korea,0.3613468663786403,2368
-equity,penalized,standardized,momentum,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,momentum,5,elastic_net,Sweden,0.5171232066977648,2386
-equity,penalized,standardized,momentum,5,elastic_net,Switzerland,0.5400608320764441,2385
-equity,penalized,standardized,momentum,5,elastic_net,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,momentum,5,elastic_net,Thailand,-0.966461433490358,2367
-equity,penalized,standardized,momentum,5,elastic_net,Turkey,-0.3113270165741489,2386
-equity,penalized,standardized,momentum,5,elastic_net,United Kingdom,0.1083195657300608,2386
-equity,penalized,standardized,momentum,5,elastic_net,United States,0.6416724197181064,2378
-equity,penalized,standardized,momentum,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,standardized,momentum,5,lasso,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,momentum,5,lasso,Canada,0.2615779870017914,2378
-equity,penalized,standardized,momentum,5,lasso,China,0.2921838808503346,2368
-equity,penalized,standardized,momentum,5,lasso,France,0.4755075677790751,2386
-equity,penalized,standardized,momentum,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,momentum,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,momentum,5,lasso,India,0.2223834316207369,1501
-equity,penalized,standardized,momentum,5,lasso,Italy,0.3674157778015321,2386
-equity,penalized,standardized,momentum,5,lasso,Japan,0.6960591134248563,2366
-equity,penalized,standardized,momentum,5,lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,standardized,momentum,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,momentum,5,lasso,Poland,-0.1531257765314952,2386
-equity,penalized,standardized,momentum,5,lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,momentum,5,lasso,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,momentum,5,lasso,South Korea,0.3613468663786403,2368
-equity,penalized,standardized,momentum,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,momentum,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,standardized,momentum,5,lasso,Switzerland,0.5545418601477285,2385
-equity,penalized,standardized,momentum,5,lasso,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,momentum,5,lasso,Thailand,-0.966461433490358,2367
-equity,penalized,standardized,momentum,5,lasso,Turkey,-0.3106877139973911,2386
-equity,penalized,standardized,momentum,5,lasso,United Kingdom,0.1024879132369203,2386
-equity,penalized,standardized,momentum,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,standardized,momentum,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,standardized,momentum,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,momentum,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,standardized,momentum,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,standardized,momentum,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,standardized,momentum,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,momentum,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,momentum,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,standardized,momentum,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,standardized,momentum,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,standardized,momentum,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,standardized,momentum,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,momentum,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,standardized,momentum,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,momentum,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,momentum,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,standardized,momentum,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,momentum,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,standardized,momentum,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,standardized,momentum,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,momentum,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,standardized,momentum,5,relaxed_lasso,Turkey,-0.3120085025395281,2386
-equity,penalized,standardized,momentum,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,standardized,momentum,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,penalized,standardized,surprise,1,elastic_net,Australia,-0.0565784151894264,2375
 equity,penalized,standardized,surprise,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,standardized,surprise,1,elastic_net,Canada,0.2663407547710172,2386
@@ -1631,102 +671,6 @@ equity,penalized,standardized,surprise,1,lasso,Thailand,-0.5963054568874404,2375
 equity,penalized,standardized,surprise,1,lasso,Turkey,-0.3033879864838374,2394
 equity,penalized,standardized,surprise,1,lasso,United Kingdom,0.0358351391913018,2394
 equity,penalized,standardized,surprise,1,lasso,United States,0.6477671545834807,2386
-equity,penalized,standardized,surprise,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,standardized,surprise,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,standardized,surprise,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,standardized,surprise,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,standardized,surprise,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,standardized,surprise,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,standardized,surprise,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,standardized,surprise,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,standardized,surprise,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,standardized,surprise,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,standardized,surprise,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,standardized,surprise,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,standardized,surprise,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,standardized,surprise,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,standardized,surprise,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,standardized,surprise,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,standardized,surprise,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,standardized,surprise,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,standardized,surprise,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,standardized,surprise,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,standardized,surprise,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,standardized,surprise,1,relaxed_lasso,Turkey,-0.2935796634204441,2394
-equity,penalized,standardized,surprise,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,standardized,surprise,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,standardized,surprise,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,standardized,surprise,5,elastic_net,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,surprise,5,elastic_net,Canada,0.2560690694345496,2378
-equity,penalized,standardized,surprise,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,standardized,surprise,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,standardized,surprise,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,surprise,5,elastic_net,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,surprise,5,elastic_net,India,0.4809375731781609,1501
-equity,penalized,standardized,surprise,5,elastic_net,Italy,0.4170199344907174,2386
-equity,penalized,standardized,surprise,5,elastic_net,Japan,0.6960591134248563,2366
-equity,penalized,standardized,surprise,5,elastic_net,Malaysia,-0.097130179709683,2367
-equity,penalized,standardized,surprise,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,surprise,5,elastic_net,Poland,-0.2900867312628266,2386
-equity,penalized,standardized,surprise,5,elastic_net,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,surprise,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,surprise,5,elastic_net,South Korea,0.3613468663786403,2368
-equity,penalized,standardized,surprise,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,surprise,5,elastic_net,Sweden,0.5922130000271261,2386
-equity,penalized,standardized,surprise,5,elastic_net,Switzerland,0.5743279865715301,2385
-equity,penalized,standardized,surprise,5,elastic_net,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,surprise,5,elastic_net,Thailand,-0.9570483639663124,2367
-equity,penalized,standardized,surprise,5,elastic_net,Turkey,-0.2927052257503831,2386
-equity,penalized,standardized,surprise,5,elastic_net,United Kingdom,0.1067837126104496,2386
-equity,penalized,standardized,surprise,5,elastic_net,United States,0.6416724197181064,2378
-equity,penalized,standardized,surprise,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,standardized,surprise,5,lasso,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,surprise,5,lasso,Canada,0.2560690694345496,2378
-equity,penalized,standardized,surprise,5,lasso,China,0.2921838808503346,2368
-equity,penalized,standardized,surprise,5,lasso,France,0.4755075677790751,2386
-equity,penalized,standardized,surprise,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,surprise,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,surprise,5,lasso,India,0.5761009005646978,1501
-equity,penalized,standardized,surprise,5,lasso,Italy,0.4170199344907174,2386
-equity,penalized,standardized,surprise,5,lasso,Japan,0.6960591134248563,2366
-equity,penalized,standardized,surprise,5,lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,standardized,surprise,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,surprise,5,lasso,Poland,-0.1749070696531001,2386
-equity,penalized,standardized,surprise,5,lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,surprise,5,lasso,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,surprise,5,lasso,South Korea,0.3613468663786403,2368
-equity,penalized,standardized,surprise,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,surprise,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,standardized,surprise,5,lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,standardized,surprise,5,lasso,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,surprise,5,lasso,Thailand,-0.966461433490358,2367
-equity,penalized,standardized,surprise,5,lasso,Turkey,-0.2989322849545127,2386
-equity,penalized,standardized,surprise,5,lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,standardized,surprise,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,standardized,surprise,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,standardized,surprise,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,standardized,surprise,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,standardized,surprise,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,standardized,surprise,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,standardized,surprise,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,standardized,surprise,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,standardized,surprise,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,standardized,surprise,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,standardized,surprise,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,standardized,surprise,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,standardized,surprise,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,standardized,surprise,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,standardized,surprise,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,standardized,surprise,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,standardized,surprise,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,standardized,surprise,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,standardized,surprise,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,standardized,surprise,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,standardized,surprise,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,standardized,surprise,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,standardized,surprise,5,relaxed_lasso,Turkey,-0.2940771893039824,2386
-equity,penalized,standardized,surprise,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,standardized,surprise,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,penalized,vol_scaled,baseline,1,elastic_net,Australia,-0.072106628366395,2375
 equity,penalized,vol_scaled,baseline,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,vol_scaled,baseline,1,elastic_net,Canada,0.2411245275667373,2386
@@ -1775,102 +719,6 @@ equity,penalized,vol_scaled,baseline,1,lasso,Thailand,-0.5963054568874404,2375
 equity,penalized,vol_scaled,baseline,1,lasso,Turkey,-0.2991882941106292,2394
 equity,penalized,vol_scaled,baseline,1,lasso,United Kingdom,0.1064873360127738,2394
 equity,penalized,vol_scaled,baseline,1,lasso,United States,0.6115954548049732,2386
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,Turkey,-0.3035971281660232,2394
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,vol_scaled,baseline,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,vol_scaled,baseline,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,baseline,5,elastic_net,Brazil,0.2032587856292194,2378
-equity,penalized,vol_scaled,baseline,5,elastic_net,Canada,0.2615779870017914,2378
-equity,penalized,vol_scaled,baseline,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,baseline,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,baseline,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,baseline,5,elastic_net,Hong Kong,-0.0102991353002147,2367
-equity,penalized,vol_scaled,baseline,5,elastic_net,India,0.4794369049987424,1501
-equity,penalized,vol_scaled,baseline,5,elastic_net,Italy,0.3850373073719969,2386
-equity,penalized,vol_scaled,baseline,5,elastic_net,Japan,0.6777285303975626,2366
-equity,penalized,vol_scaled,baseline,5,elastic_net,Malaysia,-0.1517627640906934,2367
-equity,penalized,vol_scaled,baseline,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,baseline,5,elastic_net,Poland,-0.1682510554864435,2386
-equity,penalized,vol_scaled,baseline,5,elastic_net,Singapore,-0.4054919205923127,2367
-equity,penalized,vol_scaled,baseline,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,baseline,5,elastic_net,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,baseline,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,baseline,5,elastic_net,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,baseline,5,elastic_net,Switzerland,0.5743279865715301,2385
-equity,penalized,vol_scaled,baseline,5,elastic_net,Taiwan,1.0156873956716728,958
-equity,penalized,vol_scaled,baseline,5,elastic_net,Thailand,-1.0189287670756193,2367
-equity,penalized,vol_scaled,baseline,5,elastic_net,Turkey,-0.2977761258501125,2386
-equity,penalized,vol_scaled,baseline,5,elastic_net,United Kingdom,0.0956764789879146,2386
-equity,penalized,vol_scaled,baseline,5,elastic_net,United States,0.6416724197181064,2378
-equity,penalized,vol_scaled,baseline,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,baseline,5,lasso,Brazil,0.2867747348524921,2378
-equity,penalized,vol_scaled,baseline,5,lasso,Canada,0.2476167158803765,2378
-equity,penalized,vol_scaled,baseline,5,lasso,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,baseline,5,lasso,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,baseline,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,baseline,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,vol_scaled,baseline,5,lasso,India,0.4290095243272724,1501
-equity,penalized,vol_scaled,baseline,5,lasso,Italy,0.4170199344907174,2386
-equity,penalized,vol_scaled,baseline,5,lasso,Japan,0.6275527627321384,2366
-equity,penalized,vol_scaled,baseline,5,lasso,Malaysia,-0.1389443088668234,2367
-equity,penalized,vol_scaled,baseline,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,baseline,5,lasso,Poland,-0.1749070696531001,2386
-equity,penalized,vol_scaled,baseline,5,lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,vol_scaled,baseline,5,lasso,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,baseline,5,lasso,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,baseline,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,baseline,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,baseline,5,lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,vol_scaled,baseline,5,lasso,Taiwan,0.9944112973324322,958
-equity,penalized,vol_scaled,baseline,5,lasso,Thailand,-1.001039227549801,2367
-equity,penalized,vol_scaled,baseline,5,lasso,Turkey,-0.2899395823622792,2386
-equity,penalized,vol_scaled,baseline,5,lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,vol_scaled,baseline,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,Turkey,-0.2987607300910266,2386
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,vol_scaled,baseline,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,penalized,vol_scaled,cross_sectional,1,elastic_net,Australia,-0.0132223101539067,2375
 equity,penalized,vol_scaled,cross_sectional,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,vol_scaled,cross_sectional,1,elastic_net,Canada,0.2663407547710172,2386
@@ -1919,102 +767,6 @@ equity,penalized,vol_scaled,cross_sectional,1,lasso,Thailand,-0.5963054568874404
 equity,penalized,vol_scaled,cross_sectional,1,lasso,Turkey,-0.2804601718953362,2394
 equity,penalized,vol_scaled,cross_sectional,1,lasso,United Kingdom,0.1064873360127738,2394
 equity,penalized,vol_scaled,cross_sectional,1,lasso,United States,0.6477671545834807,2386
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,Turkey,-0.2900211177848565,2394
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,vol_scaled,cross_sectional,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Brazil,0.2506474177684927,2378
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Canada,0.2615779870017914,2378
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Hong Kong,0.0508098282535693,2367
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,India,0.2713632777223281,1501
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Italy,0.4170199344907174,2386
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Japan,0.6960591134248563,2366
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Malaysia,-0.0683715856917533,2367
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Poland,-0.1749070696531001,2386
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Singapore,-0.4278446605271077,2367
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Switzerland,0.5743279865715301,2385
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Taiwan,1.1625118544101924,958
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Thailand,-1.0934951289169867,2367
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,Turkey,-0.2866769166444639,2386
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,United Kingdom,0.1067837126104496,2386
-equity,penalized,vol_scaled,cross_sectional,5,elastic_net,United States,0.6416724197181064,2378
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Brazil,0.2676783261557519,2378
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Canada,0.2615779870017914,2378
-equity,penalized,vol_scaled,cross_sectional,5,lasso,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,cross_sectional,5,lasso,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,vol_scaled,cross_sectional,5,lasso,India,0.1236834697499284,1501
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Italy,0.4170199344907174,2386
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Japan,0.6960591134248563,2366
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Poland,-0.1749070696531001,2386
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Singapore,-0.4350610457855098,2367
-equity,penalized,vol_scaled,cross_sectional,5,lasso,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,cross_sectional,5,lasso,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Taiwan,1.1625118544101924,958
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Thailand,-1.1165206860546788,2367
-equity,penalized,vol_scaled,cross_sectional,5,lasso,Turkey,-0.2827087818124422,2386
-equity,penalized,vol_scaled,cross_sectional,5,lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,vol_scaled,cross_sectional,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,Turkey,-0.2881269085592159,2386
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,vol_scaled,cross_sectional,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,penalized,vol_scaled,momentum,1,elastic_net,Australia,-0.0104912298964121,2375
 equity,penalized,vol_scaled,momentum,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,vol_scaled,momentum,1,elastic_net,Canada,0.2663407547710172,2386
@@ -2063,102 +815,6 @@ equity,penalized,vol_scaled,momentum,1,lasso,Thailand,-0.5963054568874404,2375
 equity,penalized,vol_scaled,momentum,1,lasso,Turkey,-0.2965972738814854,2394
 equity,penalized,vol_scaled,momentum,1,lasso,United Kingdom,0.1064873360127738,2394
 equity,penalized,vol_scaled,momentum,1,lasso,United States,0.6477671545834807,2386
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,Turkey,-0.3048316777014945,2394
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,vol_scaled,momentum,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,vol_scaled,momentum,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,momentum,5,elastic_net,Brazil,0.2676783261557519,2378
-equity,penalized,vol_scaled,momentum,5,elastic_net,Canada,0.2615779870017914,2378
-equity,penalized,vol_scaled,momentum,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,momentum,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,momentum,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,momentum,5,elastic_net,Hong Kong,0.0508098282535693,2367
-equity,penalized,vol_scaled,momentum,5,elastic_net,India,0.5934981129357998,1501
-equity,penalized,vol_scaled,momentum,5,elastic_net,Italy,0.6675923604828374,2386
-equity,penalized,vol_scaled,momentum,5,elastic_net,Japan,0.6960591134248563,2366
-equity,penalized,vol_scaled,momentum,5,elastic_net,Malaysia,-0.0683715856917533,2367
-equity,penalized,vol_scaled,momentum,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,momentum,5,elastic_net,Poland,-0.1682510554864435,2386
-equity,penalized,vol_scaled,momentum,5,elastic_net,Singapore,-0.4054919205923127,2367
-equity,penalized,vol_scaled,momentum,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,momentum,5,elastic_net,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,momentum,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,momentum,5,elastic_net,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,momentum,5,elastic_net,Switzerland,0.5545418601477285,2385
-equity,penalized,vol_scaled,momentum,5,elastic_net,Taiwan,1.1625118544101924,958
-equity,penalized,vol_scaled,momentum,5,elastic_net,Thailand,-0.966461433490358,2367
-equity,penalized,vol_scaled,momentum,5,elastic_net,Turkey,-0.3024337538132696,2386
-equity,penalized,vol_scaled,momentum,5,elastic_net,United Kingdom,0.1302284362370476,2386
-equity,penalized,vol_scaled,momentum,5,elastic_net,United States,0.6416724197181064,2378
-equity,penalized,vol_scaled,momentum,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,momentum,5,lasso,Brazil,0.2676783261557519,2378
-equity,penalized,vol_scaled,momentum,5,lasso,Canada,0.2615779870017914,2378
-equity,penalized,vol_scaled,momentum,5,lasso,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,momentum,5,lasso,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,momentum,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,momentum,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,vol_scaled,momentum,5,lasso,India,0.6113471686883227,1501
-equity,penalized,vol_scaled,momentum,5,lasso,Italy,0.4170199344907174,2386
-equity,penalized,vol_scaled,momentum,5,lasso,Japan,0.6960591134248563,2366
-equity,penalized,vol_scaled,momentum,5,lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,vol_scaled,momentum,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,momentum,5,lasso,Poland,-0.1749070696531001,2386
-equity,penalized,vol_scaled,momentum,5,lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,vol_scaled,momentum,5,lasso,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,momentum,5,lasso,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,momentum,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,momentum,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,momentum,5,lasso,Switzerland,0.5545418601477285,2385
-equity,penalized,vol_scaled,momentum,5,lasso,Taiwan,1.1625118544101924,958
-equity,penalized,vol_scaled,momentum,5,lasso,Thailand,-0.966461433490358,2367
-equity,penalized,vol_scaled,momentum,5,lasso,Turkey,-0.3048826036953219,2386
-equity,penalized,vol_scaled,momentum,5,lasso,United Kingdom,0.1225813733506377,2386
-equity,penalized,vol_scaled,momentum,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,Turkey,-0.3050626956329519,2386
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,vol_scaled,momentum,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,penalized,vol_scaled,surprise,1,elastic_net,Australia,-0.0565784151894264,2375
 equity,penalized,vol_scaled,surprise,1,elastic_net,Brazil,0.2627438281027541,2386
 equity,penalized,vol_scaled,surprise,1,elastic_net,Canada,0.2480179606754895,2386
@@ -2207,102 +863,6 @@ equity,penalized,vol_scaled,surprise,1,lasso,Thailand,-0.5963054568874404,2375
 equity,penalized,vol_scaled,surprise,1,lasso,Turkey,-0.2958708238920963,2394
 equity,penalized,vol_scaled,surprise,1,lasso,United Kingdom,0.0358351391913018,2394
 equity,penalized,vol_scaled,surprise,1,lasso,United States,0.6477671545834807,2386
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Australia,-0.0125019851894562,2375
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Brazil,0.2627438281027541,2386
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Canada,0.2663407547710172,2386
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,China,0.3037601516268244,2376
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,France,0.1304068913821321,2394
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Germany,-0.1559390584491056,2394
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Hong Kong,0.002080116092558,2375
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,India,0.3554798152260228,1505
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Italy,0.2964566022412384,2394
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Japan,0.6995594026818481,2374
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Malaysia,-0.2560931423627282,2375
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Netherlands,0.6530739719086391,2394
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Poland,-0.2146276020324783,2394
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Singapore,-0.506237250613152,2375
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,South Africa,0.0759390588952999,2394
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,South Korea,0.3894554531557989,2376
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Spain,-0.1807899885884321,2394
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Sweden,0.4081800865746419,2394
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Switzerland,0.5654466297016075,2393
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Taiwan,1.195654291723576,966
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Thailand,-0.5963054568874404,2375
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,Turkey,-0.2892982392220524,2394
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,United Kingdom,0.1064873360127738,2394
-equity,penalized,vol_scaled,surprise,1,relaxed_lasso,United States,0.6477671545834807,2386
-equity,penalized,vol_scaled,surprise,5,elastic_net,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,surprise,5,elastic_net,Brazil,0.2143587066535001,2378
-equity,penalized,vol_scaled,surprise,5,elastic_net,Canada,0.2615779870017914,2378
-equity,penalized,vol_scaled,surprise,5,elastic_net,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,surprise,5,elastic_net,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,surprise,5,elastic_net,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,surprise,5,elastic_net,Hong Kong,0.0508098282535693,2367
-equity,penalized,vol_scaled,surprise,5,elastic_net,India,0.550125253281336,1501
-equity,penalized,vol_scaled,surprise,5,elastic_net,Italy,0.4385485470726054,2386
-equity,penalized,vol_scaled,surprise,5,elastic_net,Japan,0.7019362529461469,2366
-equity,penalized,vol_scaled,surprise,5,elastic_net,Malaysia,-0.0990469157697522,2367
-equity,penalized,vol_scaled,surprise,5,elastic_net,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,surprise,5,elastic_net,Poland,-0.1906008760403053,2386
-equity,penalized,vol_scaled,surprise,5,elastic_net,Singapore,-0.5039530547290276,2367
-equity,penalized,vol_scaled,surprise,5,elastic_net,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,surprise,5,elastic_net,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,surprise,5,elastic_net,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,surprise,5,elastic_net,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,surprise,5,elastic_net,Switzerland,0.5743279865715301,2385
-equity,penalized,vol_scaled,surprise,5,elastic_net,Taiwan,1.1625118544101924,958
-equity,penalized,vol_scaled,surprise,5,elastic_net,Thailand,-0.9660825327899866,2367
-equity,penalized,vol_scaled,surprise,5,elastic_net,Turkey,-0.2922882498162378,2386
-equity,penalized,vol_scaled,surprise,5,elastic_net,United Kingdom,0.1067837126104496,2386
-equity,penalized,vol_scaled,surprise,5,elastic_net,United States,0.6416724197181064,2378
-equity,penalized,vol_scaled,surprise,5,lasso,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,surprise,5,lasso,Brazil,0.2676783261557519,2378
-equity,penalized,vol_scaled,surprise,5,lasso,Canada,0.2615779870017914,2378
-equity,penalized,vol_scaled,surprise,5,lasso,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,surprise,5,lasso,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,surprise,5,lasso,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,surprise,5,lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,vol_scaled,surprise,5,lasso,India,0.5297485151283543,1501
-equity,penalized,vol_scaled,surprise,5,lasso,Italy,0.4170199344907174,2386
-equity,penalized,vol_scaled,surprise,5,lasso,Japan,0.6937357004582191,2366
-equity,penalized,vol_scaled,surprise,5,lasso,Malaysia,-0.070288398437043,2367
-equity,penalized,vol_scaled,surprise,5,lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,surprise,5,lasso,Poland,-0.1749070696531001,2386
-equity,penalized,vol_scaled,surprise,5,lasso,Singapore,-0.5410175173776061,2367
-equity,penalized,vol_scaled,surprise,5,lasso,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,surprise,5,lasso,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,surprise,5,lasso,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,surprise,5,lasso,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,surprise,5,lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,vol_scaled,surprise,5,lasso,Taiwan,1.1625118544101924,958
-equity,penalized,vol_scaled,surprise,5,lasso,Thailand,-0.994652463786191,2367
-equity,penalized,vol_scaled,surprise,5,lasso,Turkey,-0.2976648427496223,2386
-equity,penalized,vol_scaled,surprise,5,lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,vol_scaled,surprise,5,lasso,United States,0.6416724197181064,2378
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Australia,0.4075246699221659,2367
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Brazil,0.2676783261557519,2378
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Canada,0.2615779870017914,2378
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,China,0.2921838808503346,2368
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,France,0.4755075677790751,2386
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Germany,-0.1583121937880362,2386
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Hong Kong,0.0508098282535693,2367
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,India,0.3516884937915359,1501
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Italy,0.4170199344907174,2386
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Japan,0.6960591134248563,2366
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Malaysia,-0.0683715856917533,2367
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Netherlands,0.6577667514401365,2386
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Poland,-0.1749070696531001,2386
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Singapore,-0.4054919205923127,2367
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,South Africa,0.2009942039811689,2386
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,South Korea,0.3613468663786403,2368
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Spain,-0.0838575066448662,2386
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Sweden,0.5922130000271261,2386
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Switzerland,0.5743279865715301,2385
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Taiwan,1.1625118544101924,958
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Thailand,-0.966461433490358,2367
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,Turkey,-0.3016254200746901,2386
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,United Kingdom,0.1067837126104496,2386
-equity,penalized,vol_scaled,surprise,5,relaxed_lasso,United States,0.6416724197181064,2378
 equity,rf,raw,baseline,1,,Australia,-0.2984962582976847,2375
 equity,rf,raw,baseline,1,,Brazil,-0.2932195436968672,2386
 equity,rf,raw,baseline,1,,Canada,-0.4003411258041561,2386
@@ -2327,30 +887,6 @@ equity,rf,raw,baseline,1,,Thailand,-0.0461824718669058,2375
 equity,rf,raw,baseline,1,,Turkey,0.3720323907139802,2394
 equity,rf,raw,baseline,1,,United Kingdom,-0.2432480691974867,2394
 equity,rf,raw,baseline,1,,United States,-0.0014495860222058,2386
-equity,rf,raw,baseline,5,,Australia,-0.4996453443588487,2367
-equity,rf,raw,baseline,5,,Brazil,0.0321899437101014,2378
-equity,rf,raw,baseline,5,,Canada,0.3858153799482827,2378
-equity,rf,raw,baseline,5,,China,0.0544406339528727,2368
-equity,rf,raw,baseline,5,,France,0.1919129342215206,2386
-equity,rf,raw,baseline,5,,Germany,-0.2838096465169772,2386
-equity,rf,raw,baseline,5,,Hong Kong,-0.6772666766181331,2367
-equity,rf,raw,baseline,5,,India,0.1250804504781184,1501
-equity,rf,raw,baseline,5,,Italy,0.0795131894430088,2386
-equity,rf,raw,baseline,5,,Japan,0.0293859605473859,2366
-equity,rf,raw,baseline,5,,Malaysia,-1.0094195841562323,2367
-equity,rf,raw,baseline,5,,Netherlands,0.1444397797837331,2386
-equity,rf,raw,baseline,5,,Poland,-0.5358216723290607,2386
-equity,rf,raw,baseline,5,,Singapore,-0.5988677336664606,2367
-equity,rf,raw,baseline,5,,South Africa,-0.2363896032422876,2386
-equity,rf,raw,baseline,5,,South Korea,-0.4058655206558196,2368
-equity,rf,raw,baseline,5,,Spain,-0.4946534560865333,2386
-equity,rf,raw,baseline,5,,Sweden,0.044726721629435,2386
-equity,rf,raw,baseline,5,,Switzerland,0.3998167449821969,2385
-equity,rf,raw,baseline,5,,Taiwan,0.3531028760444806,958
-equity,rf,raw,baseline,5,,Thailand,0.0671463982629607,2367
-equity,rf,raw,baseline,5,,Turkey,0.3504021523250177,2386
-equity,rf,raw,baseline,5,,United Kingdom,0.1259339458953824,2386
-equity,rf,raw,baseline,5,,United States,-0.3845097298567743,2378
 equity,rf,raw,cross_sectional,1,,Australia,-0.3093322745484619,2375
 equity,rf,raw,cross_sectional,1,,Brazil,0.5709173806322467,2386
 equity,rf,raw,cross_sectional,1,,Canada,-0.4889158833185549,2386
@@ -2375,30 +911,6 @@ equity,rf,raw,cross_sectional,1,,Thailand,-0.0414641341265093,2375
 equity,rf,raw,cross_sectional,1,,Turkey,0.304299174168981,2394
 equity,rf,raw,cross_sectional,1,,United Kingdom,-0.4161232629749537,2394
 equity,rf,raw,cross_sectional,1,,United States,-0.1557772395368814,2386
-equity,rf,raw,cross_sectional,5,,Australia,-0.2586620996394158,2367
-equity,rf,raw,cross_sectional,5,,Brazil,-0.4363787459615563,2378
-equity,rf,raw,cross_sectional,5,,Canada,-0.0743497427730647,2378
-equity,rf,raw,cross_sectional,5,,China,-0.4392889427211338,2368
-equity,rf,raw,cross_sectional,5,,France,-0.0335440873373846,2386
-equity,rf,raw,cross_sectional,5,,Germany,-0.2735591935096025,2386
-equity,rf,raw,cross_sectional,5,,Hong Kong,-0.4067897214388228,2367
-equity,rf,raw,cross_sectional,5,,India,0.042323495823447,1501
-equity,rf,raw,cross_sectional,5,,Italy,0.0030957325546822,2386
-equity,rf,raw,cross_sectional,5,,Japan,0.2139218672853236,2366
-equity,rf,raw,cross_sectional,5,,Malaysia,-0.9839473144207452,2367
-equity,rf,raw,cross_sectional,5,,Netherlands,-0.3446574542216286,2386
-equity,rf,raw,cross_sectional,5,,Poland,-0.4757653720905567,2386
-equity,rf,raw,cross_sectional,5,,Singapore,-0.6683567605384416,2367
-equity,rf,raw,cross_sectional,5,,South Africa,-0.4243716838902777,2386
-equity,rf,raw,cross_sectional,5,,South Korea,-0.0936951643917716,2368
-equity,rf,raw,cross_sectional,5,,Spain,0.1140512252025117,2386
-equity,rf,raw,cross_sectional,5,,Sweden,-0.2999776500558361,2386
-equity,rf,raw,cross_sectional,5,,Switzerland,0.2421110221706736,2385
-equity,rf,raw,cross_sectional,5,,Taiwan,1.115140658837517,958
-equity,rf,raw,cross_sectional,5,,Thailand,0.0436745193606449,2367
-equity,rf,raw,cross_sectional,5,,Turkey,0.3647334321326432,2386
-equity,rf,raw,cross_sectional,5,,United Kingdom,-0.4363080338199858,2386
-equity,rf,raw,cross_sectional,5,,United States,-0.3743258367391437,2378
 equity,rf,raw,momentum,1,,Australia,0.1574138268896842,2375
 equity,rf,raw,momentum,1,,Brazil,-0.3296346994400555,2386
 equity,rf,raw,momentum,1,,Canada,-0.3384721412770152,2386
@@ -2423,30 +935,6 @@ equity,rf,raw,momentum,1,,Thailand,0.0183768135096993,2375
 equity,rf,raw,momentum,1,,Turkey,0.3540136314652194,2394
 equity,rf,raw,momentum,1,,United Kingdom,-0.1803772879096909,2394
 equity,rf,raw,momentum,1,,United States,-0.1501386606118764,2386
-equity,rf,raw,momentum,5,,Australia,0.1574118080215108,2367
-equity,rf,raw,momentum,5,,Brazil,-0.5415374138485303,2378
-equity,rf,raw,momentum,5,,Canada,-0.0612100123826849,2378
-equity,rf,raw,momentum,5,,China,-0.084575449102724,2368
-equity,rf,raw,momentum,5,,France,0.1104834793900473,2386
-equity,rf,raw,momentum,5,,Germany,-0.2529197476651651,2386
-equity,rf,raw,momentum,5,,Hong Kong,-0.6823407264141461,2367
-equity,rf,raw,momentum,5,,India,0.1405192524922864,1501
-equity,rf,raw,momentum,5,,Italy,0.4086740075457306,2386
-equity,rf,raw,momentum,5,,Japan,0.0116743945856567,2366
-equity,rf,raw,momentum,5,,Malaysia,-0.8403705223799504,2367
-equity,rf,raw,momentum,5,,Netherlands,0.5637722244284629,2386
-equity,rf,raw,momentum,5,,Poland,-0.4664140736659454,2386
-equity,rf,raw,momentum,5,,Singapore,-0.6228188775813505,2367
-equity,rf,raw,momentum,5,,South Africa,-0.20594513256183,2386
-equity,rf,raw,momentum,5,,South Korea,-0.4556368644905282,2368
-equity,rf,raw,momentum,5,,Spain,0.1619902545341899,2386
-equity,rf,raw,momentum,5,,Sweden,0.1474437423558463,2386
-equity,rf,raw,momentum,5,,Switzerland,0.101369584982722,2385
-equity,rf,raw,momentum,5,,Taiwan,0.4530751661402505,958
-equity,rf,raw,momentum,5,,Thailand,0.1106394707983359,2367
-equity,rf,raw,momentum,5,,Turkey,0.3686422890826973,2386
-equity,rf,raw,momentum,5,,United Kingdom,0.1190723352215205,2386
-equity,rf,raw,momentum,5,,United States,-0.2626442152035314,2378
 equity,rf,raw,surprise,1,,Australia,-0.399182797383236,2375
 equity,rf,raw,surprise,1,,Brazil,-0.451097429295315,2386
 equity,rf,raw,surprise,1,,Canada,-0.394663924278896,2386
@@ -2471,30 +959,6 @@ equity,rf,raw,surprise,1,,Thailand,-0.1367175115175853,2375
 equity,rf,raw,surprise,1,,Turkey,0.2957779816267364,2394
 equity,rf,raw,surprise,1,,United Kingdom,-0.748645755737671,2394
 equity,rf,raw,surprise,1,,United States,-0.1117934984526186,2386
-equity,rf,raw,surprise,5,,Australia,-0.5161658980238081,2367
-equity,rf,raw,surprise,5,,Brazil,-0.3978533182252649,2378
-equity,rf,raw,surprise,5,,Canada,0.015501410431227,2378
-equity,rf,raw,surprise,5,,China,-0.0081948846012378,2368
-equity,rf,raw,surprise,5,,France,-0.3881735386262992,2386
-equity,rf,raw,surprise,5,,Germany,-0.1932512244145224,2386
-equity,rf,raw,surprise,5,,Hong Kong,-0.5443406284168822,2367
-equity,rf,raw,surprise,5,,India,0.2149733649395546,1501
-equity,rf,raw,surprise,5,,Italy,-0.3990142921685763,2386
-equity,rf,raw,surprise,5,,Japan,0.1477160035382989,2366
-equity,rf,raw,surprise,5,,Malaysia,-0.9719476121354542,2367
-equity,rf,raw,surprise,5,,Netherlands,0.2543173852606111,2386
-equity,rf,raw,surprise,5,,Poland,-0.8406783088816336,2386
-equity,rf,raw,surprise,5,,Singapore,-0.1669938537500707,2367
-equity,rf,raw,surprise,5,,South Africa,-0.2898093452462086,2386
-equity,rf,raw,surprise,5,,South Korea,-0.0787972544641145,2368
-equity,rf,raw,surprise,5,,Spain,-0.0757351288303667,2386
-equity,rf,raw,surprise,5,,Sweden,-0.0323818493876495,2386
-equity,rf,raw,surprise,5,,Switzerland,-0.2716593739352951,2385
-equity,rf,raw,surprise,5,,Taiwan,0.8167889045015294,958
-equity,rf,raw,surprise,5,,Thailand,-0.3084701735370463,2367
-equity,rf,raw,surprise,5,,Turkey,0.3551458468240774,2386
-equity,rf,raw,surprise,5,,United Kingdom,0.2463582196157344,2386
-equity,rf,raw,surprise,5,,United States,-0.5428564020689904,2378
 equity,rf,standardized,baseline,1,,Australia,-0.0432705127478452,2375
 equity,rf,standardized,baseline,1,,Brazil,0.4740541419498459,2386
 equity,rf,standardized,baseline,1,,Canada,0.3290162775619684,2386
@@ -2519,30 +983,6 @@ equity,rf,standardized,baseline,1,,Thailand,-0.1269281342101067,2375
 equity,rf,standardized,baseline,1,,Turkey,0.3378440549145131,2394
 equity,rf,standardized,baseline,1,,United Kingdom,-0.0187252643568434,2394
 equity,rf,standardized,baseline,1,,United States,-0.0363142547322721,2386
-equity,rf,standardized,baseline,5,,Australia,-0.1078769144937694,2367
-equity,rf,standardized,baseline,5,,Brazil,-0.1618274107878152,2378
-equity,rf,standardized,baseline,5,,Canada,0.1437275392424802,2378
-equity,rf,standardized,baseline,5,,China,-0.896488563118984,2368
-equity,rf,standardized,baseline,5,,France,-0.0354745884077931,2386
-equity,rf,standardized,baseline,5,,Germany,0.5122361559017558,2386
-equity,rf,standardized,baseline,5,,Hong Kong,-0.387770138310989,2367
-equity,rf,standardized,baseline,5,,India,0.1343595793819426,1501
-equity,rf,standardized,baseline,5,,Italy,-0.0213565487363753,2386
-equity,rf,standardized,baseline,5,,Japan,-0.3316735314545836,2366
-equity,rf,standardized,baseline,5,,Malaysia,-0.5204743307015371,2367
-equity,rf,standardized,baseline,5,,Netherlands,-0.2683027671122716,2386
-equity,rf,standardized,baseline,5,,Poland,-0.359730833219075,2386
-equity,rf,standardized,baseline,5,,Singapore,-0.8299588872608118,2367
-equity,rf,standardized,baseline,5,,South Africa,-1.0477384749319234,2386
-equity,rf,standardized,baseline,5,,South Korea,-0.1674255724372504,2368
-equity,rf,standardized,baseline,5,,Spain,-0.1700355289598816,2386
-equity,rf,standardized,baseline,5,,Sweden,0.3070304052950314,2386
-equity,rf,standardized,baseline,5,,Switzerland,0.3946294515460379,2385
-equity,rf,standardized,baseline,5,,Taiwan,0.4933787335797419,958
-equity,rf,standardized,baseline,5,,Thailand,-0.060977334879811,2367
-equity,rf,standardized,baseline,5,,Turkey,0.3628139410896769,2386
-equity,rf,standardized,baseline,5,,United Kingdom,-0.1664303373777713,2386
-equity,rf,standardized,baseline,5,,United States,-0.0071581178397874,2378
 equity,rf,standardized,cross_sectional,1,,Australia,-0.3932994873419072,2375
 equity,rf,standardized,cross_sectional,1,,Brazil,0.24512225829757,2386
 equity,rf,standardized,cross_sectional,1,,Canada,0.1607786440880469,2386
@@ -2567,30 +1007,6 @@ equity,rf,standardized,cross_sectional,1,,Thailand,0.2139630748861347,2375
 equity,rf,standardized,cross_sectional,1,,Turkey,-0.3065526972013818,2394
 equity,rf,standardized,cross_sectional,1,,United Kingdom,-0.1092542088987827,2394
 equity,rf,standardized,cross_sectional,1,,United States,-0.2942602805114355,2386
-equity,rf,standardized,cross_sectional,5,,Australia,-0.1637111024955474,2367
-equity,rf,standardized,cross_sectional,5,,Brazil,-0.3035543804546454,2378
-equity,rf,standardized,cross_sectional,5,,Canada,-0.3157290056080629,2378
-equity,rf,standardized,cross_sectional,5,,China,-0.4100033554418951,2368
-equity,rf,standardized,cross_sectional,5,,France,0.315044529863175,2386
-equity,rf,standardized,cross_sectional,5,,Germany,0.1628772530800345,2386
-equity,rf,standardized,cross_sectional,5,,Hong Kong,-0.4139471214653615,2367
-equity,rf,standardized,cross_sectional,5,,India,0.1210194563889139,1501
-equity,rf,standardized,cross_sectional,5,,Italy,-0.1062985872063648,2386
-equity,rf,standardized,cross_sectional,5,,Japan,0.0996869216545192,2366
-equity,rf,standardized,cross_sectional,5,,Malaysia,-0.7081591000553625,2367
-equity,rf,standardized,cross_sectional,5,,Netherlands,-0.4689743728308489,2386
-equity,rf,standardized,cross_sectional,5,,Poland,-0.6279110577874442,2386
-equity,rf,standardized,cross_sectional,5,,Singapore,-0.5417343487518307,2367
-equity,rf,standardized,cross_sectional,5,,South Africa,-0.8486971671960998,2386
-equity,rf,standardized,cross_sectional,5,,South Korea,0.1329539590191808,2368
-equity,rf,standardized,cross_sectional,5,,Spain,0.0357260746895981,2386
-equity,rf,standardized,cross_sectional,5,,Sweden,-0.1343162671989217,2386
-equity,rf,standardized,cross_sectional,5,,Switzerland,-0.1582425902620661,2385
-equity,rf,standardized,cross_sectional,5,,Taiwan,0.0826045634615615,958
-equity,rf,standardized,cross_sectional,5,,Thailand,-0.13510770508396,2367
-equity,rf,standardized,cross_sectional,5,,Turkey,0.3706003280903592,2386
-equity,rf,standardized,cross_sectional,5,,United Kingdom,-0.2098526212718884,2386
-equity,rf,standardized,cross_sectional,5,,United States,-0.1619821937554327,2378
 equity,rf,standardized,momentum,1,,Australia,-0.2828234592394101,2375
 equity,rf,standardized,momentum,1,,Brazil,-0.0057504028175212,2386
 equity,rf,standardized,momentum,1,,Canada,-0.4637174697515457,2386
@@ -2615,30 +1031,6 @@ equity,rf,standardized,momentum,1,,Thailand,0.0632492919425932,2375
 equity,rf,standardized,momentum,1,,Turkey,0.3761492728179773,2394
 equity,rf,standardized,momentum,1,,United Kingdom,-0.2248882309603062,2394
 equity,rf,standardized,momentum,1,,United States,0.0392560395929023,2386
-equity,rf,standardized,momentum,5,,Australia,0.0031341814018036,2367
-equity,rf,standardized,momentum,5,,Brazil,-0.8206415741431355,2378
-equity,rf,standardized,momentum,5,,Canada,0.2346741222346801,2378
-equity,rf,standardized,momentum,5,,China,0.0402344491324633,2368
-equity,rf,standardized,momentum,5,,France,0.1779555649749354,2386
-equity,rf,standardized,momentum,5,,Germany,-0.2462544552914556,2386
-equity,rf,standardized,momentum,5,,Hong Kong,-0.7321238410093297,2367
-equity,rf,standardized,momentum,5,,India,0.2518035168670566,1501
-equity,rf,standardized,momentum,5,,Italy,0.2880545799020026,2386
-equity,rf,standardized,momentum,5,,Japan,0.0004933069682532,2366
-equity,rf,standardized,momentum,5,,Malaysia,-0.790690609640871,2367
-equity,rf,standardized,momentum,5,,Netherlands,0.39103661558793,2386
-equity,rf,standardized,momentum,5,,Poland,-0.5732096098154142,2386
-equity,rf,standardized,momentum,5,,Singapore,-0.762882392764745,2367
-equity,rf,standardized,momentum,5,,South Africa,0.158129996346183,2386
-equity,rf,standardized,momentum,5,,South Korea,0.2088017660297108,2368
-equity,rf,standardized,momentum,5,,Spain,-0.3767201760177791,2386
-equity,rf,standardized,momentum,5,,Sweden,0.5916381642100782,2386
-equity,rf,standardized,momentum,5,,Switzerland,0.0943357543926496,2385
-equity,rf,standardized,momentum,5,,Taiwan,0.9273658546224997,958
-equity,rf,standardized,momentum,5,,Thailand,0.2223068756587935,2367
-equity,rf,standardized,momentum,5,,Turkey,0.361266920718688,2386
-equity,rf,standardized,momentum,5,,United Kingdom,0.2094588308635361,2386
-equity,rf,standardized,momentum,5,,United States,-0.1441260750308386,2378
 equity,rf,standardized,surprise,1,,Australia,-0.1437996380046086,2375
 equity,rf,standardized,surprise,1,,Brazil,-0.2654230264311655,2386
 equity,rf,standardized,surprise,1,,Canada,-0.0752478905395708,2386
@@ -2663,30 +1055,6 @@ equity,rf,standardized,surprise,1,,Thailand,-0.1885253060716467,2375
 equity,rf,standardized,surprise,1,,Turkey,0.3401624634583668,2394
 equity,rf,standardized,surprise,1,,United Kingdom,-0.4857551796938349,2394
 equity,rf,standardized,surprise,1,,United States,-0.0944456956263545,2386
-equity,rf,standardized,surprise,5,,Australia,-0.3540515469654652,2367
-equity,rf,standardized,surprise,5,,Brazil,-0.2207103013930666,2378
-equity,rf,standardized,surprise,5,,Canada,-0.0332089989832883,2378
-equity,rf,standardized,surprise,5,,China,-0.3078708853942777,2368
-equity,rf,standardized,surprise,5,,France,-0.2260833214096687,2386
-equity,rf,standardized,surprise,5,,Germany,-0.2648071849685897,2386
-equity,rf,standardized,surprise,5,,Hong Kong,-0.4254575890499749,2367
-equity,rf,standardized,surprise,5,,India,0.2621050415386839,1501
-equity,rf,standardized,surprise,5,,Italy,-0.2887683875976549,2386
-equity,rf,standardized,surprise,5,,Japan,0.1310061259820004,2366
-equity,rf,standardized,surprise,5,,Malaysia,-0.9139730609823256,2367
-equity,rf,standardized,surprise,5,,Netherlands,0.3313627771192341,2386
-equity,rf,standardized,surprise,5,,Poland,-0.5577198386317013,2386
-equity,rf,standardized,surprise,5,,Singapore,-0.0606242250608667,2367
-equity,rf,standardized,surprise,5,,South Africa,-0.7788035785867704,2386
-equity,rf,standardized,surprise,5,,South Korea,-0.3799906019081968,2368
-equity,rf,standardized,surprise,5,,Spain,-0.0390370046086528,2386
-equity,rf,standardized,surprise,5,,Sweden,0.1738370679657493,2386
-equity,rf,standardized,surprise,5,,Switzerland,-0.3898415435097722,2385
-equity,rf,standardized,surprise,5,,Taiwan,0.9791140028160356,958
-equity,rf,standardized,surprise,5,,Thailand,-0.1405756204355314,2367
-equity,rf,standardized,surprise,5,,Turkey,0.3747394384774641,2386
-equity,rf,standardized,surprise,5,,United Kingdom,0.1275081808069478,2386
-equity,rf,standardized,surprise,5,,United States,-0.4400538999801748,2378
 equity,rf,vol_scaled,baseline,1,,Australia,-0.1184093794869661,2375
 equity,rf,vol_scaled,baseline,1,,Brazil,-0.4294719073892749,2386
 equity,rf,vol_scaled,baseline,1,,Canada,0.0568232488044424,2386
@@ -2711,30 +1079,6 @@ equity,rf,vol_scaled,baseline,1,,Thailand,-0.0889961917850157,2375
 equity,rf,vol_scaled,baseline,1,,Turkey,0.3246131030835287,2394
 equity,rf,vol_scaled,baseline,1,,United Kingdom,-0.1164616493301302,2394
 equity,rf,vol_scaled,baseline,1,,United States,-0.1421558634767929,2386
-equity,rf,vol_scaled,baseline,5,,Australia,0.2460348108029219,2367
-equity,rf,vol_scaled,baseline,5,,Brazil,-0.1074513528418297,2378
-equity,rf,vol_scaled,baseline,5,,Canada,0.1283975965077691,2378
-equity,rf,vol_scaled,baseline,5,,China,-0.4191129958348485,2368
-equity,rf,vol_scaled,baseline,5,,France,0.4037516711589017,2386
-equity,rf,vol_scaled,baseline,5,,Germany,0.0611456387303624,2386
-equity,rf,vol_scaled,baseline,5,,Hong Kong,-0.3690759901845061,2367
-equity,rf,vol_scaled,baseline,5,,India,0.6253631104945541,1501
-equity,rf,vol_scaled,baseline,5,,Italy,0.0736814753593023,2386
-equity,rf,vol_scaled,baseline,5,,Japan,-0.2223370765604476,2366
-equity,rf,vol_scaled,baseline,5,,Malaysia,-0.321514929291718,2367
-equity,rf,vol_scaled,baseline,5,,Netherlands,0.1102062928584962,2386
-equity,rf,vol_scaled,baseline,5,,Poland,-0.4350407395915401,2386
-equity,rf,vol_scaled,baseline,5,,Singapore,-0.629429849056212,2367
-equity,rf,vol_scaled,baseline,5,,South Africa,-0.6466151612577363,2386
-equity,rf,vol_scaled,baseline,5,,South Korea,-0.1436591936008832,2368
-equity,rf,vol_scaled,baseline,5,,Spain,-0.3365712572954565,2386
-equity,rf,vol_scaled,baseline,5,,Sweden,0.3240409675017269,2386
-equity,rf,vol_scaled,baseline,5,,Switzerland,0.3154776194046682,2385
-equity,rf,vol_scaled,baseline,5,,Taiwan,0.5197386819417391,958
-equity,rf,vol_scaled,baseline,5,,Thailand,-0.3886490562425002,2367
-equity,rf,vol_scaled,baseline,5,,Turkey,0.3788940274986088,2386
-equity,rf,vol_scaled,baseline,5,,United Kingdom,-0.083411151034495,2386
-equity,rf,vol_scaled,baseline,5,,United States,-0.2116655581103075,2378
 equity,rf,vol_scaled,cross_sectional,1,,Australia,-0.2444158862589793,2375
 equity,rf,vol_scaled,cross_sectional,1,,Brazil,0.2536089443248919,2386
 equity,rf,vol_scaled,cross_sectional,1,,Canada,0.2834107044496048,2386
@@ -2759,30 +1103,6 @@ equity,rf,vol_scaled,cross_sectional,1,,Thailand,-0.1730966097063675,2375
 equity,rf,vol_scaled,cross_sectional,1,,Turkey,-0.3259339385300812,2394
 equity,rf,vol_scaled,cross_sectional,1,,United Kingdom,-0.5115160033183762,2394
 equity,rf,vol_scaled,cross_sectional,1,,United States,0.0683434402175858,2386
-equity,rf,vol_scaled,cross_sectional,5,,Australia,0.1315912216632469,2367
-equity,rf,vol_scaled,cross_sectional,5,,Brazil,-0.3313483067457203,2378
-equity,rf,vol_scaled,cross_sectional,5,,Canada,-0.4263855135501003,2378
-equity,rf,vol_scaled,cross_sectional,5,,China,-0.5364217750015333,2368
-equity,rf,vol_scaled,cross_sectional,5,,France,0.1130286744612984,2386
-equity,rf,vol_scaled,cross_sectional,5,,Germany,0.1128586443785048,2386
-equity,rf,vol_scaled,cross_sectional,5,,Hong Kong,-0.4171453745770979,2367
-equity,rf,vol_scaled,cross_sectional,5,,India,0.4644205686755384,1501
-equity,rf,vol_scaled,cross_sectional,5,,Italy,0.2662688321363616,2386
-equity,rf,vol_scaled,cross_sectional,5,,Japan,0.2085601869797453,2366
-equity,rf,vol_scaled,cross_sectional,5,,Malaysia,-0.7574441464157291,2367
-equity,rf,vol_scaled,cross_sectional,5,,Netherlands,-0.2518265886422722,2386
-equity,rf,vol_scaled,cross_sectional,5,,Poland,-0.730887898855561,2386
-equity,rf,vol_scaled,cross_sectional,5,,Singapore,-0.444477002533981,2367
-equity,rf,vol_scaled,cross_sectional,5,,South Africa,-0.4198256422781313,2386
-equity,rf,vol_scaled,cross_sectional,5,,South Korea,0.0309287484020908,2368
-equity,rf,vol_scaled,cross_sectional,5,,Spain,-0.1392003833396107,2386
-equity,rf,vol_scaled,cross_sectional,5,,Sweden,0.029548413349675,2386
-equity,rf,vol_scaled,cross_sectional,5,,Switzerland,0.0832634584121783,2385
-equity,rf,vol_scaled,cross_sectional,5,,Taiwan,0.8077542552048431,958
-equity,rf,vol_scaled,cross_sectional,5,,Thailand,-0.0238545768678946,2367
-equity,rf,vol_scaled,cross_sectional,5,,Turkey,0.326273190143004,2386
-equity,rf,vol_scaled,cross_sectional,5,,United Kingdom,-0.3470964607969562,2386
-equity,rf,vol_scaled,cross_sectional,5,,United States,-0.1237458462555351,2378
 equity,rf,vol_scaled,momentum,1,,Australia,-0.2908802638094389,2375
 equity,rf,vol_scaled,momentum,1,,Brazil,-0.3150820580339552,2386
 equity,rf,vol_scaled,momentum,1,,Canada,-0.2396322589730562,2386
@@ -2807,30 +1127,6 @@ equity,rf,vol_scaled,momentum,1,,Thailand,-0.145137836712988,2375
 equity,rf,vol_scaled,momentum,1,,Turkey,0.3447881427340359,2394
 equity,rf,vol_scaled,momentum,1,,United Kingdom,0.2479427876886243,2394
 equity,rf,vol_scaled,momentum,1,,United States,0.042187764454148,2386
-equity,rf,vol_scaled,momentum,5,,Australia,0.1751873165576003,2367
-equity,rf,vol_scaled,momentum,5,,Brazil,-0.3384224035025965,2378
-equity,rf,vol_scaled,momentum,5,,Canada,0.4977611685445357,2378
-equity,rf,vol_scaled,momentum,5,,China,0.3395556106782624,2368
-equity,rf,vol_scaled,momentum,5,,France,0.1622178099831394,2386
-equity,rf,vol_scaled,momentum,5,,Germany,-0.0653254959556113,2386
-equity,rf,vol_scaled,momentum,5,,Hong Kong,-0.4822589856087548,2367
-equity,rf,vol_scaled,momentum,5,,India,0.1255015022919023,1501
-equity,rf,vol_scaled,momentum,5,,Italy,0.3720678344518387,2386
-equity,rf,vol_scaled,momentum,5,,Japan,-0.0805172321182554,2366
-equity,rf,vol_scaled,momentum,5,,Malaysia,-0.4968469479854651,2367
-equity,rf,vol_scaled,momentum,5,,Netherlands,0.3851154391845142,2386
-equity,rf,vol_scaled,momentum,5,,Poland,-0.6489027406452588,2386
-equity,rf,vol_scaled,momentum,5,,Singapore,-1.0991828384627556,2367
-equity,rf,vol_scaled,momentum,5,,South Africa,-0.3761417972960726,2386
-equity,rf,vol_scaled,momentum,5,,South Korea,-0.2650634945134432,2368
-equity,rf,vol_scaled,momentum,5,,Spain,0.0474993090744104,2386
-equity,rf,vol_scaled,momentum,5,,Sweden,0.0974602725192914,2386
-equity,rf,vol_scaled,momentum,5,,Switzerland,-0.1173956859003276,2385
-equity,rf,vol_scaled,momentum,5,,Taiwan,0.7217326244975591,958
-equity,rf,vol_scaled,momentum,5,,Thailand,0.0753824017587977,2367
-equity,rf,vol_scaled,momentum,5,,Turkey,0.3512174550173688,2386
-equity,rf,vol_scaled,momentum,5,,United Kingdom,0.0203552902621576,2386
-equity,rf,vol_scaled,momentum,5,,United States,-0.43247527058167,2378
 equity,rf,vol_scaled,surprise,1,,Australia,-0.4242071341284819,2375
 equity,rf,vol_scaled,surprise,1,,Brazil,-0.6332106026636858,2386
 equity,rf,vol_scaled,surprise,1,,Canada,-0.221801963102909,2386
@@ -2855,27 +1151,3 @@ equity,rf,vol_scaled,surprise,1,,Thailand,-0.0385871260995435,2375
 equity,rf,vol_scaled,surprise,1,,Turkey,0.3123261297714468,2394
 equity,rf,vol_scaled,surprise,1,,United Kingdom,-0.5940782796770142,2394
 equity,rf,vol_scaled,surprise,1,,United States,-0.4530534414500052,2386
-equity,rf,vol_scaled,surprise,5,,Australia,-0.1165858688705155,2367
-equity,rf,vol_scaled,surprise,5,,Brazil,-0.4226001761783441,2378
-equity,rf,vol_scaled,surprise,5,,Canada,-0.1264063857116144,2378
-equity,rf,vol_scaled,surprise,5,,China,-0.2907519558633811,2368
-equity,rf,vol_scaled,surprise,5,,France,0.0550971306995582,2386
-equity,rf,vol_scaled,surprise,5,,Germany,0.1681547808730959,2386
-equity,rf,vol_scaled,surprise,5,,Hong Kong,-0.4046458876640154,2367
-equity,rf,vol_scaled,surprise,5,,India,0.1582290228307607,1501
-equity,rf,vol_scaled,surprise,5,,Italy,0.2072440904779678,2386
-equity,rf,vol_scaled,surprise,5,,Japan,-0.2050608777956651,2366
-equity,rf,vol_scaled,surprise,5,,Malaysia,-0.7525392859514167,2367
-equity,rf,vol_scaled,surprise,5,,Netherlands,0.0914782950773942,2386
-equity,rf,vol_scaled,surprise,5,,Poland,-0.4311736663053152,2386
-equity,rf,vol_scaled,surprise,5,,Singapore,-0.7259880683426395,2367
-equity,rf,vol_scaled,surprise,5,,South Africa,-0.4901238681120005,2386
-equity,rf,vol_scaled,surprise,5,,South Korea,0.1242281702170324,2368
-equity,rf,vol_scaled,surprise,5,,Spain,-0.1987546349527435,2386
-equity,rf,vol_scaled,surprise,5,,Sweden,-0.007048653308973,2386
-equity,rf,vol_scaled,surprise,5,,Switzerland,-0.3480367664636977,2385
-equity,rf,vol_scaled,surprise,5,,Taiwan,0.6580587917992948,958
-equity,rf,vol_scaled,surprise,5,,Thailand,-0.343501091989472,2367
-equity,rf,vol_scaled,surprise,5,,Turkey,0.3412115420070407,2386
-equity,rf,vol_scaled,surprise,5,,United Kingdom,-0.1924036574738795,2386
-equity,rf,vol_scaled,surprise,5,,United States,-0.1795118125862174,2378

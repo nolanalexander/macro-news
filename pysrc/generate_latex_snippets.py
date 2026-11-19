@@ -233,7 +233,8 @@ def _format_method(r: pd.Series) -> str:
     if fam == 'penalized':
         rm = str(r.get('reg_method', ''))
         pt = str(r.get('panel_type', ''))
-        if pt and pt not in ('nan', ''):
+        # Suppress panel_type when it's the trivial 'none' variant (the only one we sweep).
+        if pt and pt not in ('nan', '', 'none'):
             return f"{rm}/{pt}"
         return rm
     return fam
@@ -277,20 +278,22 @@ def _write_forecast_top_snippet(df: pd.DataFrame, label: str, out_name: str) -> 
         r"\toprule",
         r"Asset & Region & Family & Features & Signal Combo & Method & Portfolio Method & Sharpe & $t$-stat & DSR \\",
         r"\midrule",
-        r"\multicolumn{10}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$)}} \\",
     ]
-    if d.empty:
-        lines.append(r"\multicolumn{10}{c}{\textit{No daily-regime results.}} \\")
-    else:
+    # Only include panel headers if both horizons have data
+    show_panels = not d.empty and not w.empty
+    if show_panels:
+        lines.append(r"\multicolumn{10}{l}{\textit{Panel A: Daily Aligned Regime ($H=1$)}} \\")
+    if not d.empty:
         for _, rr in d.iterrows():
             lines.append(_forecast_row(rr))
-    lines.append(r"\midrule")
-    lines.append(r"\multicolumn{10}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$)}} \\")
-    if w.empty:
-        lines.append(r"\multicolumn{10}{c}{\textit{No weekly-regime results.}} \\")
-    else:
+    if show_panels:
+        lines.append(r"\midrule")
+        lines.append(r"\multicolumn{10}{l}{\textit{Panel B: Weekly Aligned Regime ($H=5$)}} \\")
+    if not w.empty:
         for _, rr in w.iterrows():
             lines.append(_forecast_row(rr))
+    if d.empty and w.empty:
+        lines.append(r"\multicolumn{10}{c}{\textit{No results.}} \\")
     lines.append(r"\bottomrule")
     lines.append(r"\end{tabular}")
     write_snippet(out_name, '\n'.join(lines) + '\n')
