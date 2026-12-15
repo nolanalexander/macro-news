@@ -160,7 +160,7 @@ def _panel_row(r: pd.Series) -> str:
         tex_escape(r['Signal Combo']),
         tex_escape(r['Panel Type']),
         tex_escape(r['Method']),
-        fmt_num(r['Sharpe'], 3),
+        fmt_num(r['Sharpe'], 2),
         fmt_num(r['DSR'], 3),
     ]) + r' \\'
 
@@ -250,7 +250,7 @@ def _forecast_row(r: pd.Series) -> str:
         tex_escape(str(r.get('signal_combo', ''))),
         tex_escape(_format_method(r)),
         tex_escape(str(r.get('portfolio_method', ''))),
-        fmt_num(r.get('sharpe'), 3),
+        fmt_num(r.get('sharpe'), 2),
         fmt_num(tstat, 2),
         fmt_num(r.get('DSR'), 3),
     ]) + r' \\'
@@ -364,8 +364,8 @@ def gen_forecasting_summary() -> None:
             str(int(r['Horizon'])),
             fmt_int(r['N Configs']),
             fmt_int(r['N Valid']),
-            fmt_num(r['Median Sharpe'], 3),
-            fmt_num(r['Best Sharpe'], 3),
+            fmt_num(r['Median Sharpe'], 2),
+            fmt_num(r['Best Sharpe'], 2),
             fmt_int(r['N Above 0.5']),
             fmt_num(r['Best DSR'], 3),
             fmt_int(r['N DSR Above 0.95']),
@@ -409,6 +409,173 @@ def gen_futures_bond() -> None:
     _futures_snippet('futures_bond.csv', 'futures_bond.tex')
 
 
+def _load_cs_ranking_results() -> pd.DataFrame:
+    """Load all aggregate CS ranking results from per-region-horizon output dirs.
+
+    Returns a DataFrame with columns: asset_class, region, horizon, sharpe.
+    Only the aggregate (agg) polarity_z63 signal is included.
+    """
+    base = os.path.join(
+        PARAMS['base_dir'], PARAMS['data_dir'], PARAMS['data_processed_dir'],
+        'crosssectional_ranking',
+    )
+    rows = []
+    if not os.path.isdir(base):
+        return pd.DataFrame()
+    for d in sorted(os.listdir(base)):
+        if '_h' not in d:
+            continue
+        parts = d.rsplit('_h', 1)
+        if len(parts) != 2:
+            continue
+        region_key = parts[0]
+        try:
+            horizon = int(parts[1])
+        except ValueError:
+            continue
+        underscore = region_key.find('_')
+        if underscore == -1:
+            continue
+        asset_class = region_key[:underscore]
+        region = region_key[underscore + 1:]
+        mdir = os.path.join(base, d, 'metrics')
+        if not os.path.isdir(mdir):
+            continue
+        for f in sorted(os.listdir(mdir)):
+            if not f.startswith('crosssec_metrics_') or not f.endswith('.csv'):
+                continue
+            try:
+                df = pd.read_csv(os.path.join(mdir, f))
+                agg_row = df[df['theme'] == 'agg']
+                if agg_row.empty:
+                    continue
+                rows.append({
+                    'asset_class': asset_class,
+                    'region': region,
+                    'horizon': horizon,
+                    'sharpe': float(agg_row.iloc[0]['sharpe']),
+                    'sortino': float(agg_row.iloc[0].get('sortino', float('nan'))),
+                    'exp_return_ann': float(agg_row.iloc[0].get('exp_return_ann %', float('nan'))),
+                    'vol_ann': float(agg_row.iloc[0].get('vol_ann %', float('nan'))),
+                    'mdd': float(agg_row.iloc[0].get('MDD', float('nan'))),
+                })
+            except Exception:
+                continue
+    return pd.DataFrame(rows)
+
+
+def gen_cs_ranking_results() -> None:
+    """Table of aggregate polarity_z63 CS ranking results per asset_class/region/horizon."""
+    df = _load_cs_ranking_results()
+    if df.empty:
+        lines = [
+            r"\begin{tabular}{llcr}",
+            r"\toprule",
+            r"Asset Class & Region & Horizon & Sharpe \\",
+            r"\midrule",
+            r"\multicolumn{4}{c}{\textit{No cross-sectional ranking results available.}} \\",
+            r"\bottomrule",
+            r"\end{tabular}",
+        ]
+        write_snippet('cs_ranking_results.tex', '\n'.join(lines) + '\n')
+        return
+
+    df = df.sort_values(['asset_class', 'horizon', 'sharpe'], ascending=[True, True, False])
+
+    region_display = {'americas': 'Americas', 'europe': 'Europe', 'apac': 'Asia-Pacific', 'global': 'Global'}
+    ac_display = {'equity': 'Equity', 'bond': 'Bond'}
+
+    lines = [
+        r"\begin{tabular}{llcrrrr}",
+        r"\toprule",
+        r"Asset Class & Region & $H$ & Sharpe & Sortino & Ann.\ Return (\%) & Ann.\ Vol (\%) \\",
+        r"\midrule",
+    ]
+    prev_ac = None
+    for _, r in df.iterrows():
+        ac = ac_display.get(r['asset_class'], r['asset_class'])
+        if ac != prev_ac:
+            if prev_ac is not None:
+                lines.append(r"\midrule")
+            lines.append(rf"\multicolumn{{7}}{{l}}{{\textit{{{ac}}}}} \\")
+            prev_ac = ac
+        lines.append(' & '.join([
+            '',
+            tex_escape(region_display.get(r['region'], r['region'])),
+            str(int(r['horizon'])),
+            fmt_num(r['sharpe'], 3),
+            fmt_num(r.get('sortino', float('nan')), 3),
+            fmt_num(r.get('exp_return_ann', float('nan')), 2),
+            fmt_num(r.get('vol_ann', float('nan')), 2),
+        ]) + r' \\')
+    lines.append(r"\bottomrule")
+    lines.append(r"\end{tabular}")
+    write_snippet('cs_ranking_results.tex', '\n'.join(lines) + '\n')
+
+
+def gen_panel_regression_results() -> None:
+    """Table of best panel regression results per asset_class/region/horizon.
+
+    Filters to correctly-paired horizon==rebalance_freq rows and excludes
+    vol_scaled features and momentum/all_features signal combos.
+    """
+    path = os.path.join(
+        PARAMS['base_dir'], PARAMS['data_dir'], PARAMS['data_processed_dir'],
+        'panel_regression', 'all_panel_regression_results.csv',
+    )
+    if not os.path.exists(path):
+        lines = [
+            r"\begin{tabular}{llcllllr}",
+            r"\toprule",
+            r"Asset Class & Region & $H$ & Features & Signal & Panel Type & Regularization & Sharpe \\",
+            r"\midrule",
+            r"\multicolumn{8}{c}{\textit{No panel regression results available.}} \\",
+            r"\bottomrule",
+            r"\end{tabular}",
+        ]
+        write_snippet('panel_regression_results.tex', '\n'.join(lines) + '\n')
+        return
+
+    df = pd.read_csv(path)
+    df = df[df['horizon'] == df['rebalance_freq']]
+    df = df[~df['feature_type'].isin(['vol_scaled'])]
+    df = df[~df['signal_combo'].isin(['momentum', 'all_features'])]
+
+    best = (df.loc[df.groupby(['asset_class', 'region', 'horizon'])['sharpe'].idxmax()]
+              .sort_values('sharpe', ascending=False))
+
+    region_display = {'americas': 'Americas', 'europe': 'Europe', 'apac': 'Asia-Pacific', 'global': 'Global'}
+    ac_display = {'equity': 'Equity', 'bond': 'Bond'}
+
+    lines = [
+        r"\begin{tabular}{llcllllr}",
+        r"\toprule",
+        r"Asset Class & Region & $H$ & Features & Signal & Panel Type & Regularization & Sharpe \\",
+        r"\midrule",
+    ]
+    prev_ac = None
+    for _, r in best.iterrows():
+        ac = ac_display.get(r['asset_class'], r['asset_class'])
+        if ac != prev_ac:
+            if prev_ac is not None:
+                lines.append(r"\midrule")
+            lines.append(rf"\multicolumn{{8}}{{l}}{{\textit{{{ac}}}}} \\")
+            prev_ac = ac
+        lines.append(' & '.join([
+            '',
+            tex_escape(region_display.get(r['region'], r['region'])),
+            str(int(r['horizon'])),
+            tex_escape(r['feature_type']),
+            tex_escape(r['signal_combo']),
+            tex_escape(r['panel_type']),
+            tex_escape(r['reg_method']),
+            fmt_num(r['sharpe'], 3),
+        ]) + r' \\')
+    lines.append(r"\bottomrule")
+    lines.append(r"\end{tabular}")
+    write_snippet('panel_regression_results.tex', '\n'.join(lines) + '\n')
+
+
 def main() -> None:
     start = time.time()
     hlp.setup_logging('generate_latex_snippets.log')
@@ -422,6 +589,8 @@ def main() -> None:
     gen_forecasting_summary()
     gen_futures_equity()
     gen_futures_bond()
+    gen_cs_ranking_results()
+    gen_panel_regression_results()
 
     hlp.print_completed_time(start)
 

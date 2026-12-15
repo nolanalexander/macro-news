@@ -89,11 +89,13 @@ def add_feature_variants(features_df: pd.DataFrame,
     """
     Add feature variants for cross-sectional ranking.
 
+    Only z-scored variants are included (mean-centered and vol-scaled per country
+    via rolling window). Pure vol-scaled variants (polarity_vol*) are excluded
+    because they carry persistent country-level mean biases that corrupt
+    cross-sectional rankings.
+
     Variants:
-    - polarity_vol63: polarity / 63d volatility
-    - polarity_vol252: polarity / 252d volatility
-    - polarity_z63: polarity standardized with 63d window
-    - polarity_z252: polarity standardized with 252d window
+    - polarity_z63: polarity standardized with 63d rolling window
 
     Args:
         features_df: DataFrame with polarity column
@@ -105,17 +107,8 @@ def add_feature_variants(features_df: pd.DataFrame,
     features_df = features_df.copy()
 
     for feature in ['polarity']:
-        features_df[f'{feature}_vol63'] = features_df.groupby(group_cols)[feature].transform(
-            lambda x: scale_by_volatility(x, window=63)
-        )
-        features_df[f'{feature}_vol252'] = features_df.groupby(group_cols)[feature].transform(
-            lambda x: scale_by_volatility(x, window=252)
-        )
         features_df[f'{feature}_z63'] = features_df.groupby(group_cols)[feature].transform(
             lambda x: standardize_rolling(x, window=63)
-        )
-        features_df[f'{feature}_z252'] = features_df.groupby(group_cols)[feature].transform(
-            lambda x: standardize_rolling(x, window=252)
         )
 
     return features_df
@@ -272,7 +265,7 @@ def compute_daily_positions(feature_row: pd.Series, volatility_row: pd.Series,
         is_long_highest_ranking: If True, highest ranked gets long; if False, short
         portfolio_type: 'full' (all securities), 'quintile' (top/bottom 20%),
                        'decile' (top/bottom 10%), or 'custom' (custom extreme_pct)
-        extreme_pct: Percentage of securities to include in each extreme (default 0.2 for quintile)
+        extreme_pct: Percentage of securities in each tail for 'custom' portfolio_type
 
     Returns:
         Position weights for each security
@@ -288,10 +281,8 @@ def compute_daily_positions(feature_row: pd.Series, volatility_row: pd.Series,
         extreme_pct = 0.2
     elif portfolio_type == 'decile':
         extreme_pct = 0.1
-    elif portfolio_type == 'tercile':
-        extreme_pct = 0.33
 
-    if portfolio_type in ['quintile', 'decile', 'tercile', 'custom']:
+    if portfolio_type in ['quintile', 'decile', 'custom']:
         n_extreme = max(1, int(n_valid * extreme_pct))
         if 2 * n_extreme > n_valid:
             raise ValueError(
@@ -623,18 +614,90 @@ def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame
     return net_rets, direction_history_df, training_info
 
 
+def load_global_data_for_crosssec(
+    asset_class: str,
+    params: dict,
+    use_theme_data: bool = False
+) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """
+    Load and stack GDELT + returns data across all regions for global cross-sectional ranking.
+
+    Each region's snapped GDELT file uses its own regional snap time (APAC 10 AM UTC,
+    Europe 3 PM UTC, Americas 8 PM UTC). Feature variants are computed per-country
+    using time-series rolling windows (not cross-sectional), so stacking across regions
+    introduces no snap-time lookahead. This mirrors the approach in
+    trainers/data_loader.py::load_asset_class_data used for individual models.
+
+    Args:
+        asset_class: 'bond' or 'equity'
+        params: Parameters dictionary from PARAMS.yaml
+        use_theme_data: If True, load gdelt_weighted (per-theme); else gdelt_agg_theme_weighted
+
+    Returns:
+        Tuple of (gdelt_df, rets_df, is_holiday_df) covering all regions
+    """
+    base_dir = params['base_dir']
+    data_dir = params['data_dir']
+    preprocessed_dir = params['data_preprocessed_dir']
+
+    gdelt_frames = []
+    rets_frames = []
+
+    for region in ['americas', 'europe', 'apac']:
+        prefix = 'gdelt_weighted' if use_theme_data else 'gdelt_agg_theme_weighted'
+        gdelt_path = os.path.join(base_dir, data_dir, preprocessed_dir,
+                                   params['gdelt_subdir'], params['gdelt_snapped_subdir'],
+                                   f"{prefix}_{asset_class}_{region}.csv")
+        rets_path = os.path.join(base_dir, data_dir, preprocessed_dir,
+                                  params['trading_subdir'],
+                                  f"{asset_class}_fut_returns_{region}.csv")
+
+        if not (os.path.exists(gdelt_path) and os.path.exists(rets_path)):
+            logging.warning(f"Missing data for {region}; skipping in global load")
+            continue
+
+        gdelt_frames.append(hlp.load_gdelt_data(gdelt_path))
+        rets_frames.append(hlp.load_returns_data(rets_path))
+
+    if not gdelt_frames:
+        raise RuntimeError(f"No regional data loaded for asset_class={asset_class}")
+
+    gdelt_df = pd.concat(gdelt_frames, axis=0, ignore_index=True)
+    # Normalize timestamps to date-only so stacking three regions (APAC 10 AM,
+    # Europe 3 PM, Americas 8 PM UTC) produces a unique (date, country) index
+    # rather than three rows per date at different intraday times.
+    gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime']).dt.normalize()
+
+    rets_df = pd.concat(rets_frames, axis=1)
+    rets_df = rets_df.loc[:, ~rets_df.columns.duplicated()]
+    rets_df.index = pd.to_datetime(rets_df.index).normalize()
+
+    holidays_file = f"{asset_class}_fut_holidays.csv"
+    holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
+                                  params['holidays_subdir'], holidays_file)
+    is_holiday_df = pd.read_csv(holidays_path, index_col=0, parse_dates=True).astype(bool)
+    is_holiday_df.index = pd.to_datetime(is_holiday_df.index).normalize()
+
+    logging.info(f"Global load: {len(gdelt_df):,} GDELT rows, {len(rets_df.columns)} countries, "
+                 f"{len(rets_df)} dates")
+    return gdelt_df, rets_df, is_holiday_df
+
+
 def run_full_crosssectional_ranking(asset_class: str, region: str,
                                       params: dict, use_theme_data: bool = False,
-                                      theme: str = None) -> Dict:
+                                      theme: str = None,
+                                      forecast_horizon: int = 1) -> Dict:
     """
     Run complete cross-sectional ranking analysis for one asset class and region.
 
     Args:
         asset_class: 'bond' or 'equity'
-        region: 'americas', 'europe', or 'apac'
+        region: 'americas', 'europe', 'apac', or 'global'
         params: Parameters dictionary from PARAMS.yaml
         use_theme_data: If True, use per-theme data; if False, use aggregate
         theme: Theme name if use_theme_data is True
+        forecast_horizon: Forecast horizon in days. Sets rebalance_frequency to match
+            so the hold period always equals the prediction horizon (1=daily, 5=weekly).
 
     Returns:
         Dictionary with results for all feature variants
@@ -645,29 +708,34 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
     data_dir = params['data_dir']
     preprocessed_dir = params['data_preprocessed_dir']
 
-    if use_theme_data:
-        gdelt_file = f"gdelt_weighted_{asset_class}_{region}.csv"
+    if region == 'global':
+        gdelt_df, rets_df, is_holiday_df = load_global_data_for_crosssec(
+            asset_class, params, use_theme_data=use_theme_data
+        )
     else:
-        gdelt_file = f"gdelt_agg_theme_weighted_{asset_class}_{region}.csv"
+        if use_theme_data:
+            gdelt_file = f"gdelt_weighted_{asset_class}_{region}.csv"
+        else:
+            gdelt_file = f"gdelt_agg_theme_weighted_{asset_class}_{region}.csv"
 
-    gdelt_path = os.path.join(base_dir, data_dir, preprocessed_dir,
-                              params['gdelt_subdir'], params['gdelt_snapped_subdir'], gdelt_file)
+        gdelt_path = os.path.join(base_dir, data_dir, preprocessed_dir,
+                                  params['gdelt_subdir'], params['gdelt_snapped_subdir'], gdelt_file)
 
-    returns_file = f"{asset_class}_fut_returns_{region}.csv"
-    returns_path = os.path.join(base_dir, data_dir, preprocessed_dir,
-                                 params['trading_subdir'], returns_file)
+        returns_file = f"{asset_class}_fut_returns_{region}.csv"
+        returns_path = os.path.join(base_dir, data_dir, preprocessed_dir,
+                                     params['trading_subdir'], returns_file)
 
-    logging.info(f"Loading GDELT data from {gdelt_path}")
-    gdelt_df = hlp.load_gdelt_data(gdelt_path)
+        logging.info(f"Loading GDELT data from {gdelt_path}")
+        gdelt_df = hlp.load_gdelt_data(gdelt_path)
 
-    logging.info(f"Loading returns data from {returns_path}")
-    rets_df = hlp.load_returns_data(returns_path)
+        logging.info(f"Loading returns data from {returns_path}")
+        rets_df = hlp.load_returns_data(returns_path)
 
-    holidays_file = f"{asset_class}_fut_holidays.csv"
-    holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
-                                  params['holidays_subdir'], holidays_file)
-    logging.info(f"Loading holidays data from {holidays_path}")
-    is_holiday_df = pd.read_csv(holidays_path, index_col=0, parse_dates=True).astype(bool)
+        holidays_file = f"{asset_class}_fut_holidays.csv"
+        holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
+                                      params['holidays_subdir'], holidays_file)
+        logging.info(f"Loading holidays data from {holidays_path}")
+        is_holiday_df = pd.read_csv(holidays_path, index_col=0, parse_dates=True).astype(bool)
 
     if use_theme_data:
         if theme is not None:
@@ -694,7 +762,7 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
 
     results = {}
 
-    feature_cols = ['polarity_vol63', 'polarity_vol252', 'polarity_z63', 'polarity_z252']
+    feature_cols = ['polarity_z63']
 
     countries = rets_df.columns.tolist()
 
@@ -723,7 +791,9 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
                 retrain_freq=63,
                 vol_window=63,
                 transaction_cost_bps=3.0,
-                is_holiday_df=is_holiday_df
+                is_holiday_df=is_holiday_df,
+                rebalance_frequency=forecast_horizon,
+                portfolio_type='quintile',
             )
 
             if len(portfolio_rets.dropna()) > 0:
@@ -748,6 +818,143 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
             import traceback
             logging.error(traceback.format_exc())
             results[feature_col] = {'error': str(e)}
+
+    return results
+
+
+def run_composite_crosssectional_ranking(asset_class: str, region: str,
+                                           params: dict,
+                                           theme_groupings_df: pd.DataFrame,
+                                           forecast_horizon: int = 1) -> Dict:
+    """
+    Run cross-sectional ranking using a composite signal that averages z-scores
+    across all subnarratives per (date, country).
+
+    Rather than testing each subnarrative independently (which inflates Sharpe via
+    multiple testing), this computes polarity_z63 and polarity_z252 for each
+    subnarrative separately, then averages across subnarratives to form a single
+    composite signal. Each subnarrative contributes equally regardless of news volume.
+
+    Args:
+        asset_class: 'bond' or 'equity'
+        region: 'americas', 'europe', 'apac', or 'global'
+        params: Parameters dictionary from PARAMS.yaml
+        theme_groupings_df: DataFrame with Theme -> Subnarrative mappings
+
+    Returns:
+        Dictionary with results keyed by feature name ('composite_z63', 'composite_z252')
+    """
+    logging.info(f"Running composite cross-sectional ranking for {asset_class} {region}")
+
+    base_dir = params['base_dir']
+    data_dir = params['data_dir']
+    preprocessed_dir = params['data_preprocessed_dir']
+
+    if region == 'global':
+        gdelt_df, rets_df, is_holiday_df = load_global_data_for_crosssec(
+            asset_class, params, use_theme_data=True
+        )
+    else:
+        gdelt_path = os.path.join(base_dir, data_dir, preprocessed_dir,
+                                  params['gdelt_subdir'], params['gdelt_snapped_subdir'],
+                                  f"gdelt_weighted_{asset_class}_{region}.csv")
+        rets_path = os.path.join(base_dir, data_dir, preprocessed_dir,
+                                  params['trading_subdir'],
+                                  f"{asset_class}_fut_returns_{region}.csv")
+        holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
+                                      params['holidays_subdir'],
+                                      f"{asset_class}_fut_holidays.csv")
+
+        logging.info(f"Loading GDELT data from {gdelt_path}")
+        gdelt_df = hlp.load_gdelt_data(gdelt_path)
+        logging.info(f"Loading returns data from {rets_path}")
+        rets_df = hlp.load_returns_data(rets_path)
+        logging.info(f"Loading holidays data from {holidays_path}")
+        is_holiday_df = pd.read_csv(holidays_path, index_col=0, parse_dates=True).astype(bool)
+
+    subnarratives = theme_groupings_df['Subnarrative'].unique().tolist()
+    logging.info(f"Building composite signal from {len(subnarratives)} subnarratives")
+
+    # Compute per-subnarrative z-score signals, then average across subnarratives.
+    # Averaging after z-scoring gives equal weight to each subnarrative regardless
+    # of its raw news volume.
+    z63_frames = []
+    z252_frames = []
+
+    for subnarrative in subnarratives:
+        themes_for_sub = theme_groupings_df[
+            theme_groupings_df['Subnarrative'] == subnarrative
+        ]['Theme'].tolist()
+
+        sub_data = gdelt_df[gdelt_df['Theme'].isin(themes_for_sub)]
+        if len(sub_data) == 0:
+            continue
+
+        sub_agg = hlp.aggregate_gdelt_volume_weighted(
+            sub_data, group_cols=['Datetime', 'Country']
+        )
+        sub_features = compute_features_for_agg_theme(sub_agg)
+        sub_features = add_feature_variants(sub_features, group_cols=['Country'])
+
+        z63_frames.append(sub_features['polarity_z63'].unstack('Country'))
+        z252_frames.append(sub_features['polarity_z252'].unstack('Country'))
+
+    if not z63_frames:
+        raise ValueError(f"No subnarrative data found for {asset_class} {region}")
+
+    composite_z63_df = pd.concat(z63_frames, axis=0).groupby(level=0).mean()
+    composite_z252_df = pd.concat(z252_frames, axis=0).groupby(level=0).mean()
+
+    composite_z63_df.index = pd.to_datetime(composite_z63_df.index)
+    composite_z252_df.index = pd.to_datetime(composite_z252_df.index)
+
+    logging.info(f"Composite signal shape: {composite_z63_df.shape}")
+    logging.info(f"Composite z63 tail:\n{composite_z63_df.tail()}")
+
+    countries = rets_df.columns.tolist()
+    results = {}
+
+    for feat_name, feat_df in [('composite_z63', composite_z63_df),
+                                 ('composite_z252', composite_z252_df)]:
+        logging.info(f"Processing feature: {feat_name}")
+
+        common_countries = [c for c in countries if c in feat_df.columns]
+        feat_df_sub = feat_df[common_countries]
+        rets_subset = rets_df[common_countries]
+
+        try:
+            portfolio_rets, direction_history, training_info = run_crosssectional_backtest(
+                feat_df_sub, rets_subset,
+                burn_in_days=756,
+                retrain_freq=63,
+                vol_window=63,
+                transaction_cost_bps=3.0,
+                is_holiday_df=is_holiday_df,
+                rebalance_frequency=forecast_horizon
+            )
+
+            if len(portfolio_rets.dropna()) > 0:
+                metrics = pm.get_portfolio_metrics(portfolio_rets.dropna())
+            else:
+                metrics = pd.Series({'sharpe': np.nan})
+
+            pct_long = training_info.get('pct_long_highest_periods')
+            logging.info(f"  OOS Sharpe: {metrics.get('sharpe', np.nan):.3f}")
+            if pct_long is not None:
+                logging.info(f"  Pct of OOS periods using long-highest: {pct_long:.0%}")
+
+            results[feat_name] = {
+                'portfolio_returns': portfolio_rets,
+                'direction_history': direction_history,
+                'training_info': training_info,
+                'metrics': metrics
+            }
+
+        except Exception as e:
+            logging.error(f"Error in {feat_name}: {str(e)}")
+            import traceback
+            logging.error(traceback.format_exc())
+            results[feat_name] = {'error': str(e)}
 
     return results
 
@@ -886,16 +1093,25 @@ def load_subnarrative_mappings(params: dict) -> Tuple[pd.DataFrame, pd.DataFrame
 
 def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
                                               params: dict, subnarrative: str,
-                                              theme_groupings_df: pd.DataFrame) -> Dict:
+                                              theme_groupings_df: pd.DataFrame,
+                                              forecast_horizon: int = 1,
+                                              portfolio_type: str = 'full',
+                                              use_dispersion_filter: bool = False,
+                                              dispersion_percentile: float = 75.0) -> Dict:
     """
     Run cross-sectional ranking for a specific subnarrative.
 
     Args:
         asset_class: 'bond' or 'equity'
-        region: 'americas', 'europe', or 'apac'
+        region: 'americas', 'europe', 'apac', or 'global'
         params: Parameters dictionary from PARAMS.yaml
         subnarrative: Subnarrative name to analyze
         theme_groupings_df: DataFrame with theme to subnarrative mappings
+        forecast_horizon: Forecast horizon in days; sets rebalance_frequency to match.
+        portfolio_type: 'full', 'quintile', or 'decile'.
+        use_dispersion_filter: If True, only trade when cross-sectional sentiment
+            dispersion exceeds dispersion_percentile.
+        dispersion_percentile: Percentile threshold for the dispersion filter.
 
     Returns:
         Dictionary with results for all feature variants
@@ -906,25 +1122,30 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
     data_dir = params['data_dir']
     preprocessed_dir = params['data_preprocessed_dir']
 
-    gdelt_file = f"gdelt_weighted_{asset_class}_{region}.csv"
-    gdelt_path = os.path.join(base_dir, data_dir, preprocessed_dir,
-                              params['gdelt_subdir'], params['gdelt_snapped_subdir'], gdelt_file)
+    if region == 'global':
+        gdelt_df, rets_df, is_holiday_df = load_global_data_for_crosssec(
+            asset_class, params, use_theme_data=True
+        )
+    else:
+        gdelt_file = f"gdelt_weighted_{asset_class}_{region}.csv"
+        gdelt_path = os.path.join(base_dir, data_dir, preprocessed_dir,
+                                  params['gdelt_subdir'], params['gdelt_snapped_subdir'], gdelt_file)
 
-    returns_file = f"{asset_class}_fut_returns_{region}.csv"
-    returns_path = os.path.join(base_dir, data_dir, preprocessed_dir,
-                                 params['trading_subdir'], returns_file)
+        returns_file = f"{asset_class}_fut_returns_{region}.csv"
+        returns_path = os.path.join(base_dir, data_dir, preprocessed_dir,
+                                     params['trading_subdir'], returns_file)
 
-    logging.info(f"Loading GDELT data from {gdelt_path}")
-    gdelt_df = hlp.load_gdelt_data(gdelt_path)
+        logging.info(f"Loading GDELT data from {gdelt_path}")
+        gdelt_df = hlp.load_gdelt_data(gdelt_path)
 
-    logging.info(f"Loading returns data from {returns_path}")
-    rets_df = hlp.load_returns_data(returns_path)
+        logging.info(f"Loading returns data from {returns_path}")
+        rets_df = hlp.load_returns_data(returns_path)
 
-    holidays_file = f"{asset_class}_fut_holidays.csv"
-    holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
-                                  params['holidays_subdir'], holidays_file)
-    logging.info(f"Loading holidays data from {holidays_path}")
-    is_holiday_df = pd.read_csv(holidays_path, index_col=0, parse_dates=True).astype(bool)
+        holidays_file = f"{asset_class}_fut_holidays.csv"
+        holidays_path = os.path.join(base_dir, data_dir, params['data_raw_dir'],
+                                      params['holidays_subdir'], holidays_file)
+        logging.info(f"Loading holidays data from {holidays_path}")
+        is_holiday_df = pd.read_csv(holidays_path, index_col=0, parse_dates=True).astype(bool)
 
     themes_for_subnarrative = theme_groupings_df[
         theme_groupings_df['Subnarrative'] == subnarrative
@@ -954,7 +1175,7 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
 
     results = {}
 
-    feature_cols = ['polarity_vol63', 'polarity_vol252', 'polarity_z63', 'polarity_z252']
+    feature_cols = ['polarity_z63']
 
     countries = rets_df.columns.tolist()
 
@@ -982,7 +1203,11 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
                 retrain_freq=63,
                 vol_window=63,
                 transaction_cost_bps=3.0,
-                is_holiday_df=is_holiday_df
+                is_holiday_df=is_holiday_df,
+                rebalance_frequency=forecast_horizon,
+                portfolio_type=portfolio_type,
+                use_dispersion_filter=use_dispersion_filter,
+                dispersion_percentile=dispersion_percentile,
             )
 
             if len(portfolio_rets.dropna()) > 0:
@@ -1021,7 +1246,7 @@ def main():
     PARAMS = hlp.get_params()
 
     asset_classes = ['bond', 'equity']
-    regions = ['americas', 'europe', 'apac']
+    regions = ['americas', 'europe', 'apac', 'global']
 
     output_base = os.path.join(PARAMS['base_dir'], PARAMS['data_dir'],
                                 PARAMS['data_processed_dir'], 'crosssectional_ranking')
@@ -1033,21 +1258,26 @@ def main():
 
     all_results_list = []
 
-    for asset_class, region in tqdm(list(itertools.product(asset_classes, regions)),
-                                     desc="Processing asset/region combinations"):
+    forecast_horizons = [1, 5]
+
+    for forecast_horizon, asset_class, region in tqdm(
+        list(itertools.product(forecast_horizons, asset_classes, regions)),
+        desc="Processing horizon/asset/region combinations"
+    ):
         logging.info(f"\n{'='*60}")
-        logging.info(f"Processing {asset_class} - {region}")
+        logging.info(f"Processing {asset_class} - {region} (h={forecast_horizon})")
         logging.info(f"{'='*60}")
 
-        output_dir = os.path.join(output_base, f"{asset_class}_{region}")
+        output_dir = os.path.join(output_base, f"{asset_class}_{region}_h{forecast_horizon}")
 
         try:
             results = run_full_crosssectional_ranking(asset_class, region, PARAMS,
-                                                        use_theme_data=False)
+                                                        use_theme_data=False,
+                                                        forecast_horizon=forecast_horizon)
             save_crosssectional_results(results, asset_class, region, output_dir)
 
         except Exception as e:
-            logging.error(f"Error processing {asset_class} {region} aggregate: {str(e)}")
+            logging.error(f"Error processing {asset_class} {region} h{forecast_horizon} aggregate: {str(e)}")
             import traceback
             logging.error(traceback.format_exc())
 
@@ -1055,7 +1285,8 @@ def main():
             try:
                 logging.info(f"\n--- Subnarrative: {subnarrative} ---")
                 results = run_subnarrative_crosssectional_ranking(
-                    asset_class, region, PARAMS, subnarrative, theme_groupings_df
+                    asset_class, region, PARAMS, subnarrative, theme_groupings_df,
+                    forecast_horizon=forecast_horizon
                 )
 
                 if results:
@@ -1068,6 +1299,7 @@ def main():
                             all_results_list.append({
                                 'asset_class': asset_class,
                                 'region': region,
+                                'forecast_horizon': forecast_horizon,
                                 'subnarrative': subnarrative,
                                 'feature': feature_col,
                                 'sharpe': result['metrics'].get('sharpe', np.nan),
@@ -1075,7 +1307,7 @@ def main():
                             })
 
             except Exception as e:
-                logging.error(f"Error processing {asset_class} {region} {subnarrative}: {str(e)}")
+                logging.error(f"Error processing {asset_class} {region} h{forecast_horizon} {subnarrative}: {str(e)}")
                 import traceback
                 logging.error(traceback.format_exc())
 

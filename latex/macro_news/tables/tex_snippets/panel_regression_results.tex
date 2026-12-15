@@ -1,0 +1,19 @@
+\begin{tabular}{llcllllr}
+\toprule
+Asset Class & Region & $H$ & Features & Signal & Panel Type & Regularization & Sharpe \\
+\midrule
+\multicolumn{8}{l}{\textit{Equity}} \\
+ & Asia-Pacific & 5 & standardized & baseline & random & lasso & 0.277 \\
+ & Europe & 5 & standardized & cross\_sectional & fixed & relaxed\_lasso & 0.259 \\
+ & Americas & 1 & raw & baseline & random & lasso & 0.250 \\
+ & Americas & 5 & standardized & baseline & random & lasso & 0.114 \\
+ & Europe & 1 & raw & surprise & random & relaxed\_lasso & $-$0.033 \\
+\midrule
+\multicolumn{8}{l}{\textit{Bond}} \\
+ & Americas & 1 & raw & baseline & random & elastic\_net & $-$0.109 \\
+ & Americas & 5 & raw & cross\_sectional & random & relaxed\_lasso & $-$0.109 \\
+ & Asia-Pacific & 5 & standardized & baseline & random & relaxed\_lasso & $-$0.200 \\
+ & Europe & 5 & raw & baseline & random & relaxed\_lasso & $-$0.219 \\
+ & Europe & 1 & standardized & baseline & fixed & lasso & $-$0.999 \\
+\bottomrule
+\end{tabular}

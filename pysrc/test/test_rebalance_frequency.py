@@ -1,3 +1,9 @@
+"""
+Test improvement #4: Rebalance frequency (daily=1, weekly=5, monthly=21).
+
+Tested on the best config so far: polarity_z63 + dispersion filter at 75th pct.
+Also tests no-filter baseline at each frequency for comparison.
+"""
 import sys
 import os
 
@@ -17,154 +23,117 @@ import run_crosssectional_ranking as csr
 import portfolio_metrics as pm
 
 
-def test_rebalance_frequencies():
-    """Test cross-sectional ranking with different rebalance frequencies."""
+def test_rebalance_frequency() -> None:
+    """Test rebalance frequencies with and without dispersion filter."""
     start_time = time.time()
     hlp.setup_logging('test_rebalance_frequency.log')
 
-    logging.info("Testing Cross-Sectional Ranking with Different Rebalance Frequencies")
+    logging.info("Test: Rebalance frequency x dispersion filter")
+    logging.info("=" * 60)
 
     PARAMS = hlp.get_params()
 
-    asset_class = 'bond'
-    region = 'americas'
-    subnarrative = 'War'
+    test_configs = [
+        ('equity', 'europe'),
+        ('equity', 'apac'),
+        ('equity', 'global'),
+    ]
 
-    logging.info(f"Testing {asset_class} {region} - Subnarrative: {subnarrative}")
+    rebalance_freqs = {'daily': 1, 'weekly': 5, 'monthly': 21}
+    rows = []
 
-    base_dir = PARAMS['base_dir']
-    data_dir = PARAMS['data_dir']
-    preprocessed_dir = PARAMS['data_preprocessed_dir']
-
-    gdelt_file = f"gdelt_weighted_{asset_class}_{region}.csv"
-    gdelt_path = os.path.join(base_dir, data_dir, preprocessed_dir,
-                              PARAMS['gdelt_subdir'], PARAMS['gdelt_snapped_subdir'], gdelt_file)
-
-    returns_file = f"{asset_class}_fut_returns_{region}.csv"
-    returns_path = os.path.join(base_dir, data_dir, preprocessed_dir,
-                                 PARAMS['trading_subdir'], returns_file)
-
-    logging.info(f"Loading GDELT data from {gdelt_path}")
-    gdelt_df = csr.load_gdelt_data(gdelt_path)
-
-    logging.info(f"Loading returns data from {returns_path}")
-    rets_df = csr.load_returns_data(returns_path)
-
-    theme_groupings_df, _ = csr.load_subnarrative_mappings(PARAMS)
-    themes_for_subnarrative = theme_groupings_df[
-        theme_groupings_df['Subnarrative'] == subnarrative
-    ]['Theme'].tolist()
-
-    logging.info(f"Found {len(themes_for_subnarrative)} themes for subnarrative {subnarrative}")
-
-    gdelt_filtered = gdelt_df[gdelt_df['Theme'].isin(themes_for_subnarrative)].copy()
-    gdelt_agg = gdelt_filtered.groupby(['Datetime', 'Country']).agg({
-        'Positive_Sentiment': 'mean',
-        'Negative_Sentiment': 'mean',
-        'Positive_Volume': 'sum',
-        'Negative_Volume': 'sum',
-        'Neutral_Volume': 'sum'
-    }).reset_index()
-
-    features_df = csr.compute_features_for_agg_theme(gdelt_agg)
-    features_df = csr.add_feature_variants(features_df, group_cols=['Country'])
-
-    logging.info(f"Features computed for subnarrative {subnarrative}")
-
-    rebalance_frequencies = {
-        'daily': 1,
-        'weekly': 5,
-        'monthly': 21
-    }
-
-    feature_col = 'polarity_vol63'
-
-    logging.info(f"\nTesting feature: {feature_col}")
-
-    feat_df = features_df[feature_col].unstack('Country')
-    feat_df.index = pd.to_datetime(feat_df.index.get_level_values(0)
-                                    if hasattr(feat_df.index, 'get_level_values')
-                                    else feat_df.index)
-
-    countries = rets_df.columns.tolist()
-    common_countries = [c for c in countries if c in feat_df.columns]
-    feat_df = feat_df[common_countries]
-    rets_subset = rets_df[common_countries]
-
-    results_comparison = []
-
-    for freq_name, freq_value in rebalance_frequencies.items():
-        logging.info(f"\n{'='*60}")
-        logging.info(f"Testing {freq_name} rebalancing (frequency={freq_value})")
-        logging.info(f"{'='*60}")
+    for asset_class, region in test_configs:
+        logging.info(f"\n{'='*50}")
+        logging.info(f"{asset_class} {region}")
+        logging.info(f"{'='*50}")
 
         try:
-            portfolio_rets, direction_history, training_info = csr.run_crosssectional_backtest(
-                feat_df, rets_subset,
-                burn_in_days=756,
-                retrain_freq=63,
-                vol_window=63,
-                transaction_cost_bps=3.0,
-                rebalance_frequency=freq_value
-            )
-
-            if len(portfolio_rets.dropna()) > 0:
-                metrics = pm.get_portfolio_metrics(portfolio_rets.dropna())
+            if region == 'global':
+                gdelt_df, rets_df, is_holiday_df = csr.load_global_data_for_crosssec(
+                    asset_class, PARAMS, use_theme_data=False
+                )
             else:
-                metrics = pd.Series({'sharpe': np.nan})
+                base = PARAMS['base_dir']
+                data = PARAMS['data_dir']
+                pre = PARAMS['data_preprocessed_dir']
+                gdelt_path = os.path.join(base, data, pre, PARAMS['gdelt_subdir'],
+                                          PARAMS['gdelt_snapped_subdir'],
+                                          f"gdelt_agg_theme_weighted_{asset_class}_{region}.csv")
+                rets_path = os.path.join(base, data, pre, PARAMS['trading_subdir'],
+                                         f"{asset_class}_fut_returns_{region}.csv")
+                holidays_path = os.path.join(base, data, PARAMS['data_raw_dir'],
+                                              PARAMS['holidays_subdir'],
+                                              f"{asset_class}_fut_holidays.csv")
+                gdelt_df = hlp.load_gdelt_data(gdelt_path)
+                rets_df = hlp.load_returns_data(rets_path)
+                is_holiday_df = pd.read_csv(holidays_path, index_col=0, parse_dates=True).astype(bool)
 
-            logging.info(f"  Sharpe Ratio: {metrics.get('sharpe', np.nan):.4f}")
-            logging.info(f"  Annualized Return: {metrics.get('exp_return_ann %', np.nan):.4f}%")
-            logging.info(f"  Annualized Vol: {metrics.get('vol_ann %', np.nan):.4f}%")
-            logging.info(f"  Max Drawdown: {metrics.get('MDD', np.nan):.4f}%")
-            logging.info(f"  Win Rate (Days): {metrics.get('win_rate_days', np.nan):.2f}%")
+            features_df = csr.compute_features_for_agg_theme(gdelt_df)
+            features_df = csr.add_feature_variants(features_df, group_cols=['Country'])
+            countries = rets_df.columns.tolist()
 
-            results_comparison.append({
-                'rebalance_frequency': freq_name,
-                'freq_value': freq_value,
-                'sharpe': metrics.get('sharpe', np.nan),
-                'exp_return_ann': metrics.get('exp_return_ann %', np.nan),
-                'vol_ann': metrics.get('vol_ann %', np.nan),
-                'MDD': metrics.get('MDD', np.nan),
-                'win_rate_days': metrics.get('win_rate_days', np.nan),
-                'win_rate_months': metrics.get('win_rate_months', np.nan),
-                'pct_long_highest_periods': training_info.get('pct_long_highest_periods')
-            })
+            feat_df = features_df['polarity_z63'].unstack('Country')
+            feat_df.index = pd.to_datetime(
+                feat_df.index.get_level_values(0)
+                if hasattr(feat_df.index, 'get_level_values') else feat_df.index
+            )
+            common = [c for c in countries if c in feat_df.columns]
+            feat_df = feat_df[common]
+            rets_sub = rets_df[common]
+
+            for freq_name, freq_days in rebalance_freqs.items():
+                for use_disp, disp_pct, label in [
+                    (False, 0,  'no_filter'),
+                    (True,  75, 'disp75'),
+                ]:
+                    config_name = f"{freq_name}_{label}"
+                    try:
+                        portfolio_rets, _, _ = csr.run_crosssectional_backtest(
+                            feat_df, rets_sub,
+                            burn_in_days=756,
+                            retrain_freq=63,
+                            vol_window=63,
+                            transaction_cost_bps=3.0,
+                            is_holiday_df=is_holiday_df,
+                            rebalance_frequency=freq_days,
+                            use_dispersion_filter=use_disp,
+                            dispersion_percentile=float(disp_pct)
+                        )
+                        valid = portfolio_rets.dropna()
+                        sharpe = pm.get_portfolio_metrics(valid).get('sharpe', np.nan) if len(valid) > 0 else np.nan
+                        logging.info(f"  {config_name}: Sharpe={sharpe:.3f}")
+                        rows.append({'asset_class': asset_class, 'region': region,
+                                     'config': config_name, 'freq': freq_name,
+                                     'disp_filter': label, 'sharpe': sharpe})
+                    except Exception as e:
+                        logging.error(f"  Error {config_name}: {e}")
+                        import traceback
+                        logging.error(traceback.format_exc())
 
         except Exception as e:
-            logging.error(f"Error with {freq_name} rebalancing: {str(e)}")
+            logging.error(f"Load error {asset_class} {region}: {e}")
             import traceback
             logging.error(traceback.format_exc())
 
-    results_df = pd.DataFrame(results_comparison)
+    results_df = pd.DataFrame(rows)
 
-    output_dir = os.path.join(PARAMS['base_dir'], PARAMS['data_dir'],
-                               PARAMS['data_processed_dir'], 'crosssectional_ranking', 'tests')
-    hlp.mkdir(output_dir)
+    logging.info("\n\n=== SUMMARY: Sharpe by freq x disp_filter ===")
+    pivot = results_df.pivot_table(
+        index=['asset_class', 'region'],
+        columns='config',
+        values='sharpe'
+    )
+    col_order = ['daily_no_filter', 'weekly_no_filter', 'monthly_no_filter',
+                 'daily_disp75', 'weekly_disp75', 'monthly_disp75']
+    pivot = pivot[[c for c in col_order if c in pivot.columns]]
+    logging.info(f"\n{pivot.round(3).to_string()}")
 
-    output_file = os.path.join(output_dir, f'rebalance_frequency_comparison_{asset_class}_{region}_{subnarrative}.csv')
-    results_df.to_csv(output_file, index=False)
-
-    logging.info(f"\n{'='*60}")
-    logging.info("SUMMARY OF RESULTS")
-    logging.info(f"{'='*60}")
-    logging.info(f"\n{results_df.to_string(index=False)}")
-    logging.info(f"\nResults saved to {output_file}")
-
-    sharpe_improvement = {}
-    baseline_sharpe = results_df[results_df['rebalance_frequency'] == 'daily']['sharpe'].values[0]
-
-    for _, row in results_df.iterrows():
-        if row['rebalance_frequency'] != 'daily':
-            improvement = row['sharpe'] - baseline_sharpe
-            sharpe_improvement[row['rebalance_frequency']] = improvement
-            logging.info(f"Sharpe improvement ({row['rebalance_frequency']} vs daily): {improvement:+.4f}")
-
+    out_path = os.path.join('data', 'processed', 'crosssectional_ranking',
+                            'test_rebalance_frequency.csv')
+    results_df.to_csv(out_path, index=False)
+    logging.info(f"\nSaved to {out_path}")
     hlp.print_completed_time(start_time)
-    logging.info("Test Complete")
-
-    return results_df
 
 
-if __name__ == "__main__":
-    test_rebalance_frequencies()
+if __name__ == '__main__':
+    test_rebalance_frequency()

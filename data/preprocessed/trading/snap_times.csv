@@ -1,7 +1,7 @@
 asset_type,region,snap_time_utc
 bond,Americas,09:00:00 PM
 bond,Europe,04:30:00 PM
-bond,APAC,06:00:00 AM
+bond,APAC,06:30:00 AM
 equity,Americas,08:00:00 PM
 equity,Europe,03:00:00 PM
-equity,APAC,05:30:00 AM
+equity,APAC,10:00:00 AM

@@ -819,13 +819,21 @@ def run_full_logistic_regression(asset_class: str, region: str,
     if forecast_horizons is None:
         forecast_horizons = [1, 5]
     if rebalance_frequencies is None:
-        rebalance_frequencies = [5]
+        rebalance_frequencies = [1, 5]
+
+    if len(forecast_horizons) != len(rebalance_frequencies):
+        raise ValueError(
+            f"forecast_horizons and rebalance_frequencies must have the same length "
+            f"(each horizon is paired with its matching rebalance frequency). "
+            f"Got horizons={forecast_horizons}, rebalances={rebalance_frequencies}."
+        )
+
+    horizon_rebalance_pairs = list(zip(forecast_horizons, rebalance_frequencies))
 
     logging.info(f"Running logistic regression for {asset_class} {region}")
     logging.info(f"Using {len(subnarratives_to_include)} subnarratives as features")
-    logging.info(f"Sweeping {len(signal_feature_combos)} feature-combo datasets x 3 feature_types "
-                 f"x {len(forecast_horizons)} horizons {forecast_horizons} "
-                 f"x {len(rebalance_frequencies)} rebalance freqs {rebalance_frequencies}")
+    logging.info(f"Sweeping {len(signal_feature_combos)} signal combos x 2 feature_types "
+                 f"x {len(horizon_rebalance_pairs)} (horizon, rebalance) pairs {horizon_rebalance_pairs}")
 
     # Checkpoint: load existing metrics file (if any) to skip already-completed
     # (feature_type, signal_combo, panel_type, reg_method, horizon, rebalance_freq) tuples.
@@ -867,26 +875,26 @@ def run_full_logistic_regression(asset_class: str, region: str,
 
     results = {}
 
-    feature_types = ['raw', 'vol_scaled', 'standardized']
+    feature_types = ['raw', 'standardized']
     panel_types = ['mundlak']
     reg_methods = ['lasso', 'relaxed_lasso', 'elastic_net']
     returns_calendar = rets_df.index
 
-    for horizon in forecast_horizons:
+    for horizon, matched_rebalance in horizon_rebalance_pairs:
         for feature_type in feature_types:
             for combo_name, combo_kwargs in signal_feature_combos:
                 # Flat 3-tuple pending list: (rebalance, panel_type, reg_method).
-                # panel_df is reused across all rebalance values in this group.
+                # panel_df is reused for the matched rebalance frequency. Each
+                # horizon is paired with exactly one rebalance (h=1→r=1, h=5→r=5).
                 pending_configs = [
-                    (rebalance, pt, rm)
-                    for rebalance in rebalance_frequencies
+                    (matched_rebalance, pt, rm)
                     for pt in panel_types for rm in reg_methods
-                    if (feature_type, combo_name, pt, rm, horizon, rebalance) not in completed_configs
+                    if (feature_type, combo_name, pt, rm, horizon, matched_rebalance) not in completed_configs
                 ]
                 if not pending_configs:
-                    logging.info(f"Skipping (horizon={horizon}, feature_type={feature_type}, "
-                                 f"combo={combo_name}): all "
-                                 f"{len(rebalance_frequencies) * len(panel_types) * len(reg_methods)} "
+                    logging.info(f"Skipping (horizon={horizon}, rebalance={matched_rebalance}, "
+                                 f"feature_type={feature_type}, combo={combo_name}): all "
+                                 f"{len(panel_types) * len(reg_methods)} "
                                  f"configs already in checkpoint")
                     continue
 
@@ -1170,10 +1178,10 @@ def parse_args() -> argparse.Namespace:
               "--horizons 5 after a completed h=1 run only computes h=5 rows.")
     )
     parser.add_argument(
-        '--rebalances', type=int, nargs='+', default=[5],
-        help=("Portfolio rebalance frequencies in days to sweep (default: 5, i.e. "
-              "weekly). Pass e.g. --rebalances 1 to add daily-rebalance rows, or "
-              "--rebalances 1 5 to run both.")
+        '--rebalances', type=int, nargs='+', default=[1, 5],
+        help=("Portfolio rebalance frequencies paired with --horizons (default: 1 5). "
+              "rebalances[i] is paired with horizons[i], so h=1 uses daily rebalance "
+              "and h=5 uses weekly rebalance. Must have the same length as --horizons.")
     )
     return parser.parse_args()
 

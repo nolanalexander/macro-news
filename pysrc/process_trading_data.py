@@ -133,9 +133,16 @@ def create_snap_times(
     exclusion_list_bond: list = None
 ) -> None:
     """
-    Create snap times CSV with minimum UTC market close time for each asset type and region.
+    Create snap times CSV with UTC market close time for each asset type and region.
     This is used for cross-sectional ranking and panel regression where all countries
     in a region need to be compared at the same point in time.
+
+    Americas and Europe use the minimum (earliest) close time so the snapshot
+    is taken while all markets are still near their session close. APAC uses the
+    maximum (latest) close time because the spread across APAC close times is
+    large (~4.5 hours for equity: Taiwan 5:30 AM to India 10:00 AM UTC); using
+    the minimum leaves most APAC markets mid-session and produces GDELT features
+    that reflexively mirror same-day returns rather than predicting next-day returns.
 
     Args:
         bond_refdata_path: Path to bond futures reference data CSV
@@ -183,16 +190,23 @@ def create_snap_times(
             ]
 
             if len(subset_df) > 0:
-                min_time = subset_df['utc_time_parsed'].min()
-                min_time_str = min_time.strftime('%I:%M:%S %p')
+                # APAC close times span ~4.5 hours (equity: Taiwan 5:30 AM to
+                # India 10:00 AM UTC); use max so all APAC markets have closed
+                # before the snapshot. Americas and Europe have a tighter spread
+                # so min (earliest close) is used to stay within the session.
+                if region == 'APAC':
+                    snap_time = subset_df['utc_time_parsed'].max()
+                else:
+                    snap_time = subset_df['utc_time_parsed'].min()
+                snap_time_str = snap_time.strftime('%I:%M:%S %p')
 
                 snap_times_list.append({
                     'asset_type': asset_type,
                     'region': region,
-                    'snap_time_utc': min_time_str
+                    'snap_time_utc': snap_time_str
                 })
 
-                logging.info(f"{asset_type.capitalize()} {region}: snap_time_utc = {min_time_str} ({len(subset_df)} countries)")
+                logging.info(f"{asset_type.capitalize()} {region}: snap_time_utc = {snap_time_str} ({len(subset_df)} countries)")
             else:
                 logging.warning(f"No data found for {asset_type} {region}")
 

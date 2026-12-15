@@ -75,6 +75,7 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
                         surprise_window: int = 20,
                         add_direction: bool = False,
                         forecast_horizon: int = 1,
+                        demean_target: bool = False,
                         countries_to_region: Optional[Dict[str, str]] = None) -> pd.DataFrame:
     """
     Prepare panel data for regression with subnarratives as features.
@@ -103,6 +104,10 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
         surprise_window: Lookback window for surprise calculation (default 20)
         add_direction: If True, add a Direction column (1 = positive next-day return,
             0 = negative, NaN = zero or missing). Used by the logistic regression.
+        demean_target: If True, subtract the cross-sectional mean return for each date
+            from the Return column. This makes the target the country's return relative
+            to the regional average, aligning it with the cross-sectional nature of the
+            sentiment features.
 
     Returns:
         Panel DataFrame with country-date index, subnarrative features, and Return.
@@ -272,6 +277,10 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
     rets_long = rets_long.loc[common_idx]
 
     panel_df['Return'] = rets_long['Return']
+
+    if demean_target:
+        cs_mean = panel_df.groupby(level='Datetime')['Return'].transform('mean')
+        panel_df['Return'] = panel_df['Return'] - cs_mean
 
     if add_direction:
         panel_df['Direction'] = np.where(
@@ -712,7 +721,8 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
                                     rebalance_frequency: int = 1,
                                     returns_calendar: pd.DatetimeIndex = None,
                                     rets_df: pd.DataFrame = None,
-                                    forecast_horizon: int = 1) -> Tuple[pd.Series, pd.DataFrame]:
+                                    forecast_horizon: int = 1,
+                                    portfolio_type: str = 'quartile') -> Tuple[pd.Series, pd.DataFrame]:
     """
     Run panel regression backtest with rolling retraining.
 
@@ -730,6 +740,10 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
             returns_calendar (forward-filling across GDELT-gap days) so that
             held positions earn returns on every calendar day, not just on days
             that have GDELT data.
+        portfolio_type: Position construction method. 'quartile' (default) takes the
+            top/bottom 25% by predicted return and weights by signal magnitude.
+            'quintile' takes the top/bottom 20% with equal weights. 'decile' takes
+            the top/bottom 10% with equal weights.
 
     Returns:
         Tuple of (portfolio returns, coefficients history DataFrame)
@@ -951,40 +965,47 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
                     test_date_local_idx += 1
                     continue
 
-                if n >= 4:
-                    q1 = n // 4
-                    long_countries = pred_sorted.index[-q1:]
-                    short_countries = pred_sorted.index[:q1]
-                elif n >= 2:
-                    long_countries = [pred_sorted.index[-1]]
-                    short_countries = [pred_sorted.index[0]]
+                if portfolio_type == 'quintile':
+                    n_tail = max(1, int(n * 0.2))
+                elif portfolio_type == 'decile':
+                    n_tail = max(1, int(n * 0.1))
                 else:
+                    n_tail = max(1, n // 4)
+
+                if n < 2:
                     test_date_local_idx += 1
                     continue
+                n_tail = min(n_tail, n // 2)
 
-                # Signal-weighted positions with gross=2, dollar-neutral.
-                # Long side sums to +1, short side sums to -1 by construction.
-                # Score = |prediction - cross_sectional_median|, so the long
-                # quartile carries non-negative scores and the short quartile
-                # carries non-negative magnitudes.
+                long_countries = pred_sorted.index[-n_tail:]
+                short_countries = pred_sorted.index[:n_tail]
+
                 long_preds = pred_sorted.loc[long_countries]
                 short_preds = pred_sorted.loc[short_countries]
-                center = pred_sorted.median()
-                long_scores = (long_preds - center).clip(lower=0.0)
-                short_scores = (center - short_preds).clip(lower=0.0)
 
-                if vol_df is not None and date in vol_df.index:
-                    vol_row = vol_df.loc[date].replace(0, np.nan)
-                    long_scores = long_scores / vol_row.reindex(long_preds.index)
-                    short_scores = short_scores / vol_row.reindex(short_preds.index)
-
-                long_scores = long_scores.fillna(0.0)
-                short_scores = short_scores.fillna(0.0)
-
-                if long_scores.sum() <= 0:
+                if portfolio_type in ('quintile', 'decile'):
+                    # Equal weighting within each tail; vol-scale across countries
                     long_scores = pd.Series(1.0, index=long_preds.index)
-                if short_scores.sum() <= 0:
                     short_scores = pd.Series(1.0, index=short_preds.index)
+                    if vol_df is not None and date in vol_df.index:
+                        vol_row = vol_df.loc[date].replace(0, np.nan)
+                        long_scores = long_scores / vol_row.reindex(long_preds.index).fillna(1.0)
+                        short_scores = short_scores / vol_row.reindex(short_preds.index).fillna(1.0)
+                else:
+                    # Signal-weighted: weight by distance from cross-sectional median
+                    center = pred_sorted.median()
+                    long_scores = (long_preds - center).clip(lower=0.0)
+                    short_scores = (center - short_preds).clip(lower=0.0)
+                    if vol_df is not None and date in vol_df.index:
+                        vol_row = vol_df.loc[date].replace(0, np.nan)
+                        long_scores = long_scores / vol_row.reindex(long_preds.index)
+                        short_scores = short_scores / vol_row.reindex(short_preds.index)
+                    long_scores = long_scores.fillna(0.0)
+                    short_scores = short_scores.fillna(0.0)
+                    if long_scores.sum() <= 0:
+                        long_scores = pd.Series(1.0, index=long_preds.index)
+                    if short_scores.sum() <= 0:
+                        short_scores = pd.Series(1.0, index=short_preds.index)
 
                 positions = pd.Series(0.0, index=day_countries)
 
@@ -1121,7 +1142,6 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
 
 SIGNAL_FEATURE_COMBOS = [
     ('baseline', {'add_momentum': False, 'add_surprise': False, 'add_cross_sectional': False}),
-    ('momentum', {'add_momentum': True, 'add_surprise': False, 'add_cross_sectional': False}),
     ('surprise', {'add_momentum': False, 'add_surprise': True, 'add_cross_sectional': False}),
     ('cross_sectional', {'add_momentum': False, 'add_surprise': False, 'add_cross_sectional': True}),
 ]
@@ -1222,13 +1242,21 @@ def run_full_panel_regression(asset_class: str, region: str,
     if forecast_horizons is None:
         forecast_horizons = [1, 5]
     if rebalance_frequencies is None:
-        rebalance_frequencies = [5]
+        rebalance_frequencies = [1, 5]
+
+    if len(forecast_horizons) != len(rebalance_frequencies):
+        raise ValueError(
+            f"forecast_horizons and rebalance_frequencies must have the same length "
+            f"(each horizon is paired with its matching rebalance frequency). "
+            f"Got horizons={forecast_horizons}, rebalances={rebalance_frequencies}."
+        )
+
+    horizon_rebalance_pairs = list(zip(forecast_horizons, rebalance_frequencies))
 
     logging.info(f"Running panel regression for {asset_class} {region}")
     logging.info(f"Using {len(subnarratives_to_include)} subnarratives as features")
-    logging.info(f"Sweeping {len(signal_feature_combos)} feature-combo datasets x 3 feature_types "
-                 f"x {len(forecast_horizons)} horizons {forecast_horizons} "
-                 f"x {len(rebalance_frequencies)} rebalance freqs {rebalance_frequencies}")
+    logging.info(f"Sweeping {len(signal_feature_combos)} signal combos x 2 feature_types "
+                 f"x {len(horizon_rebalance_pairs)} (horizon, rebalance) pairs {horizon_rebalance_pairs}")
 
     # Checkpoint: load existing metrics file (if any) to skip already-completed
     # (feature_type, signal_combo, panel_type, reg_method, horizon, rebalance_freq) tuples.
@@ -1272,31 +1300,29 @@ def run_full_panel_regression(asset_class: str, region: str,
 
     results = {}
 
-    feature_types = ['raw', 'vol_scaled', 'standardized']
+    feature_types = ['raw', 'standardized']
     panel_types = ['fixed', 'random']
     reg_methods = ['lasso', 'relaxed_lasso', 'elastic_net']
 
     returns_calendar = rets_df.index
 
-    for horizon in forecast_horizons:
+    for horizon, matched_rebalance in horizon_rebalance_pairs:
         for feature_type in feature_types:
             for combo_name, combo_kwargs in signal_feature_combos:
                 # prepare_panel_data depends only on (horizon, feature_type, combo);
                 # rebalance_freq only affects backtest execution. So we prepare
-                # panel_df once per (horizon, ft, combo) and reuse across every
-                # (rebalance, panel_type, reg_method) config that is pending.
-                # pending_configs is a flat list of 3-tuples so the inner loop
-                # stays single-level for readability and diff clarity.
+                # panel_df once per (horizon, ft, combo) and reuse it for the
+                # matched rebalance frequency. Each horizon is paired with exactly
+                # one rebalance frequency (h=1→r=1, h=5→r=5).
                 pending_configs = [
-                    (rebalance, pt, rm)
-                    for rebalance in rebalance_frequencies
+                    (matched_rebalance, pt, rm)
                     for pt in panel_types for rm in reg_methods
-                    if (feature_type, combo_name, pt, rm, horizon, rebalance) not in completed_configs
+                    if (feature_type, combo_name, pt, rm, horizon, matched_rebalance) not in completed_configs
                 ]
                 if not pending_configs:
-                    logging.info(f"Skipping (horizon={horizon}, feature_type={feature_type}, "
-                                 f"combo={combo_name}): all "
-                                 f"{len(rebalance_frequencies) * len(panel_types) * len(reg_methods)} "
+                    logging.info(f"Skipping (horizon={horizon}, rebalance={matched_rebalance}, "
+                                 f"feature_type={feature_type}, combo={combo_name}): all "
+                                 f"{len(panel_types) * len(reg_methods)} "
                                  f"configs already in checkpoint")
                     continue
 
@@ -1383,12 +1409,12 @@ def save_panel_regression_results(results: Dict, asset_class: str, region: str,
     hlp.mkdir(output_dir)
 
     # Key format: f"{feature_type}_{combo_name}_{panel_type}_{reg_method}_h{H}_r{R}".
-    # combo_name and reg_method may contain underscores (e.g., "all_features",
+    # combo_name and reg_method may contain underscores (e.g., "cross_sectional",
     # "relaxed_lasso"), so parse against the known sets rather than splitting.
     # The suffix strippers use rpartition + isdigit check, which is safe even
     # when the base key contains "_r" (as in "relaxed_lasso") — the check fails
     # unless the suffix is purely digits, so no false hits.
-    feature_type_set = {'raw', 'vol_scaled', 'standardized'}
+    feature_type_set = {'raw', 'standardized', 'vol_scaled'}
     panel_type_set = {'fixed', 'random', 'pooled'}
     reg_method_set = {'lasso', 'relaxed_lasso', 'elastic_net'}
 
@@ -1606,10 +1632,10 @@ def parse_args() -> argparse.Namespace:
               "horizon=1 run only computes the horizon=5 rows and appends.")
     )
     parser.add_argument(
-        '--rebalances', type=int, nargs='+', default=[5],
-        help=("Portfolio rebalance frequencies in days to sweep (default: 5, i.e. "
-              "weekly — matches the pre-multi-rebalance sweep). Pass e.g. --rebalances "
-              "1 to add the daily-rebalance variant, or --rebalances 1 5 to run both. "
+        '--rebalances', type=int, nargs='+', default=[1, 5],
+        help=("Portfolio rebalance frequencies paired with --horizons (default: 1 5). "
+              "rebalances[i] is paired with horizons[i], so h=1 uses daily rebalance "
+              "and h=5 uses weekly rebalance. Must have the same length as --horizons. "
               "Checkpointing keys are (feature_type, signal_combo, panel_type, "
               "reg_method, horizon, rebalance_freq).")
     )
