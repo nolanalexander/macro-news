@@ -195,7 +195,7 @@
 
 	The target is the forward return $y_{c,t+1} = r_{c,t+1}$ at the daily horizon. At each fit we exclude the last training date so its forward target does not overlap the test period.
 
-	We sweep three model families on these features. (i) \emph{Penalized regression}: lasso \citep{tibshiraniRegressionShrinkageSelection1996a} and elastic net \citep{zouRegularizationVariableSelection2005a}, with regularization strength (and elastic-net L1/L2 mixing ratio) selected by 5-fold date-grouped time-series cross-validation. (ii) \emph{Gradient boosted trees}: XGBoost regressor with inner time-series CV over max depth, learning rate, and number of trees. (iii) \emph{Random forest}: scikit-learn random-forest regressor with Freire-style hyperparameters (feature-subset fraction per tree, subagging fraction, number of trees, maximum leaves per tree) tuned by inner time-series CV on validation MSE, mirroring \citet{freireGlobalNewsNetworks2025} footnote~10.
+	We sweep three model families on these features. (i) \emph{Penalized regression}: lasso \citep{tibshiraniRegressionShrinkageSelection1996a} and elastic net \citep{zouRegularizationVariableSelection2005a}, with regularization strength (and elastic-net L1/L2 mixing ratio) selected by 5-fold date-grouped time-series cross-validation. (ii) \emph{Gradient boosted trees}: XGBoost regressor with inner time-series CV over max depth, learning rate, and number of trees. (iii) \emph{Random forest}: scikit-learn random-forest regressor with Freire-style hyperparameters (feature-subset fraction per tree, subagging fraction, number of trees, maximum leaves per tree) tuned by inner time-series CV on validation MSE, mirroring \citet{freireGlobalNewsNetworks2025}.
 
 	\subsection{Pooled Mode} \label{sec:pooled_mode}
 
