@@ -169,13 +169,20 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
             raw_df = raw_df.sort_values('DATE').reset_index(drop=True)
             break
                     
-    # Parse GDELT data
-    raw_df = raw_df[['GKGRECORDID', 'DATE', 'SourceCommonName', 'V2Locations', 'V2Themes', 'V2Tone', 'TranslationInfo']]
-    raw_df = raw_df[~raw_df[['DATE', 'V2Locations', 'V2Themes']].isnull().any(axis=1)].set_index('GKGRECORDID').sort_index()
+    # Parse GDELT data; use V2EnhancedLocations (per-mention character offsets, otherwise same schema as V2Locations)
+    enh_loc_col = 'V2EnhancedLocations' if 'V2EnhancedLocations' in raw_df.columns else 'V2Locations'
+    raw_df = raw_df[['GKGRECORDID', 'DATE', 'SourceCommonName', enh_loc_col, 'V2Themes', 'V2Tone', 'TranslationInfo']]
+    raw_df = raw_df.rename(columns={enh_loc_col: 'V2EnhancedLocations'})
+    raw_df = raw_df[~raw_df[['DATE', 'V2EnhancedLocations', 'V2Themes']].isnull().any(axis=1)].set_index('GKGRECORDID').sort_index()
     raw_df['Datetime'] = pd.to_datetime(raw_df['DATE'].astype('int64').astype(str), format='%Y%m%d%H%M%S')
     raw_df = raw_df.drop(columns=['DATE'])
-    raw_df['Sentiment'] = raw_df['V2Tone'].str.partition(',')[0].astype(float)
-    raw_df['Word_Count'] = raw_df['V2Tone'].str.split(',').str[-1].astype(int)
+    # V2Tone fields (comma-separated): avg_tone, pos_score, neg_score, polarity, activity_ref_density, group_ref_density, word_count
+    v2tone_split_df = raw_df['V2Tone'].str.split(',', expand=True)
+    raw_df['Sentiment'] = v2tone_split_df[0].astype(float)
+    raw_df['Pos_Score'] = v2tone_split_df[1].astype(float)
+    # GKG reports neg_score as a positive magnitude; negate so polarity = pos*vol + neg*vol has sign where large-negative = bad news
+    raw_df['Neg_Score'] = -v2tone_split_df[2].astype(float)
+    raw_df['Word_Count'] = v2tone_split_df[6].astype(int)
     raw_df = raw_df[raw_df['Word_Count'] >= min_word_count]
     if news_sources is not None and len(news_sources) > 0:
         raw_df = raw_df[raw_df['SourceCommonName'].isin(news_sources)]
@@ -190,13 +197,16 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
         'Count'    : 'Theme_Count', 
         'Weight'   : 'Theme_Weight',
     })
-    country_lookup_df = big_data.create_lookup_df(raw_df.copy(), 'V2Locations', '#', 'GKGRECORDID', 
-                                         len_filter_func=(lambda x : x == 2), 
-                                         remove_char_offset=True, filter_list=country_fips)
+    # Extract country FIPS codes from V2EnhancedLocations (split by ';' then take #-field 2 of each location)
+    country_fips_df = raw_df[['V2EnhancedLocations']].copy()
+    country_fips_df['Country_FIPS'] = big_data.extract_country_fips_from_locations(country_fips_df['V2EnhancedLocations'])
+    country_lookup_df = big_data.create_lookup_df(country_fips_df, 'Country_FIPS', ';', 'GKGRECORDID',
+                                         len_filter_func=(lambda x : x == 2),
+                                         remove_char_offset=False, filter_list=country_fips)
     country_lookup_df = country_lookup_df.rename(columns={
-        'V2Locations' : 'Country', 
-        'Count'       : 'Country_Count', 
-        'Weight'      : 'Country_Weight',
+        'Country_FIPS' : 'Country',
+        'Count'        : 'Country_Count',
+        'Weight'       : 'Country_Weight',
     })
     
     if theme_count_cutoff is not None:
@@ -212,7 +222,7 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
         country_lookup_df = country_lookup_df.drop(columns=['Country_Count', 'Country_Weight'])
         
     country_theme_lookup_df = country_lookup_df.merge(theme_lookup_df, on='GKGRECORDID').copy()
-    raw_df = (raw_df.drop(columns=['V2Locations', 'V2Themes', 'V2Tone'])
+    raw_df = (raw_df.drop(columns=['V2EnhancedLocations', 'V2Themes', 'V2Tone'])
                     .merge(country_theme_lookup_df, left_index=True, right_on='GKGRECORDID')).copy()
     
     del country_theme_lookup_df
@@ -225,20 +235,21 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
     if weight_volume:
         raw_df['Weight'] = raw_df['Theme_Weight'] * raw_df['Country_Weight']
         raw_df = raw_df.drop(columns=['Theme_Weight', 'Country_Weight'])
-        raw_df['Weighted_Sentiment'] = raw_df['Sentiment'] * raw_df['Weight']
-    
-    # Aggregate avg sentiment and total volume
+        raw_df['Weighted_Pos_Score'] = raw_df['Pos_Score'] * raw_df['Weight']
+        raw_df['Weighted_Neg_Score'] = raw_df['Neg_Score'] * raw_df['Weight']
+
+    # Classify article by sign of avg tone; store the per-article pos/neg score (V2Tone fields 1 and 2) for the aggregate
     pos_sent_raw_df = raw_df[raw_df['Sentiment'] > 0].copy()
     pos_sent_raw_df_grouped = pos_sent_raw_df.groupby(['Country', 'Theme', 'Datetime'])
     neg_sent_raw_df = raw_df[raw_df['Sentiment'] < 0].copy()
     neg_sent_raw_df_grouped = neg_sent_raw_df.groupby(['Country', 'Theme', 'Datetime'])
     neutral_sent_raw_df = raw_df[raw_df['Sentiment'] == 0].copy()
     neutral_sent_raw_df_grouped = neutral_sent_raw_df.groupby(['Country', 'Theme', 'Datetime'])
-    
+
     if weight_volume:
         cur_proc_df = pd.DataFrame({
-            'Positive_Sentiment' : pos_sent_raw_df_grouped['Weighted_Sentiment'].sum().copy(),
-            'Negative_Sentiment' : neg_sent_raw_df_grouped['Weighted_Sentiment'].sum().copy(),
+            'Positive_Sentiment' : pos_sent_raw_df_grouped['Weighted_Pos_Score'].sum().copy(),
+            'Negative_Sentiment' : neg_sent_raw_df_grouped['Weighted_Neg_Score'].sum().copy(),
             'Positive_Volume'    : pos_sent_raw_df_grouped['Weight'].sum().copy(),
             'Negative_Volume'    : neg_sent_raw_df_grouped['Weight'].sum().copy(),
             'Neutral_Volume'     : neutral_sent_raw_df_grouped['Weight'].sum().copy(),
@@ -254,10 +265,10 @@ def pull_process_gdelt_on_day(date, theme_group_df, fips_series,
         cur_proc_df.loc[~is_zero_neg_volume, 'Negative_Sentiment'] /= cur_proc_df.loc[~is_zero_neg_volume, 'Negative_Volume']
     else:
         cur_proc_df = pd.DataFrame({
-            'Positive_Sentiment' : pos_sent_raw_df_grouped['Sentiment'].mean().copy(),
-            'Negative_Sentiment' : neg_sent_raw_df_grouped['Sentiment'].mean().copy(),
-            'Positive_Volume'    : pos_sent_raw_df_grouped['Sentiment'].mean().copy(),
-            'Negative_Volume'    : neg_sent_raw_df_grouped['Sentiment'].count().copy(),
+            'Positive_Sentiment' : pos_sent_raw_df_grouped['Pos_Score'].mean().copy(),
+            'Negative_Sentiment' : neg_sent_raw_df_grouped['Neg_Score'].mean().copy(),
+            'Positive_Volume'    : pos_sent_raw_df_grouped['Pos_Score'].count().copy(),
+            'Negative_Volume'    : neg_sent_raw_df_grouped['Neg_Score'].count().copy(),
             'Neutral_Volume'     : neutral_sent_raw_df_grouped['Sentiment'].count().copy(),
             }).fillna(0).sort_index()
     del raw_df

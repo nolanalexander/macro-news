@@ -253,60 +253,6 @@
       \verb https://www.pm-research.com/content/iijpormgmt/40/5/94
       \endverb
     \endentry
-    \entry{bakerInvestorSentimentCrossSection2006}{article}{}
-      \name{author}{2}{}{%
-        {{hash=ea81fcdd9f9956f47bcacdcc401eab2d}{%
-           family={Baker},
-           familyi={B\bibinitperiod},
-           given={Malcolm},
-           giveni={M\bibinitperiod}}}%
-        {{hash=b7e0411fd16ab16a3f6e3e2677fbed4e}{%
-           family={Wurgler},
-           familyi={W\bibinitperiod},
-           given={Jeffrey},
-           giveni={J\bibinitperiod}}}%
-      }
-      \strng{namehash}{295d1825bb391d34cb03d80cd64a4b92}
-      \strng{fullhash}{295d1825bb391d34cb03d80cd64a4b92}
-      \strng{bibnamehash}{295d1825bb391d34cb03d80cd64a4b92}
-      \strng{authorbibnamehash}{295d1825bb391d34cb03d80cd64a4b92}
-      \strng{authornamehash}{295d1825bb391d34cb03d80cd64a4b92}
-      \strng{authorfullhash}{295d1825bb391d34cb03d80cd64a4b92}
-      \field{sortinit}{B}
-      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{abstract}{We study how investor sentiment affects the cross-section of stock returns. We predict that a wave of investor sentiment has larger effects on securities whose valuations are highly subjective and difficult to arbitrage. Consistent with this prediction, we find that when beginning-of-period proxies for sentiment are low, subsequent returns are relatively high for small stocks, young stocks, high volatility stocks, unprofitable stocks, non-dividend-paying stocks, extreme growth stocks, and distressed stocks. When sentiment is high, on the other hand, these categories of stock earn relatively low subsequent returns.}
-      \field{issn}{1540-6261}
-      \field{journaltitle}{The Journal of Finance}
-      \field{langid}{english}
-      \field{number}{4}
-      \field{shortjournal}{J. Finance}
-      \field{title}{Investor {{Sentiment}} and the {{Cross-Section}} of {{Stock Returns}}}
-      \field{urlday}{12}
-      \field{urlmonth}{4}
-      \field{urlyear}{2026}
-      \field{volume}{61}
-      \field{year}{2006}
-      \field{dateera}{ce}
-      \field{urldateera}{ce}
-      \field{pages}{1645\bibrangedash 1680}
-      \range{pages}{36}
-      \verb{doi}
-      \verb 10.1111/j.1540-6261.2006.00885.x
-      \endverb
-      \verb{file}
-      \verb /Users/nolanalexander/Zotero/storage/25IB6J2H/Baker and Wurgler - 2006 - Investor Sentiment and the Cross-Section of Stock Returns.pdf;/Users/nolanalexander/Zotero/storage/ZVMMBAX2/j.1540-6261.2006.00885.html
-      \endverb
-      \verb{urlraw}
-      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2006.00885.x
-      \endverb
-      \verb{url}
-      \verb https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2006.00885.x
-      \endverb
-    \endentry
     \entry{bakerMeasuringEconomicPolicy2016}{article}{}
       \name{author}{3}{}{%
         {{hash=44c1fb654911b2846ca5c9262f750497}{%
@@ -1571,54 +1517,6 @@
       \verb https://www.sciencedirect.com/science/article/pii/S0927538X22001056
       \endverb
       \keyw{Big data,China,GDELT,News sentiment,Stock market}
-    \endentry
-    \entry{shillerNarrativeEconomics2017}{article}{}
-      \name{author}{1}{}{%
-        {{hash=9d82a77d715bb25ddd61e8456f95a4f4}{%
-           family={Shiller},
-           familyi={S\bibinitperiod},
-           given={Robert\bibnamedelima J.},
-           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
-      }
-      \strng{namehash}{9d82a77d715bb25ddd61e8456f95a4f4}
-      \strng{fullhash}{9d82a77d715bb25ddd61e8456f95a4f4}
-      \strng{bibnamehash}{9d82a77d715bb25ddd61e8456f95a4f4}
-      \strng{authorbibnamehash}{9d82a77d715bb25ddd61e8456f95a4f4}
-      \strng{authornamehash}{9d82a77d715bb25ddd61e8456f95a4f4}
-      \strng{authorfullhash}{9d82a77d715bb25ddd61e8456f95a4f4}
-      \field{sortinit}{S}
-      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{abstract}{This address considers the epidemiology of narratives relevant to economic fluctuations. The human brain has always been highly tuned toward narratives, whether factual or not, to justify ongoing actions, even such basic actions as spending and investing. Stories motivate and connect activities to deeply felt values and needs. Narratives "go viral" and spread far, even worldwide, with economic impact. The 1920-1921 Depression, the Great Depression of the 1930s, the so-called Great Recession of 2007-2009, and the contentious political-economic situation of today are considered as the results of the popular narratives of their respective times. Though these narratives are deeply human phenomena that are difficult to study in a scientific manner, quantitative analysis may help us gain a better understanding of these epidemics in the future.}
-      \field{issn}{0002-8282}
-      \field{journaltitle}{American Economic Review}
-      \field{langid}{english}
-      \field{month}{4}
-      \field{number}{4}
-      \field{shortjournal}{Am. Econ. Rev.}
-      \field{title}{Narrative {{Economics}}}
-      \field{urlday}{3}
-      \field{urlmonth}{10}
-      \field{urlyear}{2026}
-      \field{volume}{107}
-      \field{year}{2017}
-      \field{dateera}{ce}
-      \field{urldateera}{ce}
-      \field{pages}{967\bibrangedash 1004}
-      \range{pages}{38}
-      \verb{doi}
-      \verb 10.1257/aer.107.4.967
-      \endverb
-      \verb{urlraw}
-      \verb https://www.aeaweb.org/articles?id=10.1257/aer.107.4.967
-      \endverb
-      \verb{url}
-      \verb https://www.aeaweb.org/articles?id=10.1257/aer.107.4.967
-      \endverb
-      \keyw{Business Fluctuations; Cycles,Cycles Financial Crises Economic History: Macroeconomics and Monetary Economics,Economic History: Macroeconomics and Monetary Economics; Industrial Structure; Growth; Fluctuations: General International or Comparative,Financial Crises,Fluctuations: General International or Comparative,Growth,Industrial Structure,Political Processes: Rent-Seeking Lobbying Elections Legislatures and Voting Behavior,Political Processes: Rent-Seeking Lobbying Elections Legislatures and Voting Behavior Business Fluctuations}
     \endentry
     \entry{tetlockGivingContentInvestor2007}{article}{}
       \name{author}{1}{}{%

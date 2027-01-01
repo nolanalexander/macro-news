@@ -6,7 +6,7 @@ of the predicted return at portfolio-construction time.
 """
 import os
 import sys
-from typing import List, Optional, Tuple
+from typing import List, Optional
 
 import numpy as np
 import pandas as pd
@@ -24,7 +24,7 @@ def _cv_select_xgb(
     X: np.ndarray,
     y: np.ndarray,
     param_grid: Optional[List[dict]] = None,
-    n_splits: int = 3,
+    n_splits: int = 5,
 ) -> dict:
     if param_grid is None:
         param_grid = [

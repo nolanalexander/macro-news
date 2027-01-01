@@ -1,3 +1,7 @@
+# Python bytecode / cache.
+__pycache__/
+*.pyc
+
 # Ignore all local logs by default; only SLURM stdout/stderr (and the
 # dependent aggregator job's logs) round-trip from Rivanna for post-mortem.
 # This keeps unrelated local run logs (sa_pipeline, etc., some of which are

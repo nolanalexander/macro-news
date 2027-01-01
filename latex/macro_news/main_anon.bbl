@@ -1371,6 +1371,9 @@
            given={Philip\bibnamedelima A},
            giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
       }
+      \list{publisher}{1}{%
+        {ISA annual convention}%
+      }
       \strng{namehash}{f0cd661c05aa90e742ca2907f4840ff7}
       \strng{fullhash}{f0cd661c05aa90e742ca2907f4840ff7}
       \strng{bibnamehash}{f0cd661c05aa90e742ca2907f4840ff7}
@@ -1379,13 +1382,16 @@
       \strng{authorfullhash}{f0cd661c05aa90e742ca2907f4840ff7}
       \field{sortinit}{L}
       \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
-      \field{labeldatesource}{nodate}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{langid}{english}
       \field{title}{{{GDELT}}: {{Global Data}} on {{Events}}, {{Location}} and {{Tone}},}
+      \field{year}{2013}
+      \field{dateera}{ce}
       \verb{file}
-      \verb /Users/nolanalexander/Zotero/storage/GDVPVNDQ/Leetaru and Schrodt - GDELT Global Data on Events, Location and Tone,.pdf
+      \verb /Users/nolanalexander/Zotero/storage/GDVPVNDQ/Leetaru and Schrodt - 2013 - GDELT Global Data on Events, Location and Tone,.pdf
       \endverb
     \endentry
     \entry{manelaNewsImpliedVolatility2017}{article}{}
@@ -1443,60 +1449,6 @@
       \verb https://www.sciencedirect.com/science/article/pii/S0304405X16301751
       \endverb
       \keyw{Equity premium,Implied volatility,Machine learning,Rare disasters,Return predictability,Text-based analysis}
-    \endentry
-    \entry{mundlakPoolingTimeSeries1978}{article}{}
-      \name{author}{1}{}{%
-        {{hash=d3ad9680b97dfd697a0d4f7d702bbf14}{%
-           family={Mundlak},
-           familyi={M\bibinitperiod},
-           given={Yair},
-           giveni={Y\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {[Wiley, Econometric Society]}%
-      }
-      \strng{namehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
-      \strng{fullhash}{d3ad9680b97dfd697a0d4f7d702bbf14}
-      \strng{bibnamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
-      \strng{authorbibnamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
-      \strng{authornamehash}{d3ad9680b97dfd697a0d4f7d702bbf14}
-      \strng{authorfullhash}{d3ad9680b97dfd697a0d4f7d702bbf14}
-      \field{sortinit}{M}
-      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{abstract}{In empirical analysis of data consisting of repeated observations on economic units (time series on a cross section) it is often assumed that the coefficients of the quantitative variables (slopes) are the same, whereas the coefficients of the qualitative variables (intercepts or effects) vary over units or periods.This is the constant-slope variable-intercept framework. In such an analysis an explicit account should be taken of the statistical dependence that exists between the quantitative variables and the effects. It is shown that when this is done, the random effect approach and the fixed effect approach yield the same estimate for the slopes, the "within" estimate. Any matrix combination of the "within" and "between" estimates is generally biased. When the "within" estimate is subject to a relatively large error a minimum mean square error can be applied, as is generally done in regression analysis. Such an estimator is developed here from a somewhat different point of departure.}
-      \field{eprinttype}{jstor}
-      \field{issn}{0012-9682}
-      \field{journaltitle}{Econometrica}
-      \field{number}{1}
-      \field{title}{On the {{Pooling}} of {{Time Series}} and {{Cross Section Data}}}
-      \field{urlday}{3}
-      \field{urlmonth}{10}
-      \field{urlyear}{2026}
-      \field{volume}{46}
-      \field{year}{1978}
-      \field{dateera}{ce}
-      \field{urldateera}{ce}
-      \field{pages}{69\bibrangedash 85}
-      \range{pages}{17}
-      \verb{doi}
-      \verb 10.2307/1913646
-      \endverb
-      \verb{eprint}
-      \verb 1913646
-      \endverb
-      \verb{file}
-      \verb /Users/nolanalexander/Zotero/storage/MQQDW3WW/Mundlak - 1978 - On the Pooling of Time Series and Cross Section Data.pdf
-      \endverb
-      \verb{urlraw}
-      \verb https://www.jstor.org/stable/1913646
-      \endverb
-      \verb{url}
-      \verb https://www.jstor.org/stable/1913646
-      \endverb
     \endentry
     \entry{petropoulosCanCentralBank2021}{article}{}
       \name{author}{2}{}{%

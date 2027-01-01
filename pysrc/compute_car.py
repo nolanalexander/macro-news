@@ -1,24 +1,15 @@
-"""Cumulative Abnormal Returns around event-study trigger dates.
+r"""Cumulative abnormal returns around event-study trigger dates.
 
-For the top-performing event-study configuration in each asset class, this
-script identifies the trigger dates (days when the position opens from zero to
-non-zero), extracts the per-country raw return series in a window around each
-trigger, and reports the average CAR path across all triggered events.
-
-CAR is computed as the equal-weighted mean across (event, country) pairs of
-raw returns in the window $[-k, +k]$ trading days around $t^\star$, then
-cumulated. We also report the aggregated event volume per day in the window
-for context.
-
-The reviewer asked for this traditional event-study output alongside the
-trading-strategy Sharpe metric that our paper's main results use.
+Identifies trigger dates (positions opening from zero) for the top event-study
+configuration in each asset class, extracts raw returns in a $\pm k$-day
+window, and reports the equal-weighted CAR path across (event, country) pairs.
 """
 import argparse
 import logging
 import os
 import sys
 import time
-from typing import Dict, List, Tuple
+from typing import List, Tuple
 
 import numpy as np
 import pandas as pd

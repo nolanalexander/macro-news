@@ -39,10 +39,7 @@ def _fit_relaxed_lasso(X: np.ndarray, y: np.ndarray, alpha: float) -> Tuple[np.n
         coef[active] = ols.coef_
         return coef, float(ols.intercept_)
     except np.linalg.LinAlgError:
-        # SVD occasionally fails to converge on near-collinear active sets
-        # (e.g. when polarity and dispersion columns for the same subnarrative
-        # both get selected). Fall back to the original lasso coefficients
-        # instead of letting the error propagate and skip the model variant.
+        # SVD can fail on near-collinear active sets; fall back to the lasso fit.
         return coef_lasso, intercept_lasso
 
 

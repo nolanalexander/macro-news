@@ -1,4 +1,3 @@
-import logging
 from typing import Callable, List
 
 import numpy as np
@@ -46,12 +45,9 @@ def walk_forward_predict(
             continue
 
         train_data = panel_df.loc[panel_df.index.get_level_values(0).isin(train_dates)]
-        # Only require Return to be non-NaN. Feature NaNs are handled by the
-        # trainers' standardize-nan-aware + nan_to_num path. Requiring every
-        # feature column to be non-NaN would drop >99% of vol_scaled /
-        # standardized panel rows (one subnarrative with missing coverage would
-        # take out the entire row), silently producing empty forecasts and no
-        # metrics output.
+        # Only require Return to be non-NaN; feature NaNs are handled downstream
+        # (standardize-nan-aware + nan_to_num). Requiring every feature column
+        # non-NaN drops >99% of vol_scaled/standardized rows.
         train_valid = train_data.dropna(subset=['Return'])
         if len(train_valid) < min_training_rows:
             train_end_idx = test_end_idx
@@ -67,9 +63,8 @@ def walk_forward_predict(
         valid_test = ~test_data[X_cols].isna().any(axis=1)  # pandas Series of bools
         preds = np.full(len(test_data), np.nan)
         if valid_test.any():
-            # Use .iloc with the bool Series's underlying numpy mask to avoid
-            # label-based lookup against a MultiIndex and to silence pandas'
-            # ChainedAssignment / FutureWarning on .loc[bool_ndarray].
+            # .iloc on the ndarray mask dodges MultiIndex label lookup and the
+            # pandas FutureWarning on .loc[bool_ndarray].
             mask_arr = valid_test.to_numpy()
             preds[mask_arr] = predict_fn(model, test_data.iloc[mask_arr], X_cols)
 

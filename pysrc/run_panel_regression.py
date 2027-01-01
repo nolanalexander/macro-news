@@ -1,17 +1,18 @@
-import pandas as pd
-import numpy as np
+import argparse
+import itertools
 import logging
 import os
 import time
-import argparse
 import traceback
-from concurrent.futures import ProcessPoolExecutor, as_completed
-from tqdm import tqdm
-from typing import Tuple, Dict, List, Optional
-import itertools
 import warnings
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from typing import Tuple, Dict, List, Optional
+
+import pandas as pd
+import numpy as np
 from sklearn.linear_model import Lasso, ElasticNet, LinearRegression
 from sklearn.preprocessing import StandardScaler
+from tqdm import tqdm
 
 import helpers as hlp
 import portfolio_metrics as pm
@@ -245,14 +246,8 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
             panel_df[col] = (panel_df[col] - rolling_mean) / rolling_std
         panel_df = panel_df.set_index(['Datetime', 'Country'])
 
-    # H-day forward return: at date t, Return = sum(rets[t+1 .. t+H]).
-    # For H=1 this reduces to rets_df.shift(-1) — the original next-day-return
-    # behavior — and produces identical values day-by-day. For H>1 we sum H
-    # future daily returns; rolling() defaults to min_periods=window, so any
-    # NaN in the H-day window (holidays / missing data) yields NaN, matching
-    # the strictness of the H=1 case. The exclusion of the last H training
-    # dates (to avoid lookahead) is handled in run_panel_regression_backtest
-    # and time_series_cv_alpha.
+    # Return[t] = sum(rets[t+1..t+H]). Exclusion of the last H training dates
+    # is handled in run_panel_regression_backtest and time_series_cv_alpha.
     if forecast_horizon < 1:
         raise ValueError(f"forecast_horizon must be >= 1, got {forecast_horizon}")
     rets_shifted_df = rets_df.rolling(forecast_horizon).sum().shift(-forecast_horizon)
@@ -289,24 +284,16 @@ def prepare_panel_data(gdelt_df: pd.DataFrame, rets_df: pd.DataFrame,
             (panel_df['Return'] > 0).astype(float)
         )
 
-    # Replace infinities (produced by near-zero rolling-std denominators in
-    # the vol-scaling and standardization steps on sparse-coverage features
-    # like the Zhang (2025) dispersion columns) with NaN so they are picked up
-    # by the >30% null drop rule below and the per-row NaN check in the
-    # walk-forward predictor. Without this, XGBoost's input validation
-    # ("Input data contains inf or a value too large") kills the task.
+    # Near-zero rolling-std denominators on sparse-coverage features emit inf;
+    # route them through NaN so the >30% null drop below catches them and XGBoost's
+    # input validator does not reject the panel.
     feature_cols_pre = [c for c in panel_df.columns if c not in ('Return', 'Direction')]
     if feature_cols_pre:
         panel_df[feature_cols_pre] = panel_df[feature_cols_pre].replace([np.inf, -np.inf], np.nan)
 
-    # Feature-NaN handling. The expanded subnarrative set includes topics with
-    # sparse country-day coverage. Without this step the walk-forward predictor
-    # (which drops any row with a NaN in any feature column) silently returns
-    # NaN predictions almost everywhere and produces zero portfolio returns.
-    # Rule: drop any feature column with more than 30% nulls, then impute the
-    # remaining sentiment columns (polarity-derived) with 0 and volume columns
-    # with the last observed value within each country. All current features
-    # are polarity-derived, so the volume branch is dormant.
+    # Drop feature columns with more than 30% nulls; impute remaining sentiment
+    # columns with 0 and volume columns with the last observed value per country.
+    # Current features are all polarity-derived, so the volume branch is dormant.
     feature_cols = [c for c in panel_df.columns if c not in ('Return', 'Direction')]
     if feature_cols:
         null_frac_srs = panel_df[feature_cols].isna().mean()
@@ -375,26 +362,18 @@ def apply_fixed_effects(panel_df: pd.DataFrame, X_cols: List[str]) -> Tuple[pd.D
 def apply_random_effects(panel_df: pd.DataFrame, X_cols: List[str],
                           theta: Optional[float] = None) -> Tuple[pd.DataFrame, pd.Series]:
     """
-    Apply quasi-demeaning for random effects (GLS transformation).
+    Quasi-demean X and Return for random-effects GLS using Swamy-Arora theta.
 
-    Uses proper within-variance estimation from residuals rather than
-    overall_var - between_var approximation.
-
-    IMPORTANT: ``panel_df`` must already have the last training date excluded
-    by the caller (rolling 5-year slice ending at ``train_end_idx - 1`` in the
-    backtest loop). The Return at the last training panel-date is
-    rets_shifted_df = rets_df.shift(-1) ⇒ first OOS return; including it would
-    leak OOS y into theta. The backtest enforces this; if you call this
-    function from a new code path, do the same exclusion first.
+    Caller must have excluded the last H training dates so Return (= shifted
+    forward sum) at the last training date does not leak OOS y into theta.
 
     Args:
-        panel_df: Panel DataFrame with multi-index (date, country)
-        X_cols: Feature column names
-        theta: Pre-computed Swamy-Arora theta. If None, computed from panel_df.
-            Pass the value already computed by the caller to avoid redundant work.
+        panel_df: Panel DataFrame with multi-index (date, country).
+        X_cols: Feature column names.
+        theta: Pre-computed Swamy-Arora theta; computed from ``panel_df`` if None.
 
     Returns:
-        Tuple of (quasi-demeaned X DataFrame, quasi-demeaned y Series)
+        (quasi-demeaned X DataFrame, quasi-demeaned y Series)
     """
     panel_df = panel_df.copy()
 
@@ -451,56 +430,6 @@ def fit_elastic_net(X: np.ndarray, y: np.ndarray, alpha: float = 0.01,
         model.fit(X, y)
     return model.coef_, float(model.intercept_)
 
-
-# SCAD disabled: keep code commented in case we re-enable later.
-# def scad_penalty(theta: float, lam: float, a: float = 3.7) -> float:
-#     """
-#     SCAD penalty function.
-#     """
-#     theta_abs = np.abs(theta)
-#     if theta_abs <= lam:
-#         return lam * theta_abs
-#     elif theta_abs <= a * lam:
-#         return (2 * a * lam * theta_abs - theta_abs**2 - lam**2) / (2 * (a - 1))
-#     else:
-#         return lam**2 * (a + 1) / 2
-#
-#
-# def fit_scad(X: np.ndarray, y: np.ndarray, alpha: float = 0.01,
-#               a: float = 3.7, max_iter: int = 100, tol: float = 1e-4) -> np.ndarray:
-#     """
-#     Fit SCAD regression using iterative reweighted LASSO.
-#     """
-#     lasso = Lasso(alpha=alpha, max_iter=10000, random_state=0)
-#     with warnings.catch_warnings():
-#         warnings.simplefilter("ignore")
-#         lasso.fit(X, y)
-#     coef = lasso.coef_.copy()
-#
-#     for iteration in range(max_iter):
-#         old_coef = coef.copy()
-#
-#         weights = np.ones(len(coef))
-#         for j, c in enumerate(coef):
-#             c_abs = np.abs(c) + 1e-8
-#             if c_abs <= alpha:
-#                 weights[j] = 1.0
-#             elif c_abs <= a * alpha:
-#                 weights[j] = (a * alpha - c_abs) / ((a - 1) * alpha * c_abs)
-#             else:
-#                 weights[j] = 1e-8
-#
-#         X_weighted = X * np.sqrt(weights)
-#         lasso = Lasso(alpha=alpha, max_iter=10000, random_state=0)
-#         with warnings.catch_warnings():
-#             warnings.simplefilter("ignore")
-#             lasso.fit(X_weighted, y)
-#         coef = lasso.coef_ / (np.sqrt(weights) + 1e-8)
-#
-#         if np.max(np.abs(coef - old_coef)) < tol:
-#             break
-#
-#     return coef
 
 
 def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
@@ -712,10 +641,10 @@ def time_series_cv_alpha(train_data: pd.DataFrame, X_cols: List[str],
 
 def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
                                     panel_type: str, reg_method: str,
-                                    burn_in_days: int = 1260,
+                                    burn_in_days: int = 756,
                                     retrain_freq: int = 63,
                                     vol_window: int = 63,
-                                    transaction_cost_bps: float = 3.0,
+                                    transaction_cost_bps: float = 2.0,
                                     is_holiday_df: pd.DataFrame = None,
                                     vol_df: pd.DataFrame = None,
                                     rebalance_frequency: int = 1,
@@ -724,14 +653,14 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
                                     forecast_horizon: int = 1,
                                     portfolio_type: str = 'quartile') -> Tuple[pd.Series, pd.DataFrame]:
     """
-    Run panel regression backtest with rolling retraining.
+    Run panel regression backtest with expanding-window retraining.
 
     Args:
         panel_df: Panel DataFrame with features and returns
         X_cols: Feature column names
         panel_type: 'fixed' or 'random'
         reg_method: 'lasso', 'relaxed_lasso', or 'elastic_net' (scad disabled)
-        burn_in_days: Minimum training period
+        burn_in_days: Initial burn-in period before first OOS prediction
         retrain_freq: Days between retraining
         vol_window: Window for volatility scaling
         transaction_cost_bps: Transaction cost in basis points
@@ -756,13 +685,10 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
     coef_history_list = []
     all_positions_list = []
 
-    # Both last_positions_ser and test_date_local_idx persist across retrain
-    # boundaries. Persisting last_positions_ser avoids a spurious TC on the
-    # first day of a new period (holiday-carry-forward falls back to the actual
-    # held position, not zero). Persisting test_date_local_idx keeps the
-    # rebalance cadence continuous: with rebalance_frequency=5 the counter
-    # advances every GDELT day regardless of retrain boundaries, so a retrain
-    # on day 63 does not force an extra rebalance on day 64.
+    # Persist last_positions_ser and test_date_local_idx across retrain
+    # boundaries so holiday carry-forward uses the real position (no spurious TC)
+    # and the rebalance counter stays continuous (retrain never forces an extra
+    # rebalance).
     last_positions_ser = pd.Series(0.0, index=countries)
     test_date_local_idx = 0
 
@@ -779,14 +705,9 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
         test_start_date = all_dates[train_end_idx]
         test_end_date = all_dates[test_end_idx - 1]
 
-        # Rolling 5-year training window: use the last burn_in_days dates.
-        # Exclude the last forecast_horizon training dates: at each of those
-        # dates, panel_df.Return is a sum over rets that partially overlap the
-        # out-of-sample period (Return[train_end_date] uses future returns
-        # through train_end_date + forecast_horizon). For H=1 this drops the
-        # single last training date, matching the original behavior.
-        train_start_idx = max(0, train_end_idx - forecast_horizon - burn_in_days)
-        train_dates = all_dates[train_start_idx:max(0, train_end_idx - forecast_horizon)]
+        # Expanding window up to train_end_idx, minus the last H dates whose
+        # Return sums overlap the OOS period.
+        train_dates = all_dates[:max(0, train_end_idx - forecast_horizon)]
         train_data = panel_df.loc[panel_df.index.get_level_values(0).isin(train_dates)]
 
         X_train = train_data[X_cols].values
@@ -874,11 +795,8 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
 
         X_test = test_data[X_cols].values.astype(float)
 
-        # Track unseen-in-training countries; their predictions cannot be
-        # placed in the same feature space as training (FE: no country-mean
-        # to subtract; RE: quasi-demean reduces to identity, mixing feature
-        # spaces). Mark them and NaN-out their predictions below so they
-        # are excluded from cross-sectional ranking.
+        # Countries unseen in training have no country-mean (FE) or quasi-demeaned
+        # (RE) feature mapping, so NaN-out their predictions and drop them from ranking.
         unseen_test_mask = np.zeros(len(X_test), dtype=bool)
         if panel_type == 'fixed' and country_means_X is not None:
             test_countries = test_data.index.get_level_values('Country')
@@ -905,12 +823,8 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
                 if country in country_means_X_filled.index:
                     X_test[i] = X_test[i] - theta * country_means_X_filled.loc[country].values + theta * overall_means_X
                 else:
-                    # Unseen-in-training country: trained model expects
-                    # quasi-demeaned features. We have no country mean, so
-                    # any imputation places the country's features in a
-                    # different feature space than training. Exclude the
-                    # country's predictions from the ranking instead of
-                    # producing untrustworthy ones.
+                    # Model expects quasi-demeaned features and no country mean
+                    # is available — drop from ranking rather than impute.
                     unseen_countries.add(country)
                     unseen_test_mask[i] = True
             if unseen_countries:
@@ -928,11 +842,8 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
             predictions = predictions.astype(float)
             predictions[unseen_test_mask] = np.nan
 
-        # Predictions are in demeaned space (FE: y - country_mean_y;
-        # RE: quasi-demeaned y). Cross-sectional ranking is performed
-        # directly on demeaned predictions to isolate the pure GDELT
-        # sentiment signal without contaminating it with return persistence
-        # (which is what adding back country_mean_y would introduce).
+        # Rank on demeaned predictions (FE or RE space) to isolate the
+        # GDELT signal; adding country means back would inject return persistence.
         test_data_with_pred = test_data.copy()
         test_data_with_pred['prediction'] = predictions
 
@@ -1009,15 +920,9 @@ def run_panel_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
 
                 positions = pd.Series(0.0, index=day_countries)
 
-                # Pin holiday-country positions to last-rebalance values and
-                # debit their gross from each side's ±1 budget so we do not
-                # over-book gross. Renormalizing holiday + non-holiday together
-                # would rescale the pinned weight and produce a spurious "trade"
-                # in TC accounting on a closed market.
-                # Iterate over ALL day_countries (not just current-quartile
-                # members) so that a country on holiday retains its last-
-                # rebalance position even if the model wouldn't have kept it
-                # in the current quartile — we cannot trade a closed market.
+                # Pin holiday positions to the last rebalance and debit their gross
+                # from each side's budget — renormalizing holiday + non-holiday together
+                # would charge a spurious trade on a closed market.
                 pinned_long_gross = 0.0
                 pinned_short_gross = 0.0
                 pinned_countries = set()
@@ -1168,11 +1073,8 @@ def _load_completed_configs(metrics_file: str, id_cols: List[str]) -> set:
         logging.warning(f"Could not read existing metrics {metrics_file}: {e}; will recompute all")
         return set()
     missing = [c for c in id_cols if c not in existing_df.columns]
-    # Legacy files pre-date newer id_cols. Auto-backfill in memory so pre-
-    # existing runs still count as completed for the checkpoint lookup.
-    # 'horizon' was added first; before that everything was horizon=1 by construction.
-    # 'rebalance_freq' was added second; before that everything used the module
-    # default of 5 (weekly). Both were the only values ever used pre-schema-change.
+    # Backfill id_cols absent in legacy files (horizon=1, rebalance_freq=5 were
+    # the only values used before those columns were added).
     legacy_tags_only = set(missing).issubset({'horizon', 'rebalance_freq'})
     if legacy_tags_only:
         existing_df = existing_df.copy()
@@ -1201,7 +1103,8 @@ def run_full_panel_regression(asset_class: str, region: str,
                                 signal_feature_combos: List = None,
                                 forecast_horizons: List[int] = None,
                                 rebalance_frequencies: List[int] = None,
-                                output_dir: str = None) -> Dict:
+                                output_dir: str = None,
+                                force_rerun: bool = False) -> Dict:
     """
     Run complete panel regression analysis for one asset class and region.
 
@@ -1266,7 +1169,8 @@ def run_full_panel_regression(asset_class: str, region: str,
     if output_dir is not None:
         metrics_file = os.path.join(output_dir, 'metrics',
                                      f"panel_metrics_{asset_class}_{region}.csv")
-        completed_configs = _load_completed_configs(metrics_file, id_cols)
+        if not force_rerun:
+            completed_configs = _load_completed_configs(metrics_file, id_cols)
 
     base_dir = params['base_dir']
     data_dir = params['data_dir']
@@ -1309,11 +1213,8 @@ def run_full_panel_regression(asset_class: str, region: str,
     for horizon, matched_rebalance in horizon_rebalance_pairs:
         for feature_type in feature_types:
             for combo_name, combo_kwargs in signal_feature_combos:
-                # prepare_panel_data depends only on (horizon, feature_type, combo);
-                # rebalance_freq only affects backtest execution. So we prepare
-                # panel_df once per (horizon, ft, combo) and reuse it for the
-                # matched rebalance frequency. Each horizon is paired with exactly
-                # one rebalance frequency (h=1→r=1, h=5→r=5).
+                # Panel depends on (horizon, feature_type, combo) only; prepare
+                # once per combo and reuse for the matched rebalance frequency.
                 pending_configs = [
                     (matched_rebalance, pt, rm)
                     for pt in panel_types for rm in reg_methods
@@ -1340,7 +1241,6 @@ def run_full_panel_regression(asset_class: str, region: str,
                     )
                 except Exception as e:
                     logging.error(f"Error preparing panel data: {str(e)}")
-                    import traceback
                     logging.error(traceback.format_exc())
                     continue
 
@@ -1357,8 +1257,8 @@ def run_full_panel_regression(asset_class: str, region: str,
                     try:
                         portfolio_rets, coef_history = run_panel_regression_backtest(
                             panel_df, X_cols, panel_type, reg_method,
-                            burn_in_days=1260, retrain_freq=63,
-                            vol_window=63, transaction_cost_bps=3.0,
+                            burn_in_days=756, retrain_freq=63,
+                            vol_window=63, transaction_cost_bps=2.0,
                             is_holiday_df=is_holiday_df,
                             vol_df=vol_df,
                             rebalance_frequency=rebalance,
@@ -1382,7 +1282,6 @@ def run_full_panel_regression(asset_class: str, region: str,
 
                     except Exception as e:
                         logging.error(f"Error in {key}: {str(e)}")
-                        import traceback
                         logging.error(traceback.format_exc())
                         results[key] = {'error': str(e)}
 
@@ -1409,11 +1308,8 @@ def save_panel_regression_results(results: Dict, asset_class: str, region: str,
     hlp.mkdir(output_dir)
 
     # Key format: f"{feature_type}_{combo_name}_{panel_type}_{reg_method}_h{H}_r{R}".
-    # combo_name and reg_method may contain underscores (e.g., "cross_sectional",
-    # "relaxed_lasso"), so parse against the known sets rather than splitting.
-    # The suffix strippers use rpartition + isdigit check, which is safe even
-    # when the base key contains "_r" (as in "relaxed_lasso") — the check fails
-    # unless the suffix is purely digits, so no false hits.
+    # combo_name and reg_method may contain underscores — parse against the known
+    # sets rather than splitting. Suffix stripper requires the trailing digits.
     feature_type_set = {'raw', 'standardized', 'vol_scaled'}
     panel_type_set = {'fixed', 'random', 'pooled'}
     reg_method_set = {'lasso', 'relaxed_lasso', 'elastic_net'}
@@ -1482,13 +1378,7 @@ def save_panel_regression_results(results: Dict, asset_class: str, region: str,
             try:
                 existing_df = pd.read_csv(metrics_file)
                 missing = [c for c in id_cols if c not in existing_df.columns]
-                # Legacy files pre-date the horizon and/or rebalance_freq
-                # columns. Auto-tag with the (only) values used before each
-                # column was introduced: horizon=1 (H=1 was the only regime
-                # pre-schema-change), rebalance_freq=5 (weekly was the only
-                # regime pre-schema-change). Safe as long as no future run
-                # writes a file with only some of the id_cols and different
-                # implicit values — which the code cannot do.
+                # Pre-schema-change files only used h=1 and r=5; tag accordingly.
                 legacy_tags_only = set(missing).issubset({'horizon', 'rebalance_freq'})
                 if legacy_tags_only and missing:
                     tag_summary = []
@@ -1556,6 +1446,7 @@ def process_asset_region_panel(asset_class: str, region: str, params: dict,
                                 worker_log: bool = True,
                                 forecast_horizons: List[int] = None,
                                 rebalance_frequencies: List[int] = None,
+                                force_rerun: bool = False,
                                 ) -> Optional[pd.DataFrame]:
     """
     Run the full panel regression for a single (asset_class, region) combination.
@@ -1592,9 +1483,7 @@ def process_asset_region_panel(asset_class: str, region: str, params: dict,
             if isinstance(handler, logging.StreamHandler) and not isinstance(handler, logging.FileHandler):
                 root_logger.removeHandler(handler)
 
-    logging.info(f"{'='*60}")
     logging.info(f"Processing {asset_class} - {region}")
-    logging.info(f"{'='*60}")
 
     output_dir = os.path.join(output_base, f"{asset_class}_{region}")
 
@@ -1606,6 +1495,7 @@ def process_asset_region_panel(asset_class: str, region: str, params: dict,
             forecast_horizons=forecast_horizons,
             rebalance_frequencies=rebalance_frequencies,
             output_dir=output_dir,
+            force_rerun=force_rerun,
         )
         metrics_df = save_panel_regression_results(results, asset_class, region, output_dir)
         return metrics_df if len(metrics_df) > 0 else None
@@ -1639,11 +1529,16 @@ def parse_args() -> argparse.Namespace:
               "Checkpointing keys are (feature_type, signal_combo, panel_type, "
               "reg_method, horizon, rebalance_freq).")
     )
+    parser.add_argument(
+        '--force_rerun', action='store_true',
+        help=("Ignore existing checkpoint metrics and rerun every "
+              "configuration from scratch.")
+    )
     return parser.parse_args()
 
 
 def main():
-    """Main function to run panel regression for all asset/region combinations."""
+    """Run panel regression across every (asset_class, region) combination."""
     start_time = time.time()
     hlp.setup_logging('run_panel_regression.log')
 
@@ -1694,6 +1589,7 @@ def main():
                 worker_log=False,
                 forecast_horizons=forecast_horizons,
                 rebalance_frequencies=rebalance_frequencies,
+                force_rerun=args.force_rerun,
             )
             if metrics_df is not None:
                 all_metrics_list.append(metrics_df)
@@ -1705,6 +1601,7 @@ def main():
                     process_asset_region_panel, asset_class, region, PARAMS,
                     theme_groupings_df, subnarratives_to_include,
                     output_base, log_dir, True, forecast_horizons, rebalance_frequencies,
+                    args.force_rerun,
                 ): (asset_class, region)
                 for asset_class, region in combos_list
             }
@@ -1731,7 +1628,7 @@ def main():
         combined_file = os.path.join(output_base, "all_panel_regression_results.csv")
         combined_metrics_df.to_csv(combined_file, index=False)
         logging.info(f"Saved combined results to {combined_file}")
-        logging.info(f"Top 10 configurations by Sharpe ratio:")
+        logging.info("Top 10 configurations by Sharpe ratio:")
         logging.info(combined_metrics_df.head(10).to_string())
 
     hlp.print_completed_time(start_time)

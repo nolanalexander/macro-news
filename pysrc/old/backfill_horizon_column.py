@@ -20,6 +20,7 @@ import argparse
 import logging
 import os
 import sys
+import time
 
 import pandas as pd
 
@@ -69,6 +70,7 @@ def backfill_file(path: str, horizon_value: int = 1, dry_run: bool = False) -> b
 
 
 def main():
+    start_time = time.time()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dry_run', action='store_true',
                         help="Log intended changes without writing.")
@@ -114,6 +116,8 @@ def main():
 
     logging.info(f"Backfill complete. {n_modified} files "
                  f"{'would be' if args.dry_run else ''} modified.")
+
+    hlp.print_completed_time(start_time)
 
 
 if __name__ == '__main__':

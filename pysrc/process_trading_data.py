@@ -1,17 +1,16 @@
-import pandas as pd
-import numpy as np
+"""Compute per-region percent returns for bond and equity futures.
+
+Separates by Americas / Europe / APAC and writes to preprocessed/asset_returns/;
+non-leading NaNs are filled with 0.
+"""
+import logging
 import os
 import time
-import logging
 from datetime import datetime
 
-import helpers as hlp
+import pandas as pd
 
-"""
-Calculate percent returns for bond and equity futures from price data.
-Separates data by region (Americas, Europe, APAC) and saves separate files.
-Fills all non-leading NANs with 0s and saves to preprocessed/asset_returns/.
-"""
+import helpers as hlp
 
 EQUITY_REGIONS = {
     'americas': ['Brazil', 'Mexico', 'United States', 'Canada'],
@@ -190,14 +189,9 @@ def create_snap_times(
             ]
 
             if len(subset_df) > 0:
-                # APAC close times span ~4.5 hours (equity: Taiwan 5:30 AM to
-                # India 10:00 AM UTC); use max so all APAC markets have closed
-                # before the snapshot. Americas and Europe have a tighter spread
-                # so min (earliest close) is used to stay within the session.
-                if region == 'APAC':
-                    snap_time = subset_df['utc_time_parsed'].max()
-                else:
-                    snap_time = subset_df['utc_time_parsed'].min()
+                # Snap each region to its earliest cash close so day-t features
+                # never leak post-close information from later-closing markets.
+                snap_time = subset_df['utc_time_parsed'].min()
                 snap_time_str = snap_time.strftime('%I:%M:%S %p')
 
                 snap_times_list.append({

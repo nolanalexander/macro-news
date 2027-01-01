@@ -1,30 +1,30 @@
-import pandas as pd
-import numpy as np
-import os
+"""Utility helpers reused across the project."""
 import logging
-import yaml
+import os
 import time
 from pathlib import Path
 
-'''
-Utility functions used across many files
-'''
+import pandas as pd
+import numpy as np
+import yaml
+
 
 def mkdir(file_path):
+    """Create ``file_path`` if it does not exist."""
     if not os.path.exists(file_path):
         os.makedirs(file_path)
     return True
 
-def filter_zeros(x : pd.Series, drop_nans=True) -> pd.Series:
+
+def filter_zeros(x: pd.Series, drop_nans=True) -> pd.Series:
+    """Drop entries that are (near-)zero; optionally drop NaN too."""
     if drop_nans:
         return x[~np.isclose(x, 0) & ~pd.isnull(x)].copy()
     return x[~np.isclose(x, 0)].copy()
 
-'''
-Converts a series or dataframe of continuos values to binary with the rule:
-    if x > lb_cutoff, set to 1, if x < ub_cutoff, set to "down" value, else set to "no_cond_fill"
-'''
-def cont_to_binary(x : pd.Series, lb_cutoff=0, ub_cutoff=0, down=-1, no_cond_fill=0) -> pd.Series:
+
+def cont_to_binary(x: pd.Series, lb_cutoff=0, ub_cutoff=0, down=-1, no_cond_fill=0) -> pd.Series:
+    """Discretize ``x``: ``>ub_cutoff`` → 1, ``<lb_cutoff`` → ``down``, else ``no_cond_fill``."""
     down_cond = ~x.isna() & (x < lb_cutoff)
     up_cond = ~x.isna() & (x > ub_cutoff)
     x_binary = (pd.Series(0, dtype='int8', index=x.index) if len(x.shape) < 2 else
@@ -35,36 +35,19 @@ def cont_to_binary(x : pd.Series, lb_cutoff=0, ub_cutoff=0, down=-1, no_cond_fil
     return x_binary
 
 def get_params(params_file: str = 'PARAMS.yaml') -> dict:
-    """
-    Read and return parameters from PARAMS.yaml file
-
-    Args:
-        params_file: Path to the PARAMS.yaml file
-
-    Returns:
-        Dictionary containing all parameters
-    """
+    """Load PARAMS.yaml as a dict."""
     project_root = Path(__file__).parent.parent
     params_path = project_root / params_file
-
     if not params_path.exists():
         raise FileNotFoundError(f"PARAMS.yaml not found at {params_path}")
-
     with open(params_path, 'r') as f:
-        params = yaml.safe_load(f)
+        return yaml.safe_load(f)
 
-    return params
 
 def setup_logging(log_filename: str, log_dir: str = None) -> None:
-    """
-    Setup logging configuration for a script
+    """Configure root logging to write to ``log_dir/log_filename`` (and stderr).
 
-    Args:
-        log_filename: Name of the log file (e.g., 'data_collection.log')
-        log_dir: Directory to save logs. If None, reads from PARAMS.yaml
-
-    Returns:
-        None
+    log_dir defaults to the project log directory from PARAMS.yaml.
     """
     if log_dir is None:
         params = get_params()
@@ -82,42 +65,31 @@ def setup_logging(log_filename: str, log_dir: str = None) -> None:
         ],
         force=True
     )
-
-    logging.info(f"Logging initialized. Log file: {log_path}")
+    logging.info(f"Logging to {log_path}")
 
 def aggregate_gdelt_volume_weighted(gdelt_df: pd.DataFrame,
                                      group_cols: list) -> pd.DataFrame:
-    """
-    Volume-weighted aggregation of GDELT sentiment columns.
+    """Volume-weighted aggregation of GDELT sentiment within ``group_cols``.
 
-    Reconstructs the additive interpretation: Positive_Sentiment is treated
-    as a volume-weighted mean per row, so aggregation must combine the
-    sentiment*volume contributions before re-normalizing.
+        agg_pos_sent = sum(pos_sent_i * pos_vol_i) / sum(pos_vol_i)
+        agg_pos_vol  = sum(pos_vol_i)
 
-    aggregated_pos_sentiment = sum(pos_sentiment_i * pos_volume_i) / sum(pos_volume_i)
-    aggregated_pos_volume    = sum(pos_volume_i)
-
-    Same for the negative side. Neutral_Volume is summed.
+    Negative side is symmetric; Neutral_Volume is summed.
 
     Args:
-        gdelt_df: GDELT DataFrame with columns Positive_Sentiment, Negative_Sentiment,
-                  Positive_Volume, Negative_Volume, Neutral_Volume plus the group keys.
-        group_cols: List of columns to group by (e.g. ['Datetime', 'Country']).
+        gdelt_df: GDELT DataFrame with Positive_Sentiment, Negative_Sentiment,
+            Positive_Volume, Negative_Volume, Neutral_Volume plus the group keys.
+        group_cols: Columns to group by (e.g. ['Datetime', 'Country']).
 
     Returns:
-        DataFrame indexed by group_cols (as columns after reset_index) with
-        the same five GDELT columns, volume-weighted.
+        DataFrame with the same five GDELT columns, volume-weighted; also
+        includes *_Std columns for cross-row sentiment dispersion.
     """
-    df = gdelt_df.copy()
-    df['_pos_contrib'] = df['Positive_Sentiment'] * df['Positive_Volume']
-    df['_neg_contrib'] = df['Negative_Sentiment'] * df['Negative_Volume']
+    working_df = gdelt_df.copy()
+    working_df['_pos_contrib'] = working_df['Positive_Sentiment'] * working_df['Positive_Volume']
+    working_df['_neg_contrib'] = working_df['Negative_Sentiment'] * working_df['Negative_Volume']
 
-    # Cross-row sentiment dispersion within each group. For a subnarrative-level
-    # aggregation this captures how much the per-theme sentiment values disagree
-    # within the same (country, day, subnarrative), which is the Zhang (2025)
-    # "sentiment dispersion" idea at theme granularity. The std is unweighted
-    # across source rows and reflects spread across themes.
-    agg = df.groupby(group_cols).agg({
+    agg_df = working_df.groupby(group_cols).agg({
         '_pos_contrib': 'sum',
         '_neg_contrib': 'sum',
         'Positive_Volume': 'sum',
@@ -130,59 +102,36 @@ def aggregate_gdelt_volume_weighted(gdelt_df: pd.DataFrame,
         'Negative_Sentiment': 'Negative_Sentiment_Std',
     }).reset_index()
 
-    pos_vol_safe = agg['Positive_Volume'].replace(0, np.nan)
-    neg_vol_safe = agg['Negative_Volume'].replace(0, np.nan)
-    agg['Positive_Sentiment'] = (agg['_pos_contrib'] / pos_vol_safe).fillna(0)
-    agg['Negative_Sentiment'] = (agg['_neg_contrib'] / neg_vol_safe).fillna(0)
-    agg['Positive_Sentiment_Std'] = agg['Positive_Sentiment_Std'].fillna(0)
-    agg['Negative_Sentiment_Std'] = agg['Negative_Sentiment_Std'].fillna(0)
+    pos_vol_safe_srs = agg_df['Positive_Volume'].replace(0, np.nan)
+    neg_vol_safe_srs = agg_df['Negative_Volume'].replace(0, np.nan)
+    agg_df['Positive_Sentiment'] = (agg_df['_pos_contrib'] / pos_vol_safe_srs).fillna(0)
+    agg_df['Negative_Sentiment'] = (agg_df['_neg_contrib'] / neg_vol_safe_srs).fillna(0)
+    agg_df['Positive_Sentiment_Std'] = agg_df['Positive_Sentiment_Std'].fillna(0)
+    agg_df['Negative_Sentiment_Std'] = agg_df['Negative_Sentiment_Std'].fillna(0)
 
-    agg = agg.drop(columns=['_pos_contrib', '_neg_contrib'])
+    agg_df = agg_df.drop(columns=['_pos_contrib', '_neg_contrib'])
 
-    return agg
+    return agg_df
 
 
 def compute_re_theta(panel_df: pd.DataFrame,
                       return_col: str = 'Return') -> tuple:
+    """Swamy-Arora theta for RE quasi-demeaning on an unbalanced panel. Returns (theta, T_bar).
+
+    theta = 1 - sigma_e / sqrt(sigma_e^2 + T_bar * sigma_u^2), with sigma_u^2
+    corrected for the sigma_e^2 / T_bar bias in var(country_means). T_bar is
+    the harmonic mean of T_i. Falls back to theta=0 (pooled OLS) when
+    sigma_u^2 is non-positive or unidentified.
     """
-    Compute the Swamy-Arora theta for random-effects GLS quasi-demeaning.
+    country_counts_srs = panel_df.groupby('Country').size()
+    n_countries = country_counts_srs.size
+    T_bar = float(n_countries / (1.0 / country_counts_srs).sum()) if n_countries > 0 else 0.0
 
-    Standard estimator:
-        sigma_e^2  = within-residual variance (var of y - mean_y_per_country)
-        sigma_u^2  = between-mean variance MINUS sigma_e^2 / T_bar
-                     (the naive var(country_means) is biased upward by sigma_e^2/T)
-        theta      = 1 - sigma_e / sqrt(sigma_e^2 + T_bar * sigma_u^2)
-
-    Falls back to theta=0 (pooled OLS) when the corrected sigma_u^2 is
-    non-positive (small-T noise) or when between_var is unidentified.
-
-    Args:
-        panel_df: Panel DataFrame with multi-index (date, country) containing return_col.
-        return_col: Name of the dependent variable column.
-
-    Returns:
-        Tuple (theta, T_bar). theta in [0, 1]; T_bar is the harmonic mean
-        of obs-per-country (Swamy-Arora unbalanced-panel convention).
-    """
-    country_counts = panel_df.groupby('Country').size()
-    # Swamy-Arora for unbalanced panels uses the harmonic mean of T_i, not
-    # the arithmetic mean. The arithmetic mean overweights long-history
-    # countries and biases theta upward when histories are uneven.
-    n_countries = country_counts.size
-    T_bar = float(n_countries / (1.0 / country_counts).sum()) if n_countries > 0 else 0.0
-
-    residuals = panel_df[return_col] - panel_df.groupby('Country')[return_col].transform('mean')
-    # Within-residuals come from subtracting n_countries country means, so the
-    # unbiased estimator divides by N - n_countries (not pandas' default N - 1).
-    # The bias is small in large panels but matters for theta's location near
-    # the pooled-OLS / fixed-effects boundary.
-    residuals_clean = residuals.dropna()
-    within_dof = max(1, len(residuals_clean) - n_countries)
-    within_var = float((residuals_clean ** 2).sum()) / within_dof if len(residuals_clean) > 0 else np.nan
-    # Daily-return variance is typically ~1e-4, so a hard 1e-3 floor (used
-    # previously) made theta drop spuriously toward pooled-OLS even on
-    # well-identified panels. Only fall back when within_var is genuinely
-    # undefined (NaN) or non-positive.
+    residuals_srs = panel_df[return_col] - panel_df.groupby('Country')[return_col].transform('mean')
+    # Unbiased within-residual variance divides by N - n_countries, not pandas' N - 1.
+    residuals_clean_srs = residuals_srs.dropna()
+    within_dof = max(1, len(residuals_clean_srs) - n_countries)
+    within_var = float((residuals_clean_srs ** 2).sum()) / within_dof if len(residuals_clean_srs) > 0 else np.nan
     if pd.isna(within_var) or within_var <= 0:
         logging.info(f"compute_re_theta: within_var undefined ({within_var}); "
                      f"falling back to pooled OLS")
@@ -207,24 +156,10 @@ def compute_re_theta(panel_df: pd.DataFrame,
 
 
 def fit_transform_standardize_nan_aware(X: np.ndarray) -> tuple:
-    """
-    Standardize a 2D array column-wise while ignoring NaN.
+    """Column-wise standardize, ignoring NaN. Returns (X_scaled, col_means, col_stds).
 
-    Computes per-column mean and std using only non-NaN values (so missing
-    observations do not bias the centering or scaling), fills NaN entries
-    with the column mean, and returns the standardized array along with
-    the fit statistics for later transform of test data.
-
-    A column with zero std (constant column or all-NaN) gets std=1 to
-    avoid division by zero; standardized values for that column are 0.
-
-    Args:
-        X: 2D numpy array, may contain NaN.
-
-    Returns:
-        Tuple (X_scaled, col_means, col_stds). NaN entries in X become 0
-        in X_scaled (centered then scaled). col_means and col_stds are
-        per-column 1D arrays for use with transform_standardize_nan_aware.
+    NaN entries fill with the column mean (so they map to 0 post-centering). Zero-std
+    columns get std=1 to avoid division by zero.
     """
     col_means = np.nanmean(X, axis=0)
     col_means = np.where(np.isnan(col_means), 0.0, col_means)
@@ -237,98 +172,39 @@ def fit_transform_standardize_nan_aware(X: np.ndarray) -> tuple:
 
 def transform_standardize_nan_aware(X: np.ndarray, col_means: np.ndarray,
                                      col_stds: np.ndarray) -> np.ndarray:
-    """
-    Apply column-wise standardization fit by fit_transform_standardize_nan_aware.
-
-    Fills NaN entries with the training column means (so they map to 0
-    after centering), then scales using the training stds.
-
-    Args:
-        X: 2D numpy array (test data), may contain NaN.
-        col_means: per-column means from training fit.
-        col_stds: per-column stds from training fit.
-
-    Returns:
-        Standardized array with NaN entries replaced by 0.
-    """
+    """Apply standardization fit by fit_transform_standardize_nan_aware to new data."""
     X_filled = np.where(np.isnan(X), col_means, X)
     return (X_filled - col_means) / col_stds
 
 
 def load_gdelt_data(gdelt_path: str) -> pd.DataFrame:
-    """
-    Load GDELT data from CSV file. Transparently prefers a .csv.xz companion
-    when the plain .csv is not present, so compressed files committed to git
-    (necessary to stay under GitHub's 100 MB per-file hard limit) work without
-    manual decompression.
-
-    Args:
-        gdelt_path: Path to GDELT CSV file (``.csv`` or ``.csv.xz``)
-
-    Returns:
-        DataFrame with GDELT data, Datetime column parsed
-    """
+    """Load GDELT from CSV, falling back to a .csv.xz companion if present (pandas infers compression)."""
     if not os.path.exists(gdelt_path):
         xz_path = gdelt_path + '.xz'
         if os.path.exists(xz_path):
             gdelt_path = xz_path
-    # pandas infers compression from the suffix (.xz, .gz, .bz2, .zst)
     gdelt_df = pd.read_csv(gdelt_path)
     gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime'])
     return gdelt_df
 
 
 def load_returns_data(returns_path: str) -> pd.DataFrame:
-    """
-    Load returns data from CSV file.
-
-    Args:
-        returns_path: Path to returns CSV file
-
-    Returns:
-        DataFrame with returns, date index and country columns
-    """
+    """Load a returns CSV with a parsed-date index and country columns."""
     return pd.read_csv(returns_path, index_col=0, parse_dates=True)
 
 
 def compute_polarity(pos_sent: pd.Series, neg_sent: pd.Series,
                      pos_vol: pd.Series, neg_vol: pd.Series) -> pd.Series:
-    """
-    Compute polarity feature.
-
-    polarity = positive_sentiment * positive_volume + negative_sentiment * negative_volume
-
-    IMPORTANT: neg_sent must carry negative sign values (e.g. -5.0 for 5 units of
-    negativity) as provided by GDELT. A large negative polarity then signals
-    high-volume bad news, which is the convention used throughout this project.
-
-    Args:
-        pos_sent: Positive sentiment series (positive values)
-        neg_sent: Negative sentiment series (negative values)
-        pos_vol: Positive volume series
-        neg_vol: Negative volume series
-
-    Returns:
-        Polarity series (large negative = high-volume bad news)
-    """
+    """polarity = pos_sent * pos_vol + neg_sent * neg_vol. neg_sent must be signed negative."""
     return pos_sent * pos_vol + neg_sent * neg_vol
 
 
 def print_completed_time(start_time: float) -> None:
-    """
-    Log how long a process took to complete
-
-    Args:
-        start_time: Start time from time.time()
-
-    Returns:
-        None
-    """
-    elapsed_time = time.time() - start_time
-
-    if elapsed_time < 1:
-        logging.info(f"Completed in {elapsed_time:.2f} seconds")
-    elif elapsed_time < 3600:
-        logging.info(f"Completed in {elapsed_time / 60:.2f} minutes")
+    """Log elapsed time since ``start_time`` in the largest unit that keeps a readable magnitude."""
+    elapsed = time.time() - start_time
+    if elapsed < 1:
+        logging.info(f"Completed in {elapsed:.2f} seconds")
+    elif elapsed < 3600:
+        logging.info(f"Completed in {elapsed / 60:.2f} minutes")
     else:
-        logging.info(f"Completed in {elapsed_time / 3600:.2f} hours")
+        logging.info(f"Completed in {elapsed / 3600:.2f} hours")

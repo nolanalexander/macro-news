@@ -1,16 +1,13 @@
-import pandas as pd
-import numpy as np
+"""Snap GDELT to cash-market close and write to preprocessed/gdelt/snapped/."""
+import logging
 import os
 import time
-import logging
 from datetime import datetime
 
-import helpers as hlp
+import pandas as pd
+import numpy as np
 
-"""
-Process GDELT data by filtering based on snap times for each asset type and region.
-Saves filtered data to preprocessed/gdelt/snapped/ directory.
-"""
+import helpers as hlp
 
 EQUITY_REGIONS = {
     'Americas': ['Brazil', 'Mexico', 'United States', 'Canada'],
@@ -29,15 +26,7 @@ BOND_REGIONS = {
 
 
 def parse_snap_time_to_hour(time_str: str) -> tuple:
-    """
-    Parse snap time string to (hour, minute) tuple.
-
-    Args:
-        time_str: Time string in format 'HH:MM:SS AM/PM'
-
-    Returns:
-        Tuple of (hour, minute) in 24-hour format
-    """
+    """Parse an 'HH:MM:SS AM/PM' string to a 24-hour (hour, minute) tuple."""
     dt = datetime.strptime(time_str, '%I:%M:%S %p')
     return dt.hour, dt.minute
 
@@ -48,18 +37,7 @@ def winsorize_rolling(
     window: int = 252,
     n_std: float = 5.0
 ) -> pd.DataFrame:
-    """
-    Winsorize values using rolling mean and standard deviation to avoid lookahead bias.
-
-    Args:
-        df: Dataframe with Datetime index or column and value columns to winsorize
-        value_cols: List of column names to winsorize
-        window: Rolling window size in days for computing statistics
-        n_std: Number of standard deviations for winsorization threshold
-
-    Returns:
-        Dataframe with winsorized values
-    """
+    """Winsorize ``value_cols`` at ``mean +/- n_std * std`` from a trailing ``window``-day rolling window."""
     df = df.copy()
 
     if 'Datetime' not in df.index.names and 'Datetime' in df.columns:
@@ -88,6 +66,59 @@ def winsorize_rolling(
     return df
 
 
+def _aggregate_up_to_snap(
+    gdelt_df: pd.DataFrame,
+    snap_hour: int,
+    snap_minute: int,
+    group_cols: list,
+) -> pd.DataFrame:
+    """
+    Aggregate intra-day GDELT data into one row per trading day, including all
+    sub-daily buckets whose timestamp falls on or before the snap time.
+
+    A GDELT row with timestamp t belongs to trading day d when
+    snap_time(d-1) < t <= snap_time(d). Volumes sum; sentiments are re-weighted
+    by volume across the included buckets.
+
+    Args:
+        gdelt_df: GDELT dataframe with Datetime, Country, and value columns
+        snap_hour: Snap hour of the cash-market close (UTC)
+        snap_minute: Snap minute of the cash-market close (UTC)
+        group_cols: Non-time grouping columns (e.g., ['Country', 'Theme']).
+
+    Returns:
+        Aggregated dataframe with one row per (group_cols, Datetime), where
+        Datetime is set to the snap time on each trading day.
+    """
+    gdelt_df = gdelt_df.copy()
+    snap_td = pd.Timedelta(hours=int(snap_hour), minutes=int(snap_minute))
+    # Shift so snap_time becomes end-of-day; take date to label the trading day.
+    offset = pd.Timedelta(days=1) - snap_td - pd.Timedelta(nanoseconds=1)
+    gdelt_df['TradingDate'] = (gdelt_df['Datetime'] + offset).dt.date
+
+    gdelt_df['_pos_sent_x_vol'] = gdelt_df['Positive_Sentiment'] * gdelt_df['Positive_Volume']
+    gdelt_df['_neg_sent_x_vol'] = gdelt_df['Negative_Sentiment'] * gdelt_df['Negative_Volume']
+
+    full_group = group_cols + ['TradingDate']
+    agg_df = gdelt_df.groupby(full_group, as_index=False).agg({
+        '_pos_sent_x_vol': 'sum',
+        '_neg_sent_x_vol': 'sum',
+        'Positive_Volume': 'sum',
+        'Negative_Volume': 'sum',
+        'Neutral_Volume': 'sum',
+    })
+
+    pos_vol_safe = agg_df['Positive_Volume'].replace(0, np.nan)
+    neg_vol_safe = agg_df['Negative_Volume'].replace(0, np.nan)
+    agg_df['Positive_Sentiment'] = (agg_df['_pos_sent_x_vol'] / pos_vol_safe).fillna(0)
+    agg_df['Negative_Sentiment'] = (agg_df['_neg_sent_x_vol'] / neg_vol_safe).fillna(0)
+    agg_df = agg_df.drop(columns=['_pos_sent_x_vol', '_neg_sent_x_vol'])
+
+    agg_df['Datetime'] = pd.to_datetime(agg_df['TradingDate']) + snap_td
+    agg_df = agg_df.drop(columns=['TradingDate'])
+    return agg_df
+
+
 def filter_gdelt_by_snap_time(
     gdelt_df: pd.DataFrame,
     snap_hour: int,
@@ -95,8 +126,12 @@ def filter_gdelt_by_snap_time(
     snap_minute: int = 0
 ) -> pd.DataFrame:
     """
-    Filter GDELT data to include only records at the exact snap time for specified countries.
-    Used for regional snap times (cross-sectional ranking, panel regression).
+    Aggregate GDELT data up to the regional cash-market close for each trading day.
+
+    All sub-daily GDELT buckets whose timestamp lies within the trading-day window
+    (prior-day snap, current-day snap] are summed/volume-weighted into a single
+    row per (Country, Theme, trading day). This is the ``snap to close'' operation
+    used for cross-sectional ranking and panel regression.
 
     Args:
         gdelt_df: GDELT dataframe with Datetime and Country columns
@@ -105,24 +140,15 @@ def filter_gdelt_by_snap_time(
         snap_minute: Minute (0-59) at which to snap data
 
     Returns:
-        Filtered dataframe containing only rows at the exact snap hour and minute
+        Aggregated dataframe with one row per (Country, Theme, trading day).
     """
     gdelt_df = gdelt_df.copy()
-
     gdelt_df['Country'] = gdelt_df['Country'].str.strip('"')
-
     gdelt_df = gdelt_df[gdelt_df['Country'].isin(countries)]
-
     gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime'])
 
-    gdelt_df['Hour'] = gdelt_df['Datetime'].dt.hour
-    gdelt_df['Minute'] = gdelt_df['Datetime'].dt.minute
-
-    filtered_df = gdelt_df[(gdelt_df['Hour'] == snap_hour) & (gdelt_df['Minute'] == snap_minute)]
-
-    filtered_df = filtered_df.drop(columns=['Hour', 'Minute'])
-
-    return filtered_df
+    group_cols = ['Country', 'Theme'] if 'Theme' in gdelt_df.columns else ['Country']
+    return _aggregate_up_to_snap(gdelt_df, snap_hour, snap_minute, group_cols)
 
 
 def filter_gdelt_by_per_country_snap_time(
@@ -132,9 +158,12 @@ def filter_gdelt_by_per_country_snap_time(
     countries: list
 ) -> pd.DataFrame:
     """
-    Filter GDELT data using per-country snap times.
-    Each country is filtered to its own market close time.
-    Used for event study where each country is analyzed independently.
+    Aggregate GDELT data up to each country's own cash-market close.
+
+    For each country, all sub-daily GDELT buckets in the trading-day window
+    (prior-day snap, current-day snap] are summed/volume-weighted into a single
+    row per (Country, Theme, trading day). This is the ``snap to close''
+    operation used for the event study.
 
     Args:
         gdelt_df: GDELT dataframe with Datetime and Country columns
@@ -143,18 +172,13 @@ def filter_gdelt_by_per_country_snap_time(
         countries: List of countries to include
 
     Returns:
-        Filtered dataframe containing rows at each country's specific snap hour
+        Aggregated dataframe with one row per (Country, Theme, trading day),
+        each country's rows aligned to its own cash-market close.
     """
     gdelt_df = gdelt_df.copy()
-
     gdelt_df['Country'] = gdelt_df['Country'].str.strip('"')
-
     gdelt_df = gdelt_df[gdelt_df['Country'].isin(countries)]
-
     gdelt_df['Datetime'] = pd.to_datetime(gdelt_df['Datetime'])
-
-    gdelt_df['Hour'] = gdelt_df['Datetime'].dt.hour
-    gdelt_df['Minute'] = gdelt_df['Datetime'].dt.minute
 
     snap_times_subset = per_country_snap_times_df[
         per_country_snap_times_df['asset_type'] == asset_type
@@ -166,27 +190,23 @@ def filter_gdelt_by_per_country_snap_time(
         snap_hour, snap_minute = parse_snap_time_to_hour(row['snap_time_utc'])
         country_to_snap_time[country] = (snap_hour, snap_minute)
 
-    filtered_list = []
+    group_cols_base = ['Country', 'Theme'] if 'Theme' in gdelt_df.columns else ['Country']
+    aggregated_list = []
     for country in countries:
         if country not in country_to_snap_time:
             logging.warning(f"No snap time found for {country} in {asset_type}, skipping")
             continue
 
         snap_hour, snap_minute = country_to_snap_time[country]
-        country_df = gdelt_df[
-            (gdelt_df['Country'] == country) &
-            (gdelt_df['Hour'] == snap_hour) &
-            (gdelt_df['Minute'] == snap_minute)
-        ]
-        filtered_list.append(country_df)
+        country_df = gdelt_df[gdelt_df['Country'] == country]
+        if len(country_df) == 0:
+            continue
+        aggregated_list.append(_aggregate_up_to_snap(country_df, snap_hour, snap_minute, group_cols_base))
 
-    if filtered_list:
-        filtered_df = pd.concat(filtered_list, ignore_index=True)
+    if aggregated_list:
+        filtered_df = pd.concat(aggregated_list, ignore_index=True)
     else:
         filtered_df = pd.DataFrame()
-
-    if 'Hour' in filtered_df.columns:
-        filtered_df = filtered_df.drop(columns=['Hour', 'Minute'])
 
     return filtered_df
 
@@ -379,15 +399,7 @@ def process_gdelt_file_per_country(
 
 
 def main() -> None:
-    """
-    Main function to process GDELT data using snap times.
-    Creates two types of snapped data:
-    1. Regional snap (earliest close per region) - for cross-sectional ranking and panel regression
-    2. Per-country snap (each country's close time) - for event study
-
-    Returns:
-        None
-    """
+    """Snap GDELT to regional close (for CS ranking and panel reg) and to per-country close (for event study)."""
     start_time = time.time()
 
     hlp.setup_logging('process_gdelt_data.log')
@@ -462,10 +474,7 @@ def main() -> None:
     weighted_path = os.path.join(gdelt_input_dir, PARAMS['gdelt_weighted_file'])
     agg_theme_path = os.path.join(gdelt_input_dir, PARAMS['gdelt_agg_theme_weighted_file'])
 
-    logging.info("=" * 80)
-    logging.info("REGIONAL SNAP (for cross-sectional ranking and panel regression)")
-    logging.info("=" * 80)
-
+    logging.info("Regional snap for CS ranking and panel regression")
     logging.info("Processing gdelt_processed_data_agg_theme_weighted (regional snap)")
     process_gdelt_file(
         agg_theme_path,
@@ -492,10 +501,7 @@ def main() -> None:
         winsorize_n_std
     )
 
-    logging.info("=" * 80)
-    logging.info("PER-COUNTRY SNAP (for event study)")
-    logging.info("=" * 80)
-
+    logging.info("Per-country snap for event study")
     logging.info("Processing gdelt_processed_data_agg_theme_weighted (per-country snap)")
     process_gdelt_file_per_country(
         agg_theme_path,

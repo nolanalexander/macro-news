@@ -21,6 +21,7 @@ import logging
 import os
 import sys
 import time
+import traceback
 from itertools import product
 from typing import Dict, List, Optional, Tuple
 
@@ -31,7 +32,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import helpers as hlp
 from portfolios.cross_sectional import build_cross_sectional_portfolios
 from portfolios.directional import build_directional_portfolios
-import portfolio_metrics as pm
 from preprocess_panels import load_cached_panel
 from trainers.data_loader import build_panel, load_asset_class_data, load_theme_metadata
 from trainers.gbt_trainer import forecast_gbt
@@ -311,11 +311,8 @@ def run_pooled(
             if family == 'penalized':
                 cfg_tag += [extra['reg_method'], extra['panel_type']]
 
-            # Portfolio-level configs are checkpointed, so run the single model
-            # (which is the expensive part) only if any of the downstream
-            # portfolios are still pending. When a region is pinned, only that
-            # region's portfolio is produced (no global portfolio for pinned
-            # per-region fits).
+            # Only fit the model if any downstream portfolio row is pending.
+            # A pinned region only produces its own portfolio, not the global one.
             if region_filter is not None and region_filter != 'global':
                 portfolio_regions = [region_filter]
             else:
@@ -340,17 +337,14 @@ def run_pooled(
                 )
             except Exception as e:
                 logging.error(f"Model fit failed for {tag_str}: {e}")
-                import traceback; logging.error(traceback.format_exc())
+                logging.error(traceback.format_exc())
                 continue
 
             if forecasts.empty:
                 continue
 
-            # Include asset_class in the forecast filename for symmetry with the
-            # individual runner. Pooled equity and bond forecasts live in the
-            # same dir and would otherwise collide for shared country names.
-            # Region tag disambiguates per-region pooled fits (cross_sectional
-            # / all_features) from the single global pool.
+            # asset_class disambiguates equity vs. bond; region tag disambiguates
+            # per-region pools (cross_sectional / all_features) from the global pool.
             fc_path = os.path.join(
                 output_dir, 'forecasts',
                 f'pooled_{asset_class}_{tag_str}_{region_tag}_forecasts.parquet',
@@ -434,7 +428,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument('--horizon', type=int, choices=[1], required=True)
     p.add_argument('--output-dir',
                    default='data/processed/pooled_models')
-    p.add_argument('--no-checkpoint', action='store_true')
+    p.add_argument('--no-checkpoint', '--force_rerun', dest='no_checkpoint',
+                   action='store_true',
+                   help='Force a complete rerun, ignoring existing checkpoint metrics.')
     p.add_argument('--feature-type', default=None,
                    help='Restrict to one feature-scaling variant (leaf mode).')
     p.add_argument('--signal-combo', default=None,

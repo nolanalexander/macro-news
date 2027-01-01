@@ -1,35 +1,38 @@
+"""Portfolio-level performance metrics."""
 import pandas as pd
 import numpy as np
 import scipy as sp
 from sklearn.linear_model import LinearRegression
 
+
 def mdd(rets):
+    """Maximum drawdown of a return series (negative number)."""
     level = (1 + rets).cumprod()
     roll_max = level.cummax()
-    daily_drawdown = level/roll_max - 1.0
-    max_daily_drawdown = daily_drawdown.cummin().min()
-    return max_daily_drawdown
+    return (level / roll_max - 1.0).cummin().min()
+
 
 def ann_avg(rets, freq=252, compound=False, prop_keep=1, winsorize=False, dropna=True):
-    # cum_rets = (1+rets).cumprod()
-    # n = len(cum_rets)
-    # return cum_rets.iloc[-1] ** (freq/n) - 1
+    """Annualized mean return (simple by default, compounded with ``compound=True``)."""
     if prop_keep != 1:
         avg_ret = trimmed_mean(rets, prop_keep=prop_keep, winsorize=winsorize, dropna=dropna)
     else:
         avg_ret = rets.mean()
-        
-    if compound:
-        return (1 + avg_ret) ** freq - 1
-    return avg_ret * freq
+    return (1 + avg_ret) ** freq - 1 if compound else avg_ret * freq
+
 
 def ann_sd(rets, freq=252):
-    return (rets.std() * np.sqrt(freq))
+    """Annualized standard deviation."""
+    return rets.std() * np.sqrt(freq)
+
 
 def sharpe(rets, freq=252):
+    """Annualized Sharpe ratio (mean / std, both annualized)."""
     return ann_avg(rets, freq=freq) / ann_sd(rets, freq=freq)
 
+
 def trimmed_mean(x, prop_keep=0.68, winsorize=False, dropna=True):
+    """Mean of ``x`` after symmetrically trimming or winsorizing the tails."""
     x = pd.Series(x).sort_values().copy()
     if dropna:
         x = x.dropna()
@@ -39,22 +42,24 @@ def trimmed_mean(x, prop_keep=0.68, winsorize=False, dropna=True):
     oneside_trim_count = int(round(oneside_trim_prop * len(x)))
     if not winsorize:
         x_trimmed = x[oneside_trim_count:-oneside_trim_count]
-        # x_trimmed = x[int(round(0.05 * len(x))):-int(round(0.05 * len(x)))]
-        # x_trimmed = x[oneside_trim_count:]
-        # x_trimmed = x[(x >= x.mean() - 2 * x.std()) & (x <= x.mean() + 2 * x.std())]
     else:
         x_trimmed = x.copy()
         x_trimmed[:oneside_trim_count] = x_trimmed.iloc[oneside_trim_count]
         x_trimmed[-oneside_trim_count:] = x_trimmed.iloc[-oneside_trim_count]
     return x_trimmed.mean()
 
+
 def sharpe_trimmed(rets, freq=252, prop_keep=0.68, winsorize=False, dropna=True):
+    """Sharpe computed on a trimmed-mean numerator."""
     return ann_avg(rets, freq=freq, prop_keep=prop_keep, winsorize=winsorize, dropna=dropna) / ann_sd(rets, freq=freq)
 
+
 def sortino(rets, freq=252):
+    """Annualized Sortino ratio (mean / downside std, both annualized)."""
     return rets.mean() / rets[rets < 0].std() * np.sqrt(freq)
 
 def get_portfolio_metrics(rets, freq=252, compound=False, spx_rets=None, bps=False, filter_zeroes=False):
+    """Return a Series of standard portfolio metrics (Sharpe, Sortino, MDD, win rates, Alpha/Beta if ``spx_rets`` given)."""
     rets_nonzero = rets[~np.isclose(rets, 0)].dropna().copy()
     rets_filtered = rets.dropna() if not filter_zeroes else rets_nonzero
     rets_monthly = rets_nonzero.resample('ME').mean()

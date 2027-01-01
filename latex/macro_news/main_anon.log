@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  26 OCT 2026 14:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.7.12)  20 DEC 2026 10:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -850,69 +850,72 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 ) [1
 
 {/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2] [3]
+ [4]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [4]
-[5] [6] (./tables/tex_snippets/gdelt_summary.tex)
+
+[5] [6] [7] [8] [9{/usr/local/texlive/2024/texmf-dist/fonts/enc/dvips/cm-super/
+cm-super-ts1.enc}] [10] [11] [12] [13]
+(./tables/tex_snippets/event_study_per_region.tex) [14]
+(./tables/tex_snippets/cs_ranking_results.tex) [15]
+(./tables/tex_snippets/panel_regression_results.tex) [16]
+(./tables/tex_snippets/pooled_top.tex) [17]
+(./tables/tex_snippets/individual_top.tex) [18]
+(./tables/tex_snippets/forecasting_summary.tex)
+(./tables/tex_snippets/per_country_freire.tex) [19] [20] [21] [22] [23]
+[24] [25] (./tables/tex_snippets/gdelt_summary.tex)
 (./tables/tex_snippets/per_country_coverage.tex)
-Overfull \hbox (74.37881pt too wide) in paragraph at lines 1--125
+Overfull \hbox (74.37881pt too wide) in paragraph at lines 1--406
  [][] 
  []
 
-[7] [8] (./tables/tex_snippets/futures_equity.tex) [9]
-(./tables/tex_snippets/futures_bond.tex) [10] [11{/usr/local/texlive/2024/texmf
--dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [12] [13] [14] [15] [16]
-(./tables/tex_snippets/event_study_per_region.tex)
-Underfull \hbox (badness 1983) in paragraph at lines 298--298
-[][][]\OT1/cmr/m/n/8 (+20) The nom-i-nal grid is $14[] \OMS/cmsy/m/n/8 ^^B \OT1
-/cmr/m/n/8 (+20) 8[] \OMS/cmsy/m/n/8 ^^B \OT1/cmr/m/n/8 (+20) 2[] \OMS/cmsy/m/n
-/8 ^^B \OT1/cmr/m/n/8 (+20) 3[] \OMS/cmsy/m/n/8 ^^B
+[26] (./tables/tex_snippets/futures_equity.tex) [27]
+(./tables/tex_snippets/futures_bond.tex) [28]
+(./tables/tex_snippets/holding_period_distribution.tex)
+Overfull \hbox (5.13297pt too wide) in paragraph at lines 1--440
+ [][] 
  []
 
-[17]
-<plots/sharpe_distribution.png, id=364, 650.43pt x 397.485pt>
+
+Overfull \hbox (1.0872pt too wide) in paragraph at lines 442--442
+[]\OT1/cmr/bx/n/14.4 (-20) Sharpe-Ratio Dis-tri-bu-tion Across Event-Study
+ []
+
+<plots/sharpe_distribution.png, id=604, 650.43pt x 397.485pt>
 File: plots/sharpe_distribution.png Graphic file (type png)
 <use plots/sharpe_distribution.png>
-Package pdftex.def Info: plots/sharpe_distribution.png  used on input line 305.
+Package pdftex.def Info: plots/sharpe_distribution.png  used on input line 447.
 
 (pdftex.def)             Requested size: 327.74895pt x 200.29468pt.
- [18] (./tables/tex_snippets/event_study_global.tex) [19 <./plots/sharpe_distri
-bution.png>] (./tables/tex_snippets/pooled_top.tex) [20]
-(./tables/tex_snippets/individual_top.tex) [21]
-(./tables/tex_snippets/forecasting_summary.tex) [22]
-<plots/event_study_car.png, id=413, 930.92793pt x 313.47113pt>
+[29]
+<plots/event_study_car.png, id=614, 930.92793pt x 313.47113pt>
 File: plots/event_study_car.png Graphic file (type png)
 <use plots/event_study_car.png>
-Package pdftex.def Info: plots/event_study_car.png  used on input line 380.
+Package pdftex.def Info: plots/event_study_car.png  used on input line 458.
 (pdftex.def)             Requested size: 345.0pt x 116.17381pt.
- [23]
-(./tables/tex_snippets/per_country_freire.tex) [24 <./plots/event_study_car.png
->] [25] (./tables/tex_snippets/holding_period_distribution.tex)
-Overfull \hbox (5.13297pt too wide) in paragraph at lines 1--416
- [][] 
- []
-
-[26] [27] [28] [29] [30] [31] [32] [33] (./main_anon.aux)
+ [30 <./plots/sharpe_distribution.png>]
+(./tables/tex_snippets/event_study_global.tex) [31 <./plots/event_study_car.png
+>] [32] (./main_anon.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
  ***********
 Package rerunfilecheck Info: File `main_anon.out' has not changed.
-(rerunfilecheck)             Checksum: FC786B6AC21480D6850C71FE70760496;5523.
+(rerunfilecheck)             Checksum: D83ECC3FD0CD2339BFDD4223573BD190;7613.
 Package logreq Info: Writing requests to 'main_anon.run.xml'.
 \openout1 = `main_anon.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 26074 strings out of 474116
- 511299 string characters out of 5743682
- 1959187 words of memory out of 5000000
- 47714 multiletter control sequences out of 15000+600000
- 582946 words of font info for 228 fonts, out of 8000000 for 9000
+ 26086 strings out of 474116
+ 512021 string characters out of 5743682
+ 1960187 words of memory out of 5000000
+ 47725 multiletter control sequences out of 15000+600000
+ 582589 words of font info for 223 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 70i,10n,84p,2028b,2041s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 70i,10n,84p,1891b,2041s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></
@@ -926,25 +929,23 @@ l/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/
 texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/te
 xlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texl
 ive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texliv
-e/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2
-024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2024
-/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2024/te
-xmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2024/texmf
--dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-
-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf-di
-st/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2024/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2024/texmf-dist/f
-onts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/texmf-dist/fo
-nts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2024/texmf-dist/fon
-ts/type1/public/amsfonts/cm/cmti8.pfb></usr/local/texlive/2024/texmf-dist/fonts
-/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texmf-dist/fonts/t
-ype1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2024/texmf-dist/fonts/ty
-pe1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2024/texmf-dist/font
-s/type1/public/cm-super/sfrm1000.pfb>
-Output written on main_anon.pdf (33 pages, 693283 bytes).
+e/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2
+024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2024
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2024/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2024/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2024/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2024/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/local/texlive/2024/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2024/texmf-dist/fon
+ts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2024/texmf-dist
+/fonts/type1/public/cm-super/sfrm1000.pfb>
+Output written on main_anon.pdf (32 pages, 667439 bytes).
 PDF statistics:
- 756 PDF objects out of 1000 (max. 8388607)
- 650 compressed objects within 7 object streams
- 122 named destinations out of 1000 (max. 500000)
- 47875 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 776 PDF objects out of 1000 (max. 8388607)
+ 675 compressed objects within 7 object streams
+ 130 named destinations out of 1000 (max. 500000)
+ 50003 words of extra memory for PDF output out of 51595 (max. 10000000)
 

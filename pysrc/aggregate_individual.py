@@ -31,7 +31,6 @@ from portfolios.cross_sectional import build_cross_sectional_portfolios
 from portfolios.directional import build_directional_portfolios
 from run_pooled_models import (
     CS_SIGNAL_COMBOS,
-    PORTFOLIO_METHODS,
     REGIONS_OUT,
     TRANSACTION_COST_BPS,
     _append_rows,
@@ -196,11 +195,8 @@ def aggregate(asset_class: str, output_dir: str, params: dict):
             output_dir,
             f'individual_metrics_{asset_class}_{family}_h{horizon}_{feature_type}_{signal_combo}.csv',
         )
-        # Skip the "global" portfolio row for cs_zscore combos. The per-country
-        # forecasts for cs/all_features used within-region cs_zscore inputs, so
-        # a cross-region aggregation would mix regions with different snap
-        # times and recreate the lookahead the within-region cs is designed to
-        # avoid.
+        # Skip the global row for cs_zscore combos: aggregating across regions
+        # mixes snap times and reintroduces the within-region cs lookahead.
         regions_for_combo = (
             [r for r in REGIONS_OUT if r != 'global']
             if signal_combo in CS_SIGNAL_COMBOS else REGIONS_OUT

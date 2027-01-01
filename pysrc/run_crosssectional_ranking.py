@@ -1,11 +1,13 @@
-import pandas as pd
-import numpy as np
+import itertools
 import logging
 import os
 import time
+import traceback
+from typing import Tuple, Dict, List
+
+import pandas as pd
+import numpy as np
 from tqdm import tqdm
-from typing import Tuple, Dict, List, Optional, Any
-import itertools
 
 import helpers as hlp
 import portfolio_metrics as pm
@@ -263,8 +265,9 @@ def compute_daily_positions(feature_row: pd.Series, volatility_row: pd.Series,
         feature_row: Feature values for all securities on one day
         volatility_row: Volatility values for all securities on one day
         is_long_highest_ranking: If True, highest ranked gets long; if False, short
-        portfolio_type: 'full' (all securities), 'quintile' (top/bottom 20%),
-                       'decile' (top/bottom 10%), or 'custom' (custom extreme_pct)
+        portfolio_type: 'full' (all securities), 'quartile' (top/bottom 25%),
+                       'quintile' (top/bottom 20%), 'decile' (top/bottom 10%),
+                       or 'custom' (custom extreme_pct)
         extreme_pct: Percentage of securities in each tail for 'custom' portfolio_type
 
     Returns:
@@ -277,12 +280,14 @@ def compute_daily_positions(feature_row: pd.Series, volatility_row: pd.Series,
     ranks = feature_row.rank(ascending=False, method='average')
     n_valid = valid_mask.sum()
 
-    if portfolio_type == 'quintile':
+    if portfolio_type == 'quartile':
+        extreme_pct = 0.25
+    elif portfolio_type == 'quintile':
         extreme_pct = 0.2
     elif portfolio_type == 'decile':
         extreme_pct = 0.1
 
-    if portfolio_type in ['quintile', 'decile', 'custom']:
+    if portfolio_type in ['quartile', 'quintile', 'decile', 'custom']:
         n_extreme = max(1, int(n_valid * extreme_pct))
         if 2 * n_extreme > n_valid:
             raise ValueError(
@@ -319,7 +324,7 @@ def compute_daily_positions(feature_row: pd.Series, volatility_row: pd.Series,
 def compute_backtest_sharpe(features_df: pd.DataFrame, rets_df: pd.DataFrame,
                              is_long_highest_ranking: bool,
                              vol_window: int = 63,
-                             transaction_cost_bps: float = 3.0,
+                             transaction_cost_bps: float = 2.0,
                              portfolio_type: str = 'full',
                              rebalance_frequency: int = 1,
                              rolling_vol: pd.DataFrame = None,
@@ -334,7 +339,7 @@ def compute_backtest_sharpe(features_df: pd.DataFrame, rets_df: pd.DataFrame,
         is_long_highest_ranking: Direction parameter
         vol_window: Window for volatility calculation
         transaction_cost_bps: Transaction cost in basis points
-        portfolio_type: 'full' (all securities), 'quintile' (top/bottom 20%), 'decile' (top/bottom 10%)
+        portfolio_type: 'full' (all securities), 'quartile' (top/bottom 25%), 'quintile' (top/bottom 20%), 'decile' (top/bottom 10%)
         rebalance_frequency: Rebalance every N days (matches deployed strategy
             cadence so TC accounting in validation Sharpe matches deployment).
         rolling_vol: Optional pre-computed rolling vol (DataFrame indexed like
@@ -420,7 +425,8 @@ def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame
                                   burn_in_days: int = 756,
                                   retrain_freq: int = 63,
                                   vol_window: int = 63,
-                                  transaction_cost_bps: float = 3.0,
+                                  direction_window_days: int = 1260,
+                                  transaction_cost_bps: float = 2.0,
                                   rebalance_frequency: int = 1,
                                   portfolio_type: str = 'full',
                                   use_dispersion_filter: bool = False,
@@ -428,33 +434,34 @@ def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame
                                   dispersion_method: str = 'std',
                                   is_holiday_df: pd.DataFrame = None) -> Tuple[pd.Series, pd.DataFrame, Dict]:
     """
-    Run cross-sectional ranking backtest with burn-in direction selection.
+    Run cross-sectional ranking backtest with rolling direction re-selection.
 
-    The long/short direction (is_long_highest_ranking) is selected ONCE using
-    only the first burn_in_days of data, then locked for the entire OOS period.
-    This avoids repeated direction re-selection which conflates in-sample
-    optimization noise with true alpha direction.
+    The long/short direction (is_long_highest_ranking) is re-evaluated at each
+    retrain boundary on a rolling 5-year (direction_window_days) in-sample
+    window strictly preceding the test period, then locked for the next
+    retrain_freq trading days.
 
     Args:
         features_df: DataFrame with features, columns are countries
         rets_df: Returns DataFrame
-        burn_in_days: Initial training period before first OOS prediction;
-            also the period used for the one-time direction selection
-        retrain_freq: Days between window boundaries (dispersion threshold is
-            updated each window; direction is NOT re-selected)
+        burn_in_days: Initial training period before first OOS prediction
+        retrain_freq: Days between window boundaries; direction is re-evaluated
+            at each boundary on the preceding direction_window_days window
         vol_window: Window for volatility calculation
+        direction_window_days: Rolling in-sample window (in trading days) over
+            which the direction is re-evaluated at each retrain boundary
         transaction_cost_bps: Transaction cost in basis points
         rebalance_frequency: Rebalance every N days (1=daily, 5=weekly, 21=monthly)
-        portfolio_type: 'full' (all securities), 'quintile' (top/bottom 20%), 'decile' (top/bottom 10%)
+        portfolio_type: 'full' (all securities), 'quartile' (top/bottom 25%), 'quintile' (top/bottom 20%), 'decile' (top/bottom 10%)
         use_dispersion_filter: If True, only trade when dispersion exceeds threshold
         dispersion_percentile: Only trade when dispersion > this percentile (0-100)
         dispersion_method: 'std' or 'iqr' for dispersion calculation
 
     Returns:
         Tuple of (portfolio returns, direction history DataFrame, metrics dict).
-        The direction history records the burn-in direction for each OOS window.
+        The direction history records the selected direction for each OOS window.
     """
-    logging.info("Running cross-sectional ranking backtest (burn-in direction selection)")
+    logging.info("Running cross-sectional ranking backtest (rolling direction re-selection)")
 
     features_df, rets_df = align_date_indices(features_df, rets_df)
     all_dates = features_df.index.sort_values()
@@ -467,32 +474,6 @@ def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame
     # .shift(1): vol[t] depends only on rets through t-1 to avoid lookahead
     # for late-closing countries whose rets[t] is not yet realized at snap time.
     rolling_vol = rets_df.rolling(window=vol_window, min_periods=vol_min_periods).std().shift(1)
-
-    # Select direction ONCE on burn-in data, then lock for the entire OOS period.
-    # Sharpe(short_highest) ≈ -Sharpe(long_highest); the approximation error is
-    # -2 * E[TC] / std(net_rets) * sqrt(252), which is negligible at 3 bps TC.
-    burn_in_features = features_df.iloc[:burn_in_days]
-    burn_in_rets = rets_df.reindex(burn_in_features.index)
-    burn_in_vol = rolling_vol.reindex(burn_in_features.index)
-    burn_in_holidays = is_holiday_df.reindex(burn_in_features.index) if is_holiday_df is not None else None
-    sharpe_long_highest_burnin = compute_backtest_sharpe(
-        burn_in_features, burn_in_rets, is_long_highest_ranking=True,
-        vol_window=vol_window, transaction_cost_bps=transaction_cost_bps,
-        portfolio_type=portfolio_type, rebalance_frequency=rebalance_frequency,
-        rolling_vol=burn_in_vol, eval_start_idx=vol_window,
-        is_holiday_df=burn_in_holidays
-    )
-
-    if pd.isna(sharpe_long_highest_burnin):
-        is_long_highest_ranking = True
-        logging.warning("Burn-in Sharpe is NaN; defaulting to long-highest direction")
-    else:
-        is_long_highest_ranking = sharpe_long_highest_burnin >= 0
-
-    burnin_sharpe_str = f"{sharpe_long_highest_burnin:.3f}" if pd.notna(sharpe_long_highest_burnin) else "NaN"
-    logging.info(f"Direction selected on burn-in ({burn_in_days} days): "
-                 f"long_highest_sharpe={burnin_sharpe_str}, "
-                 f"selected_long_highest={is_long_highest_ranking}")
 
     direction_history_list = []
     positions_df = pd.DataFrame(0.0, index=features_df.index, columns=features_df.columns)
@@ -518,6 +499,25 @@ def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame
         test_start_date = all_dates[train_end_idx]
         test_end_date = all_dates[test_end_idx - 1]
 
+        # Re-evaluate direction on the preceding direction_window_days (rolling 5y)
+        # window ending strictly at train_end_idx, so no test-period data is used.
+        dir_start_idx = max(0, train_end_idx - direction_window_days)
+        dir_features = features_df.iloc[dir_start_idx:train_end_idx]
+        dir_rets = rets_df.reindex(dir_features.index)
+        dir_vol = rolling_vol.reindex(dir_features.index)
+        dir_holidays = is_holiday_df.reindex(dir_features.index) if is_holiday_df is not None else None
+        sharpe_long_highest = compute_backtest_sharpe(
+            dir_features, dir_rets, is_long_highest_ranking=True,
+            vol_window=vol_window, transaction_cost_bps=transaction_cost_bps,
+            portfolio_type=portfolio_type, rebalance_frequency=rebalance_frequency,
+            rolling_vol=dir_vol, eval_start_idx=vol_window,
+            is_holiday_df=dir_holidays,
+        )
+        if pd.isna(sharpe_long_highest):
+            is_long_highest_ranking = True
+        else:
+            is_long_highest_ranking = sharpe_long_highest >= 0
+
         if use_dispersion_filter:
             train_features_full = features_df.iloc[:train_end_idx]
             all_dispersions_train = train_features_full.apply(
@@ -532,13 +532,16 @@ def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame
             'train_end_date': train_end_date,
             'test_start_date': test_start_date,
             'test_end_date': test_end_date,
-            'burnin_sharpe_long_highest': sharpe_long_highest_burnin,
+            'direction_window_start_date': all_dates[dir_start_idx],
+            'sharpe_long_highest': sharpe_long_highest,
             'is_long_highest_ranking': is_long_highest_ranking,
             'dispersion_threshold': dispersion_threshold
         })
 
+        sharpe_str = f"{sharpe_long_highest:.3f}" if pd.notna(sharpe_long_highest) else "NaN"
         logging.info(f"Period {test_start_date.date()} to {test_end_date.date()}: "
-                     f"using locked direction long_highest={is_long_highest_ranking}")
+                     f"re-evaluated direction long_highest={is_long_highest_ranking} "
+                     f"(5y rolling long_highest_sharpe={sharpe_str})")
 
         for i in range(train_end_idx, test_end_idx):
             date = all_dates[i]
@@ -554,12 +557,9 @@ def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame
                         continue
                 vol_row = rolling_vol.loc[date]
                 new_positions = compute_daily_positions(feature_row, vol_row, is_long_highest_ranking, portfolio_type)
-                # On a country's holiday, pin its prior position (market closed,
-                # cannot trade) and scale ONLY the non-holiday slice to fill
-                # the remaining gross-of-1 budget. The previous implementation
-                # carried holidays then renormalized everything together, which
-                # rescaled the holiday weight and produced a spurious "trade"
-                # in TC accounting on a closed market.
+                # Pin holiday positions and scale only the non-holiday slice to
+                # fill the gross-of-1 budget; renormalizing everything together
+                # would rescale the pinned weight and charge spurious TC.
                 if is_holiday_df is not None and date in is_holiday_df.index and last_positions is not None:
                     holiday_row = is_holiday_df.loc[date]
                     holiday_countries = [c for c in new_positions.index
@@ -606,7 +606,7 @@ def run_crosssectional_backtest(features_df: pd.DataFrame, rets_df: pd.DataFrame
         'use_dispersion_filter': use_dispersion_filter,
         'dispersion_percentile': dispersion_percentile if use_dispersion_filter else None,
         'retrain_freq': retrain_freq,
-        'burnin_sharpe_long_highest': float(sharpe_long_highest_burnin) if pd.notna(sharpe_long_highest_burnin) else None,
+        'direction_window_days': direction_window_days,
         'is_long_highest_ranking': is_long_highest_ranking,
         'pct_long_highest_periods': float(direction_history_df['is_long_highest_ranking'].mean()) if len(direction_history_df) > 0 else None
     }
@@ -790,10 +790,10 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
                 burn_in_days=756,
                 retrain_freq=63,
                 vol_window=63,
-                transaction_cost_bps=3.0,
+                transaction_cost_bps=2.0,
                 is_holiday_df=is_holiday_df,
                 rebalance_frequency=forecast_horizon,
-                portfolio_type='quintile',
+                portfolio_type='quartile',
             )
 
             if len(portfolio_rets.dropna()) > 0:
@@ -815,7 +815,6 @@ def run_full_crosssectional_ranking(asset_class: str, region: str,
 
         except Exception as e:
             logging.error(f"Error in {feature_col}: {str(e)}")
-            import traceback
             logging.error(traceback.format_exc())
             results[feature_col] = {'error': str(e)}
 
@@ -928,7 +927,7 @@ def run_composite_crosssectional_ranking(asset_class: str, region: str,
                 burn_in_days=756,
                 retrain_freq=63,
                 vol_window=63,
-                transaction_cost_bps=3.0,
+                transaction_cost_bps=2.0,
                 is_holiday_df=is_holiday_df,
                 rebalance_frequency=forecast_horizon
             )
@@ -952,7 +951,6 @@ def run_composite_crosssectional_ranking(asset_class: str, region: str,
 
         except Exception as e:
             logging.error(f"Error in {feat_name}: {str(e)}")
-            import traceback
             logging.error(traceback.format_exc())
             results[feat_name] = {'error': str(e)}
 
@@ -1108,7 +1106,7 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
         subnarrative: Subnarrative name to analyze
         theme_groupings_df: DataFrame with theme to subnarrative mappings
         forecast_horizon: Forecast horizon in days; sets rebalance_frequency to match.
-        portfolio_type: 'full', 'quintile', or 'decile'.
+        portfolio_type: 'full', 'quartile', 'quintile', or 'decile'.
         use_dispersion_filter: If True, only trade when cross-sectional sentiment
             dispersion exceeds dispersion_percentile.
         dispersion_percentile: Percentile threshold for the dispersion filter.
@@ -1202,7 +1200,7 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
                 burn_in_days=756,
                 retrain_freq=63,
                 vol_window=63,
-                transaction_cost_bps=3.0,
+                transaction_cost_bps=2.0,
                 is_holiday_df=is_holiday_df,
                 rebalance_frequency=forecast_horizon,
                 portfolio_type=portfolio_type,
@@ -1229,7 +1227,6 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
 
         except Exception as e:
             logging.error(f"Error in {feature_col}: {str(e)}")
-            import traceback
             logging.error(traceback.format_exc())
             results[feature_col] = {'error': str(e)}
 
@@ -1237,7 +1234,7 @@ def run_subnarrative_crosssectional_ranking(asset_class: str, region: str,
 
 
 def main():
-    """Main function to run cross-sectional ranking for all asset/region combinations."""
+    """Run cross-sectional ranking for every (asset_class, region, horizon) combination."""
     start_time = time.time()
     hlp.setup_logging('run_crosssectional_ranking.log')
 
@@ -1264,9 +1261,7 @@ def main():
         list(itertools.product(forecast_horizons, asset_classes, regions)),
         desc="Processing horizon/asset/region combinations"
     ):
-        logging.info(f"\n{'='*60}")
         logging.info(f"Processing {asset_class} - {region} (h={forecast_horizon})")
-        logging.info(f"{'='*60}")
 
         output_dir = os.path.join(output_base, f"{asset_class}_{region}_h{forecast_horizon}")
 
@@ -1278,12 +1273,11 @@ def main():
 
         except Exception as e:
             logging.error(f"Error processing {asset_class} {region} h{forecast_horizon} aggregate: {str(e)}")
-            import traceback
             logging.error(traceback.format_exc())
 
         for subnarrative in subnarratives_to_include:
             try:
-                logging.info(f"\n--- Subnarrative: {subnarrative} ---")
+                logging.info(f"Subnarrative: {subnarrative}")
                 results = run_subnarrative_crosssectional_ranking(
                     asset_class, region, PARAMS, subnarrative, theme_groupings_df,
                     forecast_horizon=forecast_horizon
@@ -1308,7 +1302,6 @@ def main():
 
             except Exception as e:
                 logging.error(f"Error processing {asset_class} {region} h{forecast_horizon} {subnarrative}: {str(e)}")
-                import traceback
                 logging.error(traceback.format_exc())
 
     if all_results_list:

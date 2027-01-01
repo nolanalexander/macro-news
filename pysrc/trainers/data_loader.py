@@ -4,7 +4,6 @@ import os
 import sys
 from typing import Dict, List, Optional, Tuple
 
-import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -37,10 +36,7 @@ def load_asset_class_data(asset_class: str, params: dict) -> Tuple[pd.DataFrame,
         rets_path = os.path.join(
             base_dir, data_dir, preprocessed_dir, params['trading_subdir'], rets_file,
         )
-        # Accept either the uncompressed .csv or an .xz-compressed companion
-        # (committed to git in place of the >100 MB CSVs to stay under
-        # GitHub's per-file hard limit). helpers.load_gdelt_data() picks the
-        # right one; pandas handles .xz decompression natively via the suffix.
+        # Accept .csv or the .xz companion (helpers.load_gdelt_data handles both).
         gdelt_present = os.path.exists(gdelt_path) or os.path.exists(gdelt_path + '.xz')
         if not (gdelt_present and os.path.exists(rets_path)):
             logging.warning(f"Missing data for {region}; skipping")

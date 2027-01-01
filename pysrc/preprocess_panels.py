@@ -71,7 +71,7 @@ def load_cached_panel(output_dir: str, asset_class: str, feature_type: str,
 def precompute_one(asset_class: str, feature_type: str, signal_combo: str,
                      horizon: int, output_dir: str, gdelt_df=None, rets_df=None,
                      theme_groupings=None, subnarratives=None,
-                     combo_kwargs=None):
+                     combo_kwargs=None, force_rerun: bool = False):
     """Compute one (asset_class, feature_type, signal_combo, horizon) panel and cache it."""
     params = hlp.get_params()
     if theme_groupings is None or subnarratives is None:
@@ -80,7 +80,7 @@ def precompute_one(asset_class: str, feature_type: str, signal_combo: str,
 
     path = _panel_path(output_dir, asset_class, feature_type, signal_combo, horizon,
                        n_subnarratives=n_subs)
-    if os.path.exists(path):
+    if os.path.exists(path) and not force_rerun:
         logging.info(f"  skip (already exists): {path}")
         return
 
@@ -100,7 +100,7 @@ def precompute_one(asset_class: str, feature_type: str, signal_combo: str,
     logging.info(f"  wrote {path}")
 
 
-def precompute_all(output_dir: str):
+def precompute_all(output_dir: str, force_rerun: bool = False):
     params = hlp.get_params()
     theme_groupings, subnarratives = load_theme_metadata(params)
     combos_by_name = dict(SIGNAL_FEATURE_COMBOS)
@@ -122,6 +122,7 @@ def precompute_all(output_dir: str):
                 gdelt_df=gdelt_df, rets_df=rets_df,
                 theme_groupings=theme_groupings, subnarratives=subnarratives,
                 combo_kwargs=combos_by_name[signal_combo],
+                force_rerun=force_rerun,
             )
 
 
@@ -132,6 +133,8 @@ def main():
     p.add_argument('--feature-type', default=None)
     p.add_argument('--signal-combo', default=None)
     p.add_argument('--horizon', type=int, default=None)
+    p.add_argument('--force_rerun', action='store_true',
+                   help='Rebuild cached panels even if the parquet already exists.')
     args = p.parse_args()
 
     hlp.setup_logging('preprocess_panels.log')
@@ -142,10 +145,10 @@ def main():
                                     args.signal_combo, args.horizon)):
         precompute_one(
             args.asset_class, args.feature_type, args.signal_combo,
-            args.horizon, args.output_dir,
+            args.horizon, args.output_dir, force_rerun=args.force_rerun,
         )
     else:
-        precompute_all(args.output_dir)
+        precompute_all(args.output_dir, force_rerun=args.force_rerun)
 
     hlp.print_completed_time(t0)
 

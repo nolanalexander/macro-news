@@ -1,16 +1,13 @@
-import pandas as pd
-import numpy as np
+"""Flag holidays per (day, ticker) by marking near-zero returns."""
+import logging
 import os
 import time
-import logging
+
+import pandas as pd
+import numpy as np
 
 import helpers as hlp
 
-"""
-Create holiday indicator files for bond and equity futures.
-For each day and ticker, if the return is close to 0 (using np.isclose),
-mark it as a holiday (1), otherwise mark as not a holiday (0).
-"""
 
 
 def create_holiday_indicators(returns_df: pd.DataFrame) -> pd.DataFrame:

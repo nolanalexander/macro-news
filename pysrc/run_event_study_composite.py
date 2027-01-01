@@ -1,33 +1,24 @@
-"""Composite time-varying-theme trigger strategy for the event study.
+"""Composite time-varying-theme event study (referee response).
 
-Addresses the referee comment that our event study uses fixed subnarratives.
-Here each country gets a per-country, time-varying composite sentiment:
+Each country gets a per-country composite sentiment
 
     composite_{c,t} = sum_k w_{c,k,tau} * polarity_{c,t,k}
 
-where the weights w_{c,k,tau} are refit at each retrain boundary tau on the
-training window up to tau. The composite is then z-scored and used as the
-event-study trigger signal, just like a single-theme signal.
-
-Weight-fitting choice: at each retrain tau we fit a per-country ridge
-regression of the forward one-day return on the subnarrative polarity vector
-over the full training window up to tau, then use the fitted coefficients as
-the weights. This is intentionally the simplest weighting choice that still
-updates with the data; richer choices are left to future work.
+with w_{c,k,tau} refit at every retrain tau via a per-country ridge of the
+one-day forward return on the subnarrative polarity vector. The composite is
+z-scored and used as the event-study trigger.
 
 Run:
     uv run python pysrc/run_event_study_composite.py \
         --asset-class equity --region europe --holding-days 5
 
-Outputs a one-row-per-country metrics CSV at
-    data/processed/event_study_composite/metrics_<asset>_<region>_h<h>.csv
+Writes metrics_<asset>_<region>_h<h>.csv under data/processed/event_study_composite/.
 """
 import argparse
 import logging
 import os
 import sys
 import time
-from typing import Dict
 
 import numpy as np
 import pandas as pd
@@ -35,8 +26,7 @@ from sklearn.linear_model import Ridge
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import helpers as hlp
-from run_event_study import load_region_data, compute_features_for_agg_theme
-from run_panel_regression import prepare_panel_data
+from run_event_study import load_region_data
 from trainers.data_loader import load_theme_metadata
 
 

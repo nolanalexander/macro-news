@@ -1,14 +1,15 @@
 import argparse
-import pandas as pd
-import numpy as np
+import itertools
 import logging
 import os
 import time
 import traceback
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from tqdm import tqdm
 from typing import Tuple, Dict, List, Optional
-import itertools
+
+import pandas as pd
+import numpy as np
+from tqdm import tqdm
 
 import helpers as hlp
 import portfolio_metrics as pm
@@ -591,7 +592,7 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
         is_holiday_df: Holiday indicator DataFrame
         burn_in_days: Minimum training period (default 3 years = 756 days)
         retrain_freq: Days between parameter re-estimation (default 63)
-        transaction_cost_bps: Transaction cost in basis points (default 3)
+        transaction_cost_bps: Transaction cost in basis points (default 2)
         existing_holding_days_history_df: Optional DataFrame from a prior run
             of the same config (loaded from ``holding_days_*.csv``). For each
             retrain window whose ``train_end_date`` matches a saved row, the
@@ -685,12 +686,9 @@ def run_event_study_backtest(z_scores_df: pd.DataFrame, rets_df: pd.DataFrame,
             'holding_days': current_optimal_hd
         })
 
-        # Process each day in the test period with state tracking. Existing
-        # events keep their original holding_days (already locked into
-        # days_remaining at trigger time); only fresh triggers see the
-        # newly-estimated current_optimal_hd. step_event_state is the same
-        # helper compute_sharpe_for_holding_days uses, so optimizer and
-        # deployed backtest cannot drift in their per-day semantics.
+        # In-flight events keep their original holding_days (locked at trigger);
+        # only fresh triggers see current_optimal_hd. step_event_state is shared
+        # with the optimizer so the two cannot drift in per-day semantics.
         for i in range(train_end_idx, test_end_idx):
             date = all_dates[i]
             z_row = z_scores_df.loc[date]
@@ -1044,13 +1042,9 @@ def run_full_event_study(asset_class: str, region: str,
                     logging.error(f"Error in {key}: {str(e)}")
                     results[key] = {'error': str(e)}
 
-        # Bidirectional strategies for polarity_and_volume_chg
-        # For bidirectional: use raw polarity_z and create a symmetric signal
-        # Positive direction: min(polarity_z, pos_volume_chg_z) - good news + pos volume spike
-        # Negative direction: min(-polarity_z, neg_volume_chg_z) - bad news + neg volume spike
-        # Combined signal: max of both directions with sign indicating direction
-
-        # Get pos_volume_chg for the positive direction signal
+        # Bidirectional polarity_and_volume_chg: combine the "good news + pos vol
+        # spike" tail (min(polarity_z, pos_volume_chg_z)) and the symmetric
+        # bad-news tail (min(-polarity_z, neg_volume_chg_z)) into one signed signal.
         posvol_col = negvol_col.replace('neg_', 'pos_')
         if use_theme_data:
             posvol_z = features_df[posvol_col].unstack('Country').unstack('Theme')
@@ -1775,9 +1769,7 @@ def process_asset_region(asset_class: str, region: str, params: dict,
             if isinstance(handler, logging.StreamHandler) and not isinstance(handler, logging.FileHandler):
                 root_logger.removeHandler(handler)
 
-    logging.info(f"{'='*60}")
     logging.info(f"Processing {asset_class} - {region}")
-    logging.info(f"{'='*60}")
 
     output_dir = os.path.join(output_base, f"{asset_class}_{region}")
     aggregate_records_list = []
@@ -1883,7 +1875,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main():
-    """Main function to run event study for the requested asset/region combinations."""
+    """Run the event study across the requested asset/region combinations."""
     start_time = time.time()
     hlp.setup_logging('run_event_study.log')
 

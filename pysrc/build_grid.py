@@ -17,6 +17,7 @@ import argparse
 import logging
 import os
 import sys
+import time
 from itertools import product
 
 import pandas as pd
@@ -81,6 +82,7 @@ def build_grid(params: dict) -> pd.DataFrame:
 
 
 def main():
+    start_time = time.time()
     p = argparse.ArgumentParser()
     p.add_argument('--output',
                    default='data/processed/grid.csv',
@@ -99,6 +101,8 @@ def main():
     counts = grid.groupby(['mode', 'family']).size().reset_index(name='count')
     for _, r in counts.iterrows():
         logging.info(f"  {r['mode']:10s} {r['family']:10s} {int(r['count']):6d} tasks")
+
+    hlp.print_completed_time(start_time)
 
 
 if __name__ == '__main__':

@@ -1,18 +1,19 @@
-import pandas as pd
-import numpy as np
+import argparse
+import itertools
 import logging
 import os
 import time
-import argparse
 import traceback
-from concurrent.futures import ProcessPoolExecutor, as_completed
-from tqdm import tqdm
-from typing import Tuple, Dict, List, Optional
-import itertools
 import warnings
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from typing import Tuple, Dict, List, Optional
+
+import pandas as pd
+import numpy as np
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import log_loss
-from sklearn.exceptions import ConvergenceWarning
+from tqdm import tqdm
 
 import helpers as hlp
 import portfolio_metrics as pm
@@ -98,11 +99,7 @@ def compute_rolling_volatility(rets_df: pd.DataFrame, window: int = 63) -> pd.Da
         DataFrame with rolling volatility for each country
     """
     min_periods = max(window // 2, 20)
-    # .shift(1): vol used at panel-date t depends only on rets through t-1, so
-    # late-closing countries whose rets[t] is not yet observed at the regional
-    # snap time do not introduce subtle lookahead. Daily (non-annualized) vol is
-    # used to match the convention in run_panel_regression; positions are
-    # normalized to unit gross exposure so the annualization factor cancels.
+    # shift(1): vol at t uses only rets through t-1 (avoids late-close lookahead).
     vol_df = rets_df.rolling(window=window, min_periods=min_periods).std().shift(1)
     return vol_df
 
@@ -111,25 +108,16 @@ def apply_mundlak(panel_df: pd.DataFrame, X_cols: List[str]) -> Tuple[pd.DataFra
     """
     Apply the Mundlak (1978) device to control for country-level heterogeneity.
 
-    Augments X with entity (country) means as additional covariates. The
-    within-transformation used for linear fixed effects is not a consistent
-    estimator for logistic regression (the incidental-parameters problem), and
-    GLS quasi-demeaning has no theoretical basis under a non-linear link. The
-    Mundlak device sidesteps both: with unrestricted entity-mean coefficients
-    it is asymptotically equivalent to a conditional fixed-effects logit for
-    the within coefficient on x_it, while remaining a pooled logit fit.
+    Mundlak device for logit: augment X with per-country means as extra
+    covariates. Avoids the incidental-parameters problem of within FE and the
+    lack of justification for RE quasi-demeaning under a non-linear link, while
+    matching conditional FE logit asymptotically on the within coefficient.
 
-    IMPORTANT: ``panel_df`` must already have the last training date excluded
-    by the caller (the Direction at that date is sign(first OOS return) and
-    would leak future information into the entity-mean covariates). The
-    backtest enforces this; mirror the same exclusion in any new caller.
-
-    Args:
-        panel_df: Panel DataFrame with multi-index (date, country)
-        X_cols: Feature column names
+    Caller must exclude the last H training dates (Direction there is
+    sign(first OOS return) and would leak into the entity means).
 
     Returns:
-        Tuple of (X augmented with entity means, original y Series)
+        (X augmented with entity means, original Direction Series)
     """
     panel_df = panel_df.copy()
 
@@ -333,7 +321,7 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
                                       burn_in_days: int = 1260,
                                       retrain_freq: int = 63,
                                       vol_window: int = 63,
-                                      transaction_cost_bps: float = 3.0,
+                                      transaction_cost_bps: float = 2.0,
                                       is_holiday_df: pd.DataFrame = None,
                                       rebalance_frequency: int = 5,
                                       returns_calendar: pd.DatetimeIndex = None,
@@ -392,11 +380,8 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
         test_start_date = all_dates[train_end_idx]
         test_end_date = all_dates[test_end_idx - 1]
 
-        # Rolling 5-year training window: use the last burn_in_days dates.
-        # Exclude the last forecast_horizon training dates: at each of those
-        # dates, Direction[t] = sign(sum(rets[t+1..t+H])) uses future returns
-        # that partially overlap the out-of-sample period. For H=1 this drops
-        # the single last training date, matching the original behavior.
+        # Rolling 5-year training window, minus the last H dates whose
+        # Direction uses future returns overlapping the OOS period.
         train_start_idx = max(0, train_end_idx - forecast_horizon - burn_in_days)
         train_dates = all_dates[train_start_idx:max(0, train_end_idx - forecast_horizon)]
         train_data = panel_df.loc[panel_df.index.get_level_values(0).isin(train_dates)]
@@ -627,13 +612,9 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
 
                     positions[country] = centered_signal / vol
 
-                # Normalize each side independently so long side sums to +1 and
-                # short side sums to -1 (gross=2, net=0, dollar-neutral by
-                # construction). Pinned positions (holidays + NaN-vol) are
-                # debited from their side's ±1 budget so we do not over-book
-                # gross. Renormalizing pinned positions together with fresh ones
-                # would rescale the pinned weight and produce a spurious "trade"
-                # in TC accounting on a country we did not actually trade.
+                # Each side normalized to +/-1 (gross=2, net=0). Pinned positions
+                # (holidays, NaN-vol) are debited from each side's budget to avoid
+                # renormalizing them and charging spurious TC.
                 pinned_in_positions = [c for c in positions.index if c in pinned_countries]
                 pinned_long_gross = float(positions.loc[pinned_in_positions][
                     positions.loc[pinned_in_positions] > 0].sum()) if pinned_in_positions else 0.0
@@ -641,7 +622,6 @@ def run_logistic_regression_backtest(panel_df: pd.DataFrame, X_cols: List[str],
                     positions.loc[pinned_in_positions] < 0].sum()) if pinned_in_positions else 0.0
 
                 fresh_mask = ~positions.index.isin(pinned_in_positions)
-                fresh_positions = positions[fresh_mask]
                 fresh_long_mask = fresh_mask & (positions > 0)
                 fresh_short_mask = fresh_mask & (positions < 0)
                 fresh_long_gross = float(positions[fresh_long_mask].sum())
@@ -794,7 +774,8 @@ def run_full_logistic_regression(asset_class: str, region: str,
                                    signal_feature_combos: List = None,
                                    forecast_horizons: List[int] = None,
                                    rebalance_frequencies: List[int] = None,
-                                   output_dir: str = None) -> Dict:
+                                   output_dir: str = None,
+                                   force_rerun: bool = False) -> Dict:
     """
     Run complete logistic regression analysis for one asset class and region.
 
@@ -843,7 +824,8 @@ def run_full_logistic_regression(asset_class: str, region: str,
     if output_dir is not None:
         metrics_file = os.path.join(output_dir, 'metrics',
                                      f"logistic_metrics_{asset_class}_{region}.csv")
-        completed_configs = _load_completed_configs_logistic(metrics_file, id_cols)
+        if not force_rerun:
+            completed_configs = _load_completed_configs_logistic(metrics_file, id_cols)
 
     base_dir = params['base_dir']
     data_dir = params['data_dir']
@@ -871,7 +853,7 @@ def run_full_logistic_regression(asset_class: str, region: str,
 
     # Compute rolling volatility for position sizing
     vol_df = compute_rolling_volatility(rets_df, window=63)
-    logging.info(f"Computed 63-day rolling volatility for position sizing")
+    logging.info("Computed 63-day rolling volatility for position sizing")
 
     results = {}
 
@@ -913,7 +895,6 @@ def run_full_logistic_regression(asset_class: str, region: str,
                     )
                 except Exception as e:
                     logging.error(f"Error preparing panel data: {str(e)}")
-                    import traceback
                     logging.error(traceback.format_exc())
                     continue
 
@@ -931,7 +912,7 @@ def run_full_logistic_regression(asset_class: str, region: str,
                         portfolio_rets, metrics_history = run_logistic_regression_backtest(
                             panel_df, X_cols, vol_df, panel_type, reg_method,
                             burn_in_days=1260, retrain_freq=63,
-                            vol_window=63, transaction_cost_bps=3.0,
+                            vol_window=63, transaction_cost_bps=2.0,
                             is_holiday_df=is_holiday_df,
                             rebalance_frequency=rebalance,
                             returns_calendar=returns_calendar,
@@ -954,7 +935,6 @@ def run_full_logistic_regression(asset_class: str, region: str,
 
                     except Exception as e:
                         logging.error(f"Error in {key}: {str(e)}")
-                        import traceback
                         logging.error(traceback.format_exc())
                         results[key] = {'error': str(e)}
 
@@ -1107,6 +1087,7 @@ def process_asset_region_logistic(asset_class: str, region: str, params: dict,
                                     worker_log: bool = True,
                                     forecast_horizons: List[int] = None,
                                     rebalance_frequencies: List[int] = None,
+                                    force_rerun: bool = False,
                                     ) -> Optional[pd.DataFrame]:
     """
     Run the full panel logistic regression for a single (asset_class, region) combination.
@@ -1139,9 +1120,7 @@ def process_asset_region_logistic(asset_class: str, region: str, params: dict,
             if isinstance(handler, logging.StreamHandler) and not isinstance(handler, logging.FileHandler):
                 root_logger.removeHandler(handler)
 
-    logging.info(f"{'='*60}")
     logging.info(f"Processing {asset_class} - {region}")
-    logging.info(f"{'='*60}")
 
     output_dir = os.path.join(output_base, f"{asset_class}_{region}")
 
@@ -1153,6 +1132,7 @@ def process_asset_region_logistic(asset_class: str, region: str, params: dict,
             forecast_horizons=forecast_horizons,
             rebalance_frequencies=rebalance_frequencies,
             output_dir=output_dir,
+            force_rerun=force_rerun,
         )
         metrics_df = save_logistic_regression_results(results, asset_class, region, output_dir)
         return metrics_df if len(metrics_df) > 0 else None
@@ -1183,11 +1163,16 @@ def parse_args() -> argparse.Namespace:
               "rebalances[i] is paired with horizons[i], so h=1 uses daily rebalance "
               "and h=5 uses weekly rebalance. Must have the same length as --horizons.")
     )
+    parser.add_argument(
+        '--force_rerun', action='store_true',
+        help=("Ignore existing checkpoint metrics and rerun every "
+              "configuration from scratch.")
+    )
     return parser.parse_args()
 
 
 def main():
-    """Main function to run logistic regression for all asset/region combinations."""
+    """Run panel logistic regression across every (asset_class, region) combination."""
     start_time = time.time()
     hlp.setup_logging('run_panel_logistic_regression.log')
 
@@ -1235,6 +1220,7 @@ def main():
                 worker_log=False,
                 forecast_horizons=forecast_horizons,
                 rebalance_frequencies=rebalance_frequencies,
+                force_rerun=args.force_rerun,
             )
             if metrics_df is not None:
                 all_metrics_list.append(metrics_df)
@@ -1246,6 +1232,7 @@ def main():
                     process_asset_region_logistic, asset_class, region, PARAMS,
                     theme_groupings_df, subnarratives_to_include,
                     output_base, log_dir, True, forecast_horizons, rebalance_frequencies,
+                    args.force_rerun,
                 ): (asset_class, region)
                 for asset_class, region in combos_list
             }
@@ -1272,7 +1259,7 @@ def main():
         combined_file = os.path.join(output_base, "all_logistic_regression_results.csv")
         combined_metrics_df.to_csv(combined_file, index=False)
         logging.info(f"Saved combined results to {combined_file}")
-        logging.info(f"Top 10 configurations by Sharpe ratio:")
+        logging.info("Top 10 configurations by Sharpe ratio:")
         logging.info(combined_metrics_df.head(10).to_string())
 
     hlp.print_completed_time(start_time)

@@ -1,11 +1,15 @@
+import logging
+import os
+import time
+import warnings
+
 import pandas as pd
 import numpy as np
-import warnings
-warnings.simplefilter("ignore")
-import time
-import os
 
 import gdelt_data.gdelt_helpers as gdelt_helpers
+import helpers as hlp
+
+warnings.simplefilter("ignore")
 
 data_dir = os.path.join('data')
 read_data_dir = os.path.join(data_dir, 'raw', 'gdelt')
@@ -15,6 +19,8 @@ wait_hrs = 1
 n_cores = 8
 
 if __name__ == '__main__':
+    start_time = time.time()
+    hlp.setup_logging('main_gdelt.log')
     countries = [
         'United States', 'Canada', 'France', 'Germany', 'United Kingdom', 'Spain', 'Italy', 'Netherlands', 'Sweden', 'Switzerland',
         'Poland', 'Turkey', 'South Africa',
@@ -40,15 +46,13 @@ if __name__ == '__main__':
             success = True
 
         except Exception as e:
-            print('Error:', e)
-            print(f'Begin waiting for {wait_hrs}hrs before restarting...')
+            logging.error(f'Error: {e}')
+            logging.info(f'Begin waiting for {wait_hrs}hrs before restarting...')
             time.sleep(1*60*60*wait_hrs)
-            print('Finished waiting for 1hr')
+            logging.info('Finished waiting for 1hr')
             success = False
-    
+
     agg_theme_gdelt_df = gdelt_helpers.aggregate_along_col(save_data_fp, 'Theme')
     agg_theme_gdelt_df.to_csv(os.path.join(save_dir, 'gdelt_processed_data_agg_theme_weighted.csv'))
-    
-    # proc_df = pd.read_csv(save_data_fp, nrow=100)
-    
-    
+
+    hlp.print_completed_time(start_time)

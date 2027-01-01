@@ -125,10 +125,6 @@ def per_country_backtest(asset_class: str, output_dir: str, params: dict,
     country_rows = []
     for key, shards in groups.items():
         family, feature_type, signal_combo, horizon, reg_method = key
-        tag_parts = [family, feature_type, signal_combo, str(horizon)]
-        if reg_method:
-            tag_parts.append(reg_method)
-        tag = '_'.join(tag_parts)
 
         country_sharpes = []
         for country, path in shards:

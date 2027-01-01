@@ -15,10 +15,10 @@ import logging
 import os
 import sys
 import time
+import traceback
 from itertools import product
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
-import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -207,11 +207,8 @@ def run_individual(
             if family == 'penalized':
                 cfg_tag += [extra['reg_method']]
 
-            # For cs_zscore signal combos, do not produce the "global" row —
-            # the regional pooled model counterpart does not produce it either,
-            # and cross-region aggregation of per-country forecasts would
-            # recreate the lookahead the within-region cs_zscore is designed
-            # to avoid.
+            # cs_zscore combos are within-region; skip the "global" row so
+            # cross-region aggregation does not reintroduce the lookahead.
             portfolio_regions = (
                 [r for r in REGIONS_OUT if r != 'global']
                 if combo_uses_cs else REGIONS_OUT
@@ -251,16 +248,14 @@ def run_individual(
                 )
             except Exception as e:
                 logging.error(f"Per-country fit failed for {tag_str}: {e}")
-                import traceback; logging.error(traceback.format_exc())
+                logging.error(traceback.format_exc())
                 continue
 
             if forecasts.empty:
                 continue
 
-            # Forecast filenames must include asset_class because the equity and
-            # bond universes share country names (US, Canada, UK, ...). Without
-            # the asset_class token the second write would clobber the first,
-            # and the aggregator could not tell them apart.
+            # Filename needs asset_class because equity and bond share country
+            # names; without it the second write would clobber the first.
             country_tag = f'_{country_filter}' if country_filter else ''
             fc_path = os.path.join(
                 output_dir, 'forecasts',
@@ -339,7 +334,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument('--horizon', type=int, choices=[1, 5], required=True)
     p.add_argument('--output-dir',
                    default='data/processed/individual_models')
-    p.add_argument('--no-checkpoint', action='store_true')
+    p.add_argument('--no-checkpoint', '--force_rerun', dest='no_checkpoint',
+                   action='store_true',
+                   help='Force a complete rerun, ignoring existing checkpoint metrics.')
     p.add_argument('--feature-type', default=None,
                    help='Restrict to one feature-scaling variant (leaf mode).')
     p.add_argument('--signal-combo', default=None,

@@ -8,14 +8,16 @@ and then copied to latex/macro_news/tables/ to ensure exact replicability.
 The LaTeX tables in main.tex should match these CSV files exactly.
 """
 
-import pandas as pd
-import numpy as np
 import glob
+import logging
 import os
 import shutil
-import logging
 import time
 
+import pandas as pd
+import numpy as np
+
+import generate_latex_snippets
 import helpers as hlp
 from deflated_sharpe import compute_dsr_family
 
@@ -71,7 +73,7 @@ def load_event_study_results(valid_themes: list) -> pd.DataFrame:
         keep_cols.append('pct_days_in_position')
     else:
         logging.warning("pct_days_in_position missing from metrics files; "
-                        "run backfill_position_days.py to populate it")
+                        "run pysrc/old/backfill_position_days.py to populate it")
         all_event['pct_days_in_position'] = np.nan
         keep_cols.append('pct_days_in_position')
     all_event = all_event[keep_cols]
@@ -700,11 +702,9 @@ def print_summary_statistics(event_df: pd.DataFrame, panel_df: pd.DataFrame,
         panel_df: Panel regression results
         logistic_df: Logistic regression results
     """
-    logging.info("="*80)
-    logging.info("SUMMARY STATISTICS FOR PAPER")
-    logging.info("="*80)
+    logging.info("Summary statistics for paper")
 
-    # The paper reports counts after excluding combined signal + momentum/reversion
+    # Paper excludes combined signal + momentum/reversion variants.
     filtered = event_df[
         (event_df['feature'] != 'polarity_and_volume_chg')
         & (event_df['strategy'].isin(['long', 'short', 'long_short', 'short_long']))
@@ -712,10 +712,10 @@ def print_summary_statistics(event_df: pd.DataFrame, panel_df: pd.DataFrame,
     per_region = filtered[filtered['region'] != 'global']
     global_ = filtered[filtered['region'] == 'global']
 
-    logging.info(f"\nEvent Study (raw metrics rows, all strategies/features): {len(event_df)}")
+    logging.info(f"Event Study (raw metrics rows, all strategies/features): {len(event_df)}")
     logging.info(f"After filter (drop combined + momentum/reversion): {len(filtered)}")
 
-    logging.info(f"\nPer-region:")
+    logging.info("Per-region:")
     logging.info(f"  Total configs: {len(per_region)}")
     logging.info(f"  Sharpe >= 1.0: {len(per_region[per_region['sharpe'] >= 1.0])}")
     logging.info(f"  Sharpe >= 0.5: {len(per_region[per_region['sharpe'] >= 0.5])}")
@@ -726,7 +726,7 @@ def print_summary_statistics(event_df: pd.DataFrame, panel_df: pd.DataFrame,
         logging.info(f"  Best DSR: {per_region['dsr'].max():.4f}")
         logging.info(f"  DSR >= 0.95: {int((per_region['dsr'] >= DSR_THRESHOLD).sum())}")
 
-    logging.info(f"\nGlobal:")
+    logging.info("Global:")
     logging.info(f"  Total configs: {len(global_)}")
     logging.info(f"  Sharpe >= 1.0: {len(global_[global_['sharpe'] >= 1.0])}")
     logging.info(f"  Sharpe >= 0.5: {len(global_[global_['sharpe'] >= 0.5])}")
@@ -737,13 +737,13 @@ def print_summary_statistics(event_df: pd.DataFrame, panel_df: pd.DataFrame,
         logging.info(f"  Best DSR: {global_['dsr'].max():.4f}")
         logging.info(f"  DSR >= 0.95: {int((global_['dsr'] >= DSR_THRESHOLD).sum())}")
 
-    logging.info(f"\nPanel Regression:")
+    logging.info("Panel Regression:")
     logging.info(f"  Total configs: {len(panel_df)}")
     logging.info(f"  Best Sharpe: {panel_df['sharpe'].max():.2f}")
     logging.info(f"  Worst Sharpe: {panel_df['sharpe'].min():.2f}")
     logging.info(f"  Mean Sharpe: {panel_df['sharpe'].mean():.2f}")
 
-    logging.info(f"\nLogistic Regression:")
+    logging.info("Logistic Regression:")
     if logistic_df is not None and not logistic_df.empty:
         logging.info(f"  Total configs: {len(logistic_df)}")
         logging.info(f"  Best Sharpe: {logistic_df['sharpe'].max():.2f}")
@@ -783,12 +783,8 @@ def main():
         logging.warning(f"Skipping logistic results (no longer used by paper): {e}")
         logistic_df = pd.DataFrame()
 
-    # Attach n_obs (T) and Deflated Sharpe Ratio (DSR) to every configuration
-    # before generating any display tables. DSR is computed within families
-    # matching how the paper reports results: per-region and pooled global for
-    # the event study, and per (horizon, rebalance_freq) regime for the panel
-    # model. The logistic model is no longer part of the paper; its loader is
-    # tolerated here only so legacy data paths do not break this script.
+    # Attach n_obs and DSR per family (per-region vs. pooled global for the
+    # event study; per (horizon, rebalance) regime for the panel model).
     event_df = compute_event_study_n_obs(event_df)
     panel_df = compute_panel_n_obs(panel_df, 'panel_regression')
     if not logistic_df.empty:
@@ -845,7 +841,6 @@ def main():
     # The forecasting-model snippets (pooled_top, individual_top, forecasting_summary)
     # read directly from data/processed/{pooled,individual}_models and do not
     # need the paper_tables intermediate CSVs.
-    import generate_latex_snippets
     generate_latex_snippets.gen_gdelt_summary()
     generate_latex_snippets.gen_event_study_per_region()
     generate_latex_snippets.gen_event_study_global()

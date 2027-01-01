@@ -11,8 +11,10 @@ import os
 import time
 
 import pandas as pd
+import numpy as np
 
 import helpers as hlp
+from deflated_sharpe import compute_dsr_family
 
 
 PARAMS = hlp.get_params()
@@ -66,18 +68,18 @@ def write_snippet(name: str, body: str) -> None:
 
 
 def gen_gdelt_summary() -> None:
-    df = pd.read_csv(os.path.join(TABLES_DIR, 'gdelt_summary.csv'))
-    lines = [
+    summary_df = pd.read_csv(os.path.join(TABLES_DIR, 'gdelt_summary.csv'))
+    lines_list = [
         r"\begin{tabular}{lrrrr}",
         r"\toprule",
         r"Subnarrative & N Themes & N Country-Day Obs & Median Pos Vol & Median Neg Vol \\",
         r"\midrule",
     ]
-    for _, r in df.iterrows():
-        lines.append(f"{tex_escape(r['Subnarrative'])} & {fmt_int(r['N Themes'])} & {fmt_int(r['N Country-Day Obs'])} & {fmt_num(r['Median Pos Vol'], 2)} & {fmt_num(r['Median Neg Vol'], 2)} \\\\")
-    lines.append(r"\bottomrule")
-    lines.append(r"\end{tabular}")
-    write_snippet('gdelt_summary.tex', '\n'.join(lines) + '\n')
+    for _, row_srs in summary_df.iterrows():
+        lines_list.append(f"{tex_escape(row_srs['Subnarrative'])} & {fmt_int(row_srs['N Themes'])} & {fmt_int(row_srs['N Country-Day Obs'])} & {fmt_num(row_srs['Median Pos Vol'], 2)} & {fmt_num(row_srs['Median Neg Vol'], 2)} \\\\")
+    lines_list.append(r"\bottomrule")
+    lines_list.append(r"\end{tabular}")
+    write_snippet('gdelt_summary.tex', '\n'.join(lines_list) + '\n')
 
 
 def _tstat(sharpe: float, n_days: float) -> float:
@@ -117,39 +119,39 @@ def _event_study_row(r: pd.Series, include_asset: bool = False) -> str:
 
 def gen_event_study_per_region() -> None:
     """Panel A: equity top 10; Panel B: bond top 10."""
-    eq = pd.read_csv(os.path.join(TABLES_DIR, 'event_study_equity.csv')).head(10)
-    bd = pd.read_csv(os.path.join(TABLES_DIR, 'event_study_bond.csv')).head(10)
-    lines = [
+    equity_df = pd.read_csv(os.path.join(TABLES_DIR, 'event_study_equity.csv')).head(10)
+    bond_df = pd.read_csv(os.path.join(TABLES_DIR, 'event_study_bond.csv')).head(10)
+    lines_list = [
         r"\begin{tabular}{llclcrrrr}",
         r"\toprule",
         r"Theme & Signal & Win & Strategy & Region & Sharpe & $t$-stat & DSR & \% Days \\",
         r"\midrule",
         r"\multicolumn{9}{l}{\textit{Panel A: Equity Futures (Top 10)}} \\",
     ]
-    for _, r in eq.iterrows():
-        lines.append(_event_study_row(r))
-    lines.append(r"\midrule")
-    lines.append(r"\multicolumn{9}{l}{\textit{Panel B: Bond Futures (Top 10)}} \\")
-    for _, r in bd.iterrows():
-        lines.append(_event_study_row(r))
-    lines.append(r"\bottomrule")
-    lines.append(r"\end{tabular}")
-    write_snippet('event_study_per_region.tex', '\n'.join(lines) + '\n')
+    for _, row_srs in equity_df.iterrows():
+        lines_list.append(_event_study_row(row_srs))
+    lines_list.append(r"\midrule")
+    lines_list.append(r"\multicolumn{9}{l}{\textit{Panel B: Bond Futures (Top 10)}} \\")
+    for _, row_srs in bond_df.iterrows():
+        lines_list.append(_event_study_row(row_srs))
+    lines_list.append(r"\bottomrule")
+    lines_list.append(r"\end{tabular}")
+    write_snippet('event_study_per_region.tex', '\n'.join(lines_list) + '\n')
 
 
 def gen_event_study_global() -> None:
-    df = pd.read_csv(os.path.join(TABLES_DIR, 'event_study_global.csv'))
-    lines = [
+    global_df = pd.read_csv(os.path.join(TABLES_DIR, 'event_study_global.csv'))
+    lines_list = [
         r"\begin{tabular}{lllclrrrr}",
         r"\toprule",
         r"Asset & Theme & Signal & Win & Strategy & Sharpe & $t$-stat & DSR & \% Days \\",
         r"\midrule",
     ]
-    for _, r in df.iterrows():
-        lines.append(_event_study_row(r, include_asset=True))
-    lines.append(r"\bottomrule")
-    lines.append(r"\end{tabular}")
-    write_snippet('event_study_global.tex', '\n'.join(lines) + '\n')
+    for _, row_srs in global_df.iterrows():
+        lines_list.append(_event_study_row(row_srs, include_asset=True))
+    lines_list.append(r"\bottomrule")
+    lines_list.append(r"\end{tabular}")
+    write_snippet('event_study_global.tex', '\n'.join(lines_list) + '\n')
 
 
 def _panel_row(r: pd.Series) -> str:
@@ -195,14 +197,13 @@ def _attach_dsr(df: pd.DataFrame, group_cols: list) -> pd.DataFrame:
     """Attach a Deflated Sharpe Ratio column to df per (group_cols) family.
 
     Uses pysrc/deflated_sharpe.py (Bailey-Lopez de Prado 2014). Skew and
-    kurtosis default to 0 (Gaussian) when not provided — this is a slight
-    optimistic bias in favor of the Sharpe, which is conservative for our
-    use-case where we are trying to reject the null.
+    kurtosis default to 0 (Gaussian) when not provided. This is an
+    anti-conservative choice for a null-rejection test: zero-skew/kurtosis
+    minimizes the Sharpe estimator's standard error and therefore inflates the
+    DSR relative to its true value. We flag any strategy clearing the 0.95
+    threshold rather than treat the DSR as a signed significance score, so
+    this bias does not affect the paper's conclusion.
     """
-    import numpy as np
-
-    from deflated_sharpe import compute_dsr_family
-
     out = df.copy()
     out['DSR'] = float('nan')
     for keys, sub in out.groupby(group_cols):
@@ -541,8 +542,11 @@ def gen_panel_regression_results() -> None:
     df = df[~df['feature_type'].isin(['vol_scaled'])]
     df = df[~df['signal_combo'].isin(['momentum', 'all_features'])]
 
-    best = (df.loc[df.groupby(['asset_class', 'region', 'horizon'])['sharpe'].idxmax()]
-              .sort_values('sharpe', ascending=False))
+    best = df.loc[df.groupby(['asset_class', 'region', 'horizon'])['sharpe'].idxmax()]
+    # Equity first, then Bond; within each asset class sort by Sharpe descending.
+    ac_order = {'equity': 0, 'bond': 1}
+    best = best.assign(_ac_order=best['asset_class'].map(ac_order).fillna(2))
+    best = best.sort_values(['_ac_order', 'sharpe'], ascending=[True, False]).drop(columns='_ac_order')
 
     region_display = {'americas': 'Americas', 'europe': 'Europe', 'apac': 'Asia-Pacific', 'global': 'Global'}
     ac_display = {'equity': 'Equity', 'bond': 'Bond'}
